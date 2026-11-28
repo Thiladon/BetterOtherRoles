@@ -49,4 +49,18 @@ public sealed class LobbyOptions : AbstractOptionGroup
     ///     off by default; every player sees it. Left out of the presets: it belongs to the host.
     /// </summary>
     public ModdedToggleOption SendStatsOnline { get; } = new("BetterOtherRoles.Option.Lobby.SendStatsOnline", false, false);
+
+    /// <summary>
+    ///     Gets whether the players can be spectators with /spec (TOU-Mira 1.7.9 EnableSpectators,
+    ///     <see cref="Modules.Spectators.BorSpectators"/>); turned off, the spectators are no longer. Left out of the
+    ///     presets: it belongs to the host.
+    /// </summary>
+    public ModdedToggleOption AllowSpectators { get; } = new("BetterOtherRoles.Option.Lobby.AllowSpectators", true, false)
+    {
+        ChangedEvent = x =>
+        {
+            if (!x)
+                Modules.Spectators.BorSpectators.ClearAll();
+        },
+    };
 }

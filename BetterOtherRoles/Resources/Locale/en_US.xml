@@ -46,6 +46,7 @@
   <string name="BetterOtherRoles.Option.Lobby.ShowRulesOnJoin">Show Rules On Join</string>
   <string name="BetterOtherRoles.Option.Lobby.MaxPlayers">Max Players</string>
   <string name="BetterOtherRoles.Option.Lobby.SendStatsOnline">Send Stats Online</string>
+  <string name="BetterOtherRoles.Option.Lobby.AllowSpectators">Allow Spectators</string>
   <string name="BetterOtherRoles.Maps.Dleks">dlekS</string>
   <string name="BetterOtherRoles.Maps.DleksTooltip">ehT dlekS: the medium-sized ship you know and (maybe) love, but flipped!</string>
   <string name="BetterOtherRoles.Lobby.StopStart">Stop</string>
@@ -143,6 +144,9 @@
   <string name="BetterOtherRoles.Role.Sheriff">Sheriff</string>
   <string name="BetterOtherRoles.Role.Sheriff.IntroBlurb">Shoot the [color=#FF1919FF]Impostors[/color] (U can also kill Neutral Roles)</string>
   <string name="BetterOtherRoles.Role.Sheriff.TabDescription">Shoot either Impostors or Neutrals</string>
+  <string name="BetterOtherRoles.Role.Spectator">Spectator</string>
+  <string name="BetterOtherRoles.Role.Spectator.IntroBlurb">Watch the game</string>
+  <string name="BetterOtherRoles.Role.Spectator.TabDescription">Watch the game, as a ghost.</string>
   <string name="BetterOtherRoles.Role.SheriffKill">Kill</string>
   <!-- Sheriff Options -->
   <string name="BetterOtherRoles.Option.Sheriff.Cooldown">Kill Cooldown</string>
@@ -322,6 +326,7 @@
   <string name="BetterOtherRoles.Option.SpawnChoice.AirshipRoom">Room Set (Airship)</string>
   <string name="BetterOtherRoles.Option.SpawnChoice.FungleRoom">Room Set (The Fungle)</string>
   <string name="BetterOtherRoles.SpawnChoice.Waiting">Waiting for the other players…</string>
+  <string name="BetterOtherRoles.SpawnChoice.WaitingOthers">Waiting for the other players to choose their spawn…</string>
   <string name="BetterOtherRoles.SpawnChoice.Room.Cafeteria">Cafeteria</string>
   <string name="BetterOtherRoles.SpawnChoice.Room.Reactor">Reactor</string>
   <string name="BetterOtherRoles.SpawnChoice.Room.Electrical">Electrical</string>
@@ -430,6 +435,11 @@
   <string name="BetterOtherRoles.Command.EndGame.Usage">[crewmate|impostor]</string>
   <string name="BetterOtherRoles.Command.EndGame.Description">ends the game (crewmates win by default).</string>
   <string name="BetterOtherRoles.Command.Version.Description">shows the mod version and the build of each player.</string>
+  <string name="BetterOtherRoles.Command.Spec.Description">become a spectator of the next games, or stop being one.</string>
+  <string name="BetterOtherRoles.Command.Spec.On">You are a spectator: you will watch the next games. /spec again to play.</string>
+  <string name="BetterOtherRoles.Command.Spec.Off">You are no longer a spectator.</string>
+  <string name="BetterOtherRoles.Command.Spec.NotAllowed">The host does not allow spectators.</string>
+  <string name="BetterOtherRoles.Command.Spec.Countdown">Not while the game is starting.</string>
   <string name="BetterOtherRoles.Command.Version.Local">Version {0}, build {1}.</string>
   <string name="BetterOtherRoles.Command.Version.Host">{0} (host)</string>
   <string name="BetterOtherRoles.Command.Version.Waiting">not received</string>

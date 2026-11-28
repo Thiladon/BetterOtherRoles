@@ -1,4 +1,5 @@
 using BetterOtherRoles.LocalSettings;
+using BetterOtherRoles.Modules.Spectators;
 using BetterOtherRoles.Patches.Roles;
 using HarmonyLib;
 using MiraAPI.LocalSettings;
@@ -59,6 +60,17 @@ public static class GhostRoleTabPatches
 
         var panel = MiraHudPatches.RoleTab!;
 
+        // A spectator has no task list (SpectatorPatches): the tab of the role takes its place.
+        if (BorSpectators.IsSpectator(PlayerControl.LocalPlayer ? PlayerControl.LocalPlayer.Data : null))
+        {
+            var spectatorY = taskPanel!.openPosition.y;
+            if (!Mathf.Approximately(panel.openPosition.y, spectatorY))
+                panel.openPosition = new Vector3(panel.openPosition.x, spectatorY, panel.openPosition.z);
+            if (!Mathf.Approximately(panel.closedPosition.y, spectatorY))
+                panel.closedPosition = new Vector3(panel.closedPosition.x, spectatorY, panel.closedPosition.z);
+            return;
+        }
+
         // Depths of the task list from its top, in world units: the tab only when closed (the list is out of the
         // screen), the list and its tab when open.
         var top = taskPanel!.transform.position.y;
@@ -78,14 +90,15 @@ public static class GhostRoleTabPatches
             panel.closedPosition = new Vector3(panel.closedPosition.x, y, panel.closedPosition.z);
     }
 
-    // The role while alive of the dead local player, when it has a tab and the setting keeps it.
+    // The role while alive of the dead local player, when it has a tab and the setting keeps it (always for a
+    // spectator, its only tab).
     private static ICustomRole? GetAliveRole()
     {
         var player = PlayerControl.LocalPlayer;
         if (!player || !player.Data || !player.Data.IsDead || !ShipStatus.Instance) return null;
 
         var settings = LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance;
-        if (settings == null || !settings.GhostsKeepRoleTab.Value) return null;
+        if (!BorSpectators.IsSpectator(player.Data) && (settings == null || !settings.GhostsKeepRoleTab.Value)) return null;
 
         var aliveRole = AliveRolePatches.Get(player);
         if (aliveRole == null || !CustomRoleManager.GetCustomRoleBehaviour(aliveRole.Value, out var role)) return null;

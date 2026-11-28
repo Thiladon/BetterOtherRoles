@@ -32,4 +32,6 @@ public enum BorRpc : uint
     SpawnRooms,
     SpawnChosen,
     SpawnPlaceAll,
+    SpectatorToggle,
+    SpectatorList,
 }

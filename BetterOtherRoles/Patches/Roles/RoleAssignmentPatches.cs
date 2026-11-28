@@ -48,8 +48,9 @@ public static class RoleAssignmentPatches
         MiraSelectRolesPatch.ApiHandlesRoleSelect = false;
         RoleAssignmentLog.Begin();
 
+        // Without the spectators: they get the Spectator role afterwards (SpectatorPatches).
         var players = GameData.Instance.AllPlayers.ToArray()
-            .Where(x => x != null && !x.Disconnected && x.Object != null)
+            .Where(x => x != null && !x.Disconnected && x.Object != null && !Modules.Spectators.BorSpectators.IsSpectator(x))
             .ToList();
         BorRoleSelector.Shuffle(players);
 

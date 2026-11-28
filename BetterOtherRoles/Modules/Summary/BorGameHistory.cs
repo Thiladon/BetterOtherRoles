@@ -200,7 +200,8 @@ public static class BorGameHistory
     [RegisterEvent]
     public static void PlayerDeathHandler(PlayerDeathEvent @event)
     {
-        if (!@event.Player) return;
+        // A spectator dies at the end of the intro (SpectatorPatches): not a death of the game.
+        if (!@event.Player || Spectators.BorSpectators.IsSpectator(@event.Player.Data)) return;
 
         var record = GetOrAdd(@event.Player);
         if (record.Death != DeathCause.Alive) return;

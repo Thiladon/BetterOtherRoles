@@ -7,6 +7,7 @@ using MiraAPI.GameOptions;
 using MiraAPI.Translation;
 using Reactor.Networking.Attributes;
 using Reactor.Utilities;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -129,6 +130,12 @@ public static class BorSpawnChoice
     public static bool AirshipPrespawnPrefix(ref Il2CppSystem.Collections.IEnumerator __result)
     {
         if (TutorialManager.InstanceExists || !SpawnChoiceOptions.IsOn()) return true;
+
+        if (IsGhost(PlayerControl.LocalPlayer.Data))
+        {
+            __result = CoGhostWait().WrapToIl2Cpp();
+            return false;
+        }
 
         var afterMeeting = (bool)ExileController.Instance;
         if (afterMeeting && Options.ChoiceMode != BorSpawnChoiceMode.StartAndMeetings)
@@ -268,8 +275,58 @@ public static class BorSpawnChoice
 
     private static bool EveryoneChose() =>
         GameData.Instance.AllPlayers.ToArray()
-            .Where(x => x && !x.Disconnected && x.Object && !x.Object.isDummy)
+            .Where(x => x && !x.Disconnected && x.Object && !x.Object.isDummy && !IsGhost(x))
             .All(x => Chosen.Contains(x.PlayerId));
+
+    // A dead player or a spectator (dead at the end of the intro, maybe not yet here) chooses nothing: it stays where
+    // the game puts everyone without the choice (start point of the map, meeting room after a meeting).
+    private static bool IsGhost(NetworkedPlayerInfo? player) =>
+        player != null && (player.IsDead || Spectators.BorSpectators.IsSpectator(player));
+
+    // A dead player or a spectator, with the window for the others: the screen stays black until they all chose (the host
+    // counts them, and tells everyone), as for a living player who chose.
+    private static IEnumerator CoGhostWait()
+    {
+        if (!WaitsForEveryone()) yield break;
+
+        var text = CreateWaitingText();
+        try
+        {
+            if (AmongUsClient.Instance.AmHost)
+            {
+                yield return CoHostWait();
+                yield break;
+            }
+
+            for (var time = 0f; time < PlayerWaitTimeout && !_placeAll; time += Time.deltaTime)
+                yield return null;
+        }
+        finally
+        {
+            if (text) Object.Destroy(text!.gameObject);
+        }
+    }
+
+    // Text over the black screen while a dead player or a spectator waits (where the window of the others is shown).
+    private static TextMeshPro? CreateWaitingText()
+    {
+        var model = HudManager.InstanceExists ? HudManager.Instance.TaskPanel?.taskText : null;
+        if (!model || !Camera.main) return null;
+
+        var obj = new GameObject("BorSpawnWaiting") { layer = LayerMask.NameToLayer("UI") };
+        obj.transform.SetParent(Camera.main.transform, false);
+        obj.transform.localPosition = new Vector3(0f, 0f, -600f);
+
+        var text = obj.AddComponent<TextMeshPro>();
+        text.font = model!.font;
+        text.fontSharedMaterial = model.fontSharedMaterial;
+        text.fontSize = 3f;
+        text.alignment = TextAlignmentOptions.Center;
+        text.enableWordWrapping = false;
+        text.color = Color.white;
+        text.text = MiraLocaleManager.Get("BetterOtherRoles.SpawnChoice.WaitingOthers", "Waiting for the other players to choose their spawn…");
+        return text;
+    }
 
     // No word from the host (left the game...): the player goes to its room alone (one drawn if it did not choose).
     private static IEnumerator CoPlayerWait(SpawnInMinigame window)
@@ -362,8 +419,10 @@ public static class BorSpawnChoice
     private static IEnumerator CoMeetingRows()
     {
         var player = PlayerControl.LocalPlayer;
+        if (IsGhost(player.Data)) yield break;
+
         var players = GameData.Instance.AllPlayers.ToArray()
-            .Where(x => x && !x.Disconnected && x.Object && !x.Object.isDummy)
+            .Where(x => x && !x.Disconnected && x.Object && !x.Object.isDummy && !IsGhost(x))
             .Select(x => x.PlayerId)
             .OrderBy(x => x)
             .ToList();
@@ -409,6 +468,12 @@ public static class BorSpawnChoice
     // Window of the Airship with the rooms of the map, or the room of the host.
     private static IEnumerator CoSpawn()
     {
+        if (IsGhost(PlayerControl.LocalPlayer.Data))
+        {
+            yield return CoGhostWait();
+            yield break;
+        }
+
         var map = Map;
         var rooms = BorSpawnRooms.Of(map);
         if (rooms.Length == 0) yield break;
