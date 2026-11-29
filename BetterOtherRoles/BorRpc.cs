@@ -35,4 +35,5 @@ public enum BorRpc : uint
     SpectatorToggle,
     SpectatorList,
     ShieldMoved,
+    SpectatorHidden,
 }

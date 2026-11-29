@@ -9,8 +9,8 @@ namespace BetterOtherRoles.Roles.Other;
 /// <summary>
 ///     Role of a spectator (TOU-Mira 1.7.9 SpectatorRole, <see cref="BorSpectators"/>): given after the role assignment,
 ///     never drawn (no chance, no setting, out of the role lists). Shown in the intro, then the spectator dies at the end
-///     of it (<see cref="Patches.Roles.SpectatorPatches"/>) and becomes a crewmate ghost: unseen by the living, seen by
-///     the dead, through the walls, with the haunt menu, like any dead player. No tasks, no win.
+///     of it (<see cref="Patches.Roles.SpectatorPatches"/>) and becomes a crewmate ghost, seen by the other spectators only
+///     (<see cref="BorSpectatorCamera"/>), through the walls, with the haunt menu, like any dead player. No tasks, no win.
 /// </summary>
 public sealed class SpectatorRole(IntPtr cppPtr) : RoleBehaviour(cppPtr), ICustomRole
 {

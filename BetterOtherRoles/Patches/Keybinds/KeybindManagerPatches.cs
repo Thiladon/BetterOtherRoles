@@ -38,6 +38,7 @@ public static class KeybindManagerPatches
         BorKeybinds.DebugMenu.OnActivate(BorDebugMenu.Toggle);
         BorKeybinds.ZoomOut.OnActivate(() => BorZoom.Step(true));
         BorKeybinds.ZoomIn.OnActivate(() => BorZoom.Step(false));
+        Modules.Spectators.BorSpectatorCamera.RegisterKeys();
     }
 
     // The role names are written when Remap Controls opens (ControlMapperPatches), not here: Rewired starts

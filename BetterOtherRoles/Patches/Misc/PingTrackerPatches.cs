@@ -1,6 +1,7 @@
 using BetterOtherRoles.LocalSettings;
 using BetterOtherRoles.Modules.Display;
 using BetterOtherRoles.Modules.Editions;
+using BetterOtherRoles.Modules.Spectators;
 using HarmonyLib;
 using MiraAPI.LocalSettings;
 using Reactor.Utilities;
@@ -13,7 +14,8 @@ namespace BetterOtherRoles.Patches.Misc;
 ///     Text of the ping, at the top of the screen in the lobby and in game, at the bottom in meetings
 ///     (BetterOtherRoles 1.7.1 CredentialsPatch):
 ///     the colored logo of BOR and its version above, then the ping of the game, followed by the FPS with
-///     <see cref="BorLocalSettingsTab.ShowFps"/>.
+///     <see cref="BorLocalSettingsTab.ShowFps"/>; for a spectator in game, the mode of its camera below
+///     (<see cref="BorSpectatorCamera.ModeText"/>).
 /// </summary>
 [HarmonyPatch]
 public static class PingTrackerPatches
@@ -76,7 +78,8 @@ public static class PingTrackerPatches
         switch (place)
         {
             case Place.Game:
-                __instance.text.text = $"{VersionLine}\n{ping}";
+                var camera = BorSpectatorCamera.ModeText;
+                __instance.text.text = camera == null ? $"{VersionLine}\n{ping}" : $"{VersionLine}\n{ping}\n<size={PingSize}>{camera}</size>";
                 __instance.text.alignment = TextAlignmentOptions.TopLeft;
                 break;
             case Place.Meeting:

@@ -1,4 +1,5 @@
 using BetterOtherRoles.Roles.Crewmate;
+using BetterOtherRoles.Roles.Other;
 using MiraAPI.Keybinds;
 using Rewired;
 
@@ -48,4 +49,49 @@ public static class BorKeybinds
         "bor_zoom_in",
         "BetterOtherRoles.Zoom.In",
         KeyboardKeyCode.KeypadPlus);
+
+    /// <summary>
+    ///     Gets the keybind of a spectator putting the camera on the previous player (<see cref="Modules.Spectators.BorSpectatorCamera"/>).
+    /// </summary>
+    public static MiraKeybind SpectatorPrevious { get; } = new BorKeybind(
+        "bor_spectator_previous",
+        "BetterOtherRoles.Spectator.Camera.Previous",
+        KeyboardKeyCode.J,
+        typeof(SpectatorRole));
+
+    /// <summary>
+    ///     Gets the keybind of a spectator putting the camera on the next player.
+    /// </summary>
+    public static MiraKeybind SpectatorNext { get; } = new BorKeybind(
+        "bor_spectator_next",
+        "BetterOtherRoles.Spectator.Camera.Next",
+        KeyboardKeyCode.L,
+        typeof(SpectatorRole));
+
+    /// <summary>
+    ///     Gets the keybind of a spectator putting the camera back on itself.
+    /// </summary>
+    public static MiraKeybind SpectatorSelf { get; } = new BorKeybind(
+        "bor_spectator_self",
+        "BetterOtherRoles.Spectator.Camera.Self",
+        KeyboardKeyCode.K,
+        typeof(SpectatorRole));
+
+    /// <summary>
+    ///     Gets the keybind of a spectator hiding (or showing) the interface.
+    /// </summary>
+    public static MiraKeybind SpectatorHud { get; } = new BorKeybind(
+        "bor_spectator_hud",
+        "BetterOtherRoles.Spectator.Camera.Hud",
+        KeyboardKeyCode.I,
+        typeof(SpectatorRole));
+
+    /// <summary>
+    ///     Gets the keybind of a spectator switching the camera between fixed on its target and the smooth one of the game.
+    /// </summary>
+    public static MiraKeybind SpectatorFixedCamera { get; } = new BorKeybind(
+        "bor_spectator_fixed_camera",
+        "BetterOtherRoles.Spectator.Camera.Fixed",
+        KeyboardKeyCode.F1,
+        typeof(SpectatorRole));
 }

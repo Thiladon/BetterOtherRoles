@@ -17,6 +17,14 @@
   <string name="BetterOtherRoles.Debug.Menu.Keybind">Ouvrir le menu Debug</string>
   <string name="BetterOtherRoles.Zoom.Out">Dézoomer (mort)</string>
   <string name="BetterOtherRoles.Zoom.In">Zoomer (mort)</string>
+  <string name="BetterOtherRoles.Spectator.Camera.Previous">Suivre le joueur précédent</string>
+  <string name="BetterOtherRoles.Spectator.Camera.Next">Suivre le joueur suivant</string>
+  <string name="BetterOtherRoles.Spectator.Camera.Self">Revenir sur soi</string>
+  <string name="BetterOtherRoles.Spectator.Camera.Hud">Cacher / afficher l'interface</string>
+  <string name="BetterOtherRoles.Spectator.Camera.Fixed">Caméra fixe / fluide</string>
+  <string name="BetterOtherRoles.Spectator.Camera.Mode">Caméra : {0}</string>
+  <string name="BetterOtherRoles.Spectator.Camera.ModeSmooth">fluide</string>
+  <string name="BetterOtherRoles.Spectator.Camera.ModeFixed">fixe</string>
   <string name="BetterOtherRoles.Haunt.Never">L'hôte a désactivé la hantise !</string>
   <string name="BetterOtherRoles.Haunt.NextRound">Attends la manche suivante pour hanter !</string>
   <string name="BetterOtherRoles.Haunt.Tasks">Finis tes tâches pour hanter !</string>

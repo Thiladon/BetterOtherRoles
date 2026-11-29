@@ -59,7 +59,9 @@ public static class BorSpectators
     public static void SetLocal(bool spectator)
     {
         _wanted = spectator;
-        _sentPlayers = PlayerControl.AllPlayerControls.Count;        // On the local player. Not Send(LocalPlayer, value): a PlayerControl converts to bool (Unity), so the call goes to
+        _sentPlayers = PlayerControl.AllPlayerControls.Count;
+
+        // On the local player. Not Send(LocalPlayer, value): a PlayerControl converts to bool (Unity), so the call goes to
         // Send(data, immediately) and the value sent is always true.
         Rpc<ToggleRpc>.Instance.Send(spectator);
     }
@@ -85,7 +87,8 @@ public static class BorSpectators
         _sentPlayers = 0;
         if (__instance.GameId != _lobbyId)
             _wanted = false;
-        _lobbyId = __instance.GameId;    }
+        _lobbyId = __instance.GameId;
+    }
 
     // Players in the lobby when the choice was last sent, and when (at most once a second).
     private static int _sentPlayers;
