@@ -4,14 +4,16 @@ using BetterOtherRoles.Roles.Other;
 using HarmonyLib;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using MiraAPI.Roles;
+using UnityEngine;
 
 namespace BetterOtherRoles.Patches.Roles;
 
 /// <summary>
 ///     Spectators in the game (TOU-Mira 1.7.9 RoleManagerPatches.SetSpectatorsAndModifiers, IntroScenePatches,
 ///     <see cref="BorSpectators"/>): left out of the role assignment (<see cref="RoleAssignmentPatches"/>), then given
-///     the Spectator role; no tasks; out of the team shown in the intro; dead at the end of the intro, as crewmate
-///     ghosts (unseen by the living, seen by the dead); never among the winners.
+///     the Spectator role; no tasks; out of the team shown in the intro (a spectator sees the spectators); dead at the
+///     end of the intro, as crewmate ghosts (seen by the spectators only: BorSpectatorCamera); never among the winners,
+///     but shown the screen of the winners.
 /// </summary>
 [HarmonyPatch]
 public static class SpectatorPatches
@@ -41,22 +43,50 @@ public static class SpectatorPatches
             player.RpcSetTasks(new Il2CppStructArray<byte>(0));
     }
 
-    // Out of the team shown in the intro; a spectator sees only itself.
+    // Out of the team shown in the intro; a spectator sees the spectators, itself first.
     [HarmonyPatch(typeof(IntroCutscene), nameof(IntroCutscene.BeginCrewmate))]
     [HarmonyPrefix]
     public static void BeginCrewmatePrefix(ref Il2CppSystem.Collections.Generic.List<PlayerControl> teamToDisplay)
     {
         if (BorSpectators.Count == 0) return;
 
+        var spectators = PlayerControl.AllPlayerControls.ToArray().Where(x => x && BorSpectators.IsSpectator(x.Data)).ToList();
         if (BorSpectators.IsSpectator(PlayerControl.LocalPlayer.Data))
         {
             teamToDisplay = new Il2CppSystem.Collections.Generic.List<PlayerControl>();
             teamToDisplay.Add(PlayerControl.LocalPlayer);
+            foreach (var player in spectators.Where(x => !x.AmOwner))
+                teamToDisplay.Add(player);
             return;
         }
 
-        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x && BorSpectators.IsSpectator(x.Data)))
+        foreach (var player in spectators)
             teamToDisplay.Remove(player);
+    }
+
+    // Color of the title before the game makes it red ("Defeat"): given back for a spectator.
+    private static Color _winTextColor;
+
+    [HarmonyPatch(typeof(EndGameManager), "SetEverythingUp")]
+    [HarmonyPrefix]
+    public static void SetEverythingUpPrefix(EndGameManager __instance)
+    {
+        _winTextColor = __instance.WinText.color;
+    }
+
+    // A spectator never wins, but sees the screen of the winners ("Victory", blue bar) instead of "Defeat". First, so
+    // that the summary (EndGameSummaryPatches) keeps this title.
+    [HarmonyPatch(typeof(EndGameManager), "SetEverythingUp")]
+    [HarmonyPostfix]
+    [HarmonyPriority(Priority.First)]
+    public static void SetEverythingUpPostfix(EndGameManager __instance)
+    {
+        var local = EndGameResult.CachedLocalPlayer;
+        var spectator = local != null && Modules.Summary.BorGameHistory.Players.Any(x => x.IsSpectator && x.PlayerName == local.PlayerName);        if (!spectator || EndGameResult.CachedGameOverReason == GameOverReason.ImpostorDisconnect) return;
+
+        __instance.WinText.text = TranslationController.Instance.GetString(StringNames.Victory);
+        __instance.WinText.color = _winTextColor;
+        __instance.BackgroundBar.material.SetColor("_Color", Palette.CrewmateBlue);
     }
 
     // A spectator is shown as a ghost in the intro (team, then role), without its pet.

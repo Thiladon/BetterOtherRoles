@@ -153,7 +153,8 @@ public static class BorSpectatorCamera
     [HarmonyPrefix]
     public static void VisiblePrefix(PlayerControl __instance, ref bool value)
     {
-        if (value && BorSpectators.IsSpectator(__instance.Data) && !SeenHere(__instance)) value = false;
+        // In game only: everyone is seen in the lobby (BorSpectatorLobbyName).
+        if (value && !LobbyBehaviour.Instance && BorSpectators.IsSpectator(__instance.Data) && !SeenHere(__instance)) value = false;
     }
 
     /// <summary>
