@@ -48,6 +48,12 @@ public static class EndGameSummaryPatches
         if (TutorialManager.InstanceExists || BorGameHistory.Players.Count == 0) return;
 
         ShowWinnerRoles(__instance);
+
+        // The neutral role that won, under "Victory" / "Defeat" (BetterOtherRoles 1.7.1 "Jester Wins").
+        var neutralWin = Modules.GameOver.BorNeutralGameOver.GetWinLine();
+        if (neutralWin != null)
+            __instance.WinText.text += $"\n<size=55%>{neutralWin}</size>";
+
         BuildSummary(__instance, BorSummaryText.GetWinners());
     }
 

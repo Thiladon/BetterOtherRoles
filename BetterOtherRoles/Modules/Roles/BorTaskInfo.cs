@@ -15,13 +15,13 @@ public static class BorTaskInfo
     /// </summary>
     /// <param name="player">The player.</param>
     /// <param name="text">The counter, colored.</param>
-    /// <returns>False for a player without tasks to count (impostor, neutral, no tasks).</returns>
+    /// <returns>False for a player without tasks to count (impostor, neutral with fake tasks, no tasks).</returns>
     public static bool TryGet(PlayerControl player, out string text)
     {
         text = string.Empty;
         var role = AliveRolePatches.GetRole(player);
         var tasks = player.Data ? player.Data.Tasks : null;
-        if (!role || role!.TeamType != RoleTeamTypes.Crewmate || tasks == null || tasks.Count == 0) return false;
+        if (!role || role!.TeamType != RoleTeamTypes.Crewmate || !role.TasksCountTowardProgress || tasks == null || tasks.Count == 0) return false;
 
         var done = 0;
         foreach (var task in tasks)

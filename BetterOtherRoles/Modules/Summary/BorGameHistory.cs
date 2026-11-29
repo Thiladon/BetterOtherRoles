@@ -105,7 +105,9 @@ public static class BorGameHistory
             record.EnglishModifiers = [.. modifiers.Select(EnglishModifierName)];
         }
 
-        if (record.Team != RoleTeamTypes.Crewmate || info.Tasks == null || info.Tasks.Count == 0) return;
+        // Fake tasks (neutral roles) are not counted.
+        var aliveRole = info.Object ? AliveRolePatches.GetRole(info.Object) : null;
+        if (record.Team != RoleTeamTypes.Crewmate || (aliveRole && !aliveRole!.TasksCountTowardProgress) || info.Tasks == null || info.Tasks.Count == 0) return;
 
         record.TasksTotal = info.Tasks.Count;
         record.TasksDone = 0;

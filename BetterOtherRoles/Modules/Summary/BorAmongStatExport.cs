@@ -6,8 +6,11 @@ using System.Text.Json.Serialization;
 using AmongUs.Data;
 using AmongUs.GameOptions;
 using BepInEx;
+using BetterOtherRoles.Modules.GameOver;
 using BetterOtherRoles.Options.Maps;
 using HarmonyLib;
+using MiraAPI.GameEnd;
+using MiraAPI.Roles;
 
 namespace BetterOtherRoles.Modules.Summary;
 
@@ -168,7 +171,7 @@ public static class BorAmongStatExport
             ExtraTasksCount = null,
             IsWinner = winner,
             HasCrashed = record.Disconnected,
-            HasOwnVictoryCondition = false,
+            HasOwnVictoryCondition = HasOwnVictoryCondition(record),
         };
     }
 
@@ -217,21 +220,35 @@ public static class BorAmongStatExport
         return better ? $"{name} (better)" : name;
     }
 
-    private static string WinningAlignment(GameOverReason reason) => reason switch
+    private static string WinningAlignment(GameOverReason reason)
     {
-        GameOverReason.CrewmatesByVote or GameOverReason.CrewmatesByTask or GameOverReason.ImpostorDisconnect => "Crewmate",
-        _ => "Impostor",
-    };
+        if (reason == CustomGameOver.GameOverReason<BorNeutralGameOver>()) return "Neutral";
 
-    // Tasks, NumericalSuperiority, RoleConditions (a win of its own to a role) or Sabotage (Impostor only). No value
-    // for a disconnection: NumericalSuperiority (all the impostors are gone, or not enough crewmates), the player who
-    // left has HasCrashed.
-    private static string VictoryCondition(GameOverReason reason) => reason switch
+        return reason switch
+        {
+            GameOverReason.CrewmatesByVote or GameOverReason.CrewmatesByTask or GameOverReason.ImpostorDisconnect => "Crewmate",
+            _ => "Impostor",
+        };
+    }
+
+    // Tasks, NumericalSuperiority, RoleConditions (a win of its own to a role: the neutral roles) or Sabotage
+    // (Impostor only). No value for a disconnection: NumericalSuperiority (all the impostors are gone, or not enough
+    // crewmates), the player who left has HasCrashed.
+    private static string VictoryCondition(GameOverReason reason)
     {
-        GameOverReason.CrewmatesByTask => "Tasks",
-        GameOverReason.ImpostorsBySabotage => "Sabotage",
-        _ => "NumericalSuperiority",
-    };
+        if (reason == CustomGameOver.GameOverReason<BorNeutralGameOver>()) return "RoleConditions";
+
+        return reason switch
+        {
+            GameOverReason.CrewmatesByTask => "Tasks",
+            GameOverReason.ImpostorsBySabotage => "Sabotage",
+            _ => "NumericalSuperiority",
+        };
+    }
+
+    // A neutral role of the mod: a win of its own.
+    private static bool HasOwnVictoryCondition(PlayerRecord record) =>
+        record.Roles.Any(x => Roles.BorRoleSelector.GetModRole((ushort)x.Type) is ICustomRole { Team: ModdedRoleTeams.Custom });
 }
 
 /// <summary>

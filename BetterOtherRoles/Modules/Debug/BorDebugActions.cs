@@ -4,6 +4,7 @@ using BetterOtherRoles.Modules.Meeting;
 using BetterOtherRoles.Options;
 using BetterOtherRoles.Patches.Misc;
 using BetterOtherRoles.Patches.Roles;
+using BetterOtherRoles.Roles;
 using BetterOtherRoles.Utilities;
 using MiraAPI.Hud;
 using MiraAPI.Networking;
@@ -60,6 +61,37 @@ public static class BorDebugActions
     public static void EndGame(GameOverReason reason)
     {
         TestModePatches.ForceEndGame(reason);
+    }
+
+    /// <summary>
+    ///     Gets the neutral roles of the mod held by a player of the game (their role while alive), one of each.
+    /// </summary>
+    /// <returns>The roles.</returns>
+    public static List<RoleBehaviour> GetNeutralRolesInGame()
+    {
+        return PlayerControl.AllPlayerControls.ToArray()
+            .Where(x => x && x.Data != null && !x.Data.Disconnected)
+            .Select(x => AliveRolePatches.GetRole(x))
+            .Where(x => x is ICustomRole { Team: ModdedRoleTeams.Custom } and IBorRole)
+            .GroupBy(x => x!.Role)
+            .Select(x => x.First()!)
+            .ToList();
+    }
+
+    /// <summary>
+    ///     Ends the game despite the Debug Mode with the win of a neutral role: the players who have it win.
+    /// </summary>
+    /// <param name="role">The neutral role.</param>
+    public static void EndGameNeutral(RoleBehaviour role)
+    {
+        var winners = PlayerControl.AllPlayerControls.ToArray()
+            .Where(x => x && x.Data != null && !x.Data.Disconnected && AliveRolePatches.GetRole(x) is { } held && held.Role == role.Role)
+            .Select(x => x.Data)
+            .ToList();
+        if (winners.Count == 0) return;
+
+        Info($"[Debug] forced win of {role.Role}: {string.Join(", ", winners.Select(x => x.PlayerName))}");
+        TestModePatches.ForceCustomGameOver<GameOver.BorNeutralGameOver>(winners);
     }
 
     /// <summary>

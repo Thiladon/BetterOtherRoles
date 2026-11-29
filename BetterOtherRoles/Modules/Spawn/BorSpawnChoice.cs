@@ -10,6 +10,7 @@ using Reactor.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
@@ -192,6 +193,7 @@ public static class BorSpawnChoice
     [HarmonyPostfix]
     public static void WindowBeginPostfix(SpawnInMinigame __instance)
     {
+        KeepChoiceHighlighted(__instance);
         if (!WaitsForEveryone()) return;
 
         _open = __instance;
@@ -203,6 +205,28 @@ public static class BorSpawnChoice
         counter.name = "BorSpawnCounter";
         counter.transform.localPosition = __instance.Text.transform.localPosition + new Vector3(0f, -CounterGap, 0f);
         Coroutines.Start(CoUpdateText(counter, Progress));
+    }
+
+    // The room chosen stays as when hovered (the player sees its choice is taken), the other rooms no longer react to
+    // the mouse.
+    private static void KeepChoiceHighlighted(SpawnInMinigame window)
+    {
+        var chosen = false;
+        foreach (var button in window.LocationButtons)
+        {
+            var current = button;
+            current.OnClick.AddListener((UnityAction)(() =>
+            {
+                if (chosen) return;
+
+                chosen = true;                current.OnMouseOver.Invoke();
+                foreach (var other in window.LocationButtons)
+                {
+                    other.OnMouseOut = new UnityEvent();
+                    if (other != current) other.OnMouseOver = new UnityEvent();
+                }
+            }));
+        }
     }
 
     // Space between a text and the counter under it.

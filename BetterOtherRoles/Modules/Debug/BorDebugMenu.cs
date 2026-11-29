@@ -54,7 +54,7 @@ public static class BorDebugMenu
             return;
 
         PlayerControl.LocalPlayer.NetTransform.Halt();
-        BorPhoneMenu.Open(
+        List<BorPhoneMenu.Entry> entries =
         [
             Opens(Text("SetRole", "Change role"), ActionColor, m => m.Show(Players(_ => true, ShowRoles, opens: true))),
             Opens(Text("ResetCooldowns", "Reset cooldowns"), ActionColor, m => m.Show(Players(IsAlive, (_, x) => x.RpcResetCooldowns()))),
@@ -73,10 +73,21 @@ public static class BorDebugMenu
             Does(BorDebugView.HideHud ? Text("ShowHud", "Show the interface") : Text("HideHud", "Hide the interface"), ActionColor, BorDebugView.ToggleHud),
             Does(BorDebugView.FullVision ? Text("NormalVision", "Normal vision") : Text("FullVision", "Full vision"), ActionColor, BorDebugView.ToggleFullVision),
             Does(BorDebugView.NoClip ? Text("Collisions", "Walls back") : Text("NoClip", "Through the walls"), ActionColor, BorDebugView.ToggleNoClip),
-            Does(Text("NotePosition", "Note my position"), ActionColor, BorDebugPosition.Note),            Does(BorDebugView.AliveZoom ? Text("NoAliveZoom", "No zoom while alive") : Text("AliveZoom", "Zoom while alive"), ActionColor, BorDebugView.ToggleAliveZoom),
+            Does(Text("NotePosition", "Note my position"), ActionColor, BorDebugPosition.Note),
+            Does(BorDebugView.AliveZoom ? Text("NoAliveZoom", "No zoom while alive") : Text("AliveZoom", "Zoom while alive"), ActionColor, BorDebugView.ToggleAliveZoom),
+            Does(TestModePatches.GameEndsAllowed ? Text("BlockGameEnds", "Game ends: allowed") : Text("AllowGameEnds", "Game ends: blocked"), ActionColor, TestModePatches.ToggleGameEnds),
             Does(Text("EndCrewmates", "End: crewmates win"), Palette.CrewmateBlue, () => BorDebugActions.EndGame(GameOverReason.CrewmatesByVote)),
             Does(Text("EndImpostors", "End: impostors win"), Palette.ImpostorRed, () => BorDebugActions.EndGame(GameOverReason.ImpostorsByKill)),
-        ]);
+        ];
+
+        // A win for each neutral role in the game (its players win).
+        foreach (var role in BorDebugActions.GetNeutralRolesInGame())
+        {
+            var custom = (ICustomRole)role;
+            entries.Add(Does(Text("EndNeutral", "End: {0} wins").Replace("{0}", custom.RoleName), custom.RoleColor, () => BorDebugActions.EndGameNeutral(role)));
+        }
+
+        BorPhoneMenu.Open(entries);
     }
 
     // Settings menu, chat, map or role guide open: the keybind does not open the Debug menu over them.

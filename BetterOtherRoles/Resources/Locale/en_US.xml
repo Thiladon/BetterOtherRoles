@@ -46,6 +46,9 @@
   <string name="BetterOtherRoles.Debug.Menu.NoAliveZoom">No zoom while alive</string>
   <string name="BetterOtherRoles.Debug.Menu.EndCrewmates">End: crewmates win</string>
   <string name="BetterOtherRoles.Debug.Menu.EndImpostors">End: impostors win</string>
+  <string name="BetterOtherRoles.Debug.Menu.EndNeutral">End: {0} wins</string>
+  <string name="BetterOtherRoles.Debug.Menu.AllowGameEnds">Game ends: blocked</string>
+  <string name="BetterOtherRoles.Debug.Menu.BlockGameEnds">Game ends: allowed</string>
   <string name="BetterOtherRoles.Admin.Chat.Welcome">Admin ({0}) detected in the lobby, welcome {0}</string>
   <!-- Role Assignment -->
   <string name="BetterOtherRoles.Options.Groups.RoleAssignment">Role Assignment</string>
@@ -178,6 +181,21 @@
   <string name="BetterOtherRoles.Option.Deputy.PromotionImmediately">Immediately</string>
   <string name="BetterOtherRoles.Option.Deputy.PromotionAfterMeeting">After Meeting</string>
   <string name="BetterOtherRoles.Option.Deputy.KeepsHandcuffs">Keeps Handcuffs After Promotion</string>
+  <!-- Jester - Neutral Evil -->
+  <string name="BetterOtherRoles.Role.Jester">Jester</string>
+  <string name="BetterOtherRoles.Role.Jester.IntroBlurb">Get voted out</string>
+  <string name="BetterOtherRoles.Role.Jester.TabDescription">Get voted out to win alone</string>
+  <string name="BetterOtherRoles.Role.Jester.NoEmergency">The Jester can't start an emergency meeting</string>
+  <!-- Jester Options -->
+  <string name="BetterOtherRoles.Option.Jester.CanCallEmergency">Can Call Emergency Meeting</string>
+  <string name="BetterOtherRoles.Option.Jester.ImpostorVision">Has Impostor Vision</string>
+  <string name="BetterOtherRoles.Option.Jester.VentMode">Vents</string>
+  <string name="BetterOtherRoles.Option.Jester.VentModeNone">No</string>
+  <string name="BetterOtherRoles.Option.Jester.VentModeHide">Hide Only</string>
+  <string name="BetterOtherRoles.Option.Jester.VentModeFull">Full</string>
+  <string name="BetterOtherRoles.Option.Jester.VentCooldown">Vent Cooldown</string>
+  <string name="BetterOtherRoles.Option.Jester.VentStartCooldown">Vent Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Jester.VentDuration">Max Time In The Vents</string>
   <!-- Gameplay options -->
   <string name="BetterOtherRoles.Options.Groups.Gameplay">Gameplay</string>
   <string name="BetterOtherRoles.Options.Groups.Shield">Shield Options</string>
@@ -631,6 +649,7 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.ButtonTop">End Game</string>
   <string name="BetterOtherRoles.Summary.ButtonBottom">Summary</string>
   <string name="BetterOtherRoles.Summary.Victims">Victims: {0}</string>
+  <string name="BetterOtherRoles.Summary.NeutralWins">{0} Wins</string>
   <string name="BetterOtherRoles.Summary.Spectator">Spectator:</string>
   <string name="BetterOtherRoles.Summary.Spectators">Spectators:</string>
   <string name="BetterOtherRoles.Summary.Round">R{0}</string>

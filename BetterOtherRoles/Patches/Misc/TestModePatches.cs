@@ -3,14 +3,16 @@ using BetterOtherRoles.Modules.Admin;
 using BetterOtherRoles.Modules.Debug;
 using BetterOtherRoles.Options;
 using HarmonyLib;
+using MiraAPI.GameEnd;
 using MiraAPI.GameOptions;
+using Reactor.Networking.Attributes;
 using UnityEngine;
 
 namespace BetterOtherRoles.Patches.Misc;
 
 /// <summary>
 ///     Debug Mode (<see cref="BorDevOptions.TestMode"/>), for the host with the admin key:
-///     - game rules: start with less than 4 players, and no game end;
+///     - game rules: start with less than 4 players, and no game end (unless allowed in the Debug menu for the game);
 ///     - chat kept during the game, for the Debug commands (Modules/Commands/Debug);
 ///     - Debug button under the role guide button, opening the Debug menu (<see cref="BorDebugMenu"/>).
 /// </summary>
@@ -19,7 +21,14 @@ public static class TestModePatches
 {
     private static int _vanillaMinPlayers = -1;
     private static bool _forceEndGame;
+    private static GameOverReason? _forcedReason;
     private static GameObject? _debugButton;
+
+    /// <summary>
+    ///     Gets a value indicating whether the game ends are allowed in this game despite the Debug Mode (Debug menu):
+    ///     the real end of a game can be tested (Jester voted out, tasks...). Back to blocked at each game.
+    /// </summary>
+    public static bool GameEndsAllowed { get; private set; }
 
     // ---------------------------------------------------------------------------------------------------------------
     // Game rules
@@ -39,6 +48,45 @@ public static class TestModePatches
         {
             _forceEndGame = false;
         }
+    }
+
+    /// <summary>
+    ///     Ends the game with a MiraAPI game over despite the test mode (Debug menu): MiraAPI ends it later, through its
+    ///     RPC; only this end is let through.
+    /// </summary>
+    /// <typeparam name="T">The game over.</typeparam>
+    /// <param name="winners">The winners.</param>
+    public static void ForceCustomGameOver<T>(IEnumerable<NetworkedPlayerInfo> winners)
+        where T : CustomGameOver
+    {
+        _forcedReason = CustomGameOver.GameOverReason<T>();
+        CustomGameOver.Trigger<T>(winners);
+    }
+
+    /// <summary>
+    ///     Allows or blocks again the game ends in this game (Debug menu).
+    /// </summary>
+    public static void ToggleGameEnds() => RpcSetGameEnds(PlayerControl.LocalPlayer, !GameEndsAllowed);
+
+    // Sent by the host to everyone: each client knows whether the game will end (an ejection that ends the game does
+    // not give the control back, BorJester).
+    [MethodRpc((uint)BorRpc.DebugGameEnds)]
+    private static void RpcSetGameEnds(PlayerControl host, bool allowed)
+    {
+        if (!host || host.OwnerId != AmongUsClient.Instance.HostId) return;
+
+        GameEndsAllowed = allowed;
+        Info($"[Debug] game ends {(GameEndsAllowed ? "allowed" : "blocked")}");
+    }
+
+    // Each game starts with the game ends blocked.
+    [HarmonyPatch(typeof(AmongUsClient), "CoStartGame")]
+    [HarmonyPrefix]
+    public static void CoStartGamePrefix()
+    {
+        GameEndsAllowed = false;
+        _forcedReason = null;
+        _lastBlocked = null;
     }
 
     [HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.Update))]
@@ -80,21 +128,36 @@ public static class TestModePatches
     [HarmonyPriority(Priority.First)]
     public static bool NoGameEndCheckPrefix(ref bool __result)
     {
-        if (!BorDevOptions.IsTestModeActive) return true;
+        if (!BorDevOptions.IsTestModeActive || GameEndsAllowed) return true;
 
         __result = false;
         return false;
     }
 
     /// <summary>
-    ///     Every game end (votes, kills, tasks, sabotages, MiraAPI game overs) goes through RpcEndGame.
+    ///     Every game end (votes, kills, tasks, sabotages, MiraAPI game overs) goes through RpcEndGame: blocked in test
+    ///     mode, except a forced end and the ends allowed in the Debug menu. A blocked end is written in the log.
     /// </summary>
     [HarmonyPatch(typeof(GameManager), nameof(GameManager.RpcEndGame))]
     [HarmonyPrefix]
-    public static bool RpcEndGamePrefix()
+    public static bool RpcEndGamePrefix(GameOverReason endReason)
     {
-        return _forceEndGame || !BorDevOptions.IsTestModeActive;
+        if (_forceEndGame || GameEndsAllowed || !BorDevOptions.IsTestModeActive) return true;
+
+        if (_forcedReason == endReason)
+        {
+            _forcedReason = null;
+            return true;
+        }
+
+        // Once per reason (the game asks again at each frame).
+        if (_lastBlocked != endReason)
+            Info($"[Debug] game end blocked by the Debug Mode: {endReason}");
+        _lastBlocked = endReason;
+        return false;
     }
+
+    private static GameOverReason? _lastBlocked;
 
     // ---------------------------------------------------------------------------------------------------------------
     // Chat kept during the game (the commands are in Modules/Commands)

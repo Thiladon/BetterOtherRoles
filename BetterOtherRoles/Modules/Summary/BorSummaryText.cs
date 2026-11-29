@@ -185,8 +185,8 @@ public static class BorSummaryText
         };
     }
 
-    // The winning team, from the reason of the end of the game (the neutral roles will add their own).
-    private static string GetResult(Palette colors) => EndGameResult.CachedGameOverReason switch
+    // The winning team, from the reason of the end of the game, or the neutral role that won.
+    private static string GetResult(Palette colors) => GameOver.BorNeutralGameOver.GetWinLine() ?? EndGameResult.CachedGameOverReason switch
     {
         GameOverReason.CrewmatesByVote or GameOverReason.CrewmatesByTask or GameOverReason.ImpostorDisconnect =>
             $"<color={colors.Crewmates}>{Get("CrewmatesWin", "Crewmates win")}</color>",

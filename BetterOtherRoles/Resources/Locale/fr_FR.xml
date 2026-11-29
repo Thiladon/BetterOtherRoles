@@ -53,6 +53,9 @@
   <string name="BetterOtherRoles.Debug.Menu.NoAliveZoom">Retirer le zoom en vivant</string>
   <string name="BetterOtherRoles.Debug.Menu.EndCrewmates">Fin : victoire des crewmates</string>
   <string name="BetterOtherRoles.Debug.Menu.EndImpostors">Fin : victoire des imposteurs</string>
+  <string name="BetterOtherRoles.Debug.Menu.EndNeutral">Fin : victoire de {0}</string>
+  <string name="BetterOtherRoles.Debug.Menu.AllowGameEnds">Fins de partie : bloquées</string>
+  <string name="BetterOtherRoles.Debug.Menu.BlockGameEnds">Fins de partie : autorisées</string>
   <string name="BetterOtherRoles.Admin.Chat.Welcome">Admin ({0}) détecté dans le lobby, bienvenue {0}</string>
   <!-- Role Assignment -->
   <string name="BetterOtherRoles.Options.Groups.RoleAssignment">Attribution des rôles</string>
@@ -178,6 +181,21 @@
   <string name="BetterOtherRoles.Option.Deputy.PromotionImmediately">Immédiatement</string>
   <string name="BetterOtherRoles.Option.Deputy.PromotionAfterMeeting">Après la réunion</string>
   <string name="BetterOtherRoles.Option.Deputy.KeepsHandcuffs">Garde ses menottes une fois promu</string>
+  <!-- Jester - Neutral Evil -->
+  <string name="BetterOtherRoles.Role.Jester">Bouffon</string>
+  <string name="BetterOtherRoles.Role.Jester.IntroBlurb">Faites-vous éjecter</string>
+  <string name="BetterOtherRoles.Role.Jester.TabDescription">Faites-vous éjecter pour gagner seul</string>
+  <string name="BetterOtherRoles.Role.Jester.NoEmergency">Le Bouffon ne peut pas lancer de réunion d'urgence</string>
+  <!-- Jester Options -->
+  <string name="BetterOtherRoles.Option.Jester.CanCallEmergency">Peut lancer une réunion d'urgence</string>
+  <string name="BetterOtherRoles.Option.Jester.ImpostorVision">A la vision d'imposteur</string>
+  <string name="BetterOtherRoles.Option.Jester.VentMode">Ventilations</string>
+  <string name="BetterOtherRoles.Option.Jester.VentModeNone">Non</string>
+  <string name="BetterOtherRoles.Option.Jester.VentModeHide">Se cacher</string>
+  <string name="BetterOtherRoles.Option.Jester.VentModeFull">Complètes</string>
+  <string name="BetterOtherRoles.Option.Jester.VentCooldown">Délai des ventilations</string>
+  <string name="BetterOtherRoles.Option.Jester.VentStartCooldown">Délai de départ des ventilations</string>
+  <string name="BetterOtherRoles.Option.Jester.VentDuration">Durée max dans les ventilations</string>
   <!-- MiraAPI keys without a French translation in MiraAPI 0.6.0 -->
   <string name="MiraApi">Mira API</string>
   <string name="MiraApi.VisualsUi">Visuels/Interface</string>
@@ -699,6 +717,7 @@ Installe la même version que l'hôte.</string>
   <string name="BetterOtherRoles.Summary.ButtonTop">Fin de partie</string>
   <string name="BetterOtherRoles.Summary.ButtonBottom">Résumé</string>
   <string name="BetterOtherRoles.Summary.Victims">Victimes : {0}</string>
+  <string name="BetterOtherRoles.Summary.NeutralWins">Victoire : {0}</string>
   <string name="BetterOtherRoles.Summary.Spectator">Spectateur :</string>
   <string name="BetterOtherRoles.Summary.Spectators">Spectateurs :</string>
   <string name="BetterOtherRoles.Summary.Round">T{0}</string>
