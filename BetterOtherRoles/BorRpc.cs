@@ -36,4 +36,8 @@ public enum BorRpc : uint
     SpectatorList,
     ShieldMoved,
     SpectatorHidden,
+    GuaranteeChallengeRequest,
+    GuaranteeChallenge,
+    GuaranteeRequest,
+    GuaranteeReply,
 }

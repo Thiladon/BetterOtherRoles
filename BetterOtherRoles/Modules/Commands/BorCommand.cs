@@ -15,6 +15,9 @@ public enum CommandAccess
 
     /// <summary>The host with the admin key, in game or in Freeplay, with the Debug Mode (<see cref="BetterOtherRoles.Modules.Debug.BorDebugActions.CanUse"/>).</summary>
     Debug,
+
+    /// <summary>A player with the admin key (<see cref="BetterOtherRoles.Modules.Admin.BorAdmin.IsAdmin"/>), host or not: unknown to the others.</summary>
+    Admin,
 }
 
 /// <summary>

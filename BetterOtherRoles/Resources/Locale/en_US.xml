@@ -405,6 +405,27 @@
   <string name="BetterOtherRoles.Command.Shield.Set">{0} will be shielded at the start of the next game.</string>
   <string name="BetterOtherRoles.Command.Shield.NotFound">No player named {0} in the lobby.</string>
   <string name="BetterOtherRoles.Command.Shield.Spectator">{0} is a spectator and cannot be shielded.</string>
+  <string name="BetterOtherRoles.Command.Set.Usage">{player} {role | faction | none}</string>
+  <string name="BetterOtherRoles.Command.Set.Description">Guarantees a role (English name in one word: Sheriff, SecurityGuard) or a faction (Impostor, Crewmate, Neutral) to a player for the next game only; none takes it back; /set alone lists the guarantees. Admins.</string>
+  <string name="BetterOtherRoles.Command.Set.List">Guarantees for the next game: {0}.</string>
+  <string name="BetterOtherRoles.Command.Set.ListEmpty">No guarantee for the next game.</string>
+  <string name="BetterOtherRoles.Command.Set.DoneRole">{0} will be {1} in the next game.</string>
+  <string name="BetterOtherRoles.Command.Set.DoneFaction">{0} will be in the {1} faction in the next game.</string>
+  <string name="BetterOtherRoles.Command.Set.DoneNone">Guarantee of {0} taken back.</string>
+  <string name="BetterOtherRoles.Command.Set.NothingToRemove">{0} has no guarantee.</string>
+  <string name="BetterOtherRoles.Command.Set.NotFound">No player named {0} in the lobby.</string>
+  <string name="BetterOtherRoles.Command.Set.Spectator">{0} is a spectator: refused.</string>
+  <string name="BetterOtherRoles.Command.Set.Unknown">Unknown role or faction: {0}. Values: {1}.</string>
+  <string name="BetterOtherRoles.Command.Set.RoleDisabled">Refused: {0} is not enabled in the settings.</string>
+  <string name="BetterOtherRoles.Command.Set.RoleCount">Refused: {0} is already guaranteed to the most players ({1}).</string>
+  <string name="BetterOtherRoles.Command.Set.Exclusive">Refused: {0} cannot be in the same game as {1}, guaranteed to {2}.</string>
+  <string name="BetterOtherRoles.Command.Set.NoNeutral">Refused: not enough neutral roles enabled.</string>
+  <string name="BetterOtherRoles.Command.Set.TooManyImpostors">Refused: more impostors guaranteed than impostors planned ({0}).</string>
+  <string name="BetterOtherRoles.Command.Set.TooManyCrewmates">Refused: too many players guaranteed outside the impostors ({0} at most).</string>
+  <string name="BetterOtherRoles.Command.Set.FactionMax">Refused: too many roles guaranteed in the {0} faction (at most {1} in the settings).</string>
+  <string name="BetterOtherRoles.Command.Set.VanillaOnly">Refused: no guarantee in the "vanilla roles only" mode.</string>
+  <string name="BetterOtherRoles.Command.Set.NotVerified">Refused: the host could not check that you are an admin.</string>
+  <string name="BetterOtherRoles.Command.Set.Dropped">The guarantee {1} of {0} could not be applied (settings or players changed).</string>
   <string name="BetterOtherRoles.Shield.Moved">{0} is a spectator: {1} will be shielded at the start of the next game.</string>
   <string name="BetterOtherRoles.Shield.MovedNobody">{0} is a spectator: nobody will be shielded at the start of the next game.</string>
   <!-- Impostor chat (Modules/Chat) -->

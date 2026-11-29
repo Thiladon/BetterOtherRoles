@@ -473,6 +473,27 @@
   <string name="BetterOtherRoles.Command.Shield.Set">{0} sera protégé au début de la prochaine partie.</string>
   <string name="BetterOtherRoles.Command.Shield.NotFound">Aucun joueur nommé {0} dans le lobby.</string>
   <string name="BetterOtherRoles.Command.Shield.Spectator">{0} est spectateur : il ne peut pas être protégé.</string>
+  <string name="BetterOtherRoles.Command.Set.Usage">{joueur} {rôle | faction | none}</string>
+  <string name="BetterOtherRoles.Command.Set.Description">Garantit un rôle (nom anglais en un mot : Sheriff, SecurityGuard) ou une faction (Impostor, Crewmate, Neutral) à un joueur pour la prochaine partie seulement ; none l'annule ; /set seul liste les garanties. Admins.</string>
+  <string name="BetterOtherRoles.Command.Set.List">Garanties pour la prochaine partie : {0}.</string>
+  <string name="BetterOtherRoles.Command.Set.ListEmpty">Aucune garantie pour la prochaine partie.</string>
+  <string name="BetterOtherRoles.Command.Set.DoneRole">{0} sera {1} à la prochaine partie.</string>
+  <string name="BetterOtherRoles.Command.Set.DoneFaction">{0} sera dans la faction {1} à la prochaine partie.</string>
+  <string name="BetterOtherRoles.Command.Set.DoneNone">Garantie de {0} annulée.</string>
+  <string name="BetterOtherRoles.Command.Set.NothingToRemove">{0} n'a aucune garantie.</string>
+  <string name="BetterOtherRoles.Command.Set.NotFound">Aucun joueur nommé {0} dans le salon.</string>
+  <string name="BetterOtherRoles.Command.Set.Spectator">{0} est spectateur : refusé.</string>
+  <string name="BetterOtherRoles.Command.Set.Unknown">Rôle ou faction inconnu : {0}. Valeurs : {1}.</string>
+  <string name="BetterOtherRoles.Command.Set.RoleDisabled">Refusé : {0} n'est pas activé dans les réglages.</string>
+  <string name="BetterOtherRoles.Command.Set.RoleCount">Refusé : {0} est déjà garanti au nombre maximum de joueurs ({1}).</string>
+  <string name="BetterOtherRoles.Command.Set.Exclusive">Refusé : {0} ne peut pas être dans la même partie que {1}, garanti à {2}.</string>
+  <string name="BetterOtherRoles.Command.Set.NoNeutral">Refusé : pas assez de rôles neutres activés.</string>
+  <string name="BetterOtherRoles.Command.Set.TooManyImpostors">Refusé : plus d'imposteurs garantis que d'imposteurs prévus ({0}).</string>
+  <string name="BetterOtherRoles.Command.Set.TooManyCrewmates">Refusé : trop de joueurs garantis hors imposteurs ({0} au plus).</string>
+  <string name="BetterOtherRoles.Command.Set.FactionMax">Refusé : trop de rôles garantis dans la faction {0} (maximum {1} dans les réglages).</string>
+  <string name="BetterOtherRoles.Command.Set.VanillaOnly">Refusé : pas de garantie en mode « rôles vanilla seulement ».</string>
+  <string name="BetterOtherRoles.Command.Set.NotVerified">Refusé : l'hôte n'a pas pu vérifier que tu es admin.</string>
+  <string name="BetterOtherRoles.Command.Set.Dropped">La garantie {1} de {0} n'a pas pu être appliquée (réglages ou joueurs changés).</string>
   <string name="BetterOtherRoles.Shield.Moved">{0} est spectateur : {1} sera protégé au début de la prochaine partie.</string>
   <string name="BetterOtherRoles.Shield.MovedNobody">{0} est spectateur : personne ne sera protégé au début de la prochaine partie.</string>
   <!-- Chat des imposteurs (Modules/Chat) -->

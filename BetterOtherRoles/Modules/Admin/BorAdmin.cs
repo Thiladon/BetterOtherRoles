@@ -10,7 +10,8 @@ namespace BetterOtherRoles.Modules.Admin;
 /// <summary>
 ///     BetterOtherRoles admins, recognized by a key in the plugin config ([Special Key] Admin), as the Dingus edition
 ///     of BetterOtherRoles 1.7.1 (DevConfig): only the SHA-256 of the key is in the code.
-///     The host tells the other players whether it is an admin (<see cref="IsHostAdmin"/>).
+///     The host tells the other players whether it is an admin (<see cref="IsHostAdmin"/>). An admin proves it to the
+///     host with a signature made from the key (<see cref="BorAdminSignature"/>).
 /// </summary>
 [HarmonyPatch]
 public static class BorAdmin
@@ -37,8 +38,10 @@ public static class BorAdmin
     {
         var key = config.Bind("Special Key", "Admin", string.Empty, "Key of the BetterOtherRoles admins.");
         IsAdmin = !string.IsNullOrEmpty(key.Value) && Hash(key.Value) == AdminKeyHash;
-        if (IsAdmin)
-            Info("BetterOtherRoles admin key recognized.");
+        if (!IsAdmin) return;
+
+        Info("BetterOtherRoles admin key recognized.");
+        BorAdminSignature.Initialize(key.Value);
     }
 
     /// <summary>

@@ -13,7 +13,8 @@ namespace BetterOtherRoles.Patches.Roles;
 /// <summary>
 ///     Role assignment at the game start, based on TOU-Mira 1.7.9 (RoleManagerPatches):
 ///     impostor choice, then a min/max for each faction (<see cref="RoleAssignmentOptions"/>) or the role list slots
-///     (<see cref="BorRoleListSelector"/>).
+///     (<see cref="BorRoleListSelector"/>), adjusted for the roles and factions guaranteed by an admin
+///     (<see cref="BorRoleGuarantees"/>), which also gives the roles to the players.
 ///     The "vanilla roles only" mode leaves the assignment to MiraAPI, without the mod roles.
 /// </summary>
 [HarmonyPatch]
@@ -42,6 +43,9 @@ public static class RoleAssignmentPatches
             IsSelectingVanillaRolesOnly = AmongUsClient.Instance.AmHost && RoleAssignmentOptions.IsVanillaRolesOnly;
             MiraSelectRolesPatch.ApiHandlesRoleSelect = true;
             if (AmongUsClient.Instance.AmHost) HideSpectators();
+
+            // No guarantee with MiraAPI's assignment: told to their admins.
+            if (AmongUsClient.Instance.AmHost) BorRoleGuarantees.TakeForGame([]);
             RoleAssignmentLog.Begin();
             return true;
         }
@@ -55,8 +59,11 @@ public static class RoleAssignmentPatches
             .ToList();
         BorRoleSelector.Shuffle(players);
 
+        // Roles and factions guaranteed by an admin (/set).
+        var guarantees = BorRoleGuarantees.TakeForGame(players);
         var impostorCount = GameOptionsManager.Instance.CurrentGameOptions.GetAdjustedNumImpostors(players.Count);
-        var infected = ChooseImpostors(players, impostorCount, options);
+        impostorCount = BorRoleGuarantees.AdjustImpostorCount(impostorCount, players.Count, guarantees);
+        var infected = ChooseImpostors(players, impostorCount, options, guarantees);
 
         var impostors = infected.Select(x => x.Object).ToList();
         var crewmates = players.Where(x => !infected.Contains(x)).Select(x => x.Object).ToList();
@@ -64,8 +71,9 @@ public static class RoleAssignmentPatches
         if (RoleAssignmentOptions.IsRoleList)
         {
             var (listImpostorRoles, listCrewmateRoles) = BorRoleListSelector.SelectRoles(impostors.Count, crewmates.Count);
-            AssignRoles(impostors, listImpostorRoles, RoleTypes.Impostor);
-            AssignRoles(crewmates, listCrewmateRoles, RoleTypes.Crewmate);
+            BorRoleGuarantees.AdjustRoles(listImpostorRoles, listCrewmateRoles, impostors.Count, crewmates.Count, guarantees);
+            BorRoleGuarantees.Assign(impostors, listImpostorRoles, RoleTypes.Impostor, guarantees);
+            BorRoleGuarantees.Assign(crewmates, listCrewmateRoles, RoleTypes.Crewmate, guarantees);
             return false;
         }
 
@@ -88,11 +96,11 @@ public static class RoleAssignmentPatches
             impostors.Count,
             crewmates.Count);
         var impostorRoles = roles[BorFaction.Impostor];
-        var neutralRoles = roles[BorFaction.Neutral];
-        var crewmateRoles = roles[BorFaction.Crewmate];
+        List<ushort> otherRoles = [.. roles[BorFaction.Neutral], .. roles[BorFaction.Crewmate]];
 
-        AssignRoles(impostors, impostorRoles, RoleTypes.Impostor);
-        AssignRoles(crewmates, [.. neutralRoles, .. crewmateRoles], RoleTypes.Crewmate);
+        BorRoleGuarantees.AdjustRoles(impostorRoles, otherRoles, impostors.Count, crewmates.Count, guarantees);
+        BorRoleGuarantees.Assign(impostors, impostorRoles, RoleTypes.Impostor, guarantees);
+        BorRoleGuarantees.Assign(crewmates, otherRoles, RoleTypes.Crewmate, guarantees);
 
         return false;
     }
@@ -136,10 +144,16 @@ public static class RoleAssignmentPatches
 
     /// <summary>
     ///     Impostor choice of TOU-Mira: shuffled players, the last game impostors being skipped with the streak chance.
+    ///     The players guaranteed impostor first; the ones guaranteed not to be are left out (<see cref="BorRoleGuarantees"/>).
     /// </summary>
-    private static List<NetworkedPlayerInfo> ChooseImpostors(List<NetworkedPlayerInfo> players, int impostorCount, RoleAssignmentOptions options)
+    private static List<NetworkedPlayerInfo> ChooseImpostors(
+        List<NetworkedPlayerInfo> allPlayers,
+        int impostorCount,
+        RoleAssignmentOptions options,
+        Dictionary<byte, BorGuarantee> guarantees)
     {
-        var infected = new List<NetworkedPlayerInfo>();
+        var infected = allPlayers.Where(x => BorRoleGuarantees.IsImpostor(guarantees, x.PlayerId) == true).ToList();
+        var players = allPlayers.Where(x => BorRoleGuarantees.IsImpostor(guarantees, x.PlayerId) == null).ToList();
 
         if (options.ReduceImpostorStreak.Value && _lastImpostors.Count > 0)
         {
@@ -164,35 +178,11 @@ public static class RoleAssignmentPatches
         }
         else
         {
-            infected.AddRange(players.Take(impostorCount));
+            infected.AddRange(players.Take(impostorCount - infected.Count));
         }
 
         _lastImpostors = [.. infected.Select(x => x.ClientId)];
         return infected;
-    }
-
-    /// <summary>
-    ///     Gives each role to a random player, then the default role to the players left.
-    /// </summary>
-    private static void AssignRoles(List<PlayerControl> players, List<ushort> roles, RoleTypes defaultRole)
-    {
-        BorRoleSelector.Shuffle(roles);
-
-        foreach (var roleId in roles)
-        {
-            if (players.Count == 0) break;
-
-            var index = BorRoleSelector.NextInt(players.Count);
-            var player = players[index];
-            players.RemoveAt(index);
-
-            player.RpcSetRole((RoleTypes)roleId);
-        }
-
-        foreach (var player in players)
-        {
-            player.RpcSetRole(defaultRole);
-        }
     }
 
     /// <summary>

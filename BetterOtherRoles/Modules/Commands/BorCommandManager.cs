@@ -61,8 +61,9 @@ public static class BorCommandManager
 
     private static void RunCommand(string name, string args)
     {
+        // An admin command is unknown to the other players.
         var command = Find(name);
-        if (command == null)
+        if (command == null || (command.Access == CommandAccess.Admin && !Admin.BorAdmin.IsAdmin))
         {
             BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.Unknown", "Unknown command: /{0}. Type /help for the list.")
                 .Replace("{0}", name));
@@ -98,6 +99,8 @@ public static class BorCommandManager
                 return MiraLocaleManager.Get("BetterOtherRoles.Command.DebugOnly", "Command only available to the host, in game, with the Debug Mode.");
             case CommandAccess.Host when !AmongUsClient.Instance.AmHost:
                 return MiraLocaleManager.Get("BetterOtherRoles.Command.HostOnly", "Command only available to the host.");
+            case CommandAccess.Admin when !Admin.BorAdmin.IsAdmin:
+                return MiraLocaleManager.Get("BetterOtherRoles.Command.Unknown", "Unknown command: /{0}. Type /help for the list.").Replace("{0}", command.Name);
         }
 
         var inGame = AmongUsClient.Instance.IsGameStarted || TutorialManager.InstanceExists;
