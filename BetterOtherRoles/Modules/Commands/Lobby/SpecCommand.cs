@@ -16,6 +16,12 @@ public sealed class SpecCommand : BorCommand
     public override void Run(string args)
     {
         var local = PlayerControl.LocalPlayer;
+        if (args.Length > 0)
+        {
+            BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.NoArguments", "{0} takes no argument.").Replace("{0}", "/" + Name));
+            return;
+        }
+
         if (GameStartManager.InstanceExists && GameStartManager.Instance.startState == GameStartManager.StartingStates.Countdown)
         {
             BorCommandUtils.Reply(Get("Countdown", "You cannot change it while the game is starting."));

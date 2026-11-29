@@ -396,6 +396,9 @@
   <string name="BetterOtherRoles.Command.Shield.Nobody">nobody</string>
   <string name="BetterOtherRoles.Command.Shield.Set">{0} will be shielded at the start of the next game.</string>
   <string name="BetterOtherRoles.Command.Shield.NotFound">No player named {0} in the lobby.</string>
+  <string name="BetterOtherRoles.Command.Shield.Spectator">{0} is a spectator and cannot be shielded.</string>
+  <string name="BetterOtherRoles.Shield.Moved">{0} is a spectator: {1} will be shielded at the start of the next game.</string>
+  <string name="BetterOtherRoles.Shield.MovedNobody">{0} is a spectator: nobody will be shielded at the start of the next game.</string>
   <!-- Impostor chat (Modules/Chat) -->
   <string name="BetterOtherRoles.ImpostorChat.Active">Impostor chat (Tab: public chat)</string>
   <string name="BetterOtherRoles.ImpostorChat.ReadOnly">Impostor chat, read only (Tab: public chat)</string>
@@ -405,6 +408,7 @@
   <string name="BetterOtherRoles.Command.Unknown">Unknown command: /{0}. Type /help for the list.</string>
   <string name="BetterOtherRoles.Command.Failed">The command failed (see the BepInEx log).</string>
   <string name="BetterOtherRoles.Command.Usage">Usage: {0}</string>
+  <string name="BetterOtherRoles.Command.NoArguments">{0} takes no argument.</string>
   <string name="BetterOtherRoles.Command.HostOnly">Command only available to the host.</string>
   <string name="BetterOtherRoles.Command.DebugOnly">Command only available to the host, in game, with the Debug Mode.</string>
   <string name="BetterOtherRoles.Command.LobbyOnly">Command only available in the lobby.</string>

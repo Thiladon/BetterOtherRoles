@@ -41,6 +41,7 @@ public static class RoleAssignmentPatches
         {
             IsSelectingVanillaRolesOnly = AmongUsClient.Instance.AmHost && RoleAssignmentOptions.IsVanillaRolesOnly;
             MiraSelectRolesPatch.ApiHandlesRoleSelect = true;
+            if (AmongUsClient.Instance.AmHost) HideSpectators();
             RoleAssignmentLog.Begin();
             return true;
         }
@@ -100,6 +101,9 @@ public static class RoleAssignmentPatches
     [HarmonyPostfix]
     public static void SelectRolesPostfix()
     {
+        foreach (var player in HiddenSpectators.Where(x => x))
+            player.IsDead = false;
+        HiddenSpectators.Clear();
         IsSelectingVanillaRolesOnly = false;
         RoleAssignmentLog.End();
     }
@@ -112,6 +116,22 @@ public static class RoleAssignmentPatches
     public static void RpcSetRolePostfix(PlayerControl __instance, RoleTypes __0)
     {
         RoleAssignmentLog.Record(__instance, __0);
+    }
+
+    // Spectators marked dead while MiraAPI gives the roles (it leaves the dead out), restored after it.
+    private static readonly List<NetworkedPlayerInfo> HiddenSpectators = [];
+
+    /// <summary>
+    ///     Spectators left out of the assignment by MiraAPI (vanilla roles only...): marked dead meanwhile, on the host only
+    ///     (a field, not sent), so they take no impostor place nor role; they get the Spectator role afterwards.
+    /// </summary>
+    private static void HideSpectators()
+    {
+        foreach (var player in GameData.Instance.AllPlayers.ToArray().Where(x => x && !x.IsDead && Modules.Spectators.BorSpectators.IsSpectator(x)))
+        {
+            player.IsDead = true;
+            HiddenSpectators.Add(player);
+        }
     }
 
     /// <summary>

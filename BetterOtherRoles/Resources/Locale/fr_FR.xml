@@ -464,6 +464,9 @@
   <string name="BetterOtherRoles.Command.Shield.Nobody">personne</string>
   <string name="BetterOtherRoles.Command.Shield.Set">{0} sera protégé au début de la prochaine partie.</string>
   <string name="BetterOtherRoles.Command.Shield.NotFound">Aucun joueur nommé {0} dans le lobby.</string>
+  <string name="BetterOtherRoles.Command.Shield.Spectator">{0} est spectateur : il ne peut pas être protégé.</string>
+  <string name="BetterOtherRoles.Shield.Moved">{0} est spectateur : {1} sera protégé au début de la prochaine partie.</string>
+  <string name="BetterOtherRoles.Shield.MovedNobody">{0} est spectateur : personne ne sera protégé au début de la prochaine partie.</string>
   <!-- Chat des imposteurs (Modules/Chat) -->
   <string name="BetterOtherRoles.ImpostorChat.Active">Chat des imposteurs (Tab : chat public)</string>
   <string name="BetterOtherRoles.ImpostorChat.ReadOnly">Chat des imposteurs, lecture seule (Tab : chat public)</string>
@@ -473,6 +476,7 @@
   <string name="BetterOtherRoles.Command.Unknown">Commande inconnue : /{0}. Tape /help pour la liste.</string>
   <string name="BetterOtherRoles.Command.Failed">La commande a échoué (voir le journal BepInEx).</string>
   <string name="BetterOtherRoles.Command.Usage">Utilisation : {0}</string>
+  <string name="BetterOtherRoles.Command.NoArguments">{0} n'attend aucun argument.</string>
   <string name="BetterOtherRoles.Command.HostOnly">Commande réservée à l'hôte.</string>
   <string name="BetterOtherRoles.Command.DebugOnly">Commande réservée à l'hôte, en partie, avec le Debug Mode.</string>
   <string name="BetterOtherRoles.Command.LobbyOnly">Commande disponible uniquement dans le salon.</string>

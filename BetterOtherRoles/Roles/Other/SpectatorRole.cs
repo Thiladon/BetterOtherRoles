@@ -49,6 +49,14 @@ public sealed class SpectatorRole(IntPtr cppPtr) : RoleBehaviour(cppPtr), ICusto
     };
 
     /// <inheritdoc/>
+    /// <remarks>
+    ///     Team part of the intro: "Spectator" in the color of the role, without text under it (MiraAPI shows "NEUTRAL" and
+    ///     "You are Neutral. You do not have a team." for a role of its own team). Keys translated by MiraAPI.
+    /// </remarks>
+    [HideFromIl2Cpp]
+    public TeamIntroConfiguration? IntroConfiguration => new TeamIntroConfiguration(Color, "BetterOtherRoles.Role.Spectator", string.Empty);
+
+    /// <inheritdoc/>
     /// <remarks>Alive during the intro: the crewmate ghost role replaces this one at the death.</remarks>
     public override bool IsDead => false;
 

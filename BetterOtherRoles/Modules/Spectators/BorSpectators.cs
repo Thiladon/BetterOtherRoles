@@ -59,8 +59,9 @@ public static class BorSpectators
     public static void SetLocal(bool spectator)
     {
         _wanted = spectator;
-        _sentPlayers = PlayerControl.AllPlayerControls.Count;
-        Rpc<ToggleRpc>.Instance.Send(PlayerControl.LocalPlayer, spectator);
+        _sentPlayers = PlayerControl.AllPlayerControls.Count;        // On the local player. Not Send(LocalPlayer, value): a PlayerControl converts to bool (Unity), so the call goes to
+        // Send(data, immediately) and the value sent is always true.
+        Rpc<ToggleRpc>.Instance.Send(spectator);
     }
 
     /// <summary>
@@ -84,8 +85,7 @@ public static class BorSpectators
         _sentPlayers = 0;
         if (__instance.GameId != _lobbyId)
             _wanted = false;
-        _lobbyId = __instance.GameId;
-    }
+        _lobbyId = __instance.GameId;    }
 
     // Players in the lobby when the choice was last sent, and when (at most once a second).
     private static int _sentPlayers;
@@ -108,7 +108,7 @@ public static class BorSpectators
 
         _sentPlayers = players;
         _sentTime = Time.time;
-        Rpc<ToggleRpc>.Instance.Send(local, true);
+        Rpc<ToggleRpc>.Instance.Send(true);
     }
 
     // A player who leaves is no longer a spectator.
@@ -136,10 +136,14 @@ public static class BorSpectators
         {
             if (!innerNetObject) return;
 
+            var shieldedBefore = Shield.BorFirstKillShield.NextShielded;
             if (data && Allowed)
                 Ids.Add(innerNetObject.PlayerId);
             else
-                Ids.Remove(innerNetObject.PlayerId);        }
+                Ids.Remove(innerNetObject.PlayerId);
+            // The player shielded next may change (host).
+            Shield.BorFirstKillShield.SpectatorChanged(innerNetObject, shieldedBefore);
+        }
     }
 
     /// <summary>
@@ -162,6 +166,7 @@ public static class BorSpectators
             foreach (var playerId in data ?? [])
                 Ids.Add(playerId);
             if (PlayerControl.LocalPlayer && !Ids.Contains(PlayerControl.LocalPlayer.PlayerId))
-                _wanted = false;        }
+                _wanted = false;
+        }
     }
 }

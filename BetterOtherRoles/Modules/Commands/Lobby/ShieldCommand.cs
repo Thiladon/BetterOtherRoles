@@ -34,8 +34,15 @@ public sealed class ShieldCommand : BorCommand
             return;
         }
 
+        if (Spectators.BorSpectators.IsSpectator(player.Data))
+        {
+            BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.Shield.Spectator", "{0} is a spectator and cannot be shielded.")
+                .Replace("{0}", player.Data.PlayerName));
+            return;
+        }
+
+        // Told to everyone.
         BorFirstKillShield.Choose(player.Data.PlayerName);
-        BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.Shield.Set", "{0} will be shielded at the start of the next game.")
-            .Replace("{0}", player.Data.PlayerName));
+        PlayerControl.LocalPlayer.RpcShieldMoved(string.Empty, player.Data.PlayerName, false);
     }
 }

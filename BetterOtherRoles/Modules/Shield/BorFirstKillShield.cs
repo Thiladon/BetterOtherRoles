@@ -10,6 +10,8 @@ using MiraAPI.Events.Vanilla.Meeting;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Modifiers;
+using MiraAPI.Translation;
+using Reactor.Networking.Attributes;
 using Reactor.Utilities;
 using UnityEngine;
 
@@ -54,9 +56,60 @@ public static class BorFirstKillShield
     public static Color OutlineColor => Color.HSVToRGB(Mathf.PingPong(Time.time * 0.3f, 1f), 1f, 1f);
 
     /// <summary>
-    ///     Gets the name of the player shielded at the start of the next game, if known now (host).
+    ///     Gets the name of the player shielded at the start of the next game, if known now (host): the player chosen with
+    ///     /shield, otherwise the first player murdered still in the lobby; a spectator is skipped (it watches the game),
+    ///     the next one gets the shield.
     /// </summary>
-    public static string? NextShielded => _chosen ?? Murdered.FirstOrDefault();
+    public static string? NextShielded => Candidates().FirstOrDefault(x => x) is { } player ? player.Data.PlayerName : null;
+
+    // Players who can get the shield, in order: the one chosen with /shield, then the first players murdered; here and
+    // not spectators.
+    private static IEnumerable<PlayerControl> Candidates()
+    {
+        List<string> names = _chosen != null ? [_chosen, .. Murdered] : [.. Murdered];
+        return names.Select(name => PlayerControl.AllPlayerControls.ToArray()
+            .FirstOrDefault(x => x && x.Data != null && !x.Data.Disconnected && x.Data.PlayerName == name && !Spectators.BorSpectators.IsSpectator(x.Data)))!;
+    }
+
+    /// <summary>
+    ///     A player became a spectator or stopped being one (host): when the player shielded at the start of the next game
+    ///     changes, everyone is told who it is now.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="before">The player shielded next before the change.</param>
+    public static void SpectatorChanged(PlayerControl player, string? before)
+    {
+        if (!AmongUsClient.Instance.AmHost || !Options.FirstKillShield.Value || !PlayerControl.LocalPlayer) return;
+
+        var after = NextShielded;
+        if (after == before) return;
+
+        PlayerControl.LocalPlayer.RpcShieldMoved(player.Data.PlayerName, after ?? string.Empty, Spectators.BorSpectators.IsSpectator(player.Data));
+    }
+
+    /// <summary>
+    ///     Tells everyone who is shielded at the start of the next game: chosen with /shield, or after a player became a
+    ///     spectator (or stopped).
+    /// </summary>
+    /// <param name="host">The host.</param>
+    /// <param name="spectator">The player who became a spectator, or stopped being one (empty with /shield).</param>
+    /// <param name="next">The player shielded next, empty for nobody.</param>
+    /// <param name="spectating">Whether the player became a spectator.</param>
+    [MethodRpc((uint)BorRpc.ShieldMoved)]
+    public static void RpcShieldMoved(this PlayerControl host, string spectator, string next, bool spectating)
+    {
+        if (!host || host.OwnerId != AmongUsClient.Instance.HostId) return;
+
+        string message;
+        if (!spectating)
+            message = MiraLocaleManager.Get("BetterOtherRoles.Command.Shield.Set", "{0} will be shielded at the start of the next game.").Replace("{0}", next);
+        else if (next.Length == 0)
+            message = MiraLocaleManager.Get("BetterOtherRoles.Shield.MovedNobody", "{0} is a spectator: nobody will be shielded at the start of the next game.").Replace("{0}", spectator);
+        else
+            message = MiraLocaleManager.Get("BetterOtherRoles.Shield.Moved", "{0} is a spectator: {1} will be shielded at the start of the next game.").Replace("{0}", spectator).Replace("{1}", next);
+
+        BorChat.AddSystemMessage(message);
+    }
 
     /// <summary>
     ///     Chooses the player shielded at the start of the next game (/shield).
@@ -99,17 +152,12 @@ public static class BorFirstKillShield
     {
         if (!@event.TriggeredByIntro || !AmongUsClient.Instance.AmHost) return;
 
-        // The players murdered in the game that just ended, then a new list for this one.
-        List<string> candidates = _chosen != null ? [_chosen] : [.. Murdered];
+        // The players murdered in the game that just ended (a spectator skipped), then a new list for this one.
+        var found = Candidates().FirstOrDefault(x => x);
         Murdered.Clear();
         _chosen = null;
         _timeLeft = 0f;
-        if (!Options.FirstKillShield.Value) return;
-
-        var found = candidates
-            .Select(name => PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(x => x && x.Data != null && !x.Data.Disconnected && x.Data.PlayerName == name))
-            .FirstOrDefault(x => x);
-        if (!found) return;
+        if (!Options.FirstKillShield.Value || !found) return;
 
         var player = found!;
         player.RpcAddModifier<FirstKillShieldModifier>();

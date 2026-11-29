@@ -197,6 +197,37 @@ public static class BorSpawnChoice
         _open = __instance;
         _choice = null;
         Coroutines.Start(AmongUsClient.Instance.AmHost ? CoHostWait() : CoPlayerWait(__instance));
+
+        // Players who chose (x / y), under the text of the window (timer, then waiting), until it closes.
+        var counter = Object.Instantiate(__instance.Text, __instance.Text.transform.parent);
+        counter.name = "BorSpawnCounter";
+        counter.transform.localPosition = __instance.Text.transform.localPosition + new Vector3(0f, -CounterGap, 0f);
+        Coroutines.Start(CoUpdateText(counter, Progress));
+    }
+
+    // Space between a text and the counter under it.
+    private const float CounterGap = 0.45f;
+
+    // Time of the window of the game to choose (SpawnInMinigame.RunTimer).
+    private const float WindowTime = 10f;
+
+    // Players who chose their room out of the players who choose (not the dead nor the spectators): "(x/y)".
+    private static string Progress()
+    {
+        var choosing = GameData.Instance.AllPlayers.ToArray()
+            .Where(x => x && !x.Disconnected && x.Object && !x.Object.isDummy && !IsGhost(x))
+            .ToList();
+        return $"({choosing.Count(x => Chosen.Contains(x.PlayerId))}/{choosing.Count})";
+    }
+
+    // A text written again each frame, until it is destroyed (with its window, or at the end of the wait).
+    private static IEnumerator CoUpdateText(TextMeshPro text, Func<string> content)
+    {
+        while (text)
+        {
+            text.text = content();
+            yield return null;
+        }
     }
 
     /// <summary>
@@ -212,7 +243,8 @@ public static class BorSpawnChoice
         _choice = spawnPoint;
         __instance.gotButton = true;
         __instance.StopAllCoroutines();
-        __instance.Text.text = MiraLocaleManager.Get("BetterOtherRoles.SpawnChoice.Waiting", "Waiting for the other players...");        RpcChosen(PlayerControl.LocalPlayer);
+        __instance.Text.text = MiraLocaleManager.Get("BetterOtherRoles.SpawnChoice.Waiting", "Waiting for the other players...");
+        RpcChosen(PlayerControl.LocalPlayer);
         if (_placeAll) Place();
 
         return false;
@@ -289,7 +321,20 @@ public static class BorSpawnChoice
     {
         if (!WaitsForEveryone()) yield break;
 
+        // Same timer as the window of the others, then the players who chose.
         var text = CreateWaitingText();
+        var start = Time.time;
+        var waiting = MiraLocaleManager.Get("BetterOtherRoles.SpawnChoice.WaitingOthers", "Waiting for the other players to choose their spawn…");
+        if (text)
+        {
+            Coroutines.Start(CoUpdateText(text!, () =>
+            {
+                var left = Mathf.Max(0, Mathf.CeilToInt(WindowTime - (Time.time - start)));
+                var timer = TranslationController.Instance.GetString(StringNames.TimeRemaining, left);
+                return $"{waiting}\n{timer}\n{Progress()}";
+            }));
+        }
+
         try
         {
             if (AmongUsClient.Instance.AmHost)
@@ -324,7 +369,7 @@ public static class BorSpawnChoice
         text.alignment = TextAlignmentOptions.Center;
         text.enableWordWrapping = false;
         text.color = Color.white;
-        text.text = MiraLocaleManager.Get("BetterOtherRoles.SpawnChoice.WaitingOthers", "Waiting for the other players to choose their spawn…");
+        text.lineSpacing = 20f;
         return text;
     }
 
@@ -381,7 +426,8 @@ public static class BorSpawnChoice
         var count = BorSpawnRooms.Of(Map).Length;
         if (count < SameCount) return;
 
-        var picks = Enumerable.Range(0, count).OrderBy(_ => Random.value).Take(SameCount).ToArray();        RpcSameRooms(PlayerControl.LocalPlayer, picks[0], picks[1], picks[2]);
+        var picks = Enumerable.Range(0, count).OrderBy(_ => Random.value).Take(SameCount).ToArray();
+        RpcSameRooms(PlayerControl.LocalPlayer, picks[0], picks[1], picks[2]);
     }
 
     [MethodRpc((uint)BorRpc.SpawnRooms)]
@@ -389,7 +435,8 @@ public static class BorSpawnChoice
     {
         if (!host || host.OwnerId != AmongUsClient.Instance.HostId) return;
 
-        _sameRooms = [first, second, third];    }
+        _sameRooms = [first, second, third];
+    }
 
     // Rooms drawn by the host for this window (forgotten once used), or null when none were received.
     private static BorSpawnRoom[]? TakeSameRooms()
@@ -412,7 +459,8 @@ public static class BorSpawnChoice
 
         if (_airship == null || handle.Status != AsyncOperationStatus.Succeeded) yield break;
 
-        _window = handle.Result.GetComponent<AirshipStatus>()?.SpawnInGame;    }
+        _window = handle.Result.GetComponent<AirshipStatus>()?.SpawnInGame;
+    }
 
     // The player in its place around the table of the Airship: the top row holds the first half (rounded up) of the
     // players here sorted by id, the bottom row the others, each row centered on the table. Everyone gets the same order.
@@ -429,7 +477,8 @@ public static class BorSpawnChoice
         var rank = players.IndexOf(player.PlayerId);
         if (rank < 0) yield break;
 
-        var position = AirshipTablePlace(rank, players.Count);        player.NetTransform.RpcSnapTo(position);
+        var position = AirshipTablePlace(rank, players.Count);
+        player.NetTransform.RpcSnapTo(position);
         HudManager.Instance.PlayerCam.SnapToTarget();
     }
 
@@ -480,7 +529,8 @@ public static class BorSpawnChoice
 
         if (Options.OfferedRooms == BorSpawnLocations.Host)
         {
-            var room = rooms[Mathf.Clamp(Options.HostRoom(map), 0, rooms.Length - 1)];            PlayerControl.LocalPlayer.NetTransform.RpcSnapTo(room.Position);
+            var room = rooms[Mathf.Clamp(Options.HostRoom(map), 0, rooms.Length - 1)];
+            PlayerControl.LocalPlayer.NetTransform.RpcSnapTo(room.Position);
             HudManager.Instance.PlayerCam.SnapToTarget();
             yield break;
         }
@@ -497,7 +547,8 @@ public static class BorSpawnChoice
         var window = Object.Instantiate(_window!, Camera.main.transform, false);
         window.transform.localPosition = new Vector3(0f, 0f, -600f);
         var offered = TakeSameRooms() ?? rooms;
-        window.Locations = new(Locations(offered, window.LocationButtons.Length));        window.Begin(null);
+        window.Locations = new(Locations(offered, window.LocationButtons.Length));
+        window.Begin(null);
 
         // No picture nor animation of the room yet: the buttons stay still when hovered.
         foreach (var button in window.LocationButtons)

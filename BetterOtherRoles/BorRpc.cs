@@ -34,4 +34,5 @@ public enum BorRpc : uint
     SpawnPlaceAll,
     SpectatorToggle,
     SpectatorList,
+    ShieldMoved,
 }
