@@ -93,12 +93,20 @@ public static class EndGameSummaryPatches
         // The right column starts on the line of the first player of the left one.
         var right = new StringBuilder().AppendLine().AppendLine();
         var index = 0;
-        foreach (var record in BorGameHistory.Players.OrderBy(x => x.PlayerId))
+        foreach (var record in BorSummaryText.GetPlayers())
         {
             var winner = winners.Contains(record.PlayerName);
             full.AppendLine(BorSummaryText.GetLine(record, winner, true));
             (index % 2 == 0 ? left : right).AppendLine(BorSummaryText.GetLine(record, winner, false));
             index++;
+        }
+
+        // The spectators at the end: under the list, in the column of the next player.
+        var spectators = BorSummaryText.GetSpectatorsLine();
+        if (spectators != null)
+        {
+            full.AppendLine(spectators);
+            (index % 2 == 0 ? left : right).AppendLine(spectators);
         }
 
         // Lines too long wrapped at the end of their room, at any resolution: two thirds of the screen for the list,
@@ -227,7 +235,8 @@ public static class EndGameSummaryPatches
 
         var tmp = text.GetComponent<TMP_Text>();
         tmp.enableWordWrapping = true;
-        tmp.overflowMode = TextOverflowModes.Overflow;        return topLeft.x;
+        tmp.overflowMode = TextOverflowModes.Overflow;
+        return topLeft.x;
     }
 
     // A copy of the win text at the top left of the screen (TOU-Mira 1.7.9 place).

@@ -144,7 +144,7 @@ public static class BorGameHistory
         record.Roles.Add(new RoleRecord(role.Role, name, english, NameColorPatches.GetRoleColor(role)));
         record.Team = role.TeamType;
         record.IsImpostor = role.IsImpostor;
-    }
+        record.IsSpectator = Spectators.BorSpectators.IsSpectator(player.Data);    }
 
     // Roles of the game in English, whatever the language (export of the game, BorAmongStatExport).
     private static string VanillaEnglishName(RoleTypes role) => role switch
@@ -339,6 +339,11 @@ public sealed class PlayerRecord(byte playerId, string playerName)
     public RoleTeamTypes Team { get; set; } = RoleTeamTypes.Crewmate;
 
     public bool IsImpostor { get; set; }
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the player was a spectator (Spectator role): listed apart in the summary.
+    /// </summary>
+    public bool IsSpectator { get; set; }
 
     public List<string> Modifiers { get; set; } = [];
 

@@ -1,5 +1,6 @@
 using System.Text;
 using BetterOtherRoles.LocalSettings;
+using BetterOtherRoles.Roles.Other;
 using MiraAPI.Translation;
 using UnityEngine;
 
@@ -9,7 +10,8 @@ namespace BetterOtherRoles.Modules.Summary;
 ///     Text of the summary of the last game (<see cref="BorGameHistory"/>), for the end game screen and the chat
 ///     (TOU-Mira 1.7.9 EndGamePatches.BuildEndGameSummary): one line per player with the roles held (A &gt; B), the
 ///     modifiers, the tasks, the victims with their round and how the player died (cause, killer, round), the winners'
-///     names in gold; or, in the complete format, a title and a list per player.
+///     names in gold; or, in the complete format, a title and a list per player. The spectators are left out of the
+///     players and listed apart at the end (<see cref="GetSpectatorsLine"/>).
 /// </summary>
 public static class BorSummaryText
 {
@@ -31,6 +33,29 @@ public static class BorSummaryText
     /// <param name="full">With the killer's name.</param>
     /// <returns>The line, with its colors.</returns>
     public static string GetLine(PlayerRecord record, bool winner, bool full) => BuildLine(record, winner, full, ScreenColors);
+
+    /// <summary>
+    ///     Gets the players of the last game, by player id, without the spectators (<see cref="GetSpectatorsLine"/>).
+    /// </summary>
+    /// <returns>The players.</returns>
+    public static IEnumerable<PlayerRecord> GetPlayers() => BorGameHistory.Players.Where(x => !x.IsSpectator).OrderBy(x => x.PlayerId);
+
+    /// <summary>
+    ///     Gets the part of the spectators, at the end of the summary, in the color of the role: an empty line, the title
+    ///     "Spectator:" ("Spectators:" when more than one), an empty line, then the names.
+    /// </summary>
+    /// <returns>The line, or null without spectators.</returns>
+    public static string? GetSpectatorsLine()
+    {
+        var names = BorGameHistory.Players.Where(x => x.IsSpectator).OrderBy(x => x.PlayerId).Select(x => x.PlayerName).ToList();
+        if (names.Count == 0) return null;
+
+        var color = ColorUtility.ToHtmlStringRGBA(SpectatorRole.Color);
+        var title = names.Count > 1 ? Get("Spectators", "Spectators:") : Get("Spectator", "Spectator:");
+
+        // An empty line after the players, the title, an empty line, then the names.
+        return $"\n<color=#{color}>{title}\n\n{string.Join(", ", names)}</color>";
+    }
 
     private static string BuildLine(PlayerRecord record, bool winner, bool full, Palette colors)
     {
@@ -61,7 +86,7 @@ public static class BorSummaryText
     {
         var winners = GetWinners();
         var text = new StringBuilder($"<size=80%>{GetResult(ChatColors)}</size>\n");
-        foreach (var record in BorGameHistory.Players.OrderBy(x => x.PlayerId))
+        foreach (var record in GetPlayers())
         {
             var winner = winners.Contains(record.PlayerName);
             if (format == SummaryFormat.Complete)
@@ -69,6 +94,10 @@ public static class BorSummaryText
             else
                 text.AppendLine(BuildLine(record, winner, format == SummaryFormat.Normal, ChatColors));
         }
+
+        var spectators = GetSpectatorsLine();
+        if (spectators != null)
+            text.AppendLine(spectators);
 
         return text.ToString().TrimEnd('\n');
     }

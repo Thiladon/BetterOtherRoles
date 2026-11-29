@@ -610,6 +610,8 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.ButtonTop">End Game</string>
   <string name="BetterOtherRoles.Summary.ButtonBottom">Summary</string>
   <string name="BetterOtherRoles.Summary.Victims">Victims: {0}</string>
+  <string name="BetterOtherRoles.Summary.Spectator">Spectator:</string>
+  <string name="BetterOtherRoles.Summary.Spectators">Spectators:</string>
   <string name="BetterOtherRoles.Summary.Round">R{0}</string>
   <string name="BetterOtherRoles.Summary.Alive">Alive</string>
   <string name="BetterOtherRoles.Summary.Killed">Killed</string>

@@ -16,7 +16,8 @@ namespace BetterOtherRoles.Modules.Summary;
 ///     <see cref="BorGameHistory"/>: one file per lobby, AmongStat/AmongStat_{lobby}_{date}.json in the game folder, each
 ///     game added to its Games at the end of the game. The file follows the lobby (same lobby code, even after
 ///     midnight); a new lobby makes a new file. Its name and date are set when it is made; LobbyPlayerNames is made
-///     again with each game. Read once at the end of the evening; also sent to the AmongStat server with
+///     again with each game. The spectators are not in the Entries of the games: SpectatorNames, under
+///     LobbyPlayerNames, lists those who never played in the lobby. Read once at the end of the evening; also sent to the AmongStat server with
 ///     <see cref="BorAmongStatUpload"/>.
 /// </summary>
 [HarmonyPatch]
@@ -64,7 +65,8 @@ public static class BorAmongStatExport
 
         try
         {
-            Write(MakeGame());
+            var spectators = BorGameHistory.Players.Where(x => x.IsSpectator).Select(x => x.PlayerName).ToList();
+            Write(MakeGame(), spectators);
         }
         catch (Exception e)
         {
@@ -72,7 +74,7 @@ public static class BorAmongStatExport
         }
     }
 
-    private static void Write(AmongStatGame game)
+    private static void Write(AmongStatGame game, List<string> spectators)
     {
         var path = GetFilePath();
         var file = File.Exists(path) ? JsonSerializer.Deserialize<AmongStatFile>(File.ReadAllText(path), JsonOptions) : null;
@@ -89,6 +91,9 @@ public static class BorAmongStatExport
         // Every player who took part in the lobby: the players of the games of the file, sorted.
         file.LobbyPlayerNames = [.. file.Games.SelectMany(x => x.Entries).Select(x => x.PlayerName).Distinct().OrderBy(x => x, StringComparer.OrdinalIgnoreCase)];
 
+        // The spectators of the lobby (every game of the file) who never played in it: a player who played at least
+        // one game is only in LobbyPlayerNames.
+        file.SpectatorNames = [.. file.SpectatorNames.Concat(spectators).Distinct().Where(x => !file.LobbyPlayerNames.Contains(x)).OrderBy(x => x, StringComparer.OrdinalIgnoreCase)];
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, JsonSerializer.Serialize(file, JsonOptions), new UTF8Encoding(false));
         Info($"[AmongStat] game {game.GameNumber} written to {path}");
@@ -136,7 +141,7 @@ public static class BorAmongStatExport
             WinningAlignment = WinningAlignment(reason),
             VictoryCondition = VictoryCondition(reason),
             TotalTasks = _totalTasks,
-            Entries = [.. BorGameHistory.Players.OrderBy(x => x.PlayerId).Select(x => MakeEntry(x, winners.Contains(x.PlayerName)))],
+            Entries = [.. BorSummaryText.GetPlayers().Select(x => MakeEntry(x, winners.Contains(x.PlayerName)))],
             Meetings = [.. BorGameHistory.Meetings.Select(MakeMeeting)],
         };
     }
@@ -239,6 +244,11 @@ public sealed class AmongStatFile
     public string LobbyName { get; set; } = string.Empty;
 
     public List<string> LobbyPlayerNames { get; set; } = [];
+
+    /// <summary>
+    ///     Gets or sets the players of the lobby who were only spectators (in no game of the file).
+    /// </summary>
+    public List<string> SpectatorNames { get; set; } = [];
 
     public string Date { get; set; } = string.Empty;
 

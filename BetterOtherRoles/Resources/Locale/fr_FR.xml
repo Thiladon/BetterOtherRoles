@@ -678,6 +678,8 @@ Installe la même version que l'hôte.</string>
   <string name="BetterOtherRoles.Summary.ButtonTop">Fin de partie</string>
   <string name="BetterOtherRoles.Summary.ButtonBottom">Résumé</string>
   <string name="BetterOtherRoles.Summary.Victims">Victimes : {0}</string>
+  <string name="BetterOtherRoles.Summary.Spectator">Spectateur :</string>
+  <string name="BetterOtherRoles.Summary.Spectators">Spectateurs :</string>
   <string name="BetterOtherRoles.Summary.Round">T{0}</string>
   <string name="BetterOtherRoles.Summary.Alive">Vivant</string>
   <string name="BetterOtherRoles.Summary.Killed">Tué(e)</string>
