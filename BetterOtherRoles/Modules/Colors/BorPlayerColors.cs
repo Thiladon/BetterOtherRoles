@@ -119,8 +119,6 @@ public static class BorPlayerColors
     public static CustomColor LightMint { get; } = Make("LightMint", 151, 255, 151, 109, 191, 109, true);
 
     private static CustomColor Make(string key, byte r, byte g, byte b, byte shadowR, byte shadowG, byte shadowB, bool lighter) =>
-        new("BetterOtherRoles.Color." + key, new Color32(r, g, b, byte.MaxValue), new Color32(shadowR, shadowG, shadowB, byte.MaxValue))
-        {
-            ColorBrightness = lighter ? CustomColorBrightness.Lighter : CustomColorBrightness.Darker,
-        };
+        new("BetterOtherRoles.Color." + key, new Color32(r, g, b, byte.MaxValue), new Color32(shadowR, shadowG, shadowB, byte.MaxValue),
+            lighter ? CustomColorBrightness.Lighter : CustomColorBrightness.Darker);
 }

@@ -1,3 +1,4 @@
+using BetterOtherRoles.Assets;
 using BetterOtherRoles.Modules.Roles;
 using BetterOtherRoles.Options;
 using BetterOtherRoles.Utilities;
@@ -26,10 +27,10 @@ public static class KillBackgroundPatches
 {
     private const string Path = "BetterOtherRoles.Resources.KillBackgrounds.";
 
-    private static readonly LoadableAsset<Sprite> ImpostorAsset = new LoadableResourceAsset(Path + "KillBackground.png");
-    private static readonly LoadableAsset<Sprite> CrewmateAsset = new LoadableResourceAsset(Path + "KillBackgroundCrew.png");
-    private static readonly LoadableAsset<Sprite> NeutralAsset = new LoadableResourceAsset(Path + "KillBackgroundNeut.png");
-    private static readonly LoadableAsset<Sprite> MaskAsset = new LoadableResourceAsset(Path + "KillBackgroundColor.png");
+    private static readonly LoadableAsset<Sprite> ImpostorAsset = BorAssets.Resource(Path + "KillBackground.png");
+    private static readonly LoadableAsset<Sprite> CrewmateAsset = BorAssets.Resource(Path + "KillBackgroundCrew.png");
+    private static readonly LoadableAsset<Sprite> NeutralAsset = BorAssets.Resource(Path + "KillBackgroundNeut.png");
+    private static readonly LoadableAsset<Sprite> MaskAsset = BorAssets.Resource(Path + "KillBackgroundColor.png");
 
     private static Sprite? _impostor;
     private static Sprite? _crewmate;

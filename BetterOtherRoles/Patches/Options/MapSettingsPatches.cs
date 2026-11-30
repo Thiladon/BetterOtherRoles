@@ -46,8 +46,8 @@ public static class MapSettingsPatches
     ];
 
     // Mod shown in the settings view of the lobby (0: the game), private in MiraAPI.
-    private static readonly PropertyInfo SelectedModIdxProperty =
-        AccessTools.Property(typeof(LobbyViewPanePatches), "SelectedModIdx");
+    private static readonly FieldInfo SelectedModIdxField =
+        AccessTools.Field(typeof(LobbyViewPanePatches), "selectedModIdx");
 
     // Rows of the vanilla tab, in the order of Entries, and the header of each category.
     private static readonly List<OptionBehaviour?> Rows = [];
@@ -230,7 +230,7 @@ public static class MapSettingsPatches
     public static void DrawNormalTabPostfix(LobbyViewSettingsPane __instance)
     {
         // Drawn by MiraAPI instead of the game for the tab of a mod.
-        if (SelectedModIdxProperty?.GetValue(null) is int index && index != 0) return;
+        if (SelectedModIdxField?.GetValue(null) is int index && index != 0) return;
 
         var infos = __instance.settingsInfo;
         if (infos == null || infos.Count == 0) return;

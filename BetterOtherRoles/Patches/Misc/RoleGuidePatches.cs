@@ -198,7 +198,7 @@ public static class RoleGuidePatches
                 return AccessTools.Method(PagesType, "BuildPages");
             }
 
-            public static void Postfix(IList __result, Func<bool, string> formatBool)
+            public static void Postfix(IList __result)
             {
                 var plugins = (MiraPluginInfo[])RegisteredPluginsProperty.GetValue(PluginManagerInstanceProperty.GetValue(null))!;
 
@@ -206,7 +206,6 @@ public static class RoleGuidePatches
                     plugins,
                     group => group.OptionableType != null && typeof(ICustomRole).IsAssignableFrom(group.OptionableType),
                     MiraLocaleManager.Get("BetterOtherRoles.Guide.RolesPage", "Roles"),
-                    formatBool,
                     withRoleSpawn: true);
                 if (rolesPage != null)
                     __result.Add(rolesPage);
@@ -215,7 +214,6 @@ public static class RoleGuidePatches
                     plugins,
                     group => group.OptionableType != null && typeof(BaseModifier).IsAssignableFrom(group.OptionableType),
                     MiraLocaleManager.Get("BetterOtherRoles.Guide.ModifiersPage", "Modifiers"),
-                    formatBool,
                     withRoleSpawn: false);
                 if (modifiersPage != null)
                     __result.Add(modifiersPage);
@@ -225,7 +223,6 @@ public static class RoleGuidePatches
                 IEnumerable<MiraPluginInfo> plugins,
                 Func<AbstractOptionGroup, bool> filter,
                 string title,
-                Func<bool, string> formatBool,
                 bool withRoleSpawn)
             {
                 var entries = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(EntryType))!;
@@ -251,7 +248,7 @@ public static class RoleGuidePatches
                         var showOptions = !hasBanner || RoleBanner.IsExpanded(group) || RoleBanner.IsSearching;
                         foreach (var option in group.Children.Where(x => showOptions && SafeOptionVisible(x)))
                         {
-                            var entry = TryCreateEntryMethod.Invoke(null, [option, group, groupName, abbreviation, terms, formatBool]);
+                            var entry = TryCreateEntryMethod.Invoke(null, [option, group, groupName, abbreviation, terms]);
                             if (entry != null)
                                 entries.Add(entry);
                         }

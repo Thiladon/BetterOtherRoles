@@ -1,5 +1,6 @@
 using BepInEx;
 using BepInEx.Unity.IL2CPP;
+using BetterOtherRoles.Assets;
 using BetterOtherRoles.Modules.Editions;
 using BetterOtherRoles.Utilities;
 using HarmonyLib;
@@ -27,7 +28,7 @@ public static class MainMenuPatches
     private const string PortAuthor = "<color=#7897d6>Thilladon</color>";
 
     // Banner of BOR 1.7.1 (Resources/Banner.png) cropped to its text.
-    private static readonly LoadableAsset<Sprite> Banner = new LoadableResourceAsset("BetterOtherRoles.Resources.Menus.Banner.png");
+    private static readonly LoadableAsset<Sprite> Banner = BorAssets.Resource("BetterOtherRoles.Resources.Menus.Banner.png");
 
     // From the top left of the screen (top left of the text of Reactor), in world units (100 pixels in 800 × 600).
     private const float ScreenCenter = 2.25f;

@@ -1,3 +1,4 @@
+using BetterOtherRoles.Assets;
 using BetterOtherRoles.Modules.Editions;
 using BetterOtherRoles.Utilities;
 using HarmonyLib;
@@ -16,7 +17,7 @@ public static class DingusSpecimenPatches
     private const string Specimen = "panel_speciment_undertalesans";
     private const float PixelsPerUnit = 500f;
 
-    private static readonly LoadableAsset<Sprite> Image = new LoadableResourceAsset("BetterOtherRoles.Resources.Editions.dfg.png");
+    private static readonly LoadableAsset<Sprite> Image = BorAssets.Resource("BetterOtherRoles.Resources.Editions.dfg.png");
 
     private static Sprite? _sprite;
 

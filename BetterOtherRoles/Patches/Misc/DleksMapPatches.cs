@@ -1,4 +1,5 @@
 using System.Reflection;
+using BetterOtherRoles.Assets;
 using HarmonyLib;
 using Il2CppInterop.Runtime.InteropTypes;
 using MiraAPI.Translation;
@@ -20,10 +21,10 @@ public static class DleksMapPatches
 {
     private const string MenusPath = "BetterOtherRoles.Resources.Menus.";
 
-    private static readonly LoadableAsset<Sprite> Banner = new LoadableResourceAsset(MenusPath + "DleksBanner.png");
-    private static readonly LoadableAsset<Sprite> Icon = new LoadableResourceAsset(MenusPath + "DleksIcon.png");
-    private static readonly LoadableAsset<Sprite> Text = new LoadableResourceAsset(MenusPath + "DleksText.png");
-    private static readonly LoadableAsset<Sprite> TextSmall = new LoadableResourceAsset(MenusPath + "DleksText.png", 155f);
+    private static readonly LoadableAsset<Sprite> Banner = BorAssets.Resource(MenusPath + "DleksBanner.png");
+    private static readonly LoadableAsset<Sprite> Icon = BorAssets.Resource(MenusPath + "DleksIcon.png");
+    private static readonly LoadableAsset<Sprite> Text = BorAssets.Resource(MenusPath + "DleksText.png");
+    private static readonly LoadableAsset<Sprite> TextSmall = BorAssets.Resource(MenusPath + "DleksText.png", 155f);
 
     // Place of dlekS in the map picker of the lobby settings: second, after The Skeld.
     private const int PickerIndex = 1;

@@ -1,3 +1,4 @@
+using BetterOtherRoles.Assets;
 using BetterOtherRoles.Options;
 using BetterOtherRoles.Utilities;
 using HarmonyLib;
@@ -27,7 +28,7 @@ public static class NightVisionCamsPatches
     // Part of the overlay kept (its center): its black corners out of the screen.
     private const float OverlayCrop = 0.6f;
 
-    private static readonly LoadableAsset<Sprite> OverlayAsset = new LoadableResourceAsset("BetterOtherRoles.Resources.Cams.NightVisionOverlay.png");
+    private static readonly LoadableAsset<Sprite> OverlayAsset = BorAssets.Resource("BetterOtherRoles.Resources.Cams.NightVisionOverlay.png");
 
     private static Sprite? _overlaySprite;
 

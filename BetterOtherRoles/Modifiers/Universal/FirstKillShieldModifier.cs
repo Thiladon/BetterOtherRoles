@@ -1,3 +1,4 @@
+using BetterOtherRoles.Assets;
 using BetterOtherRoles.Modules.Shield;
 using BetterOtherRoles.Options;
 using MiraAPI.GameOptions;
@@ -15,7 +16,7 @@ namespace BetterOtherRoles.Modifiers.Universal;
 /// </summary>
 public sealed class FirstKillShieldModifier : BaseModifier
 {
-    private static readonly LoadableAsset<Sprite> Icon = new LoadableResourceAsset("BetterOtherRoles.Resources.Modifiers.FirstKillShield.png");
+    private static readonly LoadableAsset<Sprite> Icon = BorAssets.Resource("BetterOtherRoles.Resources.Modifiers.FirstKillShield.png");
 
     public override string ModifierName => MiraLocaleManager.Get("BetterOtherRoles.Modifier.FirstKillShield", "First Kill Shield");
 

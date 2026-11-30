@@ -1,4 +1,5 @@
 using System.Collections;
+using BetterOtherRoles.Assets;
 using BetterOtherRoles.Options;
 using BetterOtherRoles.Utilities;
 using MiraAPI.Events;
@@ -27,7 +28,7 @@ public static class BorCleanedBodies
     private const float FadeDuration = 1f;
 
     private static readonly LoadableAsset<Sprite> MissingAsset =
-        new LoadableResourceAsset("BetterOtherRoles.Resources.Vitals.VitalBgMissing.png");
+        BorAssets.Resource("BetterOtherRoles.Resources.Vitals.VitalBgMissing.png");
 
     private static readonly Dictionary<byte, CleanedBody> Cleaned = [];
 

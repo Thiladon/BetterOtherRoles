@@ -16,7 +16,7 @@ public static class BorLocale
     /// </summary>
     public static void Initialize()
     {
-        MiraLocaleManager.Register(BetterOtherRolesPlugin.Id, "BetterOtherRoles");
+        MiraLocaleManager.Register(BetterOtherRolesPlugin.Id, "BetterOtherRoles", typeof(BetterOtherRolesPlugin).Assembly);
     }
 
     /// <summary>

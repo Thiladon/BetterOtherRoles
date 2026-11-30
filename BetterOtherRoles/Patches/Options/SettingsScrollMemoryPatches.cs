@@ -23,8 +23,8 @@ namespace BetterOtherRoles.Patches.Options;
 public static class SettingsScrollMemoryPatches
 {
     // Private or internal members of MiraAPI: mod page of the settings view, role opened, closed groups.
-    private static readonly PropertyInfo? ViewModIndex = AccessTools.Property(typeof(LobbyViewPanePatches), "SelectedModIdx");
-    private static readonly PropertyInfo? CurrentRole = AccessTools.Property(typeof(RoleSettingMenuPatches), "CurrentRole");
+    private static readonly FieldInfo? ViewModIndex = AccessTools.Field(typeof(LobbyViewPanePatches), "selectedModIdx");
+    private static readonly FieldInfo? CurrentRole = AccessTools.Field(typeof(RoleSettingMenuPatches), "CurrentRole");
     private static readonly MethodInfo? OpenRole = AccessTools.Method(typeof(RoleSettingMenuPatches), "ChangeTab", [typeof(RoleBehaviour), typeof(RolesSettingsMenu)]);
     private static readonly PropertyInfo? GroupHidden = AccessTools.Property(typeof(AbstractOptionGroup), "AllOptionsHidden");
     private static readonly PropertyInfo? GroupHeader = AccessTools.Property(typeof(AbstractOptionGroup), "Header");
