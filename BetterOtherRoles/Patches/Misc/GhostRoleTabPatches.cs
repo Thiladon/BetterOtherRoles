@@ -60,8 +60,9 @@ public static class GhostRoleTabPatches
 
         var panel = MiraHudPatches.RoleTab!;
 
-        // A spectator has no task list (SpectatorPatches): the tab of the role takes its place.
-        if (BorSpectators.IsSpectator(PlayerControl.LocalPlayer ? PlayerControl.LocalPlayer.Data : null))
+        // A spectator (SpectatorPatches) and a role without tasks (TaskListPatches) have no task list: the tab of the role
+        // takes its place.
+        if (TaskListPatches.IsHidden || BorSpectators.IsSpectator(PlayerControl.LocalPlayer ? PlayerControl.LocalPlayer.Data : null))
         {
             var spectatorY = taskPanel!.openPosition.y;
             if (!Mathf.Approximately(panel.openPosition.y, spectatorY))

@@ -106,4 +106,14 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(ArsonistRole));
+
+    /// <summary>
+    ///     Gets the Vulture eat keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind VultureEat { get; } = new BorKeybind(
+        "bor_vulture_eat",
+        "BetterOtherRoles.Role.VultureEat",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(VultureRole));
 }

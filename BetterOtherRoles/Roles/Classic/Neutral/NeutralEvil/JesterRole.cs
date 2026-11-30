@@ -12,8 +12,10 @@ namespace BetterOtherRoles.Roles.Neutral;
 ///     have the impostors' vision, and may hide in vents (TOU-Mira 1.7.9:
 ///     <see cref="Buttons.Neutral.JesterVentButton"/>).
 /// </summary>
-public sealed class JesterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IBorRole, IHasImpostorVision
+public sealed class JesterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IBorRole, IHasImpostorVision, IBorVentRole
 {
+    public BorVentMode VentMode => OptionGroupSingleton<JesterOptions>.Instance.VentMode.Value;
+
     public string IdPart => "Jester";
 
     public Color RoleColor => BorColors.Jester;

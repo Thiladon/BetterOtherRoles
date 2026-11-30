@@ -15,8 +15,8 @@ namespace BetterOtherRoles.Modules.Roles;
 /// <summary>
 ///     Jester (BetterOtherRoles 1.7.1, <see cref="JesterRole"/>): voted out, it wins alone and the game ends after the
 ///     ejection (ExileControllerPatch, EndGamePatch.CheckAndEndGameForJesterWin), before any other end; the ejection does
-///     not say how many impostors are left. It may not call an emergency meeting (EmergencyMinigameUpdatePatch). In a
-///     vent (TOU-Mira 1.7.9), it cannot move to another vent (JesterNoVentMovePatch).
+///     not say how many impostors are left. It may not call an emergency meeting (EmergencyMinigameUpdatePatch). Its
+///     vents: <see cref="Patches.Roles.VentModePatches"/>.
 /// </summary>
 [HarmonyPatch]
 public static class BorJester
@@ -124,15 +124,5 @@ public static class BorJester
         var exiled = ExileController.Instance.initData?.networkedPlayer;
         if (exiled && exiled!.Object && AliveRolePatches.GetRole(exiled.Object) is JesterRole)
             __result = string.Empty;
-    }
-
-    // Hiding only: in a vent, the Jester stays in it, no arrows to the other vents (TOU-Mira 1.7.9).
-    [HarmonyPatch(typeof(Vent), nameof(Vent.SetButtons))]
-    [HarmonyPrefix]
-    public static bool VentSetButtonsPrefix(bool enabled)
-    {
-        var local = PlayerControl.LocalPlayer;
-        return !enabled || !local || local.Data == null || local.Data.Role is not JesterRole ||
-               OptionGroupSingleton<JesterOptions>.Instance.VentMode.Value != JesterVentMode.Hide;
     }
 }

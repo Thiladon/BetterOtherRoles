@@ -58,16 +58,18 @@ public static class BorCleanedBodies
     public static bool TryGet(byte playerId, out CleanedBody mode) => Cleaned.TryGetValue(playerId, out mode);
 
     /// <summary>
-    ///     Cleans a body, on every client (a role's RPC calls it on each): it fades out, then is hidden or destroyed.
+    ///     Cleans a body, on every client (a role's RPC calls it on each): it fades out (or goes at once), then is hidden
+    ///     or destroyed.
     /// </summary>
     /// <param name="body">The body.</param>
-    public static void Clean(DeadBody body)
+    /// <param name="fade">Whether it fades out first (false: gone at once, as the bodies eaten by the Vulture).</param>
+    public static void Clean(DeadBody body, bool fade = true)
     {
         if (!body || body.Reported) return;
 
         // Not reportable from now on, even while it fades out.
         body.Reported = true;
-        Coroutines.Start(CoClean(body));
+        Coroutines.Start(CoClean(body, fade ? FadeDuration : 0f));
     }
 
     /// <summary>
@@ -83,12 +85,12 @@ public static class BorCleanedBodies
     [RegisterEvent]
     public static void RoundStartHandler(RoundStartEvent @event) => Cleaned.Clear();
 
-    private static IEnumerator CoClean(DeadBody body)
+    private static IEnumerator CoClean(DeadBody body, float fadeDuration)
     {
         var parentId = body.ParentId;
         var renderers = body.GetComponentsInChildren<SpriteRenderer>(true);
         var alphas = renderers.Select(x => x.color.a).ToArray();
-        for (var time = 0f; time < FadeDuration; time += Time.deltaTime)
+        for (var time = 0f; time < fadeDuration; time += Time.deltaTime)
         {
             if (!body) yield break;
 
@@ -97,7 +99,7 @@ public static class BorCleanedBodies
                 if (!renderers[i]) continue;
 
                 var color = renderers[i].color;
-                color.a = alphas[i] * (1f - time / FadeDuration);
+                color.a = alphas[i] * (1f - time / fadeDuration);
                 renderers[i].color = color;
             }
 

@@ -208,6 +208,22 @@
   <string name="BetterOtherRoles.Option.Arsonist.Cooldown">Délai d'aspersion</string>
   <string name="BetterOtherRoles.Option.Arsonist.StartCooldown">Délai de départ de l'aspersion</string>
   <string name="BetterOtherRoles.Option.Arsonist.DouseDuration">Durée de l'aspersion</string>
+  <!-- Vulture - Neutral Evil -->
+  <string name="BetterOtherRoles.Role.Vulture">Charognard</string>
+  <string name="BetterOtherRoles.Role.Vulture.IntroBlurb">Mangez des cadavres pour gagner</string>
+  <string name="BetterOtherRoles.Role.Vulture.TabDescription">Mangez des cadavres pour gagner seul</string>
+  <string name="BetterOtherRoles.Role.Vulture.Left">({0} restants)</string>
+  <string name="BetterOtherRoles.Role.Vulture.TabEaten">Cadavres mangés : {0}/{1}</string>
+  <string name="BetterOtherRoles.Role.VultureEat">Manger</string>
+  <!-- Vulture Options -->
+  <string name="BetterOtherRoles.Option.Vulture.Cooldown">Délai pour manger</string>
+  <string name="BetterOtherRoles.Option.Vulture.StartCooldown">Délai de départ pour manger</string>
+  <string name="BetterOtherRoles.Option.Vulture.BodiesToWin">Cadavres à manger pour gagner</string>
+  <string name="BetterOtherRoles.Option.Vulture.ShowArrows">Flèches vers les cadavres</string>
+  <string name="BetterOtherRoles.Option.Vulture.VentMode">Ventilations</string>
+  <string name="BetterOtherRoles.Option.Vulture.VentCooldown">Délai des ventilations</string>
+  <string name="BetterOtherRoles.Option.Vulture.VentStartCooldown">Délai de départ des ventilations</string>
+  <string name="BetterOtherRoles.Option.Vulture.VentDuration">Durée max dans les ventilations</string>
   <!-- MiraAPI keys without a French translation in MiraAPI 0.6.0 -->
   <string name="MiraApi">Mira API</string>
   <string name="MiraApi.VisualsUi">Visuels/Interface</string>

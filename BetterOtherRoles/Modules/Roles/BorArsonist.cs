@@ -64,25 +64,6 @@ public static class BorArsonist
         return $"<color=#{ColorUtility.ToHtmlStringRGBA(BorColors.Arsonist)}>{Flame}</color> ";
     }
 
-    // The task list of the Arsonist is hidden, also once dead: its tasks are fake (their points stay on the map).
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void HideTaskListPostfix(HudManager __instance)
-    {
-        var local = PlayerControl.LocalPlayer;
-        var panel = __instance.TaskPanel;
-        if (!panel || !local || local.Data == null) return;
-
-        // Shown again only when hidden here (the game may hide it itself).
-        var hide = AliveRolePatches.GetRole(local) is ArsonistRole;
-        if (hide == _taskListHidden) return;
-
-        _taskListHidden = hide;
-        panel.gameObject.SetActive(!hide);
-    }
-
-    private static bool _taskListHidden;
-
     // The local player is the Arsonist (alive), or dead and sees the other info.
     private static bool SeesDoused()
     {

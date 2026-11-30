@@ -43,4 +43,5 @@ public enum BorRpc : uint
     DebugGameEnds,
     ArsonistDouse,
     ArsonistIgnite,
+    VultureEat,
 }
