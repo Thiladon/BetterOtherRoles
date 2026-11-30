@@ -19,8 +19,7 @@ public sealed class SpawnChoiceOptions : AbstractOptionGroup
     /// <summary>
     ///     Gets when the spawn room is chosen.
     /// </summary>
-    public ModdedEnumOption Mode { get; } = new("BetterOtherRoles.Option.SpawnChoice.Mode", (int)BorSpawnChoiceMode.Off,
-        typeof(BorSpawnChoiceMode),
+    public ModdedEnumOption<BorSpawnChoiceMode> Mode { get; } = new("BetterOtherRoles.Option.SpawnChoice.Mode", BorSpawnChoiceMode.Off,
         ["BetterOtherRoles.Option.SpawnChoice.ModeOff", "BetterOtherRoles.Option.SpawnChoice.ModeStart",
          "BetterOtherRoles.Option.SpawnChoice.ModeStartAndMeetings"]);
 
@@ -37,35 +36,49 @@ public sealed class SpawnChoiceOptions : AbstractOptionGroup
     /// <summary>
     ///     Gets the rooms offered: drawn for each player, the same ones for everyone, or the one set by the host.
     /// </summary>
-    public ModdedEnumOption Locations { get; } = new("BetterOtherRoles.Option.SpawnChoice.Locations",
-        (int)BorSpawnLocations.Normal, typeof(BorSpawnLocations),
+    public ModdedEnumOption<BorSpawnLocations> Locations { get; } = new("BetterOtherRoles.Option.SpawnChoice.Locations",
+        BorSpawnLocations.Normal,
         ["BetterOtherRoles.Option.SpawnChoice.LocationsNormal", "BetterOtherRoles.Option.SpawnChoice.LocationsSame",
          "BetterOtherRoles.Option.SpawnChoice.LocationsHost"])
     {
         Visible = IsOn,
     };
 
-    public ModdedEnumOption SkeldRoom { get; } = NewRoom(MapNames.Skeld, "Skeld");
+    // Room set by the host on each map: its locale key (BorSpawnRoom.NameKey), as a list of rooms is no enum.
+    public ModdedStringOption SkeldRoom { get; } = NewRoom(MapNames.Skeld, "Skeld");
 
-    public ModdedEnumOption MiraRoom { get; } = NewRoom(MapNames.MiraHQ, "Mira");
+    public ModdedStringOption MiraRoom { get; } = NewRoom(MapNames.MiraHQ, "Mira");
 
-    public ModdedEnumOption PolusRoom { get; } = NewRoom(MapNames.Polus, "Polus");
+    public ModdedStringOption PolusRoom { get; } = NewRoom(MapNames.Polus, "Polus");
 
-    public ModdedEnumOption DleksRoom { get; } = NewRoom(MapNames.Dleks, "Dleks");
+    public ModdedStringOption DleksRoom { get; } = NewRoom(MapNames.Dleks, "Dleks");
 
-    public ModdedEnumOption AirshipRoom { get; } = NewRoom(MapNames.Airship, "Airship");
+    public ModdedStringOption AirshipRoom { get; } = NewRoom(MapNames.Airship, "Airship");
 
-    public ModdedEnumOption FungleRoom { get; } = NewRoom(MapNames.Fungle, "Fungle");
+    public ModdedStringOption FungleRoom { get; } = NewRoom(MapNames.Fungle, "Fungle");
+
+    /// <summary>
+    ///     Gets the room options, by map (codes written with numbers before MiraAPI 0.6.1: see BorPresetMigration).
+    /// </summary>
+    public IEnumerable<(MapNames Map, ModdedStringOption Option)> Rooms =>
+    [
+        (MapNames.Skeld, SkeldRoom),
+        (MapNames.MiraHQ, MiraRoom),
+        (MapNames.Polus, PolusRoom),
+        (MapNames.Dleks, DleksRoom),
+        (MapNames.Airship, AirshipRoom),
+        (MapNames.Fungle, FungleRoom),
+    ];
 
     /// <summary>
     ///     Gets when the spawn room is chosen.
     /// </summary>
-    public BorSpawnChoiceMode ChoiceMode => (BorSpawnChoiceMode)Mode.Value;
+    public BorSpawnChoiceMode ChoiceMode => Mode.Value;
 
     /// <summary>
     ///     Gets the rooms offered.
     /// </summary>
-    public BorSpawnLocations OfferedRooms => (BorSpawnLocations)Locations.Value;
+    public BorSpawnLocations OfferedRooms => Locations.Value;
 
     /// <summary>
     ///     Gets whether the spawn room is chosen on a map (always on the Airship), when the choice is on.
@@ -88,16 +101,11 @@ public sealed class SpawnChoiceOptions : AbstractOptionGroup
     /// </summary>
     /// <param name="map">The map.</param>
     /// <returns>The index of the room.</returns>
-    public int HostRoom(MapNames map) => map switch
+    public int HostRoom(MapNames map)
     {
-        MapNames.Skeld => SkeldRoom.Value,
-        MapNames.MiraHQ => MiraRoom.Value,
-        MapNames.Polus => PolusRoom.Value,
-        MapNames.Dleks => DleksRoom.Value,
-        MapNames.Airship => AirshipRoom.Value,
-        MapNames.Fungle => FungleRoom.Value,
-        _ => 0,
-    };
+        var option = Rooms.FirstOrDefault(x => x.Map == map).Option;
+        return option == null ? 0 : Math.Max(0, option.GetIndex(option.Value));
+    }
 
     /// <summary>
     ///     Gets whether the spawn room is chosen.
@@ -110,9 +118,10 @@ public sealed class SpawnChoiceOptions : AbstractOptionGroup
         new($"BetterOtherRoles.Option.SpawnChoice.{map}", true) { Visible = IsOn };
 
     // Shown with "set by the host", for the Airship and the maps whose box is ticked.
-    private static ModdedEnumOption NewRoom(MapNames map, string name) =>
-        new($"BetterOtherRoles.Option.SpawnChoice.{name}Room", 0, typeof(BorSpawnLocations),
-            BorSpawnRooms.Of(map).Select(x => x.NameKey).ToArray())
+    private static ModdedStringOption NewRoom(MapNames map, string name)
+    {
+        var rooms = BorSpawnRooms.Of(map).Select(x => x.NameKey).ToArray();
+        return new ModdedStringOption($"BetterOtherRoles.Option.SpawnChoice.{name}Room", rooms[0], rooms)
         {
             Visible = () =>
             {
@@ -120,6 +129,7 @@ public sealed class SpawnChoiceOptions : AbstractOptionGroup
                 return IsOn() && options.OfferedRooms == BorSpawnLocations.Host && options.AppliesTo(map);
             },
         };
+    }
 }
 
 /// <summary>

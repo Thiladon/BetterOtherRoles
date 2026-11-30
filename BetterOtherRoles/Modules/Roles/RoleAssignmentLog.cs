@@ -32,16 +32,16 @@ public static class RoleAssignmentLog
         var options = OptionGroupSingleton<RoleAssignmentOptions>.Instance;
         var players = GameData.Instance.AllPlayers.ToArray().Count(x => x != null && !x.Disconnected && x.Object != null);
 
-        Info($"Role settings: {players} players, mode {(RoleAssignmentMode)options.Mode.Value}, " +
+        Info($"Role settings: {players} players, mode {options.Mode.Value}," +
              $"impostors {gameOptions.GetAdjustedNumImpostors(players)} (setting {gameOptions.NumImpostors})");
-        if (options.Mode.Value is (int)RoleAssignmentMode.MinMaxList)
+        if (options.Mode.Value is RoleAssignmentMode.MinMaxList)
         {
             Info($"Role settings: crewmate roles {options.MinCrewmateRoles.Value}-{options.MaxCrewmateRoles.Value}, " +
                  $"neutral roles {options.MinNeutralRoles.Value}-{options.MaxNeutralRoles.Value}, " +
                  $"impostor roles {options.MinImpostorRoles.Value}-{options.MaxImpostorRoles.Value}, " +
                  $"impostor streak reduction {(options.ReduceImpostorStreak.Value ? $"{options.ImpostorStreakChance.Value}%" : "off")}");
         }
-        else if (options.Mode.Value is (int)RoleAssignmentMode.RoleList)
+        else if (options.Mode.Value is RoleAssignmentMode.RoleList)
         {
             var slots = options.Slots.Options.Take(Math.Min(players, RoleAssignmentOptions.RoleListSlotCount)).Select(x => x.Value);
             Info($"Role settings: slots {string.Join(", ", slots)}, " +

@@ -44,7 +44,7 @@ public static class BorHaunt
     {
         if (TutorialManager.InstanceExists) return Refusal.None;
 
-        switch ((HauntMode)Options.DeadCanHaunt.Value)
+        switch (Options.DeadCanHaunt.Value)
         {
             case HauntMode.Never:
                 return Refusal.Never;

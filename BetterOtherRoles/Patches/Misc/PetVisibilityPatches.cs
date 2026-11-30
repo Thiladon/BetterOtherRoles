@@ -30,7 +30,7 @@ public static class PetVisibilityPatches
             return;
         }
 
-        var mode = (PetVisibility)OptionGroupSingleton<GameplayOptions>.Instance.PetVisibility.Value;
+        var mode = OptionGroupSingleton<GameplayOptions>.Instance.PetVisibility.Value;
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             if (!player || player.Data == null) continue;

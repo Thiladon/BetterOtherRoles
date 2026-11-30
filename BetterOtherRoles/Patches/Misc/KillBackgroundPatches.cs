@@ -59,7 +59,7 @@ public static class KillBackgroundPatches
             _gameMaterial = flames.sharedMaterial;
         }
 
-        var mode = (KillBackground)OptionGroupSingleton<GameplayOptions>.Instance.KillBackgroundColor.Value;
+        var mode = OptionGroupSingleton<GameplayOptions>.Instance.KillBackgroundColor.Value;
         var role = mode == KillBackground.Red ? null : FindKillerRole(__instance);
         if (!role)
         {

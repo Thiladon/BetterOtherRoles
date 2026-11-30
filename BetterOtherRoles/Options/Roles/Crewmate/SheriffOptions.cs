@@ -79,8 +79,8 @@ public sealed class SheriffOptions : AbstractRoleOptionGroup<SheriffRole>
             Visible = () => OptionGroupSingleton<SheriffOptions>.Instance.HasDeputy,
         };
 
-    public ModdedEnumOption DeputyPromotion { get; } =
-        new("BetterOtherRoles.Option.Deputy.Promotion", (int)DeputyPromotionMode.Off, typeof(DeputyPromotionMode),
+    public ModdedEnumOption<DeputyPromotionMode> DeputyPromotion { get; } =
+        new("BetterOtherRoles.Option.Deputy.Promotion", DeputyPromotionMode.Off,
             ["BetterOtherRoles.Option.Deputy.PromotionOff", "BetterOtherRoles.Option.Deputy.PromotionImmediately", "BetterOtherRoles.Option.Deputy.PromotionAfterMeeting"])
         {
             Visible = () => OptionGroupSingleton<SheriffOptions>.Instance.HasDeputy,
@@ -90,7 +90,7 @@ public sealed class SheriffOptions : AbstractRoleOptionGroup<SheriffRole>
         new("BetterOtherRoles.Option.Deputy.KeepsHandcuffs", true)
         {
             Visible = () => OptionGroupSingleton<SheriffOptions>.Instance.HasDeputy &&
-                            OptionGroupSingleton<SheriffOptions>.Instance.DeputyPromotion.Value != (int)DeputyPromotionMode.Off,
+                            OptionGroupSingleton<SheriffOptions>.Instance.DeputyPromotion.Value != DeputyPromotionMode.Off,
         };
 }
 

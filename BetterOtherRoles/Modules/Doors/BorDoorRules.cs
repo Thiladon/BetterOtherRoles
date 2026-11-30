@@ -38,7 +38,7 @@ public static class BorDoorRules
     /// <summary>
     ///     Gets whether closed doors stop the sabotages, with the doors used.
     /// </summary>
-    public static bool DoorsStopSabotages => (DoorRule)Options.SabotageWithClosedDoors.Value switch
+    public static bool DoorsStopSabotages => Options.SabotageWithClosedDoors.Value switch
     {
         DoorRule.Yes => false,
         DoorRule.No => true,
@@ -48,7 +48,7 @@ public static class BorDoorRules
     /// <summary>
     ///     Gets whether doors can be closed during a sabotage, with the doors used.
     /// </summary>
-    public static bool DoorsDuringSabotage => (DoorRule)Options.CloseDoorsDuringSabotage.Value switch
+    public static bool DoorsDuringSabotage => Options.CloseDoorsDuringSabotage.Value switch
     {
         DoorRule.Yes => true,
         DoorRule.No => false,

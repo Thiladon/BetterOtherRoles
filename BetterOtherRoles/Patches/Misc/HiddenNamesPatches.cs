@@ -52,7 +52,7 @@ public static class HiddenNamesPatches
             (GameManager.Instance && GameManager.Instance.IsHideAndSeek()))
             return NameSight.Basic;
 
-        return (NameSight)OptionGroupSingleton<GameplayOptions>.Instance.HideNamesOutOfSight.Value;
+        return OptionGroupSingleton<GameplayOptions>.Instance.HideNamesOutOfSight.Value;
     }
 
     private static bool IsShown(PlayerControl local, PlayerControl player, NameSight mode) =>

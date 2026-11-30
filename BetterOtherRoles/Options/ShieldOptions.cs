@@ -34,8 +34,8 @@ public sealed class ShieldOptions : AbstractOptionGroup
     /// <summary>
     ///     Gets when the shield ends: after its duration, at the first meeting, or the first of both.
     /// </summary>
-    public ModdedEnumOption FirstKillShieldExpiry { get; } =
-        new("BetterOtherRoles.Option.Gameplay.FirstKillShieldExpiry", (int)ShieldExpiry.FirstMeeting, typeof(ShieldExpiry),
+    public ModdedEnumOption<ShieldExpiry> FirstKillShieldExpiry { get; } =
+        new("BetterOtherRoles.Option.Gameplay.FirstKillShieldExpiry", ShieldExpiry.FirstMeeting,
             ["BetterOtherRoles.Option.Gameplay.FirstKillShieldExpiryDuration", "BetterOtherRoles.Option.Gameplay.FirstKillShieldExpiryFirstMeeting", "BetterOtherRoles.Option.Gameplay.FirstKillShieldExpiryBoth"])
         {
             Visible = () => OptionGroupSingleton<ShieldOptions>.Instance.FirstKillShield.Value,
@@ -45,7 +45,7 @@ public sealed class ShieldOptions : AbstractOptionGroup
         new("BetterOtherRoles.Option.Gameplay.FirstKillShieldDuration", 90f, 10f, 300f, 5f, MiraNumberSuffixes.Seconds)
         {
             Visible = () => OptionGroupSingleton<ShieldOptions>.Instance.FirstKillShield.Value &&
-                            OptionGroupSingleton<ShieldOptions>.Instance.FirstKillShieldExpiry.Value != (int)ShieldExpiry.FirstMeeting,
+                            OptionGroupSingleton<ShieldOptions>.Instance.FirstKillShieldExpiry.Value != ShieldExpiry.FirstMeeting,
         };
 
     /// <summary>
@@ -61,8 +61,8 @@ public sealed class ShieldOptions : AbstractOptionGroup
     ///     Gets what the attacker sees when the kill is stopped by the shield: nothing, a flash (TOU-Mira 1.7.9), the
     ///     shield animation of the game, or both.
     /// </summary>
-    public ModdedEnumOption FirstKillShieldFeedback { get; } =
-        new("BetterOtherRoles.Option.Gameplay.FirstKillShieldFeedback", (int)ShieldFeedback.FlashAndAnimation, typeof(ShieldFeedback),
+    public ModdedEnumOption<ShieldFeedback> FirstKillShieldFeedback { get; } =
+        new("BetterOtherRoles.Option.Gameplay.FirstKillShieldFeedback", ShieldFeedback.FlashAndAnimation,
             ["BetterOtherRoles.Option.Gameplay.FirstKillShieldFeedbackNothing", "BetterOtherRoles.Option.Gameplay.FirstKillShieldFeedbackFlash",
                 "BetterOtherRoles.Option.Gameplay.FirstKillShieldFeedbackAnimation", "BetterOtherRoles.Option.Gameplay.FirstKillShieldFeedbackBoth"])
         {

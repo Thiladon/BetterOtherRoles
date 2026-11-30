@@ -55,7 +55,7 @@ public static class LobbyRoleListPatches
     [HarmonyPostfix]
     public static void UpdatePostfix(HudManager __instance)
     {
-        var mode = (RoleAssignmentMode)OptionGroupSingleton<RoleAssignmentOptions>.Instance.Mode.Value;
+        var mode = OptionGroupSingleton<RoleAssignmentOptions>.Instance.Mode.Value;
         var shown = LobbyBehaviour.Instance && !(GameManager.Instance && GameManager.Instance.IsHideAndSeek()) &&
                     mode is RoleAssignmentMode.RoleList or RoleAssignmentMode.MinMaxList;
         if (!shown)

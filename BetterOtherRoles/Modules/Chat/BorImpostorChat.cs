@@ -95,7 +95,7 @@ public static class BorImpostorChat
     /// </summary>
     public static bool IsShown { get; private set; }
 
-    private static ImpostorChatMode Mode => (ImpostorChatMode)OptionGroupSingleton<ChatOptions>.Instance.ImpostorChat.Value;
+    private static ImpostorChatMode Mode => OptionGroupSingleton<ChatOptions>.Instance.ImpostorChat.Value;
 
     // Each chat has its own list; off: the impostor messages are in the public list. The option is only shown (and only
     // counts) for the whole game mode: in meetings only, the impostor chat is always a chat of its own.

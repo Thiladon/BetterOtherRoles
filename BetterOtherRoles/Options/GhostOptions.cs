@@ -18,8 +18,8 @@ public sealed class GhostOptions : AbstractOptionGroup
     ///     Gets when a dead player may haunt (TOU-Mira 1.7.9 DeadCanHaunt, <see cref="Modules.Roles.BorHaunt"/>): always,
     ///     from the round after its death, or never (<see cref="HauntMode"/>).
     /// </summary>
-    public ModdedEnumOption DeadCanHaunt { get; } =
-        new("BetterOtherRoles.Option.Gameplay.DeadCanHaunt", (int)HauntMode.Always, typeof(HauntMode),
+    public ModdedEnumOption<HauntMode> DeadCanHaunt { get; } =
+        new("BetterOtherRoles.Option.Gameplay.DeadCanHaunt", HauntMode.Always,
             ["BetterOtherRoles.Option.Gameplay.DeadCanHauntAlways", "BetterOtherRoles.Option.Gameplay.DeadCanHauntNextRound", "BetterOtherRoles.Option.Gameplay.DeadCanHauntNever"]);
 
     /// <summary>
@@ -29,7 +29,7 @@ public sealed class GhostOptions : AbstractOptionGroup
     public ModdedToggleOption FinishTasksBeforeHaunt { get; } =
         new("BetterOtherRoles.Option.Gameplay.FinishTasksBeforeHaunt", true)
         {
-            Visible = () => OptionGroupSingleton<GhostOptions>.Instance.DeadCanHaunt.Value != (int)HauntMode.Never,
+            Visible = () => OptionGroupSingleton<GhostOptions>.Instance.DeadCanHaunt.Value != HauntMode.Never,
         };
 
     /// <summary>

@@ -20,13 +20,13 @@ public sealed class DoorOptions : AbstractOptionGroup
 
     public override bool ShowInMatchInfoGuide => false;
 
-    public ModdedEnumOption SkeldDoors { get; } = New("Skeld", BorDoorType.Skeld);
+    public ModdedEnumOption<BorDoorType> SkeldDoors { get; } = New("Skeld", BorDoorType.Skeld);
 
-    public ModdedEnumOption PolusDoors { get; } = New("Polus", BorDoorType.Polus);
+    public ModdedEnumOption<BorDoorType> PolusDoors { get; } = New("Polus", BorDoorType.Polus);
 
-    public ModdedEnumOption AirshipDoors { get; } = New("Airship", BorDoorType.Airship);
+    public ModdedEnumOption<BorDoorType> AirshipDoors { get; } = New("Airship", BorDoorType.Airship);
 
-    public ModdedEnumOption FungleDoors { get; } = New("Fungle", BorDoorType.Fungle);
+    public ModdedEnumOption<BorDoorType> FungleDoors { get; } = New("Fungle", BorDoorType.Fungle);
 
     /// <summary>
     ///     Gets each option with the maps it is used on (<see cref="MapNames"/>), in the order shown. The Skeld and dlekS
@@ -43,22 +43,22 @@ public sealed class DoorOptions : AbstractOptionGroup
     /// <summary>
     ///     Gets whether a map is set to random doors (the weights are then shown).
     /// </summary>
-    public bool AnyRandom => All.Any(x => ((ModdedEnumOption)x.Option).Value == (int)BorDoorType.Random);
+    public bool AnyRandom => All.Any(x => ((ModdedEnumOption<BorDoorType>)x.Option).Value == BorDoorType.Random);
 
     /// <summary>
     ///     Gets the doors set for a map (random not drawn yet), or null for a map without doors.
     /// </summary>
     public BorDoorType? Get(MapNames map) => map switch
     {
-        MapNames.Skeld or MapNames.Dleks => (BorDoorType)SkeldDoors.Value,
-        MapNames.Polus => (BorDoorType)PolusDoors.Value,
-        MapNames.Airship => (BorDoorType)AirshipDoors.Value,
-        MapNames.Fungle => (BorDoorType)FungleDoors.Value,
+        MapNames.Skeld or MapNames.Dleks => SkeldDoors.Value,
+        MapNames.Polus => PolusDoors.Value,
+        MapNames.Airship => AirshipDoors.Value,
+        MapNames.Fungle => FungleDoors.Value,
         _ => null,
     };
 
-    private static ModdedEnumOption New(string map, BorDoorType defaultValue) =>
-        new($"BetterOtherRoles.Setting.Doors.{map}", (int)defaultValue, typeof(BorDoorType),
+    private static ModdedEnumOption<BorDoorType> New(string map, BorDoorType defaultValue) =>
+        new($"BetterOtherRoles.Setting.Doors.{map}", defaultValue,
             ["BetterOtherRoles.Setting.Doors.TypeSkeld", "BetterOtherRoles.Setting.Doors.TypePolus", "BetterOtherRoles.Setting.Doors.TypeAirship",
              "BetterOtherRoles.Setting.Doors.TypeFungle", "BetterOtherRoles.Setting.Doors.TypeNone", "BetterOtherRoles.Setting.Doors.TypeRandom"])
         {

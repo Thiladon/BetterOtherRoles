@@ -27,7 +27,7 @@ public static class VentAnimationPatches
 
     private static bool IsShown(Vent vent, PlayerControl pc)
     {
-        var mode = (VentSight)OptionGroupSingleton<GameplayOptions>.Instance.HideVentAnimations.Value;
+        var mode = OptionGroupSingleton<GameplayOptions>.Instance.HideVentAnimations.Value;
         if (mode == VentSight.Never || !pc || pc.AmOwner) return true;
 
         var local = PlayerControl.LocalPlayer;

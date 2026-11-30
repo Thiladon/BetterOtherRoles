@@ -43,15 +43,15 @@ public sealed class DoorRulesOptions : AbstractOptionGroup
     ///     Gets whether the impostors can sabotage while doors are closed. In the game, only the doors of The Skeld stop
     ///     the sabotages.
     /// </summary>
-    public ModdedEnumOption SabotageWithClosedDoors { get; } = NewRule("SabotageWithClosedDoors");
+    public ModdedEnumOption<DoorRule> SabotageWithClosedDoors { get; } = NewRule("SabotageWithClosedDoors");
 
     /// <summary>
     ///     Gets whether the impostors can close doors during a sabotage. In the game, only on Polus.
     /// </summary>
-    public ModdedEnumOption CloseDoorsDuringSabotage { get; } = NewRule("CloseDoorsDuringSabotage");
+    public ModdedEnumOption<DoorRule> CloseDoorsDuringSabotage { get; } = NewRule("CloseDoorsDuringSabotage");
 
-    private static ModdedEnumOption NewRule(string name) =>
-        new($"BetterOtherRoles.Option.Doors.{name}", (int)DoorRule.ByDoorType, typeof(DoorRule),
+    private static ModdedEnumOption<DoorRule> NewRule(string name) =>
+        new($"BetterOtherRoles.Option.Doors.{name}", DoorRule.ByDoorType,
             ["BetterOtherRoles.Option.Doors.RuleByDoorType", "BetterOtherRoles.Option.Doors.RuleYes", "BetterOtherRoles.Option.Doors.RuleNo"]);
 }
 

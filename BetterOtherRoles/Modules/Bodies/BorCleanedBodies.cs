@@ -106,7 +106,7 @@ public static class BorCleanedBodies
 
         if (!body) yield break;
 
-        var mode = (CleanedBody)OptionGroupSingleton<GameplayOptions>.Instance.CleanedBodies.Value;
+        var mode = OptionGroupSingleton<GameplayOptions>.Instance.CleanedBodies.Value;
         Cleaned[parentId] = mode;
         if (mode == CleanedBody.Disconnected)
         {

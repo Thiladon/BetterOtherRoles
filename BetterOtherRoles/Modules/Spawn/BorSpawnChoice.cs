@@ -554,7 +554,7 @@ public static class BorSpawnChoice
         if (Options.OfferedRooms == BorSpawnLocations.Host)
         {
             var room = rooms[Mathf.Clamp(Options.HostRoom(map), 0, rooms.Length - 1)];
-            PlayerControl.LocalPlayer.NetTransform.RpcSnapTo(room.Position);
+            PlayerControl.LocalPlayer.NetTransform.RpcSnapTo(room.SpawnPosition);
             HudManager.Instance.PlayerCam.SnapToTarget();
             yield break;
         }
@@ -597,7 +597,7 @@ public static class BorSpawnChoice
             {
                 Name = room.Name,
                 Image = image,
-                Location = room.Position,
+                Location = room.SpawnPosition,
             };
         }
 

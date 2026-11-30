@@ -133,6 +133,6 @@ public static class BorJester
     {
         var local = PlayerControl.LocalPlayer;
         return !enabled || !local || local.Data == null || local.Data.Role is not JesterRole ||
-               OptionGroupSingleton<JesterOptions>.Instance.VentMode.Value != (int)JesterVentMode.Hide;
+               OptionGroupSingleton<JesterOptions>.Instance.VentMode.Value != JesterVentMode.Hide;
     }
 }

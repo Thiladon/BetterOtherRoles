@@ -161,14 +161,14 @@ public static class BorFirstKillShield
 
         var player = found!;
         player.RpcAddModifier<FirstKillShieldModifier>();
-        if ((ShieldExpiry)Options.FirstKillShieldExpiry.Value != ShieldExpiry.FirstMeeting)
+        if (Options.FirstKillShieldExpiry.Value != ShieldExpiry.FirstMeeting)
             _timeLeft = Options.FirstKillShieldDuration.Value;
     }
 
     [RegisterEvent]
     public static void StartMeetingHandler(StartMeetingEvent @event)
     {
-        if (!AmongUsClient.Instance.AmHost || (ShieldExpiry)Options.FirstKillShieldExpiry.Value == ShieldExpiry.Duration) return;
+        if (!AmongUsClient.Instance.AmHost || Options.FirstKillShieldExpiry.Value == ShieldExpiry.Duration) return;
 
         RemoveShield();
     }
@@ -205,7 +205,7 @@ public static class BorFirstKillShield
     // the kill stays ready (BOR).
     private static void Stopped(PlayerControl target)
     {
-        var feedback = (ShieldFeedback)Options.FirstKillShieldFeedback.Value;
+        var feedback = Options.FirstKillShieldFeedback.Value;
         if (feedback is ShieldFeedback.Animation or ShieldFeedback.FlashAndAnimation) BorShieldEffects.PlayFailedKill(target);
         if (feedback is ShieldFeedback.Flash or ShieldFeedback.FlashAndAnimation) Coroutines.Start(CoFlash());
 

@@ -32,8 +32,8 @@ public sealed class BetterSkeldOptions : AbstractOptionGroup
     ///     Gets the network of the vents (<see cref="SkeldVentNetwork"/>): the one of the game, the one of BOR (halves
     ///     of the map linked) or the four groups of TOU-Mira 1.7.9.
     /// </summary>
-    public ModdedEnumOption VentNetwork { get; } =
-        new("BetterOtherRoles.Option.BetterSkeld.VentNetworkMode", (int)SkeldVentNetwork.Bor, typeof(SkeldVentNetwork),
+    public ModdedEnumOption<SkeldVentNetwork> VentNetwork { get; } =
+        new("BetterOtherRoles.Option.BetterSkeld.VentNetworkMode", SkeldVentNetwork.Bor,
             ["BetterOtherRoles.Option.BetterSkeld.VentNetworkNormal", "BetterOtherRoles.Option.BetterSkeld.VentNetworkBor",
                 "BetterOtherRoles.Option.BetterSkeld.VentNetworkFourGroups"])
         {
@@ -56,8 +56,8 @@ public sealed class BetterSkeldOptions : AbstractOptionGroup
     ///     Gets the decorations of the map: chosen by the game (date), none, birthday, Halloween or TV show
     ///     (TOU-Mira 1.7.9 MapTheme, <see cref="SkeldTheme"/>).
     /// </summary>
-    public ModdedEnumOption Theme { get; } =
-        new("BetterOtherRoles.Option.BetterSkeld.Theme", (int)SkeldTheme.Auto, typeof(SkeldTheme),
+    public ModdedEnumOption<SkeldTheme> Theme { get; } =
+        new("BetterOtherRoles.Option.BetterSkeld.Theme", SkeldTheme.Auto,
             ["BetterOtherRoles.Option.BetterSkeld.ThemeAuto", "BetterOtherRoles.Option.BetterSkeld.ThemeNormal",
                 "BetterOtherRoles.Option.BetterSkeld.ThemeBirthday", "BetterOtherRoles.Option.BetterSkeld.ThemeHalloween",
                 "BetterOtherRoles.Option.BetterSkeld.ThemeTvShow"])

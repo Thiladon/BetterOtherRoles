@@ -69,8 +69,8 @@ public sealed class BetterPolusOptions : AbstractOptionGroup
     /// <summary>
     ///     Gets the decorations of the map: chosen by the game (date), none, or Halloween (TOU, <see cref="PolusTheme"/>).
     /// </summary>
-    public ModdedEnumOption Theme { get; } =
-        new("BetterOtherRoles.Option.BetterPolus.Theme", (int)PolusTheme.Auto, typeof(PolusTheme),
+    public ModdedEnumOption<PolusTheme> Theme { get; } =
+        new("BetterOtherRoles.Option.BetterPolus.Theme", PolusTheme.Auto,
             ["BetterOtherRoles.Option.BetterPolus.ThemeAuto", "BetterOtherRoles.Option.BetterPolus.ThemeNormal", "BetterOtherRoles.Option.BetterPolus.ThemeHalloween"])
         {
             Visible = IsOn,

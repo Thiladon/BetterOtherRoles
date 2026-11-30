@@ -38,9 +38,10 @@ public static class BorWikiUtils
         return option switch
         {
             ModdedToggleOption toggle => TranslationController.Instance.GetString(toggle.Value ? StringNames.SettingsOn : StringNames.SettingsOff),
-            ModdedEnumOption enumOption => MiraLocaleManager.Get(enumOption.Values[enumOption.Value], enumOption.Values[enumOption.Value]),
             ModdedNumberOption number => TrailingZeroRegex.Replace(number.Data.GetValueString(number.Value), string.Empty),
-            _ => option.Data.GetValueString(option.GetFloatData()),
+
+            // Lists (enums, strings): the translated choice.
+            _ => option.GetDisplayValue(),
         };
     }
 }

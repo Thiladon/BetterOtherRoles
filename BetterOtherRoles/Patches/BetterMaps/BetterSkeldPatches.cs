@@ -38,7 +38,7 @@ public static class BetterSkeldPatches
         if (__instance.Type != ShipStatus.MapType.Ship || IsDleks() || !BetterSkeldOptions.IsOn()) return;
 
         var options = OptionGroupSingleton<BetterSkeldOptions>.Instance;
-        switch ((SkeldVentNetwork)options.VentNetwork.Value)
+        switch (options.VentNetwork.Value)
         {
             case SkeldVentNetwork.Bor:
                 TryApply("vents", () => LinkVents(__instance));
@@ -50,7 +50,7 @@ public static class BetterSkeldPatches
 
         if (options.DisableAdminTable.Value) TryApply("admin table", () => DisableAdmin(__instance));
         if (options.Vitals.Value) Coroutines.Start(CoAddVitals(__instance));
-        TryApply("theme", () => SetTheme(__instance, (SkeldTheme)options.Theme.Value));
+        TryApply("theme", () => SetTheme(__instance, options.Theme.Value));
     }
 
     /// <summary>

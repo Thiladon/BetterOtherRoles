@@ -323,7 +323,7 @@ public static class BorPresets
 
         // Loaded as a preset file, so MiraAPI applies and sends it.
         var path = Path.Combine(Path.GetTempPath(), "BorPresetImport.cfg");
-        File.WriteAllText(path, values);
+        File.WriteAllText(path, BorPresetMigration.MigrateText(plugin, values));
         var config = new ConfigFile(path, false) { SaveOnConfigSet = false };
         BindAll(plugin, config);
         new OptionPreset(string.Empty, plugin, config).LoadPreset();

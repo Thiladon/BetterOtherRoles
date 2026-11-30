@@ -45,7 +45,7 @@ public static class BetterPolusPatches
         if (options.VitalsInLaboratory.Value) TryApply("vitals", () => MoveVitals(__instance));
         if (options.VitalsInLaboratory.Value || options.ColdTemperatureOutside.Value) TryApply("cold temperature", () => MoveColdTemperature(__instance));
         if (options.SwapWifiAndChartCourse.Value) TryApply("wifi and chart course", () => SwapWifiAndChartCourse(__instance));
-        TryApply("theme", () => SetTheme(__instance, (PolusTheme)options.Theme.Value));
+        TryApply("theme", () => SetTheme(__instance, options.Theme.Value));
     }
 
     /// <summary>

@@ -8,8 +8,14 @@ namespace BetterOtherRoles.Modules.Spawn;
 /// </summary>
 /// <param name="Key">Name of the room in the locale files (BetterOtherRoles.SpawnChoice.Room.Key).</param>
 /// <param name="Position">Point where the players arrive.</param>
-public sealed record BorSpawnRoom(string Key, Vector2 Position)
+/// <param name="AtMeetingTable">Whether they arrive at the meeting table instead, where the game puts them after a meeting.</param>
+public sealed record BorSpawnRoom(string Key, Vector2 Position, bool AtMeetingTable = false)
 {
+    /// <summary>
+    ///     Gets the point where the players arrive (the one of the map played for the meeting table).
+    /// </summary>
+    public Vector2 SpawnPosition => AtMeetingTable && ShipStatus.Instance ? ShipStatus.Instance.MeetingSpawnCenter : Position;
+
     /// <summary>
     ///     Gets the locale key of its name.
     /// </summary>
@@ -56,7 +62,7 @@ public static class BorSpawnRooms
         new("Electrical", new(5.42f, -9.97f)),
         new("O2", new(3.16f, -20.04f)),
         new("Weapons", new(12.29f, -23.19f)),
-        new("Office", new(22.24f, -19.11f)),
+        new("Office", new(22.24f, -19.11f), AtMeetingTable: true),
         new("Specimens", new(36.47f, -19.81f)),
         new("Laboratory", new(33.23f, -7.09f)),
     ];

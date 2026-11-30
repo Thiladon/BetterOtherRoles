@@ -45,8 +45,8 @@ public sealed class GameplayOptions : AbstractOptionGroup
     ///     Gets the background of the kill animation (TOU-Mira 1.7.9 KillAnimationBackgroundColor,
     ///     <see cref="Patches.Misc.KillBackgroundPatches"/>): red as in the game, the faction of the killer, or its role.
     /// </summary>
-    public ModdedEnumOption KillBackgroundColor { get; } =
-        new("BetterOtherRoles.Option.Gameplay.KillBackgroundColor", (int)KillBackground.Red, typeof(KillBackground),
+    public ModdedEnumOption<KillBackground> KillBackgroundColor { get; } =
+        new("BetterOtherRoles.Option.Gameplay.KillBackgroundColor", KillBackground.Red,
             ["BetterOtherRoles.Option.Gameplay.KillBackgroundColorRed", "BetterOtherRoles.Option.Gameplay.KillBackgroundColorFaction",
                 "BetterOtherRoles.Option.Gameplay.KillBackgroundColorRole"]);
 
@@ -54,8 +54,8 @@ public sealed class GameplayOptions : AbstractOptionGroup
     ///     Gets how the players whose body is cleaned show on the vitals (TOU-Mira 1.7.9 CleanedBodiesAppearance,
     ///     <see cref="Modules.Bodies.BorCleanedBodies"/>): missing, dead or disconnected.
     /// </summary>
-    public ModdedEnumOption CleanedBodies { get; } =
-        new("BetterOtherRoles.Option.Gameplay.CleanedBodies", (int)CleanedBody.Missing, typeof(CleanedBody),
+    public ModdedEnumOption<CleanedBody> CleanedBodies { get; } =
+        new("BetterOtherRoles.Option.Gameplay.CleanedBodies", CleanedBody.Missing,
             ["BetterOtherRoles.Option.Gameplay.CleanedBodiesMissing", "BetterOtherRoles.Option.Gameplay.CleanedBodiesDead",
                 "BetterOtherRoles.Option.Gameplay.CleanedBodiesDisconnected"]);
 
@@ -63,8 +63,8 @@ public sealed class GameplayOptions : AbstractOptionGroup
     ///     Gets who sees the pets in game (TOU-Mira 1.7.9 ShowPetsMode, <see cref="Patches.Misc.PetVisibilityPatches"/>):
     ///     everyone, each player their own, or everyone until the player dies.
     /// </summary>
-    public ModdedEnumOption PetVisibility { get; } =
-        new("BetterOtherRoles.Option.Gameplay.PetVisibility", (int)Options.PetVisibility.RemovedOnDeath, typeof(PetVisibility),
+    public ModdedEnumOption<PetVisibility> PetVisibility { get; } =
+        new("BetterOtherRoles.Option.Gameplay.PetVisibility", Options.PetVisibility.RemovedOnDeath,
             ["BetterOtherRoles.Option.Gameplay.PetVisibilityEveryone", "BetterOtherRoles.Option.Gameplay.PetVisibilityOwnOnly",
                 "BetterOtherRoles.Option.Gameplay.PetVisibilityRemovedOnDeath"]);
 
@@ -72,8 +72,8 @@ public sealed class GameplayOptions : AbstractOptionGroup
     ///     Gets when the names of the other players are hidden out of sight (TOU-Mira 1.7.9 HideNamesOutOfSight,
     ///     <see cref="Patches.Misc.HiddenNamesPatches"/>): never, out of sight unless in the same room, or out of sight.
     /// </summary>
-    public ModdedEnumOption HideNamesOutOfSight { get; } =
-        new("BetterOtherRoles.Option.Gameplay.HideNamesOutOfSight", (int)NameSight.Basic, typeof(NameSight),
+    public ModdedEnumOption<NameSight> HideNamesOutOfSight { get; } =
+        new("BetterOtherRoles.Option.Gameplay.HideNamesOutOfSight", NameSight.Basic,
             ["BetterOtherRoles.Option.Gameplay.HideNamesOutOfSightBasic", "BetterOtherRoles.Option.Gameplay.HideNamesOutOfSightRoomBased",
                 "BetterOtherRoles.Option.Gameplay.HideNamesOutOfSightHarsh"]);
 
@@ -81,8 +81,8 @@ public sealed class GameplayOptions : AbstractOptionGroup
     ///     Gets when the lid of a vent only moves for the players who see it (TOU-Mira 1.7.9 HideVentAnimationNotInVision,
     ///     <see cref="Patches.Misc.VentAnimationPatches"/>): in sight, in sight from the same room, or never hidden.
     /// </summary>
-    public ModdedEnumOption HideVentAnimations { get; } =
-        new("BetterOtherRoles.Option.Gameplay.HideVentAnimations", (int)VentSight.InSight, typeof(VentSight),
+    public ModdedEnumOption<VentSight> HideVentAnimations { get; } =
+        new("BetterOtherRoles.Option.Gameplay.HideVentAnimations", VentSight.InSight,
             ["BetterOtherRoles.Option.Gameplay.HideVentAnimationsInSight", "BetterOtherRoles.Option.Gameplay.HideVentAnimationsSameRoom",
                 "BetterOtherRoles.Option.Gameplay.HideVentAnimationsNever"]);
 

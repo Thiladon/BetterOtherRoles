@@ -82,7 +82,7 @@ public sealed class JesterVentButton : BorTargetButton<Vent>
         if (Target == null) return;
 
         local.MyPhysics.RpcEnterVent(Target.Id);
-        Target.SetButtons(OptionGroupSingleton<JesterOptions>.Instance.VentMode.Value == (int)JesterVentMode.Full);
+        Target.SetButtons(OptionGroupSingleton<JesterOptions>.Instance.VentMode.Value == JesterVentMode.Full);
         if (EffectDuration > 0)
         {
             EffectActive = true;

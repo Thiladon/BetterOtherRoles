@@ -39,7 +39,7 @@ public static class DeputyPromotion
 
     private static bool _checkPending;
 
-    private static DeputyPromotionMode Mode => (DeputyPromotionMode)OptionGroupSingleton<SheriffOptions>.Instance.DeputyPromotion.Value;
+    private static DeputyPromotionMode Mode => OptionGroupSingleton<SheriffOptions>.Instance.DeputyPromotion.Value;
 
     /// <summary>
     ///     A player dies (kill, Sheriff misfire, ejection): their role is still the living one before Die.

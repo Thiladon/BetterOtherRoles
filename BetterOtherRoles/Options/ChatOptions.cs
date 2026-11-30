@@ -23,8 +23,8 @@ public sealed class ChatOptions : AbstractOptionGroup
     ///     Gets when the impostors have their own chat (<see cref="Modules.Chat.BorImpostorChat"/>): never, in meetings,
     ///     or during the whole game (<see cref="ImpostorChatMode"/>).
     /// </summary>
-    public ModdedEnumOption ImpostorChat { get; } =
-        new("BetterOtherRoles.Option.Gameplay.ImpostorChat", (int)ImpostorChatMode.Meetings, typeof(ImpostorChatMode),
+    public ModdedEnumOption<ImpostorChatMode> ImpostorChat { get; } =
+        new("BetterOtherRoles.Option.Gameplay.ImpostorChat", ImpostorChatMode.Meetings,
             ["BetterOtherRoles.Option.Gameplay.ImpostorChatOff", "BetterOtherRoles.Option.Gameplay.ImpostorChatMeetings", "BetterOtherRoles.Option.Gameplay.ImpostorChatWholeGame"]);
 
     /// <summary>
@@ -36,7 +36,7 @@ public sealed class ChatOptions : AbstractOptionGroup
     public ModdedToggleOption ImpostorChatSeparate { get; } =
         new("BetterOtherRoles.Option.Gameplay.ImpostorChatSeparate", true)
         {
-            Visible = () => OptionGroupSingleton<ChatOptions>.Instance.ImpostorChat.Value == (int)ImpostorChatMode.WholeGame,
+            Visible = () => OptionGroupSingleton<ChatOptions>.Instance.ImpostorChat.Value == ImpostorChatMode.WholeGame,
         };
 }
 

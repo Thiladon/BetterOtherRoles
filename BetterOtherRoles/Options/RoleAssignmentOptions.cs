@@ -19,7 +19,7 @@ public sealed class RoleAssignmentOptions : AbstractOptionGroup
     ///     Gets whether only the vanilla roles are played (the mod roles are left out, the vanilla ones can be set).
     /// </summary>
     [MiraIgnore]
-    public static bool IsVanillaRolesOnly => OptionGroupSingleton<RoleAssignmentOptions>.Instance.Mode.Value is (int)RoleAssignmentMode.VanillaRolesOnly;
+    public static bool IsVanillaRolesOnly => OptionGroupSingleton<RoleAssignmentOptions>.Instance.Mode.Value is RoleAssignmentMode.VanillaRolesOnly;
 
     /// <summary>
     ///     Number of role list slots (TOU-Mira).
@@ -30,12 +30,12 @@ public sealed class RoleAssignmentOptions : AbstractOptionGroup
     ///     Gets whether the roles are given from the role list slots.
     /// </summary>
     [MiraIgnore]
-    public static bool IsRoleList => OptionGroupSingleton<RoleAssignmentOptions>.Instance.Mode.Value is (int)RoleAssignmentMode.RoleList;
+    public static bool IsRoleList => OptionGroupSingleton<RoleAssignmentOptions>.Instance.Mode.Value is RoleAssignmentMode.RoleList;
 
-    private static bool IsMinMaxList => OptionGroupSingleton<RoleAssignmentOptions>.Instance.Mode.Value is (int)RoleAssignmentMode.MinMaxList;
+    private static bool IsMinMaxList => OptionGroupSingleton<RoleAssignmentOptions>.Instance.Mode.Value is RoleAssignmentMode.MinMaxList;
 
-    public ModdedEnumOption Mode { get; } =
-        new("BetterOtherRoles.Option.RoleAssignment.Mode", (int)RoleAssignmentMode.MinMaxList, typeof(RoleAssignmentMode),
+    public ModdedEnumOption<RoleAssignmentMode> Mode { get; } =
+        new("BetterOtherRoles.Option.RoleAssignment.Mode", RoleAssignmentMode.MinMaxList,
             [
                 "BetterOtherRoles.Option.RoleAssignment.ModeVanillaRolesOnly",
                 "BetterOtherRoles.Option.RoleAssignment.ModeMinMaxList",
