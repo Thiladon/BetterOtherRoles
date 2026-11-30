@@ -41,4 +41,6 @@ public enum BorRpc : uint
     GuaranteeRequest,
     GuaranteeReply,
     DebugGameEnds,
+    ArsonistDouse,
+    ArsonistIgnite,
 }

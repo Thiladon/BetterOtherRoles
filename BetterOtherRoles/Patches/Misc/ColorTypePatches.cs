@@ -28,7 +28,7 @@ public static class ColorTypePatches
             var data = GameData.Instance.GetPlayerById(area.PlayerId);
             if (!data) continue;
 
-            var name = show ? $"{data.PlayerName} ({BorColorType.GetLetter(data)})" : data.PlayerName;
+            var name = Modules.Roles.BorArsonist.GetMark(data.Object) + (show ? $"{data.PlayerName} ({BorColorType.GetLetter(data)})" : data.PlayerName);
             if (area.NameText.text != name)
                 area.NameText.text = name;
         }

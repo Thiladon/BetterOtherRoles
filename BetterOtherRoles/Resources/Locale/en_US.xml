@@ -196,6 +196,18 @@
   <string name="BetterOtherRoles.Option.Jester.VentCooldown">Vent Cooldown</string>
   <string name="BetterOtherRoles.Option.Jester.VentStartCooldown">Vent Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Jester.VentDuration">Max Time In The Vents</string>
+  <!-- Arsonist - Neutral Killing -->
+  <string name="BetterOtherRoles.Role.Arsonist">Arsonist</string>
+  <string name="BetterOtherRoles.Role.Arsonist.IntroBlurb">Let them burn</string>
+  <string name="BetterOtherRoles.Role.Arsonist.TabDescription">Douse every living player, then ignite them to win alone</string>
+  <string name="BetterOtherRoles.Role.Arsonist.Left">({0} left)</string>
+  <string name="BetterOtherRoles.Role.Arsonist.TabPlayers">Players:</string>
+  <string name="BetterOtherRoles.Role.ArsonistDouse">Douse</string>
+  <string name="BetterOtherRoles.Role.ArsonistIgnite">Ignite</string>
+  <!-- Arsonist Options -->
+  <string name="BetterOtherRoles.Option.Arsonist.Cooldown">Arsonist Cooldown</string>
+  <string name="BetterOtherRoles.Option.Arsonist.StartCooldown">Arsonist Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Arsonist.DouseDuration">Arsonist Douse Duration</string>
   <!-- Gameplay options -->
   <string name="BetterOtherRoles.Options.Groups.Gameplay">Gameplay</string>
   <string name="BetterOtherRoles.Options.Groups.Shield">Shield Options</string>
@@ -642,6 +654,8 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.LocalSettings.AutoCamsDelay">Automatic Cams Delay</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummary">End Game Summary</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummaryDescription">How the summary is shown on the end game screen: hidden, in two columns (without the killer's name) or as a full list on the left. The summary button, right of "Quit", also goes from one to the next.</string>
+  <string name="BetterOtherRoles.LocalSettings.HoldToDouse">Arsonist: Hold To Douse</string>
+  <string name="BetterOtherRoles.LocalSettings.HoldToDouseDescription">As the Arsonist, keep the button (or key) held down for the whole douse: letting go cancels it. Off: one press is enough, as in BetterOtherRoles 1.7.1.</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummary.Hidden">Hidden</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummary.Split">Two Columns</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummary.LeftSide">List On The Left</string>

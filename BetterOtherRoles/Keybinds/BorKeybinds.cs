@@ -1,4 +1,5 @@
 using BetterOtherRoles.Roles.Crewmate;
+using BetterOtherRoles.Roles.Neutral;
 using BetterOtherRoles.Roles.Other;
 using MiraAPI.Keybinds;
 using Rewired;
@@ -94,4 +95,15 @@ public static class BorKeybinds
         "BetterOtherRoles.Spectator.Camera.Fixed",
         KeyboardKeyCode.F1,
         typeof(SpectatorRole));
+
+    /// <summary>
+    ///     Gets the Arsonist douse (then ignite) keybind, on the role ability key as in BetterOtherRoles 1.7.1
+    ///     (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind ArsonistDouse { get; } = new BorKeybind(
+        "bor_arsonist_douse",
+        "BetterOtherRoles.Role.ArsonistDouse",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(ArsonistRole));
 }

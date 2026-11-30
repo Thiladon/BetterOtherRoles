@@ -94,10 +94,11 @@ public static class RoleNamePatches
     // The name, with the line of the role and progress above or below it.
     private static string Compose(RoleBehaviour localRole, PlayerControl player, bool above)
     {
+        var name = BorArsonist.GetMark(player) + player.Data.PlayerName;
         var line = GetInfoLine(localRole, player, false, GameSize);
-        if (line.Length == 0) return player.Data.PlayerName;
+        if (line.Length == 0) return name;
 
-        return above ? line + "\n" + player.Data.PlayerName : player.Data.PlayerName + "\n" + line;
+        return above ? line + "\n" + name : name + "\n" + line;
     }
 
     // The role in its color when it is known, then the progress when it is shown (at a size, or at the size of the

@@ -374,6 +374,17 @@ public class BorLocalSettingsTab(ConfigFile config) : LocalSettingsTab(config)
         "EndSummary",
         EndSummaryDisplay.LeftSide,
         "How the summary is shown on the end game screen: hidden, two columns or full list on the left.");
+
+    /// <summary>
+    ///     Gets whether the Arsonist keeps its button (or key) held down while dousing, letting go cancels it; off: one
+    ///     press, as BetterOtherRoles 1.7.1 (<see cref="Buttons.Neutral.ArsonistDouseButton"/>).
+    /// </summary>
+    [LocalToggleSetting("BetterOtherRoles.LocalSettings.HoldToDouse", "BetterOtherRoles.LocalSettings.HoldToDouseDescription")]
+    public ConfigEntry<bool> HoldToDouse { get; private set; } = config.Bind(
+        "BetterOtherRoles.LocalSettings.Interface",
+        "HoldToDouse",
+        false,
+        "The Arsonist keeps the douse button held down while dousing.");
 }
 
 /// <summary>

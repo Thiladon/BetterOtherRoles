@@ -196,6 +196,18 @@
   <string name="BetterOtherRoles.Option.Jester.VentCooldown">Délai des ventilations</string>
   <string name="BetterOtherRoles.Option.Jester.VentStartCooldown">Délai de départ des ventilations</string>
   <string name="BetterOtherRoles.Option.Jester.VentDuration">Durée max dans les ventilations</string>
+  <!-- Arsonist - Neutral Killing -->
+  <string name="BetterOtherRoles.Role.Arsonist">Pyromane</string>
+  <string name="BetterOtherRoles.Role.Arsonist.IntroBlurb">Faites-les brûler</string>
+  <string name="BetterOtherRoles.Role.Arsonist.TabDescription">Aspergez tous les joueurs vivants, puis brûlez-les pour gagner seul</string>
+  <string name="BetterOtherRoles.Role.Arsonist.Left">({0} restants)</string>
+  <string name="BetterOtherRoles.Role.Arsonist.TabPlayers">Joueurs :</string>
+  <string name="BetterOtherRoles.Role.ArsonistDouse">Asperger</string>
+  <string name="BetterOtherRoles.Role.ArsonistIgnite">Brûler</string>
+  <!-- Arsonist Options -->
+  <string name="BetterOtherRoles.Option.Arsonist.Cooldown">Délai d'aspersion</string>
+  <string name="BetterOtherRoles.Option.Arsonist.StartCooldown">Délai de départ de l'aspersion</string>
+  <string name="BetterOtherRoles.Option.Arsonist.DouseDuration">Durée de l'aspersion</string>
   <!-- MiraAPI keys without a French translation in MiraAPI 0.6.0 -->
   <string name="MiraApi">Mira API</string>
   <string name="MiraApi.VisualsUi">Visuels/Interface</string>
@@ -710,6 +722,8 @@ Installe la même version que l'hôte.</string>
   <string name="BetterOtherRoles.LocalSettings.AutoCamsDelay">Délai des caméras automatiques</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummary">Résumé de fin de partie</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummaryDescription">Comment afficher le résumé sur l'écran de fin de partie : caché, en deux colonnes (sans le nom du tueur) ou en liste complète à gauche. Le bouton du résumé, à droite de « Quitter », passe aussi de l'un à l'autre.</string>
+  <string name="BetterOtherRoles.LocalSettings.HoldToDouse">Pyromane : asperger en maintenant</string>
+  <string name="BetterOtherRoles.LocalSettings.HoldToDouseDescription">En Pyromane, garde le bouton (ou la touche) appuyé pendant toute l'aspersion : le lâcher l'annule. Désactivé : un seul appui suffit, comme dans BetterOtherRoles 1.7.1.</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummary.Hidden">Caché</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummary.Split">Deux colonnes</string>
   <string name="BetterOtherRoles.LocalSettings.EndSummary.LeftSide">Liste à gauche</string>

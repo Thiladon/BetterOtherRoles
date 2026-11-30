@@ -28,6 +28,12 @@ public static class BorAssets
     public static LoadableAsset<Sprite> DeputyHandcuffButton { get; } =
         Resource(ButtonsPath + "DeputyHandcuffButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> ArsonistDouseButton { get; } =
+        Resource(ButtonsPath + "ArsonistDouseButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> ArsonistIgniteButton { get; } =
+        Resource(ButtonsPath + "ArsonistIgniteButton.png", ButtonPixelsPerUnit);
+
     public static LoadableAsset<Sprite> DeputyHandcuffed { get; } =
         Resource(ButtonsPath + "DeputyHandcuffed.png", ButtonPixelsPerUnit);
 
