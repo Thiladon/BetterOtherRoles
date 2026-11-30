@@ -544,7 +544,7 @@ public static class RoleGuidePatches
             var plugins = (MiraPluginInfo[])AccessTools.Property(typeof(MiraPluginManager), "RegisteredPlugins")
                 .GetValue(AccessTools.Property(typeof(MiraPluginManager), "Instance").GetValue(null))!;
             var roles = plugins.SelectMany(x => x.Roles.Values.OfType<ICustomRole>())
-                .Select(x => (Type: x.GetType(), Color: x.RoleColor, Chance: x.GetChance() ?? 0));
+                .Select(x => (Type: x.GetType(), Color: x.RoleColor, Chance: x.GetCount() is null or 0 ? 0 : x.GetChance() ?? 0));
             var modifiers = plugins.SelectMany(x => x.Modifiers.OfType<GameModifier>())
                 .Select(x => (Type: x.GetType(), Color: x.GeneralColor, Chance: x.GetAssignmentChance()));
             return roles.Concat(modifiers)

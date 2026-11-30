@@ -26,7 +26,7 @@ public sealed class SheriffRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IBorRole,
 
     public CustomRoleConfiguration Configuration => new(this)
     {
-        MaxRoleCount = 1,
+        MaxRoleCount = 15,
         DefaultRoleCount = 1,
         DefaultChance = 0,
     };
