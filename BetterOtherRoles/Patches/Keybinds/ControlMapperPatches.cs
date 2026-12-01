@@ -17,6 +17,7 @@ public static class ControlMapperPatches
     [HarmonyPatch("Open", typeof(bool))]
     public static void OpenPrefix(ControlMapper __instance)
     {
+        Info("[Keybinds] Remap Controls opened");
         BorKeybindRules.RefreshNames();
         BorKeybindRules.RefreshAdminKeybinds();
         if (__instance.GetComponent<RemapKeyNamesBehaviour>() == null)
@@ -31,6 +32,7 @@ public static class ControlMapperPatches
 
         var actionId = mapping.fieldInfo.actionId;
         var others = FindActionsOnSameInput(player, mapping, assignment, actionId);
+        Info($"[Keybinds] Conflict check for action {actionId} ({mapping.controllerType}, key {assignment.keyboardKey}): other actions [{string.Join(", ", others)}], conflict kept {!(others.Count > 0 && others.All(other => !BorKeybindRules.Conflicts(actionId, other)))}");
 
         // Only when every action found allows the sharing: otherwise (or if Rewired found the conflict elsewhere),
         // its conflict window stays.

@@ -40,6 +40,7 @@ public static class BorSpectatorLobbyName
             {
                 if (!Marked.Remove(player.PlayerId, out var alignment)) continue;
 
+                Info($"[SpectatorName] {player.Data.PlayerName} no longer a spectator: lobby name given back");
                 name.text = player.Data.PlayerName;
                 name.alignment = alignment;
                 continue;
@@ -48,9 +49,13 @@ public static class BorSpectatorLobbyName
             Marked.TryAdd(player.PlayerId, name.alignment);
 
             // Hidden in the last game (BorSpectatorCamera): seen again in the lobby.
+            if (!player.Visible)
+                Info($"[SpectatorName] {player.Data.PlayerName} visible again in the lobby");
             if (!player.Visible) player.Visible = true;
             var text = $"{Line}\n{player.Data.PlayerName}";
             if (name.text == text) continue;
+
+            Info($"[SpectatorName] {player.Data.PlayerName} marked as spectator in the lobby (name was \"{name.text}\")");
 
             // Grows up from the bottom of the name, which stays in place.
             name.text = text;

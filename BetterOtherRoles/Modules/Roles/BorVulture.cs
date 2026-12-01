@@ -57,13 +57,17 @@ public static class BorVulture
     [MethodRpc((uint)BorRpc.VultureEat)]
     public static void RpcEat(PlayerControl vulture, byte bodyId)
     {
+        Info($"[Vulture] Eat RPC received from {(vulture && vulture.Data != null ? vulture.Data.PlayerName : "?")} for body {bodyId} (is Vulture: {vulture && vulture.Data != null && AliveRolePatches.GetRole(vulture) is VultureRole})");
         if (!vulture || vulture.Data == null || AliveRolePatches.GetRole(vulture) is not VultureRole) return;
 
         var body = Helpers.GetBodyById(bodyId);
+        if (!body || body!.Reported) // TEMPORARY (debug logs)
+            Warning($"[Vulture] Eat refused: body {bodyId} {(body ? "already reported" : "not found")}");
         if (!body || body!.Reported) return;
 
         BorCleanedBodies.Clean(body, fade: false);
         EatenBodies[vulture.PlayerId] = Eaten(vulture) + 1;
+        Info($"[Vulture] {vulture.Data.PlayerName} ate the body of {bodyId}: {Eaten(vulture)}/{BodiesToWin}");
     }
 
     // Host: a living Vulture that ate enough bodies wins alone, once (with the Debug Mode, once the game ends are
@@ -73,6 +77,7 @@ public static class BorVulture
     public static void CheckEndCriteriaPrefix()
     {
         if (_ended || EatenBodies.Count == 0 || !AmongUsClient.Instance.AmHost || !GameData.Instance) return;
+        LogTestModeBlock(); // TEMPORARY (debug logs)
         if (Options.BorDevOptions.IsTestModeActive && !Patches.Misc.TestModePatches.GameEndsAllowed) return;
 
         foreach (var (vultureId, eaten) in EatenBodies)
@@ -82,6 +87,7 @@ public static class BorVulture
             if (!vulture.Object || vulture.Role is not VultureRole) continue;
 
             _ended = true;
+            Info($"[Vulture] {vulture.PlayerName} ate {eaten} bodies: win sent");
             CustomGameOver.Trigger<BorNeutralGameOver>([vulture]);
             return;
         }
@@ -90,11 +96,24 @@ public static class BorVulture
     // Host: the game over was sent.
     private static bool _ended;
 
+    // TEMPORARY (debug logs)
+    private static bool _testModeBlockLogged;
+
+    // TEMPORARY (debug logs): once per state change, whether a Vulture win is blocked by the test mode.
+    private static void LogTestModeBlock()
+    {
+        var blocked = Options.BorDevOptions.IsTestModeActive && !Patches.Misc.TestModePatches.GameEndsAllowed && EatenBodies.Values.Any(x => x >= BodiesToWin);
+        if (blocked == _testModeBlockLogged) return;
+        _testModeBlockLogged = blocked;
+        Info($"[Vulture] Vulture win {(blocked ? "blocked by the test mode (game ends not allowed)" : "no longer blocked")}");
+    }
+
     // Start of a game, on every client.
     [HarmonyPatch(typeof(AmongUsClient), "CoStartGame")]
     [HarmonyPrefix]
     public static void CoStartGamePrefix()
     {
+        Info($"[Vulture] Game start: eaten bodies of {EatenBodies.Count} Vultures and {Arrows.Count} arrows cleared, {BodiesToWin} bodies to win");
         EatenBodies.Clear();
         ClearArrows();
         _ended = false;

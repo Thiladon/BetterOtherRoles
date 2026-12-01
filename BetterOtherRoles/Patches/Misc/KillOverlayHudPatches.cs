@@ -27,7 +27,11 @@ public static class KillOverlayHudPatches
     public static void UpdatePrefix(HudManager __instance)
     {
 
+        // TEMPORARY (debug logs)
+        var wasMeetingAnimation = IsMeetingAnimation;
         IsMeetingAnimation = _meetingShown && __instance.KillOverlay && __instance.KillOverlay.IsOpen;
+        if (wasMeetingAnimation != IsMeetingAnimation)
+            Info($"[KillOverlay] Meeting animation {(IsMeetingAnimation ? "started: chat and match info buttons hidden" : $"over: {HiddenButtons.Count} buttons shown again")}");
         if (IsMeetingAnimation)
         {
             Hide(__instance.Chat ? __instance.Chat.chatButton.transform : null);
@@ -49,7 +53,11 @@ public static class KillOverlayHudPatches
     {
         public static MethodBase TargetMethod() => AccessTools.Method(typeof(KillOverlay), nameof(KillOverlay.ShowMeeting));
 
-        public static void Prefix() => _meetingShown = true;
+        public static void Prefix()
+        {
+            Info("[KillOverlay] ShowMeeting");
+            _meetingShown = true;
+        }
     }
 
     // Every overload (with or without a kill animation given).
@@ -59,7 +67,11 @@ public static class KillOverlayHudPatches
         public static IEnumerable<MethodBase> TargetMethods() => AccessTools.GetDeclaredMethods(typeof(KillOverlay))
             .Where(x => x.Name == nameof(KillOverlay.ShowKillAnimation));
 
-        public static void Prefix() => _meetingShown = false;
+        public static void Prefix()
+        {
+            Info("[KillOverlay] ShowKillAnimation");
+            _meetingShown = false;
+        }
     }
 
     private static void Hide(Transform? button)

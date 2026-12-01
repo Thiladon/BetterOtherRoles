@@ -30,6 +30,7 @@ public static class TaskPositionsPatches
     public static void ShipStartPostfix()
     {
         RelocatedRooms.Clear();
+        Info($"[TaskPositions] Map started, random wires: {Options.RandomWirePositions.Value}, random upload: {Options.RandomUploadPosition.Value}");
         if (Options.RandomWirePositions.Value || Options.RandomUploadPosition.Value) Apply();
     }
 
@@ -68,6 +69,7 @@ public static class TaskPositionsPatches
         var task = __instance.MyNormTask;
         if (!task || task.taskStep != 0 || !RelocatedRooms.TryGetValue(task.StartAt, out var room)) return;
 
+        Info($"[TaskPositions] Download window: source room {task.StartAt} shown as {room}");
         __instance.SourceText.text = DestroyableSingleton<TranslationController>.Instance.GetString(room);
     }
 
@@ -77,6 +79,7 @@ public static class TaskPositionsPatches
         if (ship.Type != ShipStatus.MapType.Ship || !renderer) return;
 
         renderer!.transform.localScale = Vector3.Scale(renderer.transform.localScale, new Vector3(SkeldUploadScale, SkeldUploadScale, 1f));
+        Info($"[TaskPositions] Skeld upload terminal {renderer.name} shrunk to {renderer.transform.localScale}");
     }
 
     // Image of a console: its own, or the one given to it.
@@ -112,12 +115,15 @@ public static class TaskPositionsPatches
             normal!.LocationDirty = true;
             normal.UpdateArrowAndLocation();
         }
+
+        Info($"[TaskPositions] Arrows of {PlayerControl.LocalPlayer.myTasks.Count} task(s) of the local player updated");
     }
 
     // Each panel takes the place of another one, with what belongs to the place: sprite, room (shown in the task list,
     // the wiring task finds its panels with their id), reach.
     private static void ShuffleWires(List<Console> wires, System.Random random)
     {
+        Info($"[TaskPositions] Wiring panels found: {wires.Count}");
         if (wires.Count < 2) return;
 
         var places = wires.Select(wire => (wire.transform.position, Renderer(wire)?.sprite, scale: Renderer(wire)?.transform.localScale, wire.Room, wire.usableDistance, wire.onlySameRoom, wire.checkWalls)).ToList();
@@ -134,6 +140,7 @@ public static class TaskPositionsPatches
             wire.usableDistance = place.usableDistance;
             wire.onlySameRoom = place.onlySameRoom;
             wire.checkWalls = place.checkWalls;
+            Info($"[TaskPositions] Wiring panel {wire.name} (id {wire.ConsoleId}) moved to {place.position} in {place.Room}");
         }
     }
 
@@ -144,6 +151,7 @@ public static class TaskPositionsPatches
         // the consoles of its first step.
         var upload = consoles.Find(console => console.TaskTypes.Contains(TaskTypes.UploadData));
         var downloads = consoles.FindAll(console => console != upload && console.ValidTasks.Any(set => set.taskType == TaskTypes.UploadData && set.taskStep.Contains(0)));
+        Info($"[TaskPositions] Upload: {(upload ? $"{upload!.name} in {upload.Room}" : "not found")}, downloads: {string.Join(", ", downloads.Select(x => $"{x.name} in {x.Room}"))}");
         if (!upload || downloads.Count == 0) return;
 
         // Terminal of Admin smaller, wherever the upload goes (the console at its place has its image).
@@ -151,6 +159,7 @@ public static class TaskPositionsPatches
         var adminRenderer = Renderer(index == downloads.Count ? upload! : downloads[index]);
         if (index == downloads.Count)
         {
+            Info($"[TaskPositions] Upload drawn to stay in {upload!.Room}");
             ShrinkSkeldUpload(ship, adminRenderer);
             return;
         }
@@ -189,5 +198,6 @@ public static class TaskPositionsPatches
         RelocatedRooms[upload.Room] = download.Room;
         RelocatedRooms[download.Room] = upload.Room;
         Info($"Random task positions: upload moved to {download.Room}");
+        Info($"[TaskPositions] Upload {upload.name} now at {upload.transform.position}, download {download.name} ({download.Room}) now at {download.transform.position}, checkWalls upload {upload.checkWalls} / download {download.checkWalls}");
     }
 }

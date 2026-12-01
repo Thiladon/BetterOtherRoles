@@ -38,6 +38,7 @@ public static class BorInfoHistory
         }
 
         messages.Add(message);
+        Info($"[Chat] Role info kept for /info, round {CurrentRound}: {message}");
         BorChat.AddSystemMessage(message, bubblePlayer);
     }
 
@@ -56,6 +57,7 @@ public static class BorInfoHistory
     /// </summary>
     public static void Clear()
     {
+        Info($"[Chat] /info history cleared ({Rounds.Count} rounds)");
         Rounds.Clear();
         CurrentRound = 1;
     }

@@ -41,6 +41,7 @@ public static class RoleAssignmentPatches
             !CustomGameModeManager.IsClassic() || RoleAssignmentOptions.IsVanillaRolesOnly)
         {
             IsSelectingVanillaRolesOnly = AmongUsClient.Instance.AmHost && RoleAssignmentOptions.IsVanillaRolesOnly;
+            Info($"[Assign] MiraAPI assigns the roles (host {AmongUsClient.Instance.AmHost}, vanilla roles only {RoleAssignmentOptions.IsVanillaRolesOnly})");
             MiraSelectRolesPatch.ApiHandlesRoleSelect = true;
             if (AmongUsClient.Instance.AmHost) HideSpectators();
 
@@ -67,11 +68,15 @@ public static class RoleAssignmentPatches
 
         var impostors = infected.Select(x => x.Object).ToList();
         var crewmates = players.Where(x => !infected.Contains(x)).Select(x => x.Object).ToList();
+        Info($"[Assign] {players.Count} players (shuffled: {string.Join(", ", players.Select(x => x.PlayerName))}), " +
+             $"{guarantees.Count} guarantees, {impostorCount} impostors: {string.Join(", ", infected.Select(x => x.PlayerName))}");
 
         if (RoleAssignmentOptions.IsRoleList)
         {
             var (listImpostorRoles, listCrewmateRoles) = BorRoleListSelector.SelectRoles(impostors.Count, crewmates.Count);
+            Info($"[Assign] role list: impostor roles {Names(listImpostorRoles)}, other roles {Names(listCrewmateRoles)}");
             BorRoleGuarantees.AdjustRoles(listImpostorRoles, listCrewmateRoles, impostors.Count, crewmates.Count, guarantees);
+            Info($"[Assign] after the guarantees: impostor roles {Names(listImpostorRoles)}, other roles {Names(listCrewmateRoles)}");
             BorRoleGuarantees.Assign(impostors, listImpostorRoles, RoleTypes.Impostor, guarantees);
             BorRoleGuarantees.Assign(crewmates, listCrewmateRoles, RoleTypes.Crewmate, guarantees);
             return false;
@@ -97,8 +102,11 @@ public static class RoleAssignmentPatches
             crewmates.Count);
         var impostorRoles = roles[BorFaction.Impostor];
         List<ushort> otherRoles = [.. roles[BorFaction.Neutral], .. roles[BorFaction.Crewmate]];
+        Info($"[Assign] min/max: {neutralCount} neutral roles at most; drawn: impostor {Names(impostorRoles)}, " +
+             $"neutral {Names(roles[BorFaction.Neutral])}, crewmate {Names(roles[BorFaction.Crewmate])}");
 
         BorRoleGuarantees.AdjustRoles(impostorRoles, otherRoles, impostors.Count, crewmates.Count, guarantees);
+        Info($"[Assign] after the guarantees: impostor roles {Names(impostorRoles)}, other roles {Names(otherRoles)}");
         BorRoleGuarantees.Assign(impostors, impostorRoles, RoleTypes.Impostor, guarantees);
         BorRoleGuarantees.Assign(crewmates, otherRoles, RoleTypes.Crewmate, guarantees);
 
@@ -123,8 +131,13 @@ public static class RoleAssignmentPatches
     [HarmonyPostfix]
     public static void RpcSetRolePostfix(PlayerControl __instance, RoleTypes __0)
     {
+        Info($"[Assign] RpcSetRole: {(__instance.Data ? __instance.Data.PlayerName : "?")} ({__instance.PlayerId}) -> {(BorRoleSelector.GetModRole((ushort)__0) is { } modRole ? modRole.GetType().Name : __0.ToString())}");
         RoleAssignmentLog.Record(__instance, __0);
     }
+
+    // TEMPORARY (debug logs): role ids as names.
+    private static string Names(IEnumerable<ushort> roles) =>
+        "[" + string.Join(", ", roles.Select(x => BorRoleSelector.GetModRole(x) is { } role ? role.GetType().Name : ((RoleTypes)x).ToString())) + "]";
 
     // Spectators marked dead while MiraAPI gives the roles (it leaves the dead out), restored after it.
     private static readonly List<NetworkedPlayerInfo> HiddenSpectators = [];
@@ -137,6 +150,7 @@ public static class RoleAssignmentPatches
     {
         foreach (var player in GameData.Instance.AllPlayers.ToArray().Where(x => x && !x.IsDead && Modules.Spectators.BorSpectators.IsSpectator(x)))
         {
+            Info($"[Assign] Spectator {player.PlayerName} marked dead while MiraAPI gives the roles");
             player.IsDead = true;
             HiddenSpectators.Add(player);
         }
@@ -171,7 +185,11 @@ public static class RoleAssignmentPatches
                 }
 
                 var player = candidates[BorRoleSelector.NextInt(candidates.Count)];
-                if (_lastImpostors.Contains(player.ClientId) && BorRoleSelector.NextDouble() < skipChance) continue;
+                if (_lastImpostors.Contains(player.ClientId) && BorRoleSelector.NextDouble() < skipChance)
+                {
+                    Info($"[Assign] {player.PlayerName} skipped (impostor last game)");
+                    continue;
+                }
 
                 infected.Add(player);
             }
@@ -182,6 +200,7 @@ public static class RoleAssignmentPatches
         }
 
         _lastImpostors = [.. infected.Select(x => x.ClientId)];
+        Info($"[Assign] Impostors chosen: {string.Join(", ", infected.Select(x => x.PlayerName))} (asked {impostorCount}, streak reduction {options.ReduceImpostorStreak.Value})");
         return infected;
     }
 

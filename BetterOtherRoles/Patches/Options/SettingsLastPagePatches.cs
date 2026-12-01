@@ -38,6 +38,7 @@ public static class SettingsLastPagePatches
 
         _modIndex = __instance.CurrentModIdx;
         _menu = (MenuCategory)tabNum;
+        Info($"[Options] Settings page chosen: mod {_modIndex}, tab {_menu}");
     }
 
     /// <summary>
@@ -64,6 +65,7 @@ public static class SettingsLastPagePatches
         if (IsOpening || !AmongUsClient.Instance || !__instance.transform.parent) return;
 
         var restore = _modIndex != 0 || _menu != MenuCategory.Preset;
+        Info($"[Options] Settings menu opened: restore last page {restore} (mod {_modIndex}, tab {_menu})");
         var hider = __instance.gameObject.GetComponent<SettingsMenuHider>() ?? __instance.gameObject.AddComponent<SettingsMenuHider>();
         hider.Begin(restore, _modIndex, _menu);
     }

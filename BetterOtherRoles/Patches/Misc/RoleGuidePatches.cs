@@ -1273,6 +1273,7 @@ public static class RoleGuidePatches
 
         private static void OpenGuide()
         {
+            Info($"[Guide] Opening the guide on {(_lastRole?.ToString() ?? _lastModifier?.ModifierName ?? "?")} (guide exists {(bool)MatchInfoGuide.Instance})");
             if (MatchInfoGuide.Instance)
                 MatchInfoGuide.Instance.Open();
         }
@@ -1303,6 +1304,7 @@ public static class RoleGuidePatches
 
         private static void Restore(MatchInfoGuide guide)
         {
+            Info($"[Guide] Guide opened: last tab {_lastTab}, settings page {_lastSettingsPage}, role {_lastRole?.ToString() ?? "none"}, modifier {_lastModifier?.ModifierName ?? "none"}");
             SettingsPageField.SetValue(null, _lastSettingsPage);
 
             switch (_lastTab)
@@ -1337,6 +1339,7 @@ public static class RoleGuidePatches
         {
             if (_opening) return;
 
+            Info($"[Guide] Tab {tabIndex} chosen");
             _lastTab = tabIndex;
             _lastRole = null;
             _lastModifier = null;
@@ -1355,6 +1358,7 @@ public static class RoleGuidePatches
         {
             _lastRole = role.Role;
             _lastModifier = null;
+            Info($"[Guide] Role page shown: {role.NiceName} ({role.Role})");
         }
 
         [HarmonyPatch(typeof(MiraAPI.Patches.RoleGuidePatches), nameof(MiraAPI.Patches.RoleGuidePatches.DisplayAdvancedWiki), typeof(MatchInfoGuide), typeof(BaseModifier))]
@@ -1363,6 +1367,7 @@ public static class RoleGuidePatches
         {
             _lastModifier = modifier;
             _lastRole = null;
+            Info($"[Guide] Modifier page shown: {modifier.ModifierName}");
         }
     }
 
@@ -1382,6 +1387,8 @@ public static class RoleGuidePatches
 
             var settingsView = GameStartManager.Instance.LobbyInfoPane.LobbyViewSettingsPane;
             // Its back button, as the player would close it.
+            if (settingsView && settingsView.gameObject.activeSelf && settingsView.backButton)
+                Info("[Guide] Lobby settings view closed before opening the guide");
             if (settingsView && settingsView.gameObject.activeSelf && settingsView.backButton)
                 settingsView.backButton.OnClick.Invoke();
         }

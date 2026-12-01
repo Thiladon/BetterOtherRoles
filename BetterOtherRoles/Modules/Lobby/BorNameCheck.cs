@@ -35,12 +35,14 @@ public static class BorNameCheck
     [HarmonyPrefix]
     public static void SetNamePrefix(PlayerControl __instance, [HarmonyArgument(0)] string playerName)
     {
+        Info($"[NameCheck] SetName of client {__instance.OwnerId}: \"{playerName}\", allowed: {string.IsNullOrEmpty(playerName) || IsAllowed(playerName)}");
         if (!AmongUsClient.Instance || !AmongUsClient.Instance.AmHost || __instance.AmOwner || string.IsNullOrEmpty(playerName) ||
             IsAllowed(playerName) || !Kicked.Add(__instance.OwnerId))
             return;
 
         // <noparse>: the tags are shown in the host's chat, not applied.
         var shown = $"<noparse>{playerName.Replace("</noparse>", string.Empty)}</noparse>";
+        Warning($"[NameCheck] Kicking client {__instance.OwnerId}: tags in the name \"{playerName}\"");
         BorKick.Kick(__instance, "BetterOtherRoles.Lobby.Name.KickReason",
             MiraLocaleManager.Get("BetterOtherRoles.Lobby.Name.Kicked", "{0} was kicked: tags in the name.").Replace("{0}", shown));
     }

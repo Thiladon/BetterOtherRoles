@@ -62,6 +62,7 @@ public static class ChatInputPatches
         }
 
         _historyIndex = History.Count;
+        Info($"[Chat] Chat history: {History.Count} messages kept");
     }
 
     [HarmonyPatch(typeof(TextBoxTMP), nameof(TextBoxTMP.IsCharAllowed))]
@@ -81,6 +82,7 @@ public static class ChatInputPatches
     [HarmonyPrefix]
     public static void RpcSendChatPrefix(ref string chatText)
     {
+        Info($"[Chat] Message sent to everyone: \"{chatText}\" (tags kept: {chatText.Contains('<')})");
         chatText = chatText.Replace('<', SentTagStart);
     }
 
@@ -95,6 +97,7 @@ public static class ChatInputPatches
     {
         if (!chatText.Contains(SentTagStart)) return;
 
+        Info("[Chat] Received message with sent tags: shown as typed (noparse)");
         chatText = chatText.Replace(SentTagStart, '<');
         chatText = $"<noparse>{chatText.Replace("</noparse>", string.Empty, StringComparison.OrdinalIgnoreCase)}</noparse>";
     }
@@ -255,11 +258,13 @@ public static class ChatInputPatches
         if (control && copy)
         {
             var copied = TextSelectionPatches.TryGetSelection(box, out var selected) ? selected : box.text;
+            Info($"[Chat] Ctrl+C in the chat box: {copied.Length} characters copied");
             if (copied.Length > 0)
                 GUIUtility.systemCopyBuffer = copied;
         }
         else if (control && cut)
         {
+            Info($"[Chat] Ctrl+X in the chat box (text {box.text.Length} characters)");
             if (TextSelectionPatches.TryGetSelection(box, out var selected))
             {
                 GUIUtility.systemCopyBuffer = selected;
@@ -285,6 +290,7 @@ public static class ChatInputPatches
     private static void ShowHistory(TextBoxTMP box, int index)
     {
         _historyIndex = index;
+        Info($"[Chat] Chat history: message {index} of {History.Count} shown");
 
         // Cleared first: the caret ends after the text.
         box.Clear();

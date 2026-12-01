@@ -27,6 +27,7 @@ public static class DeputyHandcuffPatches
     [HarmonyPriority(Priority.First)]
     public static bool CustomButtonClickPrefix(CustomActionButton __instance)
     {
+        Info($"[Button] {__instance.GetType().Name} clicked (can click: {__instance.CanClick()}, handcuffed: {DeputyHandcuffs.IsLocalActive})");
         if (DeputyHandcuffs.IsLocalActive) return false;
 
         return !__instance.CanClick() || !DeputyHandcuffs.TryBlockLocalAction();
@@ -41,6 +42,7 @@ public static class DeputyHandcuffPatches
             !DeputyHandcuffs.TryBlockLocalAction())
             return true;
 
+        Info($"[Deputy] Kill button click cancelled by a pending handcuff (target {__instance.currentTarget.Data.PlayerName})");
         // MiraAPI kills in its own DoClick prefix: without a target, it stops there too.
         __instance.SetTarget(null);
         return false;
@@ -53,6 +55,7 @@ public static class DeputyHandcuffPatches
     {
         if (!__instance.isActiveAndEnabled || __instance.graphic.color != Palette.EnabledColor) return true;
 
+        Info($"[Deputy] Report button clicked, handcuff check (pending/active: {DeputyHandcuffs.IsLocalActive})");
         return !DeputyHandcuffs.TryBlockLocalAction();
     }
 

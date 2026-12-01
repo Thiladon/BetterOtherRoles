@@ -28,8 +28,13 @@ public static class GhostRoleTabPatches
     public static bool UpdatePostfixPrefix()
     {
         var role = GetAliveRole();
+        if (_lastKeptRole != role?.RoleName)
+            Info($"[RoleTab] Ghost keeps the tab of: {role?.RoleName ?? "none (MiraAPI default)"}");
+        _lastKeptRole = role?.RoleName; // TEMPORARY (debug logs)
         if (role == null) return true;
 
+        if (!MiraHudPatches.RoleTab)
+            Info($"[RoleTab] Tab of {role.RoleName} created for the ghost");
         if (!MiraHudPatches.RoleTab)
             MiraHudPatches.RoleTab = CreateRoleTab(role);
 
@@ -39,6 +44,12 @@ public static class GhostRoleTabPatches
 
     // Gap between the task list and the tab of the role, measured with the task list open (MiraAPI place).
     private static float _gap = 0.2f;
+
+    // TEMPORARY (debug logs)
+    private static string? _lastKeptRole;
+
+    // TEMPORARY (debug logs)
+    private static string? _lastPlacement;
 
     /// <summary>
     ///     Same gap between the task list and the tab of the role, open or closed:
@@ -64,6 +75,9 @@ public static class GhostRoleTabPatches
         // takes its place.
         if (TaskListPatches.IsHidden || BorSpectators.IsSpectator(PlayerControl.LocalPlayer ? PlayerControl.LocalPlayer.Data : null))
         {
+            if (_lastPlacement != "task list place")
+                Info($"[RoleTab] Tab at the place of the task list (no task list {TaskListPatches.IsHidden}, y {taskPanel!.openPosition.y:0.##})");
+            _lastPlacement = "task list place"; // TEMPORARY (debug logs)
             var spectatorY = taskPanel!.openPosition.y;
             if (!Mathf.Approximately(panel.openPosition.y, spectatorY))
                 panel.openPosition = new Vector3(panel.openPosition.x, spectatorY, panel.openPosition.z);
@@ -84,6 +98,9 @@ public static class GhostRoleTabPatches
         var closedY = taskPanel.openPosition.y + tabDepth + _gap;
         var openY = taskPanel.openPosition.y + openDepth + _gap;
         var y = Mathf.SmoothStep(closedY, openY, taskPanel.timer);
+        if (_lastPlacement != $"below tasks, open {taskPanel.open}, gap {_gap:0.##}")
+            Info($"[RoleTab] Tab below the task list: open {taskPanel.open}, gap {_gap:0.##}, closed y {closedY:0.##}, open y {openY:0.##}");
+        _lastPlacement = $"below tasks, open {taskPanel.open}, gap {_gap:0.##}"; // TEMPORARY (debug logs)
 
         if (!Mathf.Approximately(panel.openPosition.y, y))
             panel.openPosition = new Vector3(panel.openPosition.x, y, panel.openPosition.z);

@@ -27,6 +27,9 @@ public static class UpdaterMenuPatches
     private static bool _dirty;
     private static bool _offered;
 
+    // TEMPORARY (debug logs)
+    private static string? _lastLayout;
+
     // What the game gives to each button of the row, by object id.
     private static readonly Dictionary<int, ButtonState> States = [];
 
@@ -34,6 +37,7 @@ public static class UpdaterMenuPatches
     [HarmonyPostfix]
     public static void StartPostfix(MainMenuManager __instance)
     {
+        Info($"[Updater] Main menu start: releases checked, updates button added (state {BorUpdater.State}, offered {_offered})");
         BorUpdater.Check();
         States.Clear();
         _credits = __instance.creditsButton;
@@ -81,6 +85,7 @@ public static class UpdaterMenuPatches
         if (!_offered && BorUpdater.State == UpdaterState.Checked && BorUpdater.UpdateToOffer is { } update)
         {
             _offered = true;
+            Info($"[Updater] Update offered: {update.Version}");
             BorUpdaterWindow.Offer(update);
         }
     }
@@ -115,6 +120,9 @@ public static class UpdaterMenuPatches
         var end = quit.Position.x + quitHalf;
         var gap = Math.Max(0f, (quit.Position.x - quitHalf) - (credits.Position.x + creditsHalf));
         var width = (end - start - (2f * gap)) / 3f;
+        if (_lastLayout != $"{start:0.###}|{end:0.###}|{gap:0.###}")
+            Info($"[Updater] Bottom row cut in three: from {start:0.###} to {end:0.###}, gap {gap:0.###}, width {width:0.###}");
+        _lastLayout = $"{start:0.###}|{end:0.###}|{gap:0.###}"; // TEMPORARY (debug logs)
 
         credits.Apply(start + (width / 2f), credits.Position.y, width);
         button.Apply(start + (width * 1.5f) + gap, credits.Position.y, width);

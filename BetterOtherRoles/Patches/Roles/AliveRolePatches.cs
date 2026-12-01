@@ -40,6 +40,8 @@ public static class AliveRolePatches
     [HarmonyPostfix]
     public static void InitializePostfix(RoleBehaviour __instance, PlayerControl player)
     {
+        if (player) // TEMPORARY (debug logs)
+            Info($"[AliveRole] {(player.Data ? player.Data.PlayerName : "?")} ({player.PlayerId}) initialized as {__instance.Role} (ghost: {__instance.IsDead}, last alive role: {(AliveRoles.TryGetValue(player.PlayerId, out var previous) ? previous.ToString() : "none")})");
         if (player && !__instance.IsDead)
             AliveRoles[player.PlayerId] = __instance.Role;
     }

@@ -33,6 +33,7 @@ public static class RoleChanceMemoryPatches
         if (instance.roleMaxCount == 0 && count > 0)
             instance.roleChance = customRole.GetChance() ?? 0;
 
+        Info($"[RoleChance] {customRole.RoleName}: count {instance.roleMaxCount} -> {count}, chance {instance.roleChance} % (kept in the config: {customRole.GetChance()?.ToString(BetterOtherRolesPlugin.Culture) ?? "none"})");
         instance.roleMaxCount = count;
         instance.OnValueChanged.Invoke(instance);
         return false;
@@ -45,6 +46,8 @@ public static class RoleChanceMemoryPatches
         if (instance.Role is not ICustomRole) return true;
 
         __result = false;
+        if (instance.roleMaxCount == 0) // TEMPORARY (debug logs)
+            Info($"[RoleChance] {((ICustomRole)instance.Role).RoleName}: chance change refused, count is 0");
         if (instance.roleMaxCount == 0) return false;
 
         var chance = instance.roleChance + ((Input.GetKey(KeyCode.LeftShift) ? 5 : 10) * direction);
@@ -53,6 +56,7 @@ public static class RoleChanceMemoryPatches
         else if (chance < 0)
             chance = 100;
 
+        Info($"[RoleChance] {((ICustomRole)instance.Role).RoleName}: chance {instance.roleChance} -> {chance} %");
         instance.roleChance = chance;
         instance.OnValueChanged.Invoke(instance);
         return false;

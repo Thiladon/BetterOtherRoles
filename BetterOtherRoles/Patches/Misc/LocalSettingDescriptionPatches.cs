@@ -97,5 +97,7 @@ public static class LocalToggleTextFitPatches
         {
             text.fontSize -= fontSize * FontStep;
         }
+
+        Info($"[LocalSettings] Description on hover fitted: width {width:0.##}, font {text.fontSize:0.##} of {fontSize:0.##}, \"{text.text}\"");
     }
 }

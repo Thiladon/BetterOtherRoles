@@ -75,6 +75,8 @@ public static class LobbyRoleListPatches
         _lastRefresh = Time.time;
         var text = mode is RoleAssignmentMode.RoleList ? BuildRoleList() : BuildMinMax();
         if (_text.text != text)
+            Info($"[RoleList] Lobby role summary rebuilt ({mode}, {(GameData.Instance ? GameData.Instance.PlayerCount : 0)} players)");
+        if (_text.text != text)
             _text.text = text;
     }
 

@@ -28,6 +28,7 @@ public static class SpectatorPatches
 
         // Not an override: the intro waits for every player to have a role assigned (PlayerControl.CoSetRole).
         var role = (RoleTypes)RoleId.Get<SpectatorRole>();
+        Info($"[Spectator] Spectator role given to {BorSpectators.Count} spectators");
         foreach (var player in GameData.Instance.AllPlayers.ToArray().Where(x => x != null && x.Object && BorSpectators.IsSpectator(x)))
             player.Object.RpcSetRole(role);
     }
@@ -39,6 +40,7 @@ public static class SpectatorPatches
     {
         if (!AmongUsClient.Instance.AmHost || BorSpectators.Count == 0) return;
 
+        Info($"[Spectator] Tasks of {BorSpectators.Count} spectators removed");
         foreach (var player in GameData.Instance.AllPlayers.ToArray().Where(BorSpectators.IsSpectator))
             player.RpcSetTasks(new Il2CppStructArray<byte>(0));
     }
@@ -84,6 +86,7 @@ public static class SpectatorPatches
         var local = EndGameResult.CachedLocalPlayer;
         var spectator = local != null && Modules.Summary.BorGameHistory.Players.Any(x => x.IsSpectator && x.PlayerName == local.PlayerName);        if (!spectator || EndGameResult.CachedGameOverReason == GameOverReason.ImpostorDisconnect) return;
 
+        Info($"[Spectator] End screen of a spectator shown as a victory ({EndGameResult.CachedGameOverReason})");
         __instance.WinText.text = TranslationController.Instance.GetString(StringNames.Victory);
         __instance.WinText.color = _winTextColor;
         __instance.BackgroundBar.material.SetColor("_Color", Palette.CrewmateBlue);
@@ -118,6 +121,7 @@ public static class SpectatorPatches
     [HarmonyPostfix]
     public static void IntroOnDestroyPostfix()
     {
+        Info($"[Spectator] End of the intro: {BorSpectators.Count} spectators made ghosts");
         foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x && x.Data != null && !x.Data.IsDead && BorSpectators.IsSpectator(x.Data)))
             player.Die(DeathReason.Exile, true);
     }
@@ -164,6 +168,8 @@ public static class SpectatorPatches
     [HarmonyPostfix]
     public static void GhostDidWinPostfix(CrewmateGhostRole __instance, ref bool __result)
     {
+        if (__result && __instance.Player && BorSpectators.IsSpectator(__instance.Player.Data)) // TEMPORARY (debug logs)
+            Info($"[Spectator] {__instance.Player.Data.PlayerName} would win as a crewmate ghost: refused");
         if (__result && __instance.Player && BorSpectators.IsSpectator(__instance.Player.Data))
             __result = false;
     }

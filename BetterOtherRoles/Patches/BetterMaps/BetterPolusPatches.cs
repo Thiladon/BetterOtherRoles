@@ -41,6 +41,7 @@ public static class BetterPolusPatches
         if (__instance.Type != ShipStatus.MapType.Pb || !BetterPolusOptions.IsOn()) return;
 
         var options = OptionGroupSingleton<BetterPolusOptions>.Instance;
+        Info($"[BetterPolus] Polus started, vent network: {options.VentNetwork.Value}, bathroom vent: {options.BathroomVent.Value}, vitals in lab: {options.VitalsInLaboratory.Value}, cold temperature outside: {options.ColdTemperatureOutside.Value}, swap wifi/chart: {options.SwapWifiAndChartCourse.Value}, theme: {options.Theme.Value}");
         TryApply("vents", () => AdjustVents(__instance, options));
         if (options.VitalsInLaboratory.Value) TryApply("vitals", () => MoveVitals(__instance));
         if (options.VitalsInLaboratory.Value || options.ColdTemperatureOutside.Value) TryApply("cold temperature", () => MoveColdTemperature(__instance));
@@ -86,6 +87,7 @@ public static class BetterPolusPatches
         try
         {
             change();
+            Info($"[BetterPolus] Applied: {name}");
         }
         catch (Exception e)
         {
@@ -111,9 +113,12 @@ public static class BetterPolusPatches
             var storage = FindVent(ship, "StorageVent");
             scienceBuilding.Left = storage;
             storage.Center = scienceBuilding;
+            Info("[BetterPolus] Vent links added: ElectricBuildingVent<->ElectricalVent, ElectricBuildingVent<->ElecFenceVent, ScienceBuildingVent<->StorageVent");
         }
 
         if (options.BathroomVent.Value) FindVent(ship, "BathroomVent").transform.position = BathroomVentPosition;
+        if (options.BathroomVent.Value)
+            Info($"[BetterPolus] BathroomVent moved to {BathroomVentPosition}");
     }
 
     // Vitals in the laboratory, with a copy of the screen of the admin room beside them.
@@ -128,6 +133,7 @@ public static class BetterPolusPatches
         var screen = Object.Instantiate(FindObject(ship, "dvdscreen"), science).transform;
         screen.position = VitalsScreenPosition;
         screen.localScale = new Vector3(VitalsScreenScale, screen.localScale.y, screen.localScale.z);
+        Info($"[BetterPolus] Vitals moved to {vitals.position} (Science), screen copy at {screen.position}");
     }
 
     // Cold temperature outside, in the valley below the laboratory: a solid console, as the walls outside.
@@ -141,6 +147,7 @@ public static class BetterPolusPatches
         collider.isTrigger = false;
         collider.size += new Vector2(0f, -0.3f);
         _coldTemperatureMoved = true;
+        Info($"[BetterPolus] panel_tempcold moved to {console.transform.position} (Outside), collider size {collider.size}");
     }
 
     // Reboot Wifi in the dropship, Chart Course in Comms.
@@ -155,6 +162,7 @@ public static class BetterPolusPatches
         chartCourse.transform.position = ChartCoursePosition;
         chartCourse.checkWalls = true;
         _wifiAndChartSwapped = true;
+        Info($"[BetterPolus] panel_wifi moved to {wifi.transform.position} (Dropship), panel_nav moved to {chartCourse.transform.position} (Comms)");
     }
 
     private static void SetTheme(ShipStatus ship, PolusTheme theme)
@@ -162,6 +170,7 @@ public static class BetterPolusPatches
         if (theme == PolusTheme.Auto) return;
 
         FindObject(ship, "HalloweenDecorPolus").SetActive(theme == PolusTheme.Halloween);
+        Info($"[BetterPolus] Theme {theme}: HalloweenDecorPolus active = {theme == PolusTheme.Halloween}");
     }
 
     private static Vent FindVent(ShipStatus ship, string name) => ship.AllVents.First(vent => vent.name == name);

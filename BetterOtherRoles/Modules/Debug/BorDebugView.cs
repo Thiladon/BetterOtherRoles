@@ -47,6 +47,7 @@ public static class BorDebugView
     public static void ToggleNoClip()
     {
         NoClip = !NoClip;
+        Info($"[Debug] Through the walls: {NoClip}");
         SetCollider(!NoClip);
     }
 
@@ -56,6 +57,7 @@ public static class BorDebugView
     public static void ToggleAliveZoom()
     {
         AliveZoom = !AliveZoom;
+        Info($"[Debug] Zoom while alive: {AliveZoom}");
         if (!AliveZoom) Display.BorZoom.Reset();
     }
 
@@ -65,6 +67,7 @@ public static class BorDebugView
     public static void ToggleInvisible()
     {
         Invisible = !Invisible;
+        Info($"[Debug] Invisible: {Invisible}");
         var local = PlayerControl.LocalPlayer;
         if (local) local.Visible = !Invisible && !local.inVent;
     }
@@ -75,6 +78,7 @@ public static class BorDebugView
     public static void ToggleHud()
     {
         HideHud = !HideHud;
+        Info($"[Debug] Interface hidden: {HideHud}");
         SetHudShown(!HideHud);
     }
 
@@ -84,6 +88,7 @@ public static class BorDebugView
     public static void ToggleFullVision()
     {
         FullVision = !FullVision;
+        Info($"[Debug] Full vision: {FullVision}");
         SetShadowsShown(!FullVision);
     }
 
@@ -112,6 +117,7 @@ public static class BorDebugView
 
     private static void TurnOff()
     {
+        Info($"[Debug] Debug view turned off (Debug Mode no longer usable): invisible {Invisible}, hud hidden {HideHud}, full vision {FullVision}, no clip {NoClip}, alive zoom {AliveZoom}");
         if (HideHud) SetHudShown(true);
         if (FullVision && !MeetingHud.Instance) SetShadowsShown(true);
         if (NoClip) SetCollider(true);

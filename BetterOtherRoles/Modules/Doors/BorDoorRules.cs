@@ -64,6 +64,7 @@ public static class BorDoorRules
     public static void SabotageInitialCooldownPostfix(SabotageSystemType __instance)
     {
         __instance.Timer = InitialCooldown;
+        Info($"[Doors] Initial sabotage cooldown set to {InitialCooldown}");
 
         // Left on, the flag would keep dividing the next cooldowns by the initial one (black icons).
         if (InitialCooldown <= 0f) __instance.initialCooldown = false;
@@ -104,6 +105,7 @@ public static class BorDoorRules
 
         autoDoor.ClosedTimer = ClosedDuration;
         autoDoor.CooldownTimer = Cooldown;
+        Info($"[Doors] Door {autoDoor.name} ({autoDoor.Room}) closed: stays closed {ClosedDuration} s, cooldown {Cooldown} s");
     }
 
     /// <summary>
@@ -226,6 +228,7 @@ public static class BorDoorRules
     {
         __instance.spawnPointBag.Add(mushroom.transform.parent);
         __instance.mushroomWhackCount++;
+        Info($"[Doors] Mushroom whacked: {__instance.mushroomWhackCount}/{(int)Options.Mushrooms.Value}");
         __instance.SetCounterText(__instance.mushroomWhackCount);
         if (__instance.mushroomWhackCount >= (int)Options.Mushrooms.Value)
             __instance.FixDoorAndCloseMinigame();

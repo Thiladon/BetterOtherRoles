@@ -31,6 +31,7 @@ public static class BorDebugMenu
     /// </summary>
     public static void Toggle()
     {
+        Info($"[Debug] Debug menu toggled (open: {BorPhoneMenu.Current != null})");
         if (BorPhoneMenu.Current is { } menu)
         {
             menu.ForceClose();
@@ -45,6 +46,7 @@ public static class BorDebugMenu
     /// </summary>
     public static void Open()
     {
+        Info($"[Debug] Debug menu open asked (can use: {BorDebugActions.CanUse}, haunt menu open: {HauntMenuButtonsPatches.IsHauntMenuOpen}, minigame: {(bool)Minigame.Instance}, other menu: {IsOtherMenuOpen()})");
         if (!BorDebugActions.CanUse || !PlayerControl.LocalPlayer) return;
 
         // The haunt menu of a dead player gives way to the debug menu, any other minigame keeps it closed.
@@ -116,6 +118,7 @@ public static class BorDebugMenu
             .Where(x => x.Data != null && !x.Data.Disconnected && match(x))
             .Select(x => new BorPhoneMenu.Entry(x.Data.PlayerName, Color.white, m =>
             {
+                Info($"[Debug] Player picked in the Debug menu: {(x ? x.Data.PlayerName : "gone")} (can use: {BorDebugActions.CanUse})");
                 if (x && BorDebugActions.CanUse)
                     onPick(m, x);
             }, opens, x))
@@ -136,6 +139,7 @@ public static class BorDebugMenu
         menu.Show(BorDebugActions.GetMissingTasks(player)
             .Select(task => new BorPhoneMenu.Entry(GetTaskName(task), GetTaskColor(ship, task), _ =>
             {
+                Info($"[Debug] Add task picked: {GetTaskName(task)} (type {task.Index}) for {(player ? player.Data.PlayerName : "gone")}");
                 if (player && BorDebugActions.CanUse)
                     player.RpcAddTask((byte)task.Index);
             }))
@@ -148,6 +152,7 @@ public static class BorDebugMenu
         menu.Show(BorDebugActions.GetTasks(player)
             .Select(task => new BorPhoneMenu.Entry(GetTaskName(task), task.IsComplete ? Color.green : Color.white, _ =>
             {
+                Info($"[Debug] Remove task picked: {GetTaskName(task)} (id {task.Id}) for {(player ? player.Data.PlayerName : "gone")}");
                 if (player && BorDebugActions.CanUse)
                     player.RpcRemoveTask(task.Id);
             }))
@@ -253,6 +258,7 @@ public sealed class BorPhoneMenu : CustomPaginableMenu
 
     private void Back()
     {
+        Info($"[Debug] Debug menu back arrow ({_history.Count} lists before)");
         if (_history.Count > 0)
             Replace(_history.Pop());
     }
@@ -318,6 +324,7 @@ public sealed class BorPhoneMenu : CustomPaginableMenu
 
     private void OnEntryClick(Entry? entry)
     {
+        Info($"[Debug] Debug menu entry clicked: {(entry != null ? entry.Text : "none")} (opens a list: {entry?.Opens})");
         if (entry == null) return;
 
         if (!entry.Opens)

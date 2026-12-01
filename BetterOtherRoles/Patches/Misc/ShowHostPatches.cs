@@ -22,6 +22,7 @@ public static class ShowHostPatches
     public static void MeetingStartPostfix(MeetingHud __instance)
     {
         hostText = null;
+        Info($"[ShowHost] Meeting start, network mode {AmongUsClient.Instance.NetworkMode}");
         if (AmongUsClient.Instance.NetworkMode != NetworkModes.OnlineGame) return;
 
         var button = __instance.ProceedButton;
@@ -45,6 +46,8 @@ public static class ShowHostPatches
 
         PlayerMaterial.SetColors(host.DefaultOutfit.ColorId, __instance.HostIcon);
         var text = $"{TranslationController.Instance.GetString(StringNames.HostNounEmpty)}: {host.PlayerName}";
+        if (hostText!.text != text)
+            Info($"[ShowHost] Host text \"{text}\" (color {host.DefaultOutfit.ColorId})");
         if (hostText!.text != text)
             hostText.text = text;
     }

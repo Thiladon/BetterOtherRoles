@@ -26,6 +26,7 @@ public static class DataTabPatches
     [HarmonyPostfix]
     public static void StartPostfix(OptionsMenuBehaviour __instance)
     {
+        Info($"[DataTab] Options menu start: has a Data tab {(bool)__instance.transform.Find(DataTabName)}, template {(bool)_template}");
         if (__instance.transform.Find(DataTabName) != null)
         {
             CaptureTemplate(__instance);
@@ -60,6 +61,7 @@ public static class DataTabPatches
         Object.DontDestroyOnLoad(holder);
         _template = Object.Instantiate(dataTab, holder.transform);
         _template.name = DataTabName;
+        Info($"[DataTab] Template captured (tab name {_tabName})");
     }
 
     private static void AddDataTab(OptionsMenuBehaviour menu)
@@ -103,6 +105,7 @@ public static class DataTabPatches
 
         tabs.Add(button);
         menu.Tabs = new Il2CppReferenceArray<TabGroup>(tabs.ToArray());
+        Info($"[DataTab] Data tab added as tab {index} ({tabs.Count} tabs)");
     }
 
     // These buttons call the main menu options menu, destroyed with its scene: they call this one instead.
@@ -117,6 +120,8 @@ public static class DataTabPatches
     private static void Rewire(Transform? target, Action action)
     {
         var button = target != null ? target.GetComponent<PassiveButton>() : null;
+        if (button == null)
+            Warning($"[DataTab] Button to rewire not found: {(target ? target!.name : "no target")}");
         if (button == null) return;
 
         button.OnClick = new Button.ButtonClickedEvent();

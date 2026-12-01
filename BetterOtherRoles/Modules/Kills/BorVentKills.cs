@@ -18,6 +18,17 @@ public static class BorVentKills
     // Host: the target of the kill being checked, taken out of its vent for the check of MiraAPI.
     private static PlayerControl? _checkedTarget;
 
+    // TEMPORARY (debug logs): last vent target decision, by killer id (target id and result).
+    private static readonly Dictionary<byte, (byte Target, bool Valid)> LastVentTargets = [];
+
+    // TEMPORARY (debug logs): logs a vent target decision only when it changes.
+    private static void LogVentTarget(PlayerControl killer, NetworkedPlayerInfo target, bool valid)
+    {
+        if (!killer || (LastVentTargets.TryGetValue(killer.PlayerId, out var last) && last == (target.PlayerId, valid))) return;
+        LastVentTargets[killer.PlayerId] = (target.PlayerId, valid);
+        Info($"[VentKill] {killer.Data.PlayerName} may target {target.PlayerName} in a vent: {valid} (vent kills {OptionGroupSingleton<GameplayOptions>.Instance.VentKills.Value})");
+    }
+
     /// <summary>
     ///     Gets whether a killer may kill a player hidden in a vent.
     /// </summary>
@@ -54,6 +65,7 @@ public static class BorVentKills
         if (!player.inVent || player.inMovingPlat || target.PlayerId == __instance.Player.PlayerId || !MayKillInVent(__instance.Player)) return;
 
         __result = target.Role.CanBeKilled;
+        LogVentTarget(__instance.Player, target, __result); // TEMPORARY (debug logs)
     }
 
     // Host: MiraAPI refuses a target in a vent (CheckMurder): out of it while checked.
@@ -64,6 +76,7 @@ public static class BorVentKills
     {
         if (!AmongUsClient.Instance.AmHost || !target || !target.inVent || !MayKillInVent(__instance)) return;
 
+        Info($"[VentKill] host check: {__instance.Data.PlayerName} kills {target.Data.PlayerName} in a vent");
         _checkedTarget = target;
         target.inVent = false;
     }
@@ -73,6 +86,8 @@ public static class BorVentKills
     [HarmonyPostfix]
     public static void CheckMurderPostfix()
     {
+        if (_checkedTarget && _checkedTarget!.Data != null && !_checkedTarget.Data.IsDead) // TEMPORARY (debug logs)
+            Info($"[VentKill] after the host check: {_checkedTarget.Data.PlayerName} not dead, put back in its vent");
         if (_checkedTarget && _checkedTarget!.Data != null && !_checkedTarget.Data.IsDead)
             _checkedTarget.inVent = true;
 
@@ -105,6 +120,8 @@ public static class BorVentKills
         private static void TakeOutOfVent(PlayerControl target)
         {
             if (!target || (!target.inVent && target != _checkedTarget)) return;
+
+            Info($"[VentKill] {target.Data.PlayerName} killed in a vent, owner {target.AmOwner}, vent {(Vent.currentVent ? Vent.currentVent.Id : -1)}");
 
             if (target.AmOwner && Vent.currentVent)
                 VentilationSystem.Update(VentilationSystem.Operation.Exit, Vent.currentVent.Id);

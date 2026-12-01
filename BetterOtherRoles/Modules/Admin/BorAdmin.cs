@@ -38,6 +38,7 @@ public static class BorAdmin
     {
         var key = config.Bind("Special Key", "Admin", string.Empty, "Key of the BetterOtherRoles admins.");
         IsAdmin = !string.IsNullOrEmpty(key.Value) && Hash(key.Value) == AdminKeyHash;
+        Info($"[Admin] Admin check: key set {!string.IsNullOrEmpty(key.Value)}, admin {IsAdmin}");
         if (!IsAdmin) return;
 
         Info("BetterOtherRoles admin key recognized.");
@@ -50,6 +51,7 @@ public static class BorAdmin
     [MethodRpc((uint)BorRpc.HostAdmin)]
     public static void RpcSetHostAdmin(PlayerControl host, bool isAdmin)
     {
+        Info($"[Admin] HostAdmin RPC from {(host ? host.Data?.PlayerName : "?")}: host admin {isAdmin}, from the host: {host && host.OwnerId == AmongUsClient.Instance.HostId}");
         if (host && host.OwnerId == AmongUsClient.Instance.HostId)
             _remoteHostAdmin = isAdmin;
     }

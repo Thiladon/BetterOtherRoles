@@ -28,6 +28,7 @@ public static class DingusSpecimenPatches
 
         var renderer = __instance.SpecimenSprites.FirstOrDefault(x => x && x.name == Specimen);
         var sprite = GetSprite();
+        Info($"[Editions] Dingus specimen: renderer found {(bool)renderer}, sprite {(bool)sprite}");
         if (renderer && sprite)
             renderer!.sprite = sprite;
     }

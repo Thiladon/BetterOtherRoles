@@ -115,6 +115,7 @@ public static class DoorPushPatches
                 : Mathf.Min(area.min.x - Margin - body.max.x, area.min.x - Margin - center.x, 0f);
         }
 
+        Info($"[Doors] Door closed on {player.Data.PlayerName} at {center}: door area {area.center} size {area.size}, push {move}");
         if (move.sqrMagnitude < 0.0001f) return;
 
         var position = center + move;
@@ -127,6 +128,7 @@ public static class DoorPushPatches
     [MethodRpc((uint)BorRpc.DoorPush)]
     public static void RpcDoorPush(PlayerControl player, Vector2 to)
     {
+        Info($"[Doors] RPC door push received for {(player && player.Data ? player.Data.PlayerName : "?")} to {to}");
         if (!player || !player.Collider || !player.MyPhysics) return;
 
         var push = new Push(player.MyPhysics.body.position, to);
@@ -147,6 +149,8 @@ public static class DoorPushPatches
             {
                 Physics2D.IgnoreCollision(player.Collider, collider, true);
             }
+
+            Info($"[Doors] Push of the local player from {push.From}: {push.Ignored.Count} door collider(s) ignored");
         }
         else if (player.NetTransform)
         {
@@ -172,6 +176,7 @@ public static class DoorPushPatches
         {
             body.velocity = Vector2.zero;
             Pushes.Remove(player.PlayerId);
+            Info($"[Doors] Push of player {player.PlayerId} ended at {body.position} (target {push.To})");
             if (player.AmOwner)
             {
                 foreach (var collider in push.Ignored.Where(x => x))

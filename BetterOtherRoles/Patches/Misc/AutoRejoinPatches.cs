@@ -14,6 +14,7 @@ public static class AutoRejoinPatches
     [HarmonyPostfix]
     public static void StartPostfix(EndGameManager __instance)
     {
+        Info($"[AutoRejoin] End game screen: auto rejoin setting {LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance.AutoRejoin.Value}, freeplay {TutorialManager.InstanceExists}");
         if (!AmongUsClient.Instance || TutorialManager.InstanceExists || !LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance.AutoRejoin.Value)
             return;
 

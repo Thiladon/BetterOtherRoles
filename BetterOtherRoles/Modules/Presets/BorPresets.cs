@@ -68,6 +68,7 @@ public static class BorPresets
                 var temporary = GetPath(name) + ".rename";
                 File.Move(GetPath(name), temporary);
                 File.Move(temporary, GetPath(lower));
+                Info($"[Preset] Preset file {name} renamed to {lower}");
                 if (ActivePreset == name)
                     SetActive(lower);
             }
@@ -83,6 +84,8 @@ public static class BorPresets
     /// </summary>
     public static void SetActive(string name)
     {
+        if (_activePreset != null && _activePreset.Value != name)
+            Info($"[Preset] Active preset \"{_activePreset.Value}\" -> \"{name}\"");
         if (_activePreset != null && _activePreset.Value != name)
             _activePreset.Value = name;
     }
@@ -109,6 +112,7 @@ public static class BorPresets
     {
         Directory.CreateDirectory(Folder);
         var path = GetPath(name);
+        Info($"[Preset] Save of preset {name} to {path} (replaces a file: {File.Exists(path)})");
         if (File.Exists(path))
             File.Delete(path);
 
@@ -133,6 +137,7 @@ public static class BorPresets
     public static bool LoadWithoutName(string path)
     {
         var plugin = Plugin;
+        Info($"[Preset] Load without name of {path}: plugin found {plugin != null}, file exists {File.Exists(path)}");
         if (plugin == null || !File.Exists(path)) return false;
 
         var config = new ConfigFile(path, false) { SaveOnConfigSet = false };
@@ -149,6 +154,7 @@ public static class BorPresets
         if (name == DefaultName) return;
 
         var path = GetPath(name);
+        Info($"[Preset] Delete of preset {name} (file exists {File.Exists(path)}, active {ActivePreset == name})");
         if (File.Exists(path))
             File.Delete(path);
 
@@ -163,6 +169,7 @@ public static class BorPresets
     /// </summary>
     public static void Rename(string name, string newName)
     {
+        Info($"[Preset] Rename of preset {name} to {newName}: free name {IsFreeName(newName)}, file exists {File.Exists(GetPath(name))}");
         if (name == DefaultName || !IsFreeName(newName) || !File.Exists(GetPath(name))) return;
 
         File.Move(GetPath(name), GetPath(newName));
@@ -240,6 +247,8 @@ public static class BorPresets
                 any |= SetVanilla(options, setting, value);
         }
 
+        Info($"[Preset] Vanilla settings of {preset.ConfigFilePath} applied: changed {any}");
+
         if (any && GameManager.Instance && GameManager.Instance.LogicOptions != null)
         {
             GameManager.Instance.LogicOptions.SyncOptions();
@@ -264,6 +273,7 @@ public static class BorPresets
         var lines = File.ReadAllLines(path).Where(x => x.Length > 0 && !x.StartsWith('#'));
         File.Delete(path);
         var text = $"{NameLine}{name.ReplaceLineEndings(" ")}\n" + string.Join('\n', lines);
+        Info($"[Preset] Export of the current settings as \"{name}\" ({lines.Count()} values)");
         using var output = new MemoryStream();
         using (var deflate = new DeflateStream(output, CompressionLevel.Optimal))
         {
@@ -299,14 +309,17 @@ public static class BorPresets
         }
         catch (Exception e) when (e is FormatException or InvalidDataException)
         {
+            Info($"[Preset] Code not read: {e.Message}");
             return false;
         }
 
+        Info($"[Preset] Code read: name line {text.StartsWith(NameLine, StringComparison.Ordinal)}, has a section {text.Contains('[')}");
         if (!text.StartsWith(NameLine, StringComparison.Ordinal) || !text.Contains('[')) return false;
 
         var end = text.IndexOf('\n');
         name = text[NameLine.Length..end].Trim();
         values = text[(end + 1)..];
+        Info($"[Preset] Code of preset \"{name}\" read ({values.Length} characters)");
         return true;
     }
 
@@ -319,6 +332,7 @@ public static class BorPresets
     public static void Import(string values, string name)
     {
         var plugin = Plugin;
+        Info($"[Preset] Import of a code as preset {name}, plugin found {plugin != null}");
         if (plugin == null) return;
 
         // Loaded as a preset file, so MiraAPI applies and sends it.

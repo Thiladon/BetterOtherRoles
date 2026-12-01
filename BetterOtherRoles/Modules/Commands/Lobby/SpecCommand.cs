@@ -16,6 +16,7 @@ public sealed class SpecCommand : BorCommand
     public override void Run(string args)
     {
         var local = PlayerControl.LocalPlayer;
+        Info($"[Command] /spec: spectator now {BorSpectators.IsSpectator(local.PlayerId)}, allowed {BorSpectators.Allowed}, countdown {GameStartManager.InstanceExists && GameStartManager.Instance.startState == GameStartManager.StartingStates.Countdown}");
         if (args.Length > 0)
         {
             BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.NoArguments", "{0} takes no argument.").Replace("{0}", "/" + Name));

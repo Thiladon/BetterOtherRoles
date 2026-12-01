@@ -91,6 +91,7 @@ public static class BorDoors
     [HarmonyPostfix]
     public static void ShipDestroyPostfix()
     {
+        Info($"[Doors] Map destroyed: {Handles.Count} prefab(s) released, doors were {CurrentType?.ToString() ?? "none"}, random drawn {BorRandomDoors.Drawn?.ToString() ?? "none"}");
         foreach (var handle in Handles)
             Addressables.Release(handle);
 
@@ -108,8 +109,10 @@ public static class BorDoors
     [HarmonyPrefix]
     public static bool CloseDoorsOfTypePrefix(ShipStatus __instance, SystemTypes room)
     {
+        Info($"[Doors] Close doors of {room} (BOR system: {Own(__instance) != null}, doors {CurrentType?.ToString() ?? "none"})");
         if (Own(__instance) is not { } system) return true;
 
+        Info($"[Doors] Doors of {room} closed by the BOR system ({CurrentType})");
         system.Cast<IDoorSystem>().CloseDoorsOfType(room);
         return false;
     }
@@ -124,6 +127,7 @@ public static class BorDoors
     {
         if (systemType != SystemTypes.Doors || !__instance.Systems.ContainsKey(BorManualDoorsSystem.SystemType)) return true;
 
+        Info($"[Doors] Door opened by minigame on the Skeld (amount {amount}, door {amount & 31}): sent through the BOR RPC");
         RpcOpenDoor(PlayerControl.LocalPlayer, amount);
         return false;
     }
@@ -155,6 +159,7 @@ public static class BorDoors
     {
         if (!ShipStatus.Instance || DoorSystem(ShipStatus.Instance) is not { } system) return true;
 
+        Info($"[Doors] Sabotage doors of {__instance.room} asked: can use doors {__instance.Parent.CanUseDoors}, timer {system.Cast<RunTimer>().GetTimer(__instance.room)}");
         if (!__instance.Parent.CanUseDoors || system.Cast<RunTimer>().GetTimer(__instance.room) > 0f) return false;
 
         ShipStatus.Instance.RpcCloseDoorsOfType(__instance.room);
@@ -169,6 +174,7 @@ public static class BorDoors
     public static void OverlayStartPostfix(InfectedOverlay __instance)
     {
         if (ShipStatus.Instance) __instance.doors = BorDoorRules.SabotageStopper();
+        Info($"[Doors] Sabotage map: closed doors stop the sabotages = {BorDoorRules.DoorsStopSabotages}, doors closable during a sabotage = {BorDoorRules.DoorsDuringSabotage}");
     }
 
     /// <summary>
@@ -193,6 +199,7 @@ public static class BorDoors
 
         if (!removed) return;
 
+        Info("[Doors] No doors: door buttons removed from the sabotage map");
         // Buttons reached with a controller, without the removed ones.
         overlay.allButtons = (Il2CppReferenceArray<ButtonBehavior>)overlay.GetComponentsInChildren<ButtonBehavior>(true);
         if (!overlay.selectedButton) overlay.selectedButton = null;
@@ -207,6 +214,8 @@ public static class BorDoors
     {
         if (ShipStatus.Instance && Own(ShipStatus.Instance) is { } system)
             system.Cast<IDoorSystem>().SetInitialSabotageCooldown();
+        if (ShipStatus.Instance && Own(ShipStatus.Instance) != null)
+            Info($"[Doors] Intro ended: initial cooldown of the BOR doors set ({CurrentType})");
     }
 
     /// <summary>
@@ -217,6 +226,7 @@ public static class BorDoors
     {
         if (!ShipStatus.Instance || Own(ShipStatus.Instance) is not { } system) return false;
 
+        Info("[Doors] Cooldowns of the BOR doors reset (Debug menu)");
         system.TryCast<BorAutoDoorsSystem>()?.ResetCooldowns();
         system.TryCast<BorManualDoorsSystem>()?.ResetCooldowns();
         return true;
@@ -244,6 +254,7 @@ public static class BorDoors
     [MethodRpc((uint)BorRpc.DoorOpen)]
     private static void RpcOpenDoor(PlayerControl player, byte amount)
     {
+        Info($"[Doors] RPC door open received from {(player && player.Data ? player.Data.PlayerName : "?")}: amount {amount}, door {amount & 31}, am host {AmongUsClient.Instance.AmHost}");
         if (!ShipStatus.Instance || !player) return;
 
         if (AmongUsClient.Instance.AmHost)
@@ -260,6 +271,7 @@ public static class BorDoors
         CurrentType = null;
         FindDeconDoors(ship);
         var map = (MapNames)GameOptionsManager.Instance.CurrentGameOptions.MapId;
+        Info($"[Doors] Map {map} made ({ship.name}), native doors {NativeType(map)?.ToString() ?? "none"}, option {OptionGroupSingleton<DoorOptions>.Instance.Get(map)?.ToString() ?? "map doors"}, random drawn {BorRandomDoors.Drawn?.ToString() ?? "none"}, free play {TutorialManager.InstanceExists}, decon doors {DeconDoors.Count}");
         if (NativeType(map) is not { } native) return;
 
         var type = OptionGroupSingleton<DoorOptions>.Instance.Get(map) ?? native;
@@ -267,6 +279,7 @@ public static class BorDoors
             type = TutorialManager.InstanceExists ? BorRandomDoors.Roll(native) : BorRandomDoors.Drawn ?? native;
 
         CurrentType = type;
+        Info($"[Doors] Doors used on {map}: {type}{(type == native ? " (native, nothing changed)" : string.Empty)}");
         if (type == native) return;
 
         try
@@ -295,6 +308,7 @@ public static class BorDoors
 
         ship.AllDoors = kept.ToArray();
         ship.Systems.Remove(SystemTypes.Doors);
+        Info($"[Doors] Doors removed, {kept.Count} kept (decontamination or other type), door system removed");
     }
 
     // Doors of The Skeld opened with a minigame (PlainDoor and its console).
@@ -340,6 +354,7 @@ public static class BorDoors
         ship.AllDoors = doors.Concat(kept).ToArray();
         ship.Systems.Remove(SystemTypes.Doors);
         ship.Systems.Add(BorManualDoorsSystem.SystemType, new BorManualDoorsSystem().Cast<ISystemType>());
+        Info($"[Doors] Skeld doors to manual ({type}): {doors.Count} PlainDoor + DoorConsole, {kept.Count} kept, BorManualDoorsSystem added");
         Coroutines.Start(CoSetMinigames(ship, type));
     }
 
@@ -362,6 +377,7 @@ public static class BorDoors
         ship.AllDoors = doors.Concat(kept).ToArray();
         ship.Systems.Remove(SystemTypes.Doors);
         ship.Systems.Add(BorAutoDoorsSystem.SystemType, new BorAutoDoorsSystem().Cast<ISystemType>());
+        Info($"[Doors] {native} doors to automatic: {doors.Count} door(s), {kept.Count} kept, BorAutoDoorsSystem added");
     }
 
     /// <summary>
@@ -483,6 +499,7 @@ public static class BorDoors
         Handles.Add(handle);
         while (!handle.IsDone) yield return null;
 
+        Info($"[Doors] Prefab of {source} loaded for the door minigames: status {handle.Status}, map still there {ship && ShipStatus.Instance == ship}");
         if (!ship || ShipStatus.Instance != ship || handle.Status != AsyncOperationStatus.Succeeded) yield break;
 
         var minigame = handle.Result.GetComponentInChildren<DoorConsole>(true)?.MinigamePrefab;
@@ -494,5 +511,7 @@ public static class BorDoors
 
         foreach (var console in ship.GetComponentsInChildren<DoorConsole>(true))
             console.MinigamePrefab = minigame;
+
+        Info($"[Doors] Minigame {minigame!.name} of {source} given to {ship.GetComponentsInChildren<DoorConsole>(true).Length} door console(s)");
     }
 }

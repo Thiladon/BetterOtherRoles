@@ -42,6 +42,7 @@ public static class BorRandomMap
             .OrderBy(x => x != BorPresets.DefaultName)
             .ThenBy(x => x, StringComparer.OrdinalIgnoreCase)
             .ToList();
+        Info($"[RandomMap] Refresh presets ({presets.Count}), renamed: {oldName ?? "-"} -> {newName ?? "-"}");
         foreach (var (_, _, option) in OptionGroupSingleton<RandomMapOptions>.Instance.Maps)
         {
             option.SetChoices(presets, false);
@@ -101,15 +102,18 @@ public static class BorRandomMap
     private static void Draw()
     {
         var options = OptionGroupSingleton<RandomMapOptions>.Instance;
+        Info($"[RandomMap] Countdown ended, enabled: {options.Enabled.Value}, preset per map: {options.PresetPerMap.Value}, lobby map: {GameOptionsManager.Instance.CurrentGameOptions.MapId}");
         if (!options.Enabled.Value) return;
 
         var maps = options.Maps.Where(x => x.Chance.Value > 0).ToList();
+        Info($"[RandomMap] Maps with a chance: {string.Join(", ", maps.Select(x => $"{x.Map}={x.Chance.Value}%"))}");
         if (maps.Count == 0) return;
 
         if (maps.Exists(x => x.Chance.Value >= 100))
             maps = maps.Where(x => x.Chance.Value >= 100).ToList();
 
         var roll = UnityEngine.Random.Range(0f, maps.Sum(x => x.Chance.Value));
+        Info($"[RandomMap] Draw among {maps.Count} map(s), roll {roll} of {maps.Sum(x => x.Chance.Value)}");
         var drawn = maps[^1];
         foreach (var map in maps)
         {
@@ -171,6 +175,7 @@ public static class BorRandomMap
         {
             var config = new ConfigFile(BackupPath, false) { SaveOnConfigSet = false };
             var mapId = config.Bind(BackupSection, "MapId", -1).Value;
+            Info($"[RandomMap] Backup found: map {mapId}, settings saved: {config.Bind(BackupSection, "Settings", false).Value}");
             if (config.Bind(BackupSection, "Settings", false).Value)
                 BorPresets.LoadWithoutName(BackupPath);
 

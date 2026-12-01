@@ -54,6 +54,7 @@ public static class DeviceLockPatches
     private static bool TryUse(Device device)
     {
         var player = PlayerControl.LocalPlayer;
+        Info($"[DeviceLock] Use of {device} by {(player && player.Data ? player.Data.PlayerName : "?")}, dead: {player && player.Data && player.Data.IsDead}, crewmate: {player && player.Data && IsCrewmate(player)}");
         if (device == Device.None || !player || !player.Data || player.Data.IsDead || !IsCrewmate(player)) return true;
 
         var (locked, tasks, rounds) = Settings(device);
@@ -61,7 +62,10 @@ public static class DeviceLockPatches
 
         var tasksLeft = TasksLeft(player, (int)tasks.Value);
         var roundsLocked = BorInfoHistory.CurrentRound <= (int)rounds.Value;
+        Info($"[DeviceLock] {device} locked option on: tasks needed {tasks.Value}, tasks left {tasksLeft}, round {BorInfoHistory.CurrentRound}, rounds locked {rounds.Value} -> rounds lock {roundsLocked}");
         if (tasksLeft <= 0 && !roundsLocked) return true;
+
+        Info($"[DeviceLock] {device} refused for {player.Data.PlayerName}");
 
         var lines = new List<string>();
         if (roundsLocked)

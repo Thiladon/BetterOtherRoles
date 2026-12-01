@@ -53,6 +53,7 @@ public static class BorGameHistory
     [HarmonyPrefix]
     public static void CoStartGamePrefix()
     {
+        Info($"[Summary] Game start: history cleared ({Records.Count} players, {MeetingRecords.Count} meetings of the last game)");
         Records.Clear();
         MeetingRecords.Clear();
         CurrentRound = 1;
@@ -63,6 +64,7 @@ public static class BorGameHistory
     [HarmonyPrefix]
     public static void OnGameEndPrefix()
     {
+        Info($"[Summary] Game end: {Records.Count} players, {MeetingRecords.Count} meetings, round {CurrentRound}");
         foreach (var record in Records.Values)
         {
             // A player who left was kept when leaving (HandleDisconnectPrefix).
@@ -84,6 +86,7 @@ public static class BorGameHistory
         if (!AmongUsClient.Instance || AmongUsClient.Instance.GameState != InnerNet.InnerNetClient.GameStates.Started) return;
         if (!player || !Records.TryGetValue(player.PlayerId, out var record) || record.Disconnected) return;
 
+        Info($"[Summary] {record.PlayerName} disconnected in round {CurrentRound} (death before: {record.Death})");
         if (player.Data)
             Keep(record, player.Data);
         record.Disconnected = true;
@@ -116,6 +119,8 @@ public static class BorGameHistory
             if (task.Complete)
                 record.TasksDone++;
         }
+
+        Info($"[Summary] Kept {record.PlayerName}: dead {record.IsDead}, tasks {record.TasksDone}/{record.TasksTotal}, modifiers [{string.Join(", ", record.Modifiers)}]");
     }
 
     // Roles given by MiraAPI (start of the game); a change during the game goes through RecordRole.
@@ -147,6 +152,7 @@ public static class BorGameHistory
         record.Team = role.TeamType;
         record.IsImpostor = role.IsImpostor;
         record.IsSpectator = Spectators.BorSpectators.IsSpectator(player.Data);
+        Info($"[Summary] Role of {record.PlayerName}: {english} (team {record.Team}, impostor {record.IsImpostor}, spectator {record.IsSpectator}, roles held {record.Roles.Count})");
     }
 
     // Roles of the game in English, whatever the language (export of the game, BorAmongStatExport).
@@ -164,6 +170,7 @@ public static class BorGameHistory
         if (!__instance || !__instance.Data) return;
 
         MeetingRecords.Add(new MeetingRecord(MeetingRecords.Count + 1, __instance.Data.PlayerName, target != null));
+        Info($"[Summary] Meeting {MeetingRecords.Count} called by {__instance.Data.PlayerName}, body reported: {target != null}");
     }
 
     // End of the vote, on every client, with every vote even when they are anonymous.
@@ -190,6 +197,8 @@ public static class BorGameHistory
             var name = suspect!.PlayerName;
             meeting.Votes[name] = meeting.Votes.GetValueOrDefault(name) + 1;
         }
+
+        Info($"[Summary] Vote of meeting {MeetingRecords.Count}: ejected {meeting.EjectedName ?? "nobody"}, tie {tie}, skips {meeting.SkipCount}, votes [{string.Join(", ", meeting.Votes.Select(x => $"{x.Key}: {x.Value}"))}]");
     }
 
     [RegisterEvent]
@@ -197,6 +206,7 @@ public static class BorGameHistory
     {
         if (!@event.TriggeredByIntro)
             CurrentRound++;
+        Info($"[Summary] Round start (intro {@event.TriggeredByIntro}): round {CurrentRound}");
     }
 
     // Before the murder event: a death by the game (other reasons) still gets a cause.
@@ -211,6 +221,7 @@ public static class BorGameHistory
 
         record.Death = @event.DeathReason == DeathReason.Exile ? DeathCause.Ejected : DeathCause.Killed;
         record.DeathRound = CurrentRound;
+        Info($"[Summary] Death of {record.PlayerName} ({@event.DeathReason}) in round {CurrentRound}: {record.Death}");
     }
 
     [RegisterEvent]
@@ -225,6 +236,7 @@ public static class BorGameHistory
 
         // Robbed by the Thief: its role is already the stolen one.
         record.KillerRolePart = Roles.BorThief.WasRobbed(target) ? "Thief" : GetIdPart(source);
+        Info($"[Summary] Murder of {target.Data.PlayerName} by {source.Data.PlayerName} in round {CurrentRound}, killer part {record.KillerRolePart ?? "none"}, suicide {source == target}");
 
         if (source == target)
         {
@@ -247,6 +259,7 @@ public static class BorGameHistory
         record.Death = DeathCause.Ejected;
         record.DeathRound = CurrentRound;
         record.EjectedInMeeting = MeetingRecords.Count;
+        Info($"[Summary] {record.PlayerName} ejected in meeting {MeetingRecords.Count}, round {CurrentRound}");
     }
 
     // A modifier in English: key BetterOtherRoles.Modifier.{class name without "Modifier"} (FirstKillShieldModifier:

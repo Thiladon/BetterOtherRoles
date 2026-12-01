@@ -152,6 +152,7 @@ public static class BorImpostorChat
 
         if (!CanWrite)
         {
+            Info("[ImpostorChat] Message refused: dead impostor, read only");
             BorChat.AddSystemMessage(MiraLocaleManager.Get("BetterOtherRoles.ImpostorChat.CannotWrite", "Dead impostors can only read this chat."));
             return true;
         }
@@ -161,8 +162,11 @@ public static class BorImpostorChat
 
         chat.timeSinceLastMessage = 0f;
         var sender = PlayerControl.LocalPlayer;
+        Info($"[ImpostorChat] {sender.Data?.PlayerName} sends \"{text}\" (separate {Separate}, impostor only {IsImpostorOnly})");
         foreach (var player in PlayerControl.AllPlayerControls)
         {
+            if (player && !player.AmOwner && IsImpostor(player))
+                Info($"[ImpostorChat] Routed to {player.Data?.PlayerName} (client {player.OwnerId})");
             if (player && !player.AmOwner && IsImpostor(player))
                 Rpc<ImpostorChatRpc>.Instance.SendTo(sender, player.OwnerId, text);
         }
@@ -192,6 +196,7 @@ public static class BorImpostorChat
 
         if (impostor != IsShown)
         {
+            Info($"[ImpostorChat] Shown chat: {(impostor ? "impostor" : "public")} (separate {Separate}, can show {CanShow}, impostor only {IsImpostorOnly})");
             IsShown = impostor;
             if (Separate)
             {
@@ -580,11 +585,13 @@ public static class BorImpostorChat
         var impostorOnly = IsImpostorOnly && !Minigame.Instance;
         if (impostorOnly && !chat.gameObject.activeSelf)
         {
+            Info("[ImpostorChat] Chat made visible for a living impostor out of meetings");
             chat.SetVisible(true);
             _shownForImpostor = true;
         }
         else if (!impostorOnly && _shownForImpostor && !CanShowPublic)
         {
+            Info("[ImpostorChat] Chat hidden again (no longer impostor only)");
             _shownForImpostor = false;
             chat.SetVisible(false);
         }
@@ -622,6 +629,7 @@ public static class BorImpostorChat
 
         // Its button would give the box its colors back on hover, and the focus on click.
         _inputReadOnly = readOnly;
+        Info($"[ImpostorChat] Chat box read only: {readOnly}");
         if (field.fieldButton)
             field.fieldButton.enabled = !readOnly;
 
@@ -724,6 +732,7 @@ public static class BorImpostorChat
     public static void Clear()
     {
         var chat = GetChat();
+        Info($"[ImpostorChat] Impostor messages cleared ({_impostorBubbles?.Count ?? 0} bubbles)");
         Show(false);
         if (_unreadDot)
             _unreadDot!.enabled = false;
@@ -750,6 +759,7 @@ public static class BorImpostorChat
         // Shown only by an impostor, from an impostor, when the impostor chat can be shown.
         public override void Handle(PlayerControl innerNetObject, string? data)
         {
+            Info($"[ImpostorChat] RPC from {(innerNetObject ? innerNetObject.Data?.PlayerName : "?")}: \"{data}\", can show {CanShow}, sender impostor {IsImpostor(innerNetObject)}");
             if (string.IsNullOrEmpty(data) || !CanShow || !IsImpostor(innerNetObject)) return;
 
             AddMessage(innerNetObject, data!);

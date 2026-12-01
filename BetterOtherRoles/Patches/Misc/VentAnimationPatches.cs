@@ -40,6 +40,7 @@ public static class VentAnimationPatches
         var bounds = vent.myRend ? vent.myRend.bounds : new Bounds(vent.transform.position, Vector3.one * 0.5f);
         var room = mode != VentSight.SameRoom || BorSight.InSameRoom(local.GetTruePosition(), vent.transform.position);
         var sight = room && BorSight.InSight(bounds);
+        Info($"[Vents] Vent animation of {vent.name} for {(pc.Data ? pc.Data.PlayerName : "?")}: mode {mode}, same room {room}, in sight {sight}, on cams {BorSight.OnWatchedCams(bounds)} -> {(sight || BorSight.OnWatchedCams(bounds) ? "shown" : "hidden")}");
         return sight || BorSight.OnWatchedCams(bounds);
     }
 }

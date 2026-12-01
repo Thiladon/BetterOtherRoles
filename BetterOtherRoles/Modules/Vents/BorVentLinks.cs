@@ -29,6 +29,8 @@ public static class BorVentLinks
     /// <param name="to">The vent it leads to.</param>
     public static void Add(Vent from, Vent to)
     {
+        if (!from || !to || from == to)
+            Warning($"[Vents] Link refused: from {(from ? from.name : "null")}, to {(to ? to.name : "null")} (missing or same vent)");
         if (!from || !to || from == to) return;
 
         if (!Added.TryGetValue(from.Id, out var exits))
@@ -37,10 +39,13 @@ public static class BorVentLinks
             Added[from.Id] = exits;
         }
 
+        if (exits.Exists(x => x.Id == to.Id))
+            Info($"[Vents] Link {from.name} -> {to.name} already added");
         if (exits.Exists(x => x.Id == to.Id)) return;
 
         exits.Add(to);
         AddArrow(from, to);
+        Info($"[Vents] Exit added: {from.name} (id {from.Id}) -> {to.name} (id {to.Id}), {from.Buttons.Length} arrow(s), {from.CleaningIndicators.Length} cleaning sign(s)");
     }
 
     /// <summary>
@@ -66,6 +71,7 @@ public static class BorVentLinks
     {
         if (!Added.TryGetValue(__instance.Id, out var exits)) return true;
 
+        Info($"[Vents] Arrows of {__instance.name} {(enabled ? "shown" : "hidden")}: game exits R={(__instance.Right ? __instance.Right.name : "-")}, L={(__instance.Left ? __instance.Left.name : "-")}, C={(__instance.Center ? __instance.Center.name : "-")}, added {string.Join(", ", exits.Select(x => x ? x.name : "null"))}");
         var right = __instance.Right;
         var left = __instance.Left;
         var position = __instance.transform.position;
@@ -159,6 +165,7 @@ public static class BorVentLinks
 
     private static void MoveTo(Vent from, Vent to)
     {
+        Info($"[Vents] Added arrow clicked: {from.name} -> {to.name}, current vent {(Vent.currentVent ? Vent.currentVent.name : "none")}");
         if (Vent.currentVent != from) return;
 
         if (!from.TryMoveToVent(to, out var error))

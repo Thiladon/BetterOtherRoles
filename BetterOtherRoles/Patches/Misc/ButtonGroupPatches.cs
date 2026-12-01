@@ -74,6 +74,7 @@ public static class ButtonGroupPatches
 
         ExtraPanels.Clear();
         ExtraPanels.AddRange(panels);
+        Info($"[ButtonGroup] Extra panels set: {string.Join(", ", panels.Select(x => x ? x.name : "null"))}");
         _dirty = true;
     }
 
@@ -156,6 +157,7 @@ public static class ButtonGroupPatches
         if (!_frame)
             _frame = CreateFrame(container);
 
+        Info($"[ButtonGroup] Rebuild: group [{string.Join(", ", buttons.Select(x => x.Button.name))}], {ExtraPanels.Count} extra panels, meeting animation {KillOverlayHudPatches.IsMeetingAnimation}");
         if (members.Count == 0 || KillOverlayHudPatches.IsMeetingAnimation)
         {
             _frame!.gameObject.SetActive(false);
@@ -211,6 +213,7 @@ public static class ButtonGroupPatches
         frame.transform.localPosition = container.localPosition + (new Vector3((minX + maxX) / 2f, y, z) * containerScale);
         frame.gameObject.layer = container.gameObject.layer;
         frame.gameObject.SetActive(true);
+        Info($"[ButtonGroup] Frame at {frame.transform.localPosition}, size {frame.size}, x from {minX:0.##} to {maxX:0.##}");
 
         foreach (var panel in members.Concat(extraPanels))
         {

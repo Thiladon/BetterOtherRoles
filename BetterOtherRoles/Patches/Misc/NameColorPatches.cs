@@ -37,6 +37,7 @@ public static class NameColorPatches
             _listening = true;
         }
 
+        Info("[NameColor] Intro destroyed: refresh");
         Refresh();
     }
 
@@ -51,6 +52,7 @@ public static class NameColorPatches
             return;
 
         _coloredMeetingId = __instance.GetInstanceID();
+        Info($"[NameColor] Meeting areas ready ({__instance.playerStates.Length}): refresh");
         Refresh();
     }
 
@@ -59,6 +61,8 @@ public static class NameColorPatches
     [HarmonyPostfix]
     public static void DiePostfix(PlayerControl __instance)
     {
+        if (__instance.AmOwner)
+            Info("[NameColor] Local player died: refresh");
         if (__instance.AmOwner)
             Refresh();
     }
@@ -69,12 +73,15 @@ public static class NameColorPatches
         if (!AmongUsClient.Instance || !AmongUsClient.Instance.IsGameStarted || !localRole) return;
 
         var display = Settings.NameColors.Value;
+        Info($"[NameColor] Refresh: display {display}, local role {localRole!.NiceName}, ghost sees roles {BorGhostInfo.SeesRoles}, in meeting {(bool)MeetingHud.Instance}");
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             var role = player ? AliveRolePatches.GetRole(player) : null;
             if (!role) continue;
 
-            SetPlayerNameColor(player, GetNameColor(display, localRole!, player, role!));
+            var color = GetNameColor(display, localRole!, player, role!);
+            Info($"[NameColor] {player.Data.PlayerName} ({role!.NiceName}) -> #{ColorUtility.ToHtmlStringRGB(color)} (own {player.AmOwner}, known {GetKnownColor(localRole!, player, role!).HasValue}, each other {KnowsEachOther(localRole!, role!)})");
+            SetPlayerNameColor(player, color);
         }
     }
 

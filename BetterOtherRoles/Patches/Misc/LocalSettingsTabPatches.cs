@@ -34,6 +34,7 @@ public static class LocalSettingsTabPatches
             lowestY = Mathf.Min(lowestY, scroller.Inner.GetChild(i).localPosition.y);
 
         var contentHeight = ContentTop - lowestY + BottomMargin;
+        Info($"[LocalSettings] Tab {__instance.TabName}: {scroller.Inner.childCount} elements, lowest y {lowestY:0.##}, scroll max {Mathf.Max(0f, contentHeight - VisibleHeight):0.##}");
         scroller.SetBounds(new FloatRange(0, Mathf.Max(0f, contentHeight - VisibleHeight)), new FloatRange(0, 0));
         scroller.ScrollToTop();
     }

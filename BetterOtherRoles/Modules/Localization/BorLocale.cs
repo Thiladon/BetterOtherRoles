@@ -16,6 +16,7 @@ public static class BorLocale
     /// </summary>
     public static void Initialize()
     {
+        Info("[Language] BetterOtherRoles locale files registered to MiraAPI");
         MiraLocaleManager.Register(BetterOtherRolesPlugin.Id, "BetterOtherRoles", typeof(BetterOtherRolesPlugin).Assembly);
     }
 
@@ -34,6 +35,8 @@ public static class BorLocale
 
         foreach (var button in CustomButtonManager.Buttons)
         {
+            if (button.Button != null && button.GetType().Assembly == typeof(BorLocale).Assembly)
+                Info($"[Language] Button label written again: {button.Name}");
             if (button.Button != null && button.GetType().Assembly == typeof(BorLocale).Assembly)
                 button.OverrideName(button.Name.ToUpperInvariant());
         }

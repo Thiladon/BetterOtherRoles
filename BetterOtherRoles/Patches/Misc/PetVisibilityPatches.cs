@@ -45,6 +45,10 @@ public static class PetVisibilityPatches
                 _ => false,
             };
 
+            if (hide && !Hidden.Contains(player.PlayerId))
+                Info($"[Pets] Pet of {player.Data.PlayerName} hidden (mode {mode}, dead {player.Data.IsDead}, disconnected {player.Data.Disconnected})");
+            if (!hide && Hidden.Contains(player.PlayerId))
+                Info($"[Pets] Pet of {player.Data.PlayerName} shown again (mode {mode})");
             if (hide)
             {
                 if (pet.gameObject.activeSelf)
@@ -61,6 +65,7 @@ public static class PetVisibilityPatches
     // After the game: the players keep their pet in the lobby.
     private static void ShowAll()
     {
+        Info($"[Pets] Out of the game: {Hidden.Count} pets shown again");
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             if (player && Hidden.Contains(player.PlayerId))

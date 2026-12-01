@@ -39,7 +39,9 @@ public static class BorRoleSelector
     {
         var maxCount = (int)max;
         var minCount = Math.Min((int)min, maxCount);
-        return Math.Min(Rng.Next(minCount, maxCount + 1), players);
+        var count = Math.Min(Rng.Next(minCount, maxCount + 1), players); // TEMPORARY (debug logs): was returned directly
+        Info($"[Assign] count rolled between {minCount} and {maxCount}, {players} players: {count}");
+        return count; // TEMPORARY (debug logs)
     }
 
     /// <summary>
@@ -104,6 +106,10 @@ public static class BorRoleSelector
             }
         }
 
+        Info($"[Assign] slots {string.Join(", ", slots.Select(x => $"{x.Key} {x.Value}"))}, players {impostorPlayers} impostors / {crewmatePlayers} others; " +
+             $"100 %: {string.Join(" ", ensured.Select(x => $"{x.Key} [{string.Join(", ", x.Value.Select(Name))}]"))}; " +
+             $"tickets: {string.Join(" ", tickets.Select(x => $"{x.Key} [{string.Join(", ", x.Value.Select(t => $"{Name(t.RoleId)} {t.Chance}%"))}]"))}");
+
         // 100 % roles: a random faction, then a random role of it.
         while (TryDrawFaction(x => ensured[x].Count > 0, out var faction))
         {
@@ -137,6 +143,7 @@ public static class BorRoleSelector
 
         void Select(BorFaction faction, ushort roleId)
         {
+            Info($"[Assign] selected {Name(roleId)} ({faction}), slots left {slots[faction] - 1}");
             selected[faction].Add(roleId);
             slots[faction]--;
             playersLeft[faction == BorFaction.Impostor]--;
@@ -148,6 +155,7 @@ public static class BorRoleSelector
                 return;
 
             var dependentFaction = GetFaction(dependent);
+            Info($"[Assign] dependent role {Name(dependentId)} of {Name(roleId)}: chance {mainRole.DependentRoleChance} %, slot in {dependentFaction}: {HasSlot(dependentFaction)}");
             if (mainRole.DependentRoleChance < 100)
             {
                 AddTicket(dependentFaction, dependentId, mainRole.DependentRoleChance);
@@ -169,6 +177,8 @@ public static class BorRoleSelector
                 if (otherId == roleId || other is not ICustomRole || !AreExclusive(role, other) || !blocked.Add(otherId))
                     continue;
 
+                Info($"[Assign] {Name(otherId)} blocked by {Name(roleId)} (exclusive)");
+
                 foreach (var faction in factions)
                 {
                     ensured[faction].RemoveAll(x => x == otherId);
@@ -181,8 +191,16 @@ public static class BorRoleSelector
         void AddTicket(BorFaction faction, ushort roleId, int chance)
         {
             if (!blocked.Contains(roleId) && Rng.Next(100) < chance)
+            {
                 tickets[faction].Add((roleId, chance));
+                return;
+            }
+
+            Info($"[Assign] {Name(roleId)} ({chance} %) failed its chance roll{(blocked.Contains(roleId) ? " (blocked)" : string.Empty)}");
         }
+
+        // TEMPORARY (debug logs): a role id as a name.
+        static string Name(ushort roleId) => GetModRole(roleId) is { } role ? role.GetType().Name : ((AmongUs.GameOptions.RoleTypes)roleId).ToString();
     }
 
     public static void Shuffle<T>(IList<T> list)

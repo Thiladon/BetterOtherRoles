@@ -58,6 +58,7 @@ public static class BorSpectators
     /// <param name="spectator">Whether to be a spectator.</param>
     public static void SetLocal(bool spectator)
     {
+        Info($"[Spectator] Local choice sent: spectator {spectator}");
         _wanted = spectator;
         _sentPlayers = PlayerControl.AllPlayerControls.Count;
 
@@ -71,6 +72,7 @@ public static class BorSpectators
     /// </summary>
     public static void ClearAll()
     {
+        Info($"[Spectator] All spectators cleared ({Ids.Count} before)");
         Ids.Clear();
         _wanted = false;
         if (AmongUsClient.Instance && AmongUsClient.Instance.AmHost && PlayerControl.LocalPlayer)
@@ -83,6 +85,7 @@ public static class BorSpectators
     [HarmonyPostfix]
     public static void OnGameJoinedPostfix(AmongUsClient __instance)
     {
+        Info($"[Spectator] Lobby joined ({__instance.GameId}, previous {_lobbyId}): list cleared, local choice {(__instance.GameId != _lobbyId ? "forgotten" : $"kept ({_wanted})")}");
         Ids.Clear();
         _sentPlayers = 0;
         if (__instance.GameId != _lobbyId)
@@ -109,6 +112,7 @@ public static class BorSpectators
         if (players < _sentPlayers) _sentPlayers = players;
         if (Ids.Contains(local.PlayerId) && players <= _sentPlayers) return;
 
+        Info($"[Spectator] Choice sent again ({players} players, in own list: {Ids.Contains(local.PlayerId)})");
         _sentPlayers = players;
         _sentTime = Time.time;
         Rpc<ToggleRpc>.Instance.Send(true);
@@ -119,6 +123,8 @@ public static class BorSpectators
     [HarmonyPrefix]
     public static void HandleDisconnectPrefix(PlayerControl player)
     {
+        if (player && Ids.Contains(player.PlayerId)) // TEMPORARY (debug logs)
+            Info($"[Spectator] Spectator {player.PlayerId} disconnected: removed from the list");
         if (player)
             Ids.Remove(player.PlayerId);
     }
@@ -144,6 +150,8 @@ public static class BorSpectators
                 Ids.Add(innerNetObject.PlayerId);
             else
                 Ids.Remove(innerNetObject.PlayerId);
+            Info($"[Spectator] {innerNetObject.Data.PlayerName} {(data ? "wants to be" : "stops being")} a spectator (allowed {Allowed}): {Ids.Count} spectators");
+
             // The player shielded next may change (host).
             Shield.BorFirstKillShield.SpectatorChanged(innerNetObject, shieldedBefore);
         }
@@ -163,6 +171,7 @@ public static class BorSpectators
 
         public override void Handle(PlayerControl innerNetObject, byte[]? data)
         {
+            Info($"[Spectator] List RPC received from {(innerNetObject ? innerNetObject.PlayerId.ToString(BetterOtherRolesPlugin.Culture) : "?")} ({data?.Length ?? 0} ids, from the host: {innerNetObject && innerNetObject.OwnerId == AmongUsClient.Instance.HostId})");
             if (!innerNetObject || innerNetObject.OwnerId != AmongUsClient.Instance.HostId) return;
 
             Ids.Clear();
@@ -170,6 +179,8 @@ public static class BorSpectators
                 Ids.Add(playerId);
             if (PlayerControl.LocalPlayer && !Ids.Contains(PlayerControl.LocalPlayer.PlayerId))
                 _wanted = false;
+
+            Info($"[Spectator] list from the host: {string.Join(", ", Ids)}");
         }
     }
 }

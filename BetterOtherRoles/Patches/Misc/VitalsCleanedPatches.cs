@@ -38,6 +38,8 @@ public static class VitalsCleanedPatches
 
             if (!BorCleanedBodies.TryGet(panel.PlayerInfo.PlayerId, out var mode)) continue;
 
+            if (mode == CleanedBody.Disconnected && !panel.IsDiscon)
+                Info($"[Bodies] Vitals: {panel.PlayerInfo.PlayerName} shown disconnected (body cleaned)");
             if (mode == CleanedBody.Missing && panel.Background.sprite != BorCleanedBodies.MissingSprite)
                 SetMissing(panel);
             else if (mode == CleanedBody.Disconnected && !panel.IsDiscon)
@@ -49,6 +51,7 @@ public static class VitalsCleanedPatches
     // with a beating line.
     private static void SetAlive(VitalsMinigame minigame, VitalsPanel panel)
     {
+        Info($"[Bodies] Vitals: {panel.PlayerInfo.PlayerName} revived while the vitals are open, panel alive again");
         panel.IsDead = false;
         panel.IsDiscon = false;
         panel.Background.sprite = minigame.PanelPrefab.Background.sprite;
@@ -59,6 +62,7 @@ public static class VitalsCleanedPatches
     // As the game's SetDead, without a flat line: IsDead stays on, so the game leaves the panel as it is.
     private static void SetMissing(VitalsPanel panel)
     {
+        Info($"[Bodies] Vitals: {panel.PlayerInfo.PlayerName} shown missing (body cleaned)");
         panel.IsDead = true;
         panel.IsDiscon = false;
         panel.Background.sprite = BorCleanedBodies.MissingSprite;

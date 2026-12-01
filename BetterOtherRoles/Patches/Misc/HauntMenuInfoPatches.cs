@@ -33,6 +33,7 @@ public static class HauntMenuInfoPatches
         __instance.FilterText.text = target.Data.IsDead
             ? TranslationController.Instance.GetString(StringNames.Ghost)
             : string.Empty;
+        Info($"[Haunt] Target {target.Data.PlayerName}: \"{__instance.NameText.text}\", dead {target.Data.IsDead}, sees roles {BorGhostInfo.SeesRoles}");
     }
 
     [HarmonyPatch(typeof(HauntMenuMinigame), nameof(HauntMenuMinigame.Start))]
@@ -50,6 +51,7 @@ public static class HauntMenuInfoPatches
                 active++;
         }
 
+        Info($"[Haunt] Impostor filter shown (ghost sees roles), {active} filter buttons");
         var edge = FilterSpacing * active / 2f;
         var index = 0;
         foreach (var button in buttons)

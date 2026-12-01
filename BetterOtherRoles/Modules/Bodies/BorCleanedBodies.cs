@@ -65,6 +65,7 @@ public static class BorCleanedBodies
     /// <param name="fade">Whether it fades out first (false: gone at once, as the bodies eaten by the Vulture).</param>
     public static void Clean(DeadBody body, bool fade = true)
     {
+        Info($"[Bodies] Clean asked: body {(body ? body.ParentId.ToString(BetterOtherRolesPlugin.Culture) : "null")}, already reported {body && body.Reported}, fade {fade}");
         if (!body || body.Reported) return;
 
         // Not reportable from now on, even while it fades out.
@@ -92,6 +93,8 @@ public static class BorCleanedBodies
         var alphas = renderers.Select(x => x.color.a).ToArray();
         for (var time = 0f; time < fadeDuration; time += Time.deltaTime)
         {
+            if (!body)
+                Warning($"[Bodies] Body of player {parentId} gone while fading out");
             if (!body) yield break;
 
             for (var i = 0; i < renderers.Length; i++)
@@ -110,6 +113,7 @@ public static class BorCleanedBodies
 
         var mode = OptionGroupSingleton<GameplayOptions>.Instance.CleanedBodies.Value;
         Cleaned[parentId] = mode;
+        Info($"[Bodies] Body of player {parentId} cleaned: shown on vitals as {mode} ({(mode == CleanedBody.Disconnected ? "destroyed" : "hidden")})");
         if (mode == CleanedBody.Disconnected)
         {
             UnityEngine.Object.Destroy(body.gameObject);

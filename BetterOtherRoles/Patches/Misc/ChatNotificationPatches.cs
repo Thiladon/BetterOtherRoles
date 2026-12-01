@@ -24,6 +24,7 @@ public static class ChatNotificationPatches
         if (!ShipStatus.Instance || PlayerCustomizationMenu.Instance) return true;
         if (!LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance.ChatNotificationsInGame.Value || !sender || !sender.Data) return true;
 
+        Info($"[Chat] In-game notification of a message from {sender.Data.PlayerName}");
         __instance.timeOnScreen = TimeOnScreen;
         __instance.gameObject.SetActive(true);
         __instance.SetCosmetics(sender.Data);

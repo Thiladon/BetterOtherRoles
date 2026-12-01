@@ -26,12 +26,15 @@ public static class BorMeetingDeaths
         var area = meeting.playerStates.FirstOrDefault(x => x && (byte)x.PlayerId == target.PlayerId);
         if (!area) return;
 
+        Info($"[Meeting] {target.Data.PlayerName} killed during the meeting: had voted {area!.DidVote}, area set dead, state {meeting.state}, victim is me {target.AmOwner}");
         if (area!.DidVote)
             area.UnsetVote();
         area.SetDead(true);
 
         // Time added on every client (each one counts the time of the meeting): the meeting timer goes back.
         var added = OptionGroupSingleton<GameplayOptions>.Instance.AddedMeetingDeathTime.Value;
+        if (added > 0f && meeting.state is > MeetingHud.MeetingStates.Animating and < MeetingHud.MeetingStates.Results)
+            Info($"[Meeting] {added} s added to the meeting (timer {meeting.discussionTimer:0.#} -> {meeting.discussionTimer - added:0.#})");
         if (added > 0f && meeting.state is > MeetingHud.MeetingStates.Animating and < MeetingHud.MeetingStates.Results)
             meeting.discussionTimer -= added;
 
@@ -56,6 +59,7 @@ public static class BorMeetingDeaths
             if (!data.VotedFor(target.PlayerId)) continue;
 
             var count = data.Votes.RemoveAll(x => x.Suspect == target.PlayerId);
+            Info($"[Meeting] Host: {count} vote(s) of {voter.Data.PlayerName} against {target.Data.PlayerName} given back");
             data.IncreaseRemainingVotes(count);
             VotingUtils.RpcRemoveVote(PlayerControl.LocalPlayer, voter.PlayerId, target.PlayerId);
         }

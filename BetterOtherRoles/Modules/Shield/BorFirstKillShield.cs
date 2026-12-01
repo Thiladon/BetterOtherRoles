@@ -82,6 +82,7 @@ public static class BorFirstKillShield
         if (!AmongUsClient.Instance.AmHost || !Options.FirstKillShield.Value || !PlayerControl.LocalPlayer) return;
 
         var after = NextShielded;
+        Info($"[Shield] {player.Data.PlayerName} spectator changed: next shielded {before ?? "nobody"} -> {after ?? "nobody"}");
         if (after == before) return;
 
         PlayerControl.LocalPlayer.RpcShieldMoved(player.Data.PlayerName, after ?? string.Empty, Spectators.BorSpectators.IsSpectator(player.Data));
@@ -98,6 +99,7 @@ public static class BorFirstKillShield
     [MethodRpc((uint)BorRpc.ShieldMoved)]
     public static void RpcShieldMoved(this PlayerControl host, string spectator, string next, bool spectating)
     {
+        Info($"[Shield] ShieldMoved RPC from {(host ? host.Data?.PlayerName : "?")}: spectator \"{spectator}\", next \"{next}\", spectating {spectating}");
         if (!host || host.OwnerId != AmongUsClient.Instance.HostId) return;
 
         string message;
@@ -117,6 +119,7 @@ public static class BorFirstKillShield
     /// <param name="name">The name of the player.</param>
     public static void Choose(string name)
     {
+        Info($"[Shield] Chosen for the next game: {_chosen ?? "nobody"} -> {name}");
         _chosen = name;
     }
 
@@ -142,6 +145,7 @@ public static class BorFirstKillShield
         if (Murdered.Count >= MaxRemembered || Murdered.Contains(name)) return;
 
         Murdered.Add(name);
+        Info($"[Shield] Murder remembered for the next shield: {string.Join(", ", Murdered)}");
     }
 
     /// <summary>
@@ -154,6 +158,7 @@ public static class BorFirstKillShield
 
         // The players murdered in the game that just ended (a spectator skipped), then a new list for this one.
         var found = Candidates().FirstOrDefault(x => x);
+        Info($"[Shield] Game start: option {Options.FirstKillShield.Value}, chosen {_chosen ?? "nobody"}, murdered [{string.Join(", ", Murdered)}], shielded {(found ? found!.Data.PlayerName : "nobody")}, expiry {Options.FirstKillShieldExpiry.Value}, duration {Options.FirstKillShieldDuration.Value}");
         Murdered.Clear();
         _chosen = null;
         _timeLeft = 0f;
@@ -170,6 +175,7 @@ public static class BorFirstKillShield
     {
         if (!AmongUsClient.Instance.AmHost || Options.FirstKillShieldExpiry.Value == ShieldExpiry.Duration) return;
 
+        Info("[Shield] Meeting: shield removed (ends at the first meeting)");
         RemoveShield();
     }
 
@@ -185,6 +191,7 @@ public static class BorFirstKillShield
         _timeLeft -= Time.deltaTime;
         if (_timeLeft > 0f) return;
 
+        Info("[Shield] Shield duration over: shield removed");
         RemoveShield();
     }
 
@@ -198,6 +205,7 @@ public static class BorFirstKillShield
         if (@event.IgnoreDefense || @event.Source == @event.Target || !@event.Target || !@event.Target.HasModifier<FirstKillShieldModifier>()) return;
 
         @event.Cancel();
+        Info($"[Shield] Kill of {@event.Target.Data?.PlayerName} by {(@event.Source ? @event.Source.Data?.PlayerName : "?")} stopped by the shield (attacker is me: {@event.Source.AmOwner})");
         if (@event.Source.AmOwner) Stopped(@event.Target);
     }
 
@@ -211,6 +219,7 @@ public static class BorFirstKillShield
 
         // Kill buttons of the mod (the Sheriff): their cooldown starts again on the click.
         var cooldown = Options.FirstKillShieldCooldown.Value ? Options.FirstKillShieldCooldownValue.Value : 0f;
+        Info($"[Shield] Attacker feedback {feedback}, kill cooldown {cooldown} (short cooldown option {Options.FirstKillShieldCooldown.Value})");
         var role = PlayerControl.LocalPlayer.Data.Role;
         foreach (var button in CustomButtonManager.Buttons.Where(x => x is IBorKillButton && x.Enabled(role)))
         {
@@ -225,6 +234,7 @@ public static class BorFirstKillShield
         _timeLeft = 0f;
         foreach (var player in PlayerControl.AllPlayerControls)
         {
+            if (player && player.HasModifier<FirstKillShieldModifier>()) Info($"[Shield] Shield of {player.Data?.PlayerName} removed");
             if (player && player.HasModifier<FirstKillShieldModifier>()) player.RpcRemoveModifier<FirstKillShieldModifier>();
         }
     }

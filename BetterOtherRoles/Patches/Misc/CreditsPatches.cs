@@ -90,6 +90,7 @@ public static class CreditsPatches
 
         _controllerId = id;
         _borPage = false;
+        Info("[Credits] New credits screen: BOR page button added");
         AddButton(__instance);
     }
 
@@ -101,6 +102,8 @@ public static class CreditsPatches
         if (!screen) return;
 
         var model = DestroyableSingleton<DisconnectPopup>.Instance.transform.Find("OkayButton");
+        if (!model)
+            Warning("[Credits] OkayButton of the DisconnectPopup not found: no BOR page button");
         if (!model) return;
 
         var copy = Object.Instantiate(model!.gameObject, screen!.transform);
@@ -144,6 +147,7 @@ public static class CreditsPatches
         for (var i = panel.childCount - 1; i >= 0; i--)
             Object.Destroy(panel.GetChild(i).gameObject);
 
+        Info($"[Credits] Show the {(_borPage ? "BOR" : "Among Us")} credits");
         if (_borPage)
             BuildPanels(controller, MakeBorCredits());
         else
@@ -162,6 +166,8 @@ public static class CreditsPatches
 
         foreach (var (format, first, second) in entries)
         {
+            if (!prefabs.ContainsKey(format))
+                Warning($"[Credits] No format \"{format}\" in the credits: entry {first} skipped");
             if (!prefabs.TryGetValue(format, out var parts)) continue;
 
             var panel = Object.Instantiate(controller.creditPanelPrefab, controller.creditMainPanel.transform);

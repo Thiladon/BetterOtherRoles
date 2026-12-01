@@ -21,9 +21,11 @@ public static class KillAnimationPatches
     {
         var role = killer ? killer.Role : null;
         
+        Info($"[KillAnim] Kill animation, killer {(killer ? killer.PlayerName : "?")} (role: {(role ? role!.NiceName : "none")}, modded: {role is ICustomRole})");
         if (!role || role is not ICustomRole || !RoleManager.InstanceExists) return;
 
         var vanilla = RoleManager.Instance.GetRole(role!.IsImpostor ? RoleTypes.Impostor : RoleTypes.Crewmate);
+        Info($"[KillAnim] Vanilla animations of {(role.IsImpostor ? RoleTypes.Impostor : RoleTypes.Crewmate)} given to {role.NiceName}: {(bool)vanilla}");
         if (vanilla)
             role.CustomKillAnimations = vanilla.CustomKillAnimations;
     }

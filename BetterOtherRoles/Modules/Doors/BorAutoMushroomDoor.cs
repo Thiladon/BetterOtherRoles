@@ -54,6 +54,7 @@ public sealed class BorAutoMushroomDoor(nint cppPtr) : AutoOpenDoor(cppPtr)
         if (_open == open) return;
 
         _open = open;
+        Info($"[Doors] Mushroom wall {name} ({Room}) {(open ? "opened" : "closed")}, closed timer {ClosedTimer}, cooldown {CooldownTimer}");
         if (wallCollider) wallCollider!.isTrigger = open;
         if (shadowColl) shadowColl!.enabled = !open;
         if (bottomColl) bottomColl!.enabled = !open;

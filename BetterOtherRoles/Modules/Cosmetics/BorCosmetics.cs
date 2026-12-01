@@ -30,17 +30,20 @@ public static class BorCosmetics
 
     private static IEnumerator CoDownload()
     {
+        Info($"[Cosmetics] Bundle download: auto download {AutoDownload()}, folder {CosmeticPaths.BundlePath}");
         if (!AutoDownload()) yield break;
 
         Directory.CreateDirectory(CosmeticPaths.BundlePath);
         foreach (var bundle in Bundles)
         {
             var path = Path.Combine(CosmeticPaths.BundlePath, bundle);
+            Info($"[Cosmetics] {bundle}: {(File.Exists(path) ? "already there" : "downloading")}");
             if (File.Exists(path)) continue;
 
             var task = PluginCompat.DownloadBundle(RepositoryUrl + bundle, path);
             while (!task.IsCompleted)
                 yield return null;
+            Info($"[Cosmetics] {bundle} download over: status {task.Status}, file there {File.Exists(path)}");
         }
     }
 

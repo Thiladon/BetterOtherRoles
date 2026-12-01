@@ -23,6 +23,7 @@ public static class HudStartButtonsPatches
     [HarmonyPriority(Priority.First)]
     public static void KeepButtonsPostfix(HudManager __instance)
     {
+        Info("[Hud] HudManager.Start: vanilla buttons kept during the MiraAPI postfix");
         _keptButtons =
         [
             __instance.KillButton, __instance.UseButton, __instance.ReportButton, __instance.ImpostorVentButton,
@@ -35,6 +36,7 @@ public static class HudStartButtonsPatches
     [HarmonyPriority(Priority.Last)]
     public static void ReleaseButtonsPostfix()
     {
+        Info("[Hud] HudManager.Start: MiraAPI postfix done, buttons released");
         _keptButtons = null;
     }
 }

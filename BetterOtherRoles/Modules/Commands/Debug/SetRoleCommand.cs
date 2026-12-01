@@ -49,6 +49,7 @@ public sealed class SetRoleCommand : BorCommand
             return;
         }
 
+        Info($"[Command] /setrole: {player.Data.PlayerName} -> {GetCommandName(role)}");
         BorDebugActions.SetRole(player, role);
         BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.SetRole.Done", "{0} is now {1}.")
             .Replace("{0}", player.Data.PlayerName)

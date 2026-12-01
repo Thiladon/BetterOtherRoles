@@ -44,10 +44,12 @@ public static class BorAmongStatUpload
     /// </summary>
     public static void Send(string fileName, AmongStatFile file, JsonSerializerOptions options)
     {
+        Info($"[AmongStat] Upload of {fileName}: Send Stats Online {OptionGroupSingleton<LobbyOptions>.Instance.SendStatsOnline.Value}");
         if (!OptionGroupSingleton<LobbyOptions>.Instance.SendStatsOnline.Value) return;
 
         var url = OwnOrBuiltIn(_serverUrl, BuiltInServer);
         var code = OwnOrBuiltIn(_hostCode, BuiltInCode);
+        Info($"[AmongStat] Server: own {!string.IsNullOrWhiteSpace(_serverUrl?.Value)}, set {url.Length > 0}; host code: own {!string.IsNullOrWhiteSpace(_hostCode?.Value)}, set {code.Length > 0}");
         if (url.Length == 0 || code.Length == 0)
         {
             Warning("AmongStat: no server or host code in this build (.env), the statistics stay on this computer.");
@@ -56,6 +58,7 @@ public static class BorAmongStatUpload
 
         // Made now: the file changes with the next game.
         var body = JsonSerializer.Serialize(new AmongStatUpload { FileName = fileName, File = file }, options);
+        Info($"[AmongStat] Sending {fileName} ({body.Length} characters) off the main thread");
         _ = Task.Run(() => SendAsync(url, code, body, fileName));
     }
 

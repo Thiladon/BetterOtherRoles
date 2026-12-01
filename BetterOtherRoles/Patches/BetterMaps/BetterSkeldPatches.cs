@@ -38,6 +38,7 @@ public static class BetterSkeldPatches
         if (__instance.Type != ShipStatus.MapType.Ship || IsDleks() || !BetterSkeldOptions.IsOn()) return;
 
         var options = OptionGroupSingleton<BetterSkeldOptions>.Instance;
+        Info($"[BetterSkeld] Skeld started, vent network: {options.VentNetwork.Value}, admin table disabled: {options.DisableAdminTable.Value}, vitals: {options.Vitals.Value}, theme: {options.Theme.Value}");
         switch (options.VentNetwork.Value)
         {
             case SkeldVentNetwork.Bor:
@@ -62,6 +63,7 @@ public static class BetterSkeldPatches
     {
         if (_polus is not { } handle) return;
 
+        Info("[BetterSkeld] Map destroyed: prefab of Polus released");
         _polus = null;
         Addressables.Release(handle);
     }
@@ -72,6 +74,7 @@ public static class BetterSkeldPatches
         try
         {
             change();
+            Info($"[BetterSkeld] Applied: {name}");
         }
         catch (Exception e)
         {
@@ -117,6 +120,7 @@ public static class BetterSkeldPatches
         lowerReactor.Center = security;
         electrical.Center = lowerEngine;
         lowerEngine.Center = electrical;
+        Info($"[BetterSkeld] BOR vent links: {string.Join(" | ", ship.AllVents.Select(DescribeVent))}");
     }
 
     // TOU-Mira 1.7.9 (SkeldVentMode.FourGroups): engines and reactor in a ring, Weapons, Navigation and Shields in
@@ -157,13 +161,19 @@ public static class BetterSkeldPatches
         shields.Right = navSouth;
         shields.Center = weapons;
         shields.Left = null;
+        Info($"[BetterSkeld] Four groups vent links: {string.Join(" | ", ship.AllVents.Select(DescribeVent))}");
     }
+
+    // TEMPORARY (debug logs)
+    private static string DescribeVent(Vent vent) =>
+        $"{vent.name}[L={(vent.Left ? vent.Left.name : "-")},C={(vent.Center ? vent.Center.name : "-")},R={(vent.Right ? vent.Right.name : "-")}]";
 
     // The table can no longer be used, and the map on it stops moving.
     private static void DisableAdmin(ShipStatus ship)
     {
         FindObject(ship, "MapRoomConsole").GetComponent<Collider2D>().enabled = false;
         FindObject(ship, "MapAnimation").SetActive(false);
+        Info("[BetterSkeld] Admin table disabled (MapRoomConsole collider off, MapAnimation hidden)");
     }
 
     // The decorations of the dates (MapDecor turns on the one of today in its Awake): the one chosen alone, or none.
@@ -183,6 +193,8 @@ public static class BetterSkeldPatches
             if (decor)
                 decor.gameObject.SetActive(shown != null && decor.name.Contains(shown));
         }
+
+        Info($"[BetterSkeld] Theme {theme}: decor shown = {shown ?? "none"}");
     }
 
     // Copy of the vitals of Polus, child of the map: destroyed with it after the game.
@@ -194,6 +206,7 @@ public static class BetterSkeldPatches
 
         if (!ship || ShipStatus.Instance != ship)
         {
+            Warning("[BetterSkeld] Polus prefab loaded after the Skeld was gone: vitals not added");
             ShipDestroyPostfix();
             yield break;
         }
@@ -226,6 +239,7 @@ public static class BetterSkeldPatches
         var offset = target.center - bounds.center;
         vitals.position = new Vector3(vitals.position.x + offset.x, vitals.position.y + offset.y, tapes.transform.position.z - 0.01f);
         tapes.enabled = false;
+        Info($"[BetterSkeld] Vitals added in place of {tapes.name}: position {vitals.position}, scale {vitals.localScale}");
     }
 
     // The mirrored Skeld has the same type: told apart by the map chosen.

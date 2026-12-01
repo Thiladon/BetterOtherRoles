@@ -26,9 +26,12 @@ public static class SabotageDurationPatches
     [HarmonyPostfix]
     public static void ReactorUpdatePostfix(ReactorSystemType __instance, bool __state)
     {
+        if (__state != __instance.IsActive)
+            Info($"[Sabotage] Reactor on {CurrentMap()}: active {__state} -> {__instance.IsActive}, countdown {__instance.Countdown}, option {Options.Reactor(CurrentMap())?.ToString(BetterOtherRolesPlugin.Culture) ?? "game default"}");
         if (__state || !__instance.IsActive || Options.Reactor(CurrentMap()) is not { } duration) return;
 
         __instance.Countdown = duration;
+        Info($"[Sabotage] Reactor countdown set to {duration}");
     }
 
     // Oxygen (Skeld, dlekS, MIRA HQ).
@@ -40,9 +43,12 @@ public static class SabotageDurationPatches
     [HarmonyPostfix]
     public static void OxygenUpdatePostfix(LifeSuppSystemType __instance, bool __state)
     {
+        if (__state != __instance.IsActive)
+            Info($"[Sabotage] Oxygen on {CurrentMap()}: active {__state} -> {__instance.IsActive}, countdown {__instance.Countdown}, option {Options.Oxygen(CurrentMap())?.ToString(BetterOtherRolesPlugin.Culture) ?? "game default"}");
         if (__state || !__instance.IsActive || Options.Oxygen(CurrentMap()) is not { } duration) return;
 
         __instance.Countdown = duration;
+        Info($"[Sabotage] Oxygen countdown set to {duration}");
     }
 
     // Crash of the Airship: the game sets 90 s each time it is sabotaged (even while it runs).
@@ -54,9 +60,12 @@ public static class SabotageDurationPatches
     [HarmonyPostfix]
     public static void CrashUpdatePostfix(HeliSabotageSystem __instance, float __state)
     {
+        if (!Mathf.Approximately(__instance.Countdown, __state))
+            Info($"[Sabotage] Airship crash countdown changed by the game: {__state} -> {__instance.Countdown}");
         if (Mathf.Approximately(__instance.Countdown, __state) || !Mathf.Approximately(__instance.Countdown, GameCrashCountdown)) return;
 
         __instance.Countdown = Options.AirshipCrash.Value;
+        Info($"[Sabotage] Airship crash countdown set to {Options.AirshipCrash.Value}");
     }
 
     // Mushroom mixup of The Fungle: time until everyone gets their look back.
@@ -68,9 +77,12 @@ public static class SabotageDurationPatches
     [HarmonyPostfix]
     public static void MixupUpdatePostfix(MushroomMixupSabotageSystem __instance, bool __state)
     {
+        if (__state != __instance.IsActive)
+            Info($"[Sabotage] Mushroom mixup: active {__state} -> {__instance.IsActive}");
         if (__state || !__instance.IsActive) return;
 
         __instance.currentSecondsUntilHeal = Options.FungleMixup.Value;
+        Info($"[Sabotage] Mushroom mixup heal time set to {Options.FungleMixup.Value}");
     }
 
     private static MapNames CurrentMap() => (MapNames)GameOptionsManager.Instance.CurrentGameOptions.MapId;

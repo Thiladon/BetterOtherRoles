@@ -35,6 +35,7 @@ public static class BorLobbyCode
         _copiedGameId = client.GameId;
         var code = GameCode.IntToGameName(client.GameId);
         GUIUtility.systemCopyBuffer = code;
+        Info($"[LobbyCode] Lobby code {code} copied to the clipboard");
         Coroutines.Start(CoTellCopied(code));
     }
 

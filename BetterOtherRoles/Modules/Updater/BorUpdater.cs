@@ -41,6 +41,7 @@ public static class BorUpdater
         get => _skippedVersion?.Value ?? string.Empty;
         set
         {
+            Info($"[Updater] Skipped version: \"{SkippedVersion}\" -> \"{value}\"");
             if (_skippedVersion != null)
                 _skippedVersion.Value = value;
         }
@@ -98,6 +99,7 @@ public static class BorUpdater
     {
         if (_check != null || !LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance.CheckUpdates.Value) return;
 
+        Info($"[Updater] Checking the releases (betas shown: {ShowBetas})");
         State = UpdaterState.Checking;
         _check = Task.Run(BorReleases.GetAsync);
     }
@@ -138,6 +140,8 @@ public static class BorUpdater
             resource.CopyTo(file);
         }
 
+        Info($"[Updater] Installer extracted to {path} for release {release.Github.Tag}");
+
         var args = $"--update --game \"{Paths.GameRootPath}\" --release \"{release.Github.Tag}\" --wait-pid {Environment.ProcessId} --restart";
         Info($"[Updater] Installer started: {args}");
 
@@ -148,6 +152,7 @@ public static class BorUpdater
             start.Environment.Remove(key);
 
         using var process = Process.Start(start);
+        Info($"[Updater] Installer process started: {process != null}, quitting the game");
         Application.Quit();
     }
 }

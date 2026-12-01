@@ -41,12 +41,14 @@ public static class StopStartPatches
     [MethodRpc((uint)BorRpc.StopStart)]
     public static void RpcStopStart(PlayerControl player, bool isAdmin)
     {
+        Info($"[Lobby] StopStart RPC from {(player ? player.Data?.PlayerName : "?")}: admin {isAdmin}, am host {AmongUsClient.Instance.AmHost}, counting {GameStartManager.InstanceExists && GameStartManager.Instance.startState == GameStartManager.StartingStates.Countdown}, any player can stop {OptionGroupSingleton<LobbyOptions>.Instance.AnyPlayerCanStopStart.Value}");
         if (!AmongUsClient.Instance.AmHost || !GameStartManager.InstanceExists ||
             GameStartManager.Instance.startState != GameStartManager.StartingStates.Countdown)
             return;
 
         if (!isAdmin && !OptionGroupSingleton<LobbyOptions>.Instance.AnyPlayerCanStopStart.Value) return;
 
+        Info($"[Lobby] Game start stopped by {player.Data?.PlayerName}");
         GameStartManager.Instance.ResetStartState();
         RpcStartStopped(PlayerControl.LocalPlayer, player.PlayerId);
     }
@@ -59,6 +61,7 @@ public static class StopStartPatches
     public static void RpcStartStopped(PlayerControl host, byte stopperId)
     {
         var stopper = GameData.Instance ? GameData.Instance.GetPlayerById(stopperId) : null;
+        Info($"[Lobby] StartStopped RPC from {(host ? host.Data?.PlayerName : "?")}: stopper {stopperId} ({(stopper ? stopper!.PlayerName : "not found")})");
         if (stopper == null) return;
 
         BorChat.AddSystemMessage(string.Format(BetterOtherRolesPlugin.Culture,
@@ -75,6 +78,7 @@ public static class StopStartPatches
         if (!AmongUsClient.Instance.AmHost || __instance.startState != GameStartManager.StartingStates.Countdown)
             return true;
 
+        Info("[Lobby] Host start button during the countdown: game start stopped");
         __instance.ResetStartState();
         return false;
     }
@@ -99,6 +103,7 @@ public static class StopStartPatches
     [HarmonyPostfix]
     public static void SetStartCounterPostfix(sbyte __0)
     {
+        Info($"[Lobby] Start counter: {__0}");
         _clientSeconds = __0;
     }
 
@@ -238,6 +243,7 @@ public static class StopStartPatches
         button.OnClick = new UnityEngine.UI.Button.ButtonClickedEvent();
         button.OnClick.AddListener((Action)(() =>
         {
+            Info($"[Lobby] Stop button clicked (admin {BorAdmin.IsAdmin}): asking the host to stop the start");
             RpcStopStart(PlayerControl.LocalPlayer, BorAdmin.IsAdmin);
             _clientSeconds = -1;
         }));

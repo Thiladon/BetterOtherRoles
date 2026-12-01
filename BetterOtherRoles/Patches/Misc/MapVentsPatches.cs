@@ -40,6 +40,7 @@ public static class MapVentsPatches
     {
         var settings = LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance;
         var shown = settings != null && settings.ShowVentsOnMap.Value;
+        Info($"[Vents] Map opened: vents on the map {shown}, ship {(bool)ShipStatus.Instance}, here point {(bool)__instance.HerePoint}");
         if (!shown || !ShipStatus.Instance || !__instance.HerePoint)
         {
             SetAllShown(false);
@@ -52,6 +53,7 @@ public static class MapVentsPatches
         var colors = Palette.PlayerColors;
         var frontZ = SabotageFrontZ(__instance);
         SetAllShown(false);
+        Info($"[Vents] {vents.Count} vent(s) in {networks.Count} network(s): {string.Join(" | ", networks.Select(x => string.Join(",", x.Select(v => v.name))))}; vent to clean {cleaningId}, sabotage map depth {frontZ?.ToString(BetterOtherRolesPlugin.Culture) ?? "-"}");
 
         for (var i = 0; i < networks.Count; i++)
         {

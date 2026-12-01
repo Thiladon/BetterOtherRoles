@@ -79,6 +79,7 @@ public static class BorSpawnChoice
     public static void IntroBeginPrefix()
     {
         ResetRound();
+        Info($"[Spawn] Intro begins on {Map}: applies at start {Applies(false)}, on {SpawnChoiceOptions.IsOn()}, mode {Options.ChoiceMode}, offered rooms {Options.OfferedRooms}, free play {TutorialManager.InstanceExists}, Airship window loading {_airship != null}");
         if (!Applies(false)) return;
 
         DrawSameRooms();
@@ -94,6 +95,7 @@ public static class BorSpawnChoice
     public static void MeetingStartPostfix()
     {
         ResetRound();
+        Info($"[Spawn] Meeting started: choice after the meeting {Applies(true)}");
         if (Applies(true)) DrawSameRooms();
     }
 
@@ -107,6 +109,7 @@ public static class BorSpawnChoice
     {
         if (__instance.TryCast<AirshipStatus>() || !Applies(false)) return true;
 
+        Info($"[Spawn] Prespawn step of {Map} replaced by the spawn choice");
         __result = CoSpawn().WrapToIl2Cpp();
         return false;
     }
@@ -130,6 +133,7 @@ public static class BorSpawnChoice
     [HarmonyPrefix]
     public static bool AirshipPrespawnPrefix(ref Il2CppSystem.Collections.IEnumerator __result)
     {
+        Info($"[Spawn] Airship prespawn: free play {TutorialManager.InstanceExists}, on {SpawnChoiceOptions.IsOn()}, ghost {IsGhost(PlayerControl.LocalPlayer.Data)}, after meeting {(bool)ExileController.Instance}, mode {Options.ChoiceMode}, offered rooms {Options.OfferedRooms}");
         if (TutorialManager.InstanceExists || !SpawnChoiceOptions.IsOn()) return true;
 
         if (IsGhost(PlayerControl.LocalPlayer.Data))
@@ -145,6 +149,8 @@ public static class BorSpawnChoice
             return false;
         }
 
+        if (Options.OfferedRooms != BorSpawnLocations.Host)
+            Info("[Spawn] Airship: window of the game used");
         if (Options.OfferedRooms != BorSpawnLocations.Host) return true;
 
         __result = CoSpawn().WrapToIl2Cpp();
@@ -162,6 +168,7 @@ public static class BorSpawnChoice
     {
         if (!ShipStatus.Instance || ShipStatus.Instance.TryCast<AirshipStatus>() || !Applies(true)) return true;
 
+        Info($"[Spawn] Ejection wrap up on {Map} replaced by the spawn choice");
         Coroutines.Start(CoWrapUp(__instance));
         return false;
     }
@@ -184,6 +191,7 @@ public static class BorSpawnChoice
         }
 
         __instance.Locations = new(locations);
+        Info($"[Spawn] Airship window: rooms offered {string.Join(", ", rooms.Select(x => x.Key))}");
     }
 
     /// <summary>
@@ -194,6 +202,7 @@ public static class BorSpawnChoice
     public static void WindowBeginPostfix(SpawnInMinigame __instance)
     {
         KeepChoiceHighlighted(__instance);
+        Info($"[Spawn] Window opened: waits for everyone {WaitsForEveryone()}, am host {AmongUsClient.Instance.AmHost}, locations {string.Join(", ", __instance.Locations.Select(x => $"{x.Name}@{x.Location}"))}");
         if (!WaitsForEveryone()) return;
 
         _open = __instance;
@@ -265,6 +274,7 @@ public static class BorSpawnChoice
         if (__instance.amClosing != Minigame.CloseState.None || _choice != null) return false;
 
         _choice = spawnPoint;
+        Info($"[Spawn] Local player chose {spawnPoint.Name} at {spawnPoint.Location}, everyone chose already {_placeAll}");
         __instance.gotButton = true;
         __instance.StopAllCoroutines();
         __instance.Text.text = MiraLocaleManager.Get("BetterOtherRoles.SpawnChoice.Waiting", "Waiting for the other players...");
@@ -283,6 +293,7 @@ public static class BorSpawnChoice
     {
         if (_airship is { } handle) Addressables.Release(handle);
 
+        Info($"[Spawn] Map destroyed: Airship prefab released {_airship != null}, rooms drawn forgotten");
         _airship = null;
         _window = null;
         _sameRooms = null;
@@ -308,11 +319,13 @@ public static class BorSpawnChoice
     private static void RpcChosen(PlayerControl player)
     {
         if (player) Chosen.Add(player.PlayerId);
+        Info($"[Spawn] RPC chosen received from {(player && player.Data ? player.Data.PlayerName : "?")}: progress {Progress()}");
     }
 
     [MethodRpc((uint)BorRpc.SpawnPlaceAll)]
     private static void RpcPlaceAll(PlayerControl host)
     {
+        Info($"[Spawn] RPC place all received from {(host && host.Data ? host.Data.PlayerName : "?")} (from host {host && host.OwnerId == AmongUsClient.Instance.HostId}), choice {(_choice != null ? _choice.Name.ToString() : "none")}, window open {(bool)_open}");
         if (!host || host.OwnerId != AmongUsClient.Instance.HostId) return;
         _placeAll = true;
         if (_choice != null)
@@ -326,6 +339,7 @@ public static class BorSpawnChoice
     {
         for (var time = 0f; time < HostWaitTimeout && !EveryoneChose(); time += Time.deltaTime)
             yield return null;
+        Info($"[Spawn] Host: everyone chose {EveryoneChose()} ({Progress()}), place all sent");
         RpcPlaceAll(PlayerControl.LocalPlayer);
     }
 
@@ -343,6 +357,7 @@ public static class BorSpawnChoice
     // counts them, and tells everyone), as for a living player who chose.
     private static IEnumerator CoGhostWait()
     {
+        Info($"[Spawn] Ghost or spectator waits for the others: {WaitsForEveryone()}");
         if (!WaitsForEveryone()) yield break;
 
         // Same timer as the window of the others, then the players who chose.
@@ -421,6 +436,7 @@ public static class BorSpawnChoice
         var window = _open;
         var choice = _choice;
         _open = null;
+        Info($"[Spawn] Place: window {(bool)window}, choice {(choice != null ? $"{choice.Name}@{choice.Location}" : "none")}, closing {(window ? window!.amClosing.ToString() : "-")}");
         if (!window || choice == null || window!.amClosing != Minigame.CloseState.None) return;
 
         _placing = true;
@@ -451,12 +467,14 @@ public static class BorSpawnChoice
         if (count < SameCount) return;
 
         var picks = Enumerable.Range(0, count).OrderBy(_ => Random.value).Take(SameCount).ToArray();
+        Info($"[Spawn] Host drew the same rooms for everyone: {string.Join(", ", picks.Select(x => BorSpawnRooms.Of(Map)[x].Key))}");
         RpcSameRooms(PlayerControl.LocalPlayer, picks[0], picks[1], picks[2]);
     }
 
     [MethodRpc((uint)BorRpc.SpawnRooms)]
     private static void RpcSameRooms(PlayerControl host, int first, int second, int third)
     {
+        Info($"[Spawn] RPC same rooms received from {(host && host.Data ? host.Data.PlayerName : "?")} (from host {host && host.OwnerId == AmongUsClient.Instance.HostId}): {first}, {second}, {third}");
         if (!host || host.OwnerId != AmongUsClient.Instance.HostId) return;
 
         _sameRooms = [first, second, third];
@@ -470,6 +488,8 @@ public static class BorSpawnChoice
         if (Options.OfferedRooms != BorSpawnLocations.Same || picks == null) return null;
 
         var rooms = BorSpawnRooms.Of(Map);
+        if (picks.Any(x => x < 0 || x >= rooms.Length))
+            Warning($"[Spawn] Same rooms out of range for {Map}: {string.Join(", ", picks)} ({rooms.Length} rooms)");
         if (picks.Any(x => x < 0 || x >= rooms.Length)) return null;
 
         return picks.Select(x => rooms[x]).ToArray();
@@ -484,6 +504,7 @@ public static class BorSpawnChoice
         if (_airship == null || handle.Status != AsyncOperationStatus.Succeeded) yield break;
 
         _window = handle.Result.GetComponent<AirshipStatus>()?.SpawnInGame;
+        Info($"[Spawn] Window of the Airship loaded: {(bool)_window}");
     }
 
     // The player in its place around the table of the Airship: the top row holds the first half (rounded up) of the
@@ -502,6 +523,7 @@ public static class BorSpawnChoice
         if (rank < 0) yield break;
 
         var position = AirshipTablePlace(rank, players.Count);
+        Info($"[Spawn] Airship after meeting: {player.Data.PlayerName} rank {rank}/{players.Count} placed at {position} around the table");
         player.NetTransform.RpcSnapTo(position);
         HudManager.Instance.PlayerCam.SnapToTarget();
     }
@@ -549,11 +571,13 @@ public static class BorSpawnChoice
 
         var map = Map;
         var rooms = BorSpawnRooms.Of(map);
+        Info($"[Spawn] Spawn on {map}: {rooms.Length} room(s), offered {Options.OfferedRooms}");
         if (rooms.Length == 0) yield break;
 
         if (Options.OfferedRooms == BorSpawnLocations.Host)
         {
             var room = rooms[Mathf.Clamp(Options.HostRoom(map), 0, rooms.Length - 1)];
+            Info($"[Spawn] Room of the host: {room.Key} at {room.SpawnPosition} (option {Options.HostRoom(map)})");
             PlayerControl.LocalPlayer.NetTransform.RpcSnapTo(room.SpawnPosition);
             HudManager.Instance.PlayerCam.SnapToTarget();
             yield break;
@@ -571,6 +595,7 @@ public static class BorSpawnChoice
         var window = Object.Instantiate(_window!, Camera.main.transform, false);
         window.transform.localPosition = new Vector3(0f, 0f, -600f);
         var offered = TakeSameRooms() ?? rooms;
+        Info($"[Spawn] Window made on {map}: rooms {string.Join(", ", offered.Select(x => x.Key))}, {window.LocationButtons.Length} button(s)");
         window.Locations = new(Locations(offered, window.LocationButtons.Length));
         window.Begin(null);
 

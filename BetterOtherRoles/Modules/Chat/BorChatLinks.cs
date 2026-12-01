@@ -54,6 +54,7 @@ public static class BorChatLinks
         foreach (Match match in TermRegex.Matches(inner))
         {
             var term = Resolve(match.Groups[1].Value[0], match.Groups[2].Value);
+            Info($"[Chat] Term {match.Value} resolved: {term != null}");
             if (term == null) continue;
 
             AppendPlain(builder, inner[last..match.Index], noParse);
@@ -64,6 +65,7 @@ public static class BorChatLinks
         if (last == 0) return text;
 
         AppendPlain(builder, inner[last..], noParse);
+        Info($"[Chat] Links made in a chat text (noparse {noParse}), {Links.Count} links known");
         return builder.ToString();
     }
 
@@ -87,6 +89,7 @@ public static class BorChatLinks
     /// </summary>
     public static void Open(string id)
     {
+        Info($"[Chat] Link {id} clicked, known: {Links.ContainsKey(id)}");
         if (Links.TryGetValue(id, out var link))
             Coroutines.Start(CoOpen(link));
     }
@@ -106,6 +109,7 @@ public static class BorChatLinks
                 yield return null;
         }
 
+        Info($"[Chat] Opening the guide from a link: role {(link.Role ? link.Role!.NiceName : "none")}, modifier {link.Modifier?.ModifierName ?? "none"}");
         if (link.Role)
             RoleGuidePatches.LastPage.Show(link.Role!);
         else if (link.Modifier != null)

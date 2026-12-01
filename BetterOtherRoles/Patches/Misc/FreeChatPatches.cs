@@ -32,6 +32,8 @@ public static class FreeChatPatches
 
         var multiplayer = DataManager.Settings.Multiplayer;
         if (multiplayer.ChatMode != QuickChatModes.FreeChatOrQuickChat)
+            Info($"[Chat] Chat mode {multiplayer.ChatMode} -> FreeChatOrQuickChat");
+        if (multiplayer.ChatMode != QuickChatModes.FreeChatOrQuickChat)
             multiplayer.ChatMode = QuickChatModes.FreeChatOrQuickChat;
     }
 }

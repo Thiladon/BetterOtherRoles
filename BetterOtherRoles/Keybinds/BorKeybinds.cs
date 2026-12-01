@@ -1,4 +1,5 @@
 using BetterOtherRoles.Roles.Crewmate;
+using BetterOtherRoles.Roles.Impostor;
 using BetterOtherRoles.Roles.Neutral;
 using BetterOtherRoles.Roles.Other;
 using MiraAPI.Keybinds;
@@ -116,4 +117,14 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(VultureRole));
+
+    /// <summary>
+    ///     Gets the Undertaker drag / drop keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind UndertakerDrag { get; } = new BorKeybind(
+        "bor_undertaker_drag",
+        "BetterOtherRoles.Role.UndertakerDrag",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(UndertakerRole));
 }

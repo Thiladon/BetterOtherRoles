@@ -67,6 +67,7 @@ public sealed class SheriffShootButton : BorTargetButton<PlayerControl>, IBorKil
         if (Target == null) return;
 
         var victim = CanBeShot(Target) ? Target : PlayerControl.LocalPlayer;
+        Info($"[Sheriff] shoots {Target.Data.PlayerName} ({Target.Data.Role.Role}): {(victim == Target ? "justice" : "misfire")} (can kill neutrals {OptionGroupSingleton<SheriffOptions>.Instance.CanKillNeutrals}, in vent {Target.inVent})");
         PlayerControl.LocalPlayer.RpcCustomMurder(victim, MeetingCheck.OutsideMeeting);
         ResetTarget();
     }

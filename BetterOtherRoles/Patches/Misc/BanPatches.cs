@@ -28,6 +28,7 @@ public static class BanPatches
     [HarmonyPrefix]
     public static void BanPointsSetterPrefix(ref float value)
     {
+        Info($"[Lobby] Ban points set to {value} by the game: written as 0");
         value = 0f;
     }
 

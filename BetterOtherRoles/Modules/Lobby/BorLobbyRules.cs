@@ -64,6 +64,7 @@ public static class BorLobbyRules
         }
 
         text = text.Replace("\r\n", "\n").Trim();
+        Info($"[Rules] Rules read from {FilePath}: {text.Length} characters, cut: {text.Length > MaxLength}");
         if (text.Length <= MaxLength) return text;
 
         cut = true;
@@ -79,11 +80,13 @@ public static class BorLobbyRules
         {
             if (Time.unscaledTime - _lastRequest < RequestDelay)
             {
+                Info("[Rules] Request to the host refused: asked too soon");
                 BorChat.AddSystemMessage(MiraLocaleManager.Get("BetterOtherRoles.Rules.Wait", "Wait a little before asking for the rules again."));
                 return;
             }
 
             _lastRequest = Time.unscaledTime;
+            Info($"[Rules] Asking the host (client {AmongUsClient.Instance.HostId}) for the rules");
             Rpc<RequestRpc>.Instance.SendTo(PlayerControl.LocalPlayer, AmongUsClient.Instance.HostId, string.Empty);
             return;
         }
@@ -114,6 +117,7 @@ public static class BorLobbyRules
             return;
         }
 
+        Info($"[Rules] Host sends the rules to everyone ({rules.Length} characters)");
         Rpc<RulesRpc>.Instance.Send(PlayerControl.LocalPlayer, rules);
         Show(rules);
         if (cut)
@@ -161,6 +165,7 @@ public static class BorLobbyRules
         if (!player || !AmongUsClient.Instance || !AmongUsClient.Instance.AmHost || !PlayerControl.LocalPlayer) yield break;
 
         var rules = ReadRules(out _);
+        Info($"[Rules] Rules on join for {player.Data?.PlayerName} (client {player.OwnerId}): {rules.Length} characters, sent: {rules.Length > 0}");
         if (rules.Length > 0)
             Rpc<RulesRpc>.Instance.SendTo(PlayerControl.LocalPlayer, player.OwnerId, rules);
     }
@@ -179,6 +184,7 @@ public static class BorLobbyRules
 
         public override void Handle(PlayerControl innerNetObject, string? data)
         {
+            Info($"[Rules] Request RPC from {(innerNetObject ? innerNetObject.Data?.PlayerName : "?")}, am host: {AmongUsClient.Instance.AmHost}");
             if (!AmongUsClient.Instance.AmHost || !innerNetObject || !PlayerControl.LocalPlayer) return;
 
             Rpc<RulesRpc>.Instance.SendTo(PlayerControl.LocalPlayer, innerNetObject.OwnerId, ReadRules(out _));
@@ -199,6 +205,7 @@ public static class BorLobbyRules
 
         public override void Handle(PlayerControl innerNetObject, string? data)
         {
+            Info($"[Rules] Rules RPC from {(innerNetObject ? innerNetObject.Data?.PlayerName : "?")}: {data?.Length ?? 0} characters, from host: {innerNetObject && innerNetObject.OwnerId == AmongUsClient.Instance.HostId}");
             if (!innerNetObject || innerNetObject.OwnerId != AmongUsClient.Instance.HostId) return;
 
             Show(data ?? string.Empty);

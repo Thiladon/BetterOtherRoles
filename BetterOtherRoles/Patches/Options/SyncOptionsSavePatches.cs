@@ -26,12 +26,14 @@ public static class SyncOptionsSavePatches
 
     public static void Prefix()
     {
+        Info($"[OptionSync] Options or role settings received from the host (am host: {AmongUsClient.Instance && AmongUsClient.Instance.AmHost})");
         HandlingSync = true;
     }
 
     public static void Finalizer()
     {
         HandlingSync = false;
+        Info("[OptionSync] Sync handled");
     }
 }
 
@@ -43,6 +45,8 @@ public static class ConfigSavePatch
 {
     public static bool Prefix()
     {
+        if (SyncOptionsSavePatches.HandlingSync)
+            Info($"[OptionSync] Config save during the sync: {(AmongUsClient.Instance && AmongUsClient.Instance.AmHost ? "kept (host)" : "skipped (client)")}");
         return !SyncOptionsSavePatches.HandlingSync || (AmongUsClient.Instance && AmongUsClient.Instance.AmHost);
     }
 }

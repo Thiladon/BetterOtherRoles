@@ -16,6 +16,7 @@ public sealed class EndGameCommand : BorCommand
 
     public override void Run(string args)
     {
+        Info($"[Command] /endgame: argument \"{BorCommandUtils.Normalize(args)}\"");
         switch (BorCommandUtils.Normalize(args))
         {
             case "" or "crewmate" or "crewmates" or "crew":

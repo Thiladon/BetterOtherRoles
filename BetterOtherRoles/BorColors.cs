@@ -44,6 +44,7 @@ public static class BorColors
     public static Color Morphling => Palette.ImpostorRed;
     public static Color Ninja => Palette.ImpostorRed;
     public static Color Trickster => Palette.ImpostorRed;
+    public static Color Undertaker => Palette.ImpostorRed;
     public static Color Vampire => Palette.ImpostorRed;
     public static Color Warlock => Palette.ImpostorRed;
     public static Color Witch => Palette.ImpostorRed;

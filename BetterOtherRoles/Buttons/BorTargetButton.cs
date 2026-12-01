@@ -40,12 +40,15 @@ public abstract class BorTargetButton<T> : CustomActionButton<T>
         }
         else if (HasEffect && EffectActive && EffectDuration > 0)
         {
+            Info($"[Cooldowns] {GetType().Name}: effect over, cooldown {Cooldown}");
             EffectActive = false;
             Timer = Cooldown;
             OnEffectEnd();
         }
 
         // A timer going up means a new countdown: it becomes the reference of the shadow.
+        if (Timer > _lastTimer) // TEMPORARY (debug logs)
+            Info($"[Cooldowns] {GetType().Name}: new countdown {Timer:0.##} s (was {_lastTimer:0.##}, effect active {EffectActive})");
         if (Timer > _lastTimer)
             _cooldownStart = Timer;
 

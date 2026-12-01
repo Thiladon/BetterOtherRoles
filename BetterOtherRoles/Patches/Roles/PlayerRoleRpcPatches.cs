@@ -12,9 +12,10 @@ public static class PlayerRoleRpcPatches
     [HarmonyPrefix]
     public static bool HandleRoleRpcPrefix(PlayerControl __instance, byte callId)
     {
+        Info($"[RoleRpc] Role RPC {callId} received for {(__instance.Data != null ? __instance.Data.PlayerName : "?")} (role set: {__instance.Data != null && __instance.Data.Role != null})");
         if (__instance.Data != null && __instance.Data.Role != null) return true;
 
-        Warning($"Role RPC {callId} skipped: no role yet for {(__instance.Data != null ? __instance.Data.PlayerName : "?")}.");
+        Warning($"[RoleRpc] Role RPC {callId} skipped: no role yet for {(__instance.Data != null ? __instance.Data.PlayerName : "?")}.");
         return false;
     }
 }

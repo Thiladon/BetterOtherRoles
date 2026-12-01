@@ -51,6 +51,7 @@ public static class BorDebugActions
     /// <param name="role">The role.</param>
     public static void SetRole(PlayerControl player, RoleBehaviour role)
     {
+        Info($"[Debug] Set role: {player.Data.PlayerName} from {(player.Data.Role ? player.Data.Role.NiceName : "none")} to {role.NiceName} ({role.Role})");
         player.RpcChangeRole((ushort)role.Role, readyButtons: true);
     }
 
@@ -60,6 +61,7 @@ public static class BorDebugActions
     /// <param name="reason">The reason, which gives the winners.</param>
     public static void EndGame(GameOverReason reason)
     {
+        Info($"[Debug] Forced end of the game: {reason}");
         TestModePatches.ForceEndGame(reason);
     }
 
@@ -89,6 +91,8 @@ public static class BorDebugActions
             .Where(x => x && x.Data != null && !x.Data.Disconnected && AliveRolePatches.GetRole(x) is { } held && held.Role == role.Role)
             .Select(x => x.Data)
             .ToList();
+        if (winners.Count == 0) // TEMPORARY (debug logs)
+            Warning($"[Debug] forced win of {role.Role} refused: nobody has this role");
         if (winners.Count == 0) return;
 
         Info($"[Debug] forced win of {role.Role}: {string.Join(", ", winners.Select(x => x.PlayerName))}");
@@ -103,6 +107,7 @@ public static class BorDebugActions
     public static void Kill(PlayerControl player)
     {
         var meeting = MeetingHud.Instance || ExileController.Instance;
+        Info($"[Debug] Kill {player.Data.PlayerName} (in a meeting: {meeting})");
         player.RpcCustomMurder(player, MeetingCheck.Ignore, resetKillTimer: false, createDeadBody: !meeting, teleportMurderer: false,
             showKillAnim: !meeting);
     }
@@ -114,11 +119,14 @@ public static class BorDebugActions
     /// </summary>
     public static void StartMeeting()
     {
+        if (MeetingHud.Instance || ExileController.Instance) // TEMPORARY (debug logs)
+            Warning("[Debug] Start meeting refused: a meeting or an ejection is on");
         if (MeetingHud.Instance || ExileController.Instance) return;
 
         var caller = PlayerControl.LocalPlayer;
         if (caller.Data.IsDead)
             caller = PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(x => x.Data != null && !x.Data.IsDead && !x.Data.Disconnected) ?? caller;
+        Info($"[Debug] Start meeting, called by {caller!.Data.PlayerName}");
 
         MeetingRoomManager.Instance.AssignSelf(caller, null);
         HudManager.Instance.OpenMeetingRoom(caller);
@@ -133,6 +141,7 @@ public static class BorDebugActions
     public static void EndMeeting()
     {
         var meeting = MeetingHud.Instance;
+        Info($"[Debug] End meeting asked (meeting: {(bool)meeting}, state: {(meeting ? meeting.state.ToString() : "none")})");
         if (!meeting || meeting.state >= MeetingHud.MeetingStates.Results) return;
 
         foreach (var player in PlayerControl.AllPlayerControls)
@@ -152,6 +161,7 @@ public static class BorDebugActions
     [MethodRpc((uint)BorRpc.FinishTasks)]
     public static void RpcFinishTasks(this PlayerControl player)
     {
+        Info($"[Debug] Finish tasks RPC received for {(player ? player.PlayerId.ToString(BetterOtherRolesPlugin.Culture) : "?")} (owner here: {player && player.AmOwner})");
         if (!player || !player.AmOwner || player.Data?.Tasks == null) return;
 
         foreach (var task in player.Data.Tasks.ToArray())
@@ -171,6 +181,7 @@ public static class BorDebugActions
     [MethodRpc((uint)BorRpc.ResetTasks)]
     public static void RpcResetTasks(this PlayerControl player)
     {
+        Info($"[Debug] Reset tasks RPC received for {(player ? player.PlayerId.ToString(BetterOtherRolesPlugin.Culture) : "?")} (ship: {(bool)ShipStatus.Instance})");
         if (!player || player.Data?.Tasks == null || !ShipStatus.Instance) return;
 
         foreach (var info in player.Data.Tasks)
@@ -243,6 +254,7 @@ public static class BorDebugActions
         }
 
         var task = CreateTask(player, typeId, id);
+        Info($"[Debug] Add task RPC for {player.Data.PlayerName}: type {typeId}, id {id}, created: {(bool)task}");
         if (!task) return;
 
         player.Data.Tasks.Add(new NetworkedPlayerInfo.TaskInfo(typeId, id));
@@ -259,6 +271,7 @@ public static class BorDebugActions
     [MethodRpc((uint)BorRpc.RemoveTask)]
     public static void RpcRemoveTask(this PlayerControl player, uint taskId)
     {
+        Info($"[Debug] Remove task RPC received for {(player ? player.PlayerId.ToString(BetterOtherRolesPlugin.Culture) : "?")}: task id {taskId}");
         if (!player || player.Data?.Tasks == null) return;
 
         for (var i = player.Data.Tasks.Count - 1; i >= 0; i--)
@@ -309,6 +322,7 @@ public static class BorDebugActions
     /// <param name="target">The player they go to.</param>
     public static void Teleport(PlayerControl player, PlayerControl target)
     {
+        Info($"[Debug] Teleport {player.Data.PlayerName} to {target.Data.PlayerName} ({target.GetTruePosition()})");
         player.RpcTeleport(target.GetTruePosition() - player.Collider.offset);
     }
 
@@ -320,6 +334,7 @@ public static class BorDebugActions
     [MethodRpc((uint)BorRpc.Teleport)]
     public static void RpcTeleport(this PlayerControl player, Vector2 position)
     {
+        Info($"[Debug] Teleport RPC received for {(player ? player.PlayerId.ToString(BetterOtherRolesPlugin.Culture) : "?")} to {position} (owner here: {player && player.AmOwner})");
         if (player && player.AmOwner && player.NetTransform)
             player.NetTransform.RpcSnapTo(position);
     }
@@ -332,8 +347,11 @@ public static class BorDebugActions
     [MethodRpc((uint)BorRpc.ResetCooldowns)]
     public static void RpcResetCooldowns(this PlayerControl player)
     {
+        Info($"[Cooldowns] Debug reset cooldowns RPC received for {(player ? player.PlayerId.ToString(BetterOtherRolesPlugin.Culture) : "?")} (owner here: {player && player.AmOwner})");
         if (!player || player.Data?.Role == null) return;
 
+        if (player.Data.Role.IsImpostor) // TEMPORARY (debug logs)
+            Info("[Cooldowns] Sabotage and door cooldowns reset (impostor)");
         if (player.Data.Role.IsImpostor)
             ResetSabotages();
 
@@ -341,6 +359,7 @@ public static class BorDebugActions
 
         foreach (var button in CustomButtonManager.Buttons.Where(x => x.Enabled(player.Data.Role)))
         {
+            Info($"[Cooldowns] {button.GetType().Name} timer set to 0 (debug reset)");
             button.SetTimer(0f);
         }
 
@@ -364,6 +383,7 @@ public static class BorDebugActions
     public static void RpcCleanBody(this PlayerControl player)
     {
         var body = FindBody(player);
+        Info($"[Debug] Clean body RPC received for {(player ? player.PlayerId.ToString(BetterOtherRolesPlugin.Culture) : "?")}: body found {(bool)body}");
         if (body)
             BorCleanedBodies.Clean(body!);
     }
@@ -379,6 +399,7 @@ public static class BorDebugActions
     [MethodRpc((uint)BorRpc.Revive)]
     public static void RpcRevive(this PlayerControl player)
     {
+        Info($"[Debug] Revive RPC received for {(player ? player.PlayerId.ToString(BetterOtherRolesPlugin.Culture) : "?")} (dead: {player && player.Data != null && player.Data.IsDead})");
         if (!player || player.Data == null || !player.Data.IsDead) return;
 
         var body = UnityEngine.Object.FindObjectsOfType<DeadBody>().FirstOrDefault(x => x.ParentId == player.PlayerId);
@@ -390,6 +411,7 @@ public static class BorDebugActions
         var role = AliveRolePatches.Get(player) ??
                    (player.Data.Role.TeamType == RoleTeamTypes.Impostor ? RoleTypes.Impostor : RoleTypes.Crewmate);
 
+        Info($"[Debug] Revive {player.Data.PlayerName}: role {role}, body found {(bool)body}, position {(position != null ? position.Value.ToString() : "none")}");
         player.Revive();
         BorCleanedBodies.Forget(player.PlayerId);
         RemoveGhostText(player);

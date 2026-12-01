@@ -36,6 +36,7 @@ public static class AdminWelcomePatches
         }
 
         var gameId = AmongUsClient.Instance.GameId;
+        Info($"[Admin] Admin welcome in lobby {gameId}: already shown {_welcomedGameId == gameId}");
         if (_welcomedGameId == gameId) yield break;
 
         _welcomedGameId = gameId;

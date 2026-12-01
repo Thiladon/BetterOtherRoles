@@ -25,6 +25,7 @@ public static class RoleAssignmentLog
     public static void Begin()
     {
         _assigned = null;
+        Info($"[RoleList] Role assignment begins: admin {BorAdmin.IsAdmin}, host {AmongUsClient.Instance.AmHost}, mode {OptionGroupSingleton<RoleAssignmentOptions>.Instance.Mode.Value}");
         if (!BorAdmin.IsAdmin || !AmongUsClient.Instance.AmHost) return;
 
         _assigned = [];
@@ -73,6 +74,7 @@ public static class RoleAssignmentLog
     /// </summary>
     public static void Record(PlayerControl player, RoleTypes role)
     {
+        Info($"[RoleList] Role given: {(player ? player.Data?.PlayerName : "?")} -> {role} (recording: {_assigned != null})");
         _assigned?.Add((player, role));
     }
 
@@ -81,6 +83,7 @@ public static class RoleAssignmentLog
     /// </summary>
     public static void End()
     {
+        Info($"[RoleList] Role assignment ends ({_assigned?.Count ?? 0} roles recorded)");
         if (_assigned == null) return;
 
         foreach (var (player, roleType) in _assigned)

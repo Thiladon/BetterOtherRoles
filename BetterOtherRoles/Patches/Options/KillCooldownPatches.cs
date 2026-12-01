@@ -50,6 +50,7 @@ public static class KillCooldownPatches
         if (__instance.floatOptionName != FloatOptionNames.KillCooldown) return;
 
         __instance.ValidRange = new FloatRange(BorCooldownOptions.Min, BorCooldownOptions.Max);
+        Info($"[KillCooldown] Kill cooldown range set to {BorCooldownOptions.Min}-{BorCooldownOptions.Max}");
     }
 
     /// <summary>
@@ -111,6 +112,7 @@ public static class KillCooldownPatches
 
         _option = behaviour.TryCast<NumberOption>();
         AddToController(menu);
+        Info($"[KillCooldown] Start cooldown row created under the kill cooldown at {behaviour.transform.localPosition}");
 
     }
 
@@ -122,6 +124,7 @@ public static class KillCooldownPatches
     {
         if (!_option || Mathf.Approximately(_option!.Value, value)) return;
 
+        Info($"[KillCooldown] Start cooldown row updated from the host: {_option.Value} -> {value}");
         _option.Value = value;
     }
 
@@ -138,6 +141,7 @@ public static class KillCooldownPatches
 
         var start = StartCooldown;
         var cooldown = KillCooldown;
+        Info($"[KillCooldown] Intro ended for {player.Data.PlayerName}: start cooldown {start}, kill cooldown {cooldown}, start longer {start > cooldown}");
         if (start > cooldown)
         {
             // Set here: SetKillTimer keeps it under the kill cooldown.
@@ -166,12 +170,15 @@ public static class KillCooldownPatches
             // Reset of the game (meeting, kill): the start cooldown is over.
             if (time > __instance.killTimer + ResetGap)
             {
+                Info($"[KillCooldown] Kill timer reset by the game ({__instance.killTimer} -> {time}): start cooldown over");
                 _startMax = 0f;
             }
             else
             {
                 __instance.killTimer = Mathf.Clamp(time, 0f, _startMax);
                 HudManager.Instance.KillButton.SetCoolDown(__instance.killTimer, _startMax);
+                if (__instance.killTimer <= 0f)
+                    Info("[KillCooldown] Start cooldown ended");
                 if (__instance.killTimer <= 0f) _startMax = 0f;
                 return false;
             }

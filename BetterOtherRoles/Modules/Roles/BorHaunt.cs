@@ -66,6 +66,8 @@ public static class BorHaunt
     {
         if (__instance.AmOwner)
             _diedThisRound = !MeetingHud.Instance && !ExileController.Instance;
+        if (__instance.AmOwner) // TEMPORARY (debug logs)
+            Info($"[Haunt] Local player died, during this round: {_diedThisRound}");
     }
 
     [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.Start))]
@@ -86,6 +88,7 @@ public static class BorHaunt
         if (Minigame.Instance || HudManager.Instance.Chat.IsOpenOrOpening) return true;
 
         var refusal = GetRefusal();
+        Info($"[Haunt] Haunt button used: {(refusal == Refusal.None ? "menu opens" : $"refused ({refusal})")}");
         if (refusal == Refusal.None) return true;
 
         ShowRefusal(refusal);
@@ -123,10 +126,13 @@ public static class BorHaunt
         {
             if (button.CanInteract())
                 button.SetDisabled();
+            if (!_greyedOut) // TEMPORARY (debug logs)
+                Info($"[Haunt] Haunt button greyed out ({GetRefusal()})");
             _greyedOut = true;
         }
         else if (_greyedOut)
         {
+            Info("[Haunt] Haunt button given back");
             button.SetEnabled();
             _greyedOut = false;
         }

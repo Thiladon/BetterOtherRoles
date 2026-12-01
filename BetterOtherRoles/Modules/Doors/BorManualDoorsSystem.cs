@@ -50,6 +50,7 @@ public sealed class BorManualDoorsSystem(nint cppPtr) : Il2CppSystem.Object(cppP
     public void UpdateSystem(PlayerControl player, MessageReader msgReader)
     {
         var message = msgReader.ReadByte();
+        Info($"[Doors] Manual doors update from {(player && player.Data ? player.Data.PlayerName : "?")}: message {message}, open {(message & ActionMask) == OpenDoor}, door {message & IdMask}");
         if ((message & ActionMask) == OpenDoor) Open(message & IdMask);
 
         IsDirty = true;
@@ -79,6 +80,8 @@ public sealed class BorManualDoorsSystem(nint cppPtr) : Il2CppSystem.Object(cppP
             _timers[room] = reader.ReadSingle();
         }
 
+        Info($"[Doors] Manual doors received: timers {string.Join(", ", _timers.Select(x => $"{x.Key}={x.Value:0.0}"))}");
+
         foreach (var door in ShipStatus.Instance.AllDoors)
             door.Deserialize(reader);
     }
@@ -86,6 +89,7 @@ public sealed class BorManualDoorsSystem(nint cppPtr) : Il2CppSystem.Object(cppP
     public void CloseDoorsOfType(SystemTypes room)
     {
         _timers[room] = BorDoorRules.Cooldown;
+        Info($"[Doors] Manual doors of {room} closed, cooldown {BorDoorRules.Cooldown}");
         foreach (var door in ShipStatus.Instance.AllDoors)
         {
             if (door.Room == room) door.SetDoorway(false);
@@ -122,6 +126,7 @@ public sealed class BorManualDoorsSystem(nint cppPtr) : Il2CppSystem.Object(cppP
     public static void Open(int id)
     {
         var door = ShipStatus.Instance.AllDoors.FirstOrDefault(x => x.Id == id);
+        Info($"[Doors] Open door {id}: {(door ? $"{door!.name} ({door.Room})" : "not found")}");
         if (door) door!.SetDoorway(true);
         else Warning($"Doors: door {id} not found.");
     }

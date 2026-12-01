@@ -51,7 +51,8 @@ public static class MainMenuPatches
 
     /// <summary>
     ///     Text of Reactor on the main menu: the mods with their version on one line
-    ///     (without Reactor and BOR); the banner and credits of BOR above.
+    ///     (without Reactor and BOR); the banner and credits of BOR above. Hidden in the other menus (online, local
+    ///     games), where Reactor shows it too.
     /// </summary>
     [HarmonyPatch(typeof(ReactorVersionShower), nameof(ReactorVersionShower.UpdateText))]
     [HarmonyPostfix]
@@ -60,12 +61,21 @@ public static class MainMenuPatches
         var text = ReactorVersionShower.Text;
         if (!text) return;
 
+        var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        Info($"[MainMenu] Reactor text in the scene {scene}");
+        if (scene != MainMenuScene)
+        {
+            text!.text = string.Empty;
+            return;
+        }
+
         var mods = IL2CPPChainloader.Instance.Plugins.Values
             .Where(plugin => plugin.Metadata.GUID != ReactorPlugin.Id && plugin.Metadata.GUID != BetterOtherRolesPlugin.Id)
             .Select(plugin => $"{plugin.Metadata.Name} {WithoutBuild(plugin.Metadata.Version.ToString())}")
             .OrderBy(mod => mod, StringComparer.OrdinalIgnoreCase)
             .ToList();
         text!.text = mods.Count > 0 ? "Mods: " + string.Join(", ", mods) : string.Empty;
+        Info($"[MainMenu] Mods line: \"{text.text}\"");
         Place(text);
     }
 
@@ -89,6 +99,7 @@ public static class MainMenuPatches
         text.enableWordWrapping = false;
         text.overflowMode = TextOverflowModes.Overflow;
         text.alignment = TextAlignmentOptions.Left;
+        Info($"[MainMenu] Version line \"{text.text}\" in the scene {__instance.gameObject.scene.name}");
 
         // In front of the frame of the screen on the right (z -5), whose shadow reaches the line, behind the menus.
         var position = text.transform.position;
@@ -138,6 +149,7 @@ public static class MainMenuPatches
 
         var bannerInfo = GetBannerInfo(text);
         bannerInfo.transform.position = center + (Vector3.down * (BannerTop + bannerHeight + BannerInfoGap));
+        Info($"[MainMenu] Placed: aspect {aspect:0.###}, banner {(bool)banner} at {center}, height {bannerHeight:0.##}");
 
         text.transform.position = origin + (Vector3.down * (ScreenHeight - text.preferredHeight));
     }
@@ -174,6 +186,8 @@ public static class MainMenuPatches
     private static Sprite? MakeBanner()
     {
         var source = Banner.LoadAsset();
+        if (!source)
+            Warning("[MainMenu] Banner sprite not loaded");
         if (!source) return null;
 
         var texture = source.texture;

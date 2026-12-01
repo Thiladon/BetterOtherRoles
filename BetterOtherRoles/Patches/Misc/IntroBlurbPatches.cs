@@ -43,6 +43,7 @@ public static class IntroBlurbPatches
         blurb.enableAutoSizing = false;
         blurb.overflowMode = TextOverflowModes.Overflow;
         blurb.horizontalAlignment = HorizontalAlignmentOptions.Center;
+        Info($"[Intro] Blurb width {rect.sizeDelta.x:0.##} (screen {screenWidth:0.##}, scale {scale:0.###}), font size {blurb.fontSize}");
 
         Coroutines.Start(CoFit(__instance, blurb, blurb.fontSize));
     }
@@ -73,5 +74,7 @@ public static class IntroBlurbPatches
             blurb.fontSize = Mathf.Max(min, blurb.fontSize - (size * Step));
             blurb.ForceMeshUpdate();
         }
+
+        Info($"[Intro] Blurb \"{blurb.text}\" fitted: {blurb.textInfo.lineCount} lines, size {blurb.fontSize:0.##} of {size:0.##}");
     }
 }

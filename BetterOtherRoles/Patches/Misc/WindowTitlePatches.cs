@@ -24,6 +24,7 @@ public static class WindowTitlePatches
         if (!OperatingSystem.IsWindows()) return;
 
         var window = FindGameWindow();
+        Info($"[WindowTitle] Title \"{Title}\" on window {window}");
         if (window == IntPtr.Zero || !SetWindowText(window, Title))
             Warning("Window title: game window not found.");
     }

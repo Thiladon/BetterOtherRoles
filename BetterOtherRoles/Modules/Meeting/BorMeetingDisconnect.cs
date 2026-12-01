@@ -25,6 +25,7 @@ public static class BorMeetingDisconnect
         var area = __instance.playerStates.FirstOrDefault(x => x && (byte)x.PlayerId == pc.PlayerId);
         if (!area) return;
 
+        Info($"[Meeting] Player {pc.PlayerId} left during the meeting: area set dead");
         area!.ClearButtons();
         area.SetDead(true);
     }
@@ -47,6 +48,7 @@ public static class BorMeetingDisconnect
     {
         if (__state < 0) return;
 
+        Info($"[Meeting] My vote given back: remaining votes {PlayerControl.LocalPlayer.GetVoteData().VotesRemaining} (MiraAPI) -> {__state + 1}");
         PlayerControl.LocalPlayer.GetVoteData().SetRemainingVotes(__state + 1);
     }
 }

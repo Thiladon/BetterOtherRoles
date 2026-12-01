@@ -129,10 +129,13 @@ public static class BorZoom
 
         var visible = IsZoomed || (MayZoom && !IsMeeting);
         if (_button!.activeSelf != visible)
+            Info($"[Zoom] Button {(visible ? "shown" : "hidden")} (zoomed {IsZoomed}, may zoom {MayZoom}, meeting {IsMeeting})");
+        if (_button!.activeSelf != visible)
             _button.SetActive(visible);
 
         if (_shownZoomedOut == IsZoomed) return;
 
+        Info($"[Zoom] Button icon: {(IsZoomed ? "zoom in" : "zoom out")}");
         _shownZoomedOut = IsZoomed;
         if (_shownZoomedOut)
             VerticalButtonGroupPatches.SetIcons(_button.transform, BorAssets.ZoomInButton, BorAssets.ZoomInButtonActive);
@@ -145,6 +148,8 @@ public static class BorZoom
         var camera = Camera.main;
         if (!camera) return;
 
+        if (!Mathf.Approximately(camera.orthographicSize, size))
+            Info($"[Zoom] View size {camera.orthographicSize:0.##} -> {size:0.##}");
         if (!Mathf.Approximately(camera.orthographicSize, size))
             camera.orthographicSize = size;
 
@@ -172,6 +177,7 @@ public static class BorZoom
         // The ejection is over: the zoom of before the meeting.
         if (_sizeBeforeMeeting is { } size)
         {
+            Info($"[Zoom] Ejection over: zoom {size:0.##} given back {CanZoomOut}");
             _sizeBeforeMeeting = null;
             if (CanZoomOut)
                 SetSize(size);
@@ -197,10 +203,13 @@ public static class BorZoom
         if (IsZoomed)
         {
             if (__instance.mainCam != interfaceCamera)
+                Info("[Zoom] Clicks placed with the interface camera");
+            if (__instance.mainCam != interfaceCamera)
                 __instance.mainCam = interfaceCamera;
         }
         else if (__instance.mainCam == interfaceCamera)
         {
+            Info("[Zoom] Clicks placed with the main camera again");
             __instance.mainCam = Camera.main;
         }
     }
@@ -283,6 +292,7 @@ public static class BorZoom
     [HarmonyPostfix]
     public static void GameEndPostfix()
     {
+        Info($"[Zoom] Game end: zoom reset (zoomed {IsZoomed})");
         _sizeBeforeMeeting = null;
         Reset();
     }
@@ -292,6 +302,7 @@ public static class BorZoom
     {
         if (!IsZoomed) return;
 
+        Info($"[Zoom] Reset for a meeting or the end of being allowed: size {Camera.main.orthographicSize:0.##} kept for after the ejection");
         _sizeBeforeMeeting = Camera.main.orthographicSize;
         Reset();
     }

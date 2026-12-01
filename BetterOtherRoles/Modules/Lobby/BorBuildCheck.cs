@@ -45,6 +45,7 @@ public static class BorBuildCheck
     public static void OnGameJoinedPostfix()
     {
         Builds.Clear();
+        Info($"[BuildCheck] Game joined, builds cleared, local build {ToShort(LocalBuild)}");
     }
 
     /// <summary>
@@ -57,6 +58,7 @@ public static class BorBuildCheck
         if (__instance.AmOwner && LobbyBehaviour.Instance)
         {
             Builds[__instance.OwnerId] = LocalBuild;
+            Info($"[BuildCheck] Sending local build {ToShort(LocalBuild)} (client {__instance.OwnerId})");
             RpcSendBuild(__instance, LocalBuild.ToString("N"));
         }
     }
@@ -67,9 +69,11 @@ public static class BorBuildCheck
         if (!player || !Guid.TryParse(build, out var guid)) return;
 
         Builds[player.OwnerId] = guid;
+        Info($"[BuildCheck] RPC from {player.Data?.PlayerName} (client {player.OwnerId}): build {ToShort(guid)}, same as local: {guid == LocalBuild}");
         if (!AmongUsClient.Instance.AmHost || player.AmOwner || guid == LocalBuild) return;
 
         var name = player.Data?.PlayerName ?? "?";
+        Warning($"[BuildCheck] Kicking {name}: build {ToShort(guid)} instead of {ToShort(LocalBuild)}");
         BorKick.Kick(player, "BetterOtherRoles.Lobby.Build.KickReason",
             MiraLocaleManager.Get("BetterOtherRoles.Lobby.Build.Kicked", "{0} was kicked: not the same build of the mod.").Replace("{0}", name),
             ToShort(guid), ToShort(LocalBuild));
@@ -89,6 +93,7 @@ public static class BorBuildCheck
             .Where(x => x.Id != AmongUsClient.Instance.ClientId && x.Character && !Builds.ContainsKey(x.Id))
             .Select(x => x.PlayerName)
             .ToArray();
+        Info($"[BuildCheck] Begin game check: waiting for {waiting.Length} build(s) ({string.Join(", ", waiting)})");
         if (waiting.Length == 0) return true;
 
         BorChat.AddSystemMessage(MiraLocaleManager.Get("BetterOtherRoles.Lobby.Build.Waiting", "Cannot start: waiting for the build of {0}.")

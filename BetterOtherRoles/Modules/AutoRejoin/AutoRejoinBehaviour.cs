@@ -37,6 +37,7 @@ public sealed class AutoRejoinBehaviour(nint cppPtr) : MonoBehaviour(cppPtr)
         _gameCode = DataManager.Settings.Gameplay.StreamerMode
             ? string.Empty
             : GameCode.IntToGameName(AmongUsClient.Instance.GameId) ?? string.Empty;
+        Info($"[AutoRejoin] Added to the end game screen, streamer mode {DataManager.Settings.Gameplay.StreamerMode}");
     }
 
     private void Update()
@@ -55,6 +56,7 @@ public sealed class AutoRejoinBehaviour(nint cppPtr) : MonoBehaviour(cppPtr)
         if (_timer > 0f) return;
 
         enabled = false;
+        Info($"[AutoRejoin] Countdown over: Play Again (lobby {(_gameCode.Length > 0 ? _gameCode : "hidden or local")})");
 
         // What the "Play Again" button does.
         _navigation!.NextGame();

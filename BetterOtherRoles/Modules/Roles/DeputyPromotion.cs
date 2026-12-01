@@ -48,6 +48,8 @@ public static class DeputyPromotion
     [HarmonyPrefix]
     public static void PlayerControlDiePrefix(PlayerControl __instance)
     {
+        if (__instance.Data?.Role is SheriffRole) // TEMPORARY (debug logs)
+            Info($"[Deputy] Sheriff {__instance.Data.PlayerName} dies: recorded as the lost Sheriff");
         if (__instance.Data?.Role is SheriffRole)
             _lostSheriff = __instance;
     }
@@ -55,6 +57,8 @@ public static class DeputyPromotion
     [RegisterEvent]
     public static void PlayerDeathHandler(PlayerDeathEvent @event)
     {
+        if (@event.Player == _lostSheriff) // TEMPORARY (debug logs)
+            Info($"[Deputy] Death of the Sheriff seen, promotion mode {Mode}");
         if (@event.Player == _lostSheriff && Mode == DeputyPromotionMode.Immediately)
             RequestCheck();
     }
@@ -65,6 +69,7 @@ public static class DeputyPromotion
         var player = @event.ClientData?.Character;
         if (!player || player!.Data?.Role is not SheriffRole) return;
 
+        Info($"[Deputy] Sheriff {player!.Data.PlayerName} left the game, promotion mode {Mode}");
         // Gone from the game: no former Sheriff to keep.
         _lostSheriff = null;
         if (Mode == DeputyPromotionMode.Immediately)
@@ -109,6 +114,7 @@ public static class DeputyPromotion
     /// </summary>
     private static void RequestCheck()
     {
+        Info($"[Deputy] Promotion check requested (already pending: {_checkPending}, local is Deputy: {PlayerControl.LocalPlayer?.Data?.Role is DeputyRole})");
         if (_checkPending || PlayerControl.LocalPlayer?.Data?.Role is not DeputyRole) return;
 
         _checkPending = true;
@@ -131,6 +137,7 @@ public static class DeputyPromotion
     private static void CheckPromotion()
     {
         var local = PlayerControl.LocalPlayer;
+        Info($"[Deputy] Promotion check: local alive Deputy {local && local.Data != null && !local.Data.IsDead && local.Data.Role is DeputyRole}, alive Sheriff {PlayerControl.AllPlayerControls.ToArray().Any(IsAliveSheriff)}");
         if (!local || local.Data == null || local.Data.IsDead || local.Data.Role is not DeputyRole) return;
 
         if (!PlayerControl.AllPlayerControls.ToArray().Any(IsAliveSheriff))

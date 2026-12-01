@@ -116,10 +116,13 @@ public static class BorRoleListSelector
     public static (List<ushort> Impostors, List<ushort> Crewmates) SelectRoles(int impostorCount, int crewmateCount)
     {
         var slots = GetSlots(impostorCount + crewmateCount);
+        Info($"[RoleList] Select roles: {impostorCount} impostors, {crewmateCount} others, slots [{string.Join(", ", slots)}]");
         AdjustImpostorSlots(slots, impostorCount);
         EnsureCrewmateOrKiller(slots);
+        Info($"[RoleList] Slots adjusted: [{string.Join(", ", slots)}]");
 
         var available = GetAvailableRoles();
+        Info($"[RoleList] Available roles: [{string.Join(", ", available.Select(x => $"{x.RoleId}:{x.Alignment}:{x.Chance}%"))}]");
         var impostorRoles = new List<ushort>();
         var crewmateRoles = new List<ushort>();
 
@@ -130,6 +133,7 @@ public static class BorRoleListSelector
                 var candidates = available.Where(x => Matches(slot, x.Alignment)).ToList();
                 if (candidates.Count == 0)
                 {
+                    Info($"[RoleList] Slot {slot}: no role left, fallback {fallback?.ToString() ?? "plain role"}");
                     // Nothing left in this category: the broader one, or the plain role.
                     if (fallback is { } broader)
                         slots.Add(broader);
@@ -138,6 +142,7 @@ public static class BorRoleListSelector
                 }
 
                 var chosen = Draw(candidates);
+                Info($"[RoleList] Slot {slot}: role {chosen.RoleId} ({chosen.Alignment}, {chosen.Chance}%) drawn among {candidates.Count}");
                 available.Remove(chosen);
                 (IsImpostorSlot(slot) ? impostorRoles : crewmateRoles).Add(chosen.RoleId);
                 Block(available, chosen.RoleId);
@@ -145,6 +150,7 @@ public static class BorRoleListSelector
             }
         }
 
+        Info($"[RoleList] Roles selected: impostors [{string.Join(", ", impostorRoles)}], others [{string.Join(", ", crewmateRoles)}]");
         return (impostorRoles, crewmateRoles);
     }
 
@@ -318,6 +324,7 @@ public static class BorRoleListSelector
         {
             if (slots.Remove(slot))
             {
+                Info($"[RoleList] Dependent role {dependentId} of role {roleId} added in place of slot {slot}");
                 crewmateRoles.Add(dependentId);
                 Block(available, dependentId);
                 return;

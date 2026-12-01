@@ -37,6 +37,7 @@ public static class LobbyChatPatches
         if (TutorialManager.InstanceExists || BorGameHistory.Players.Count == 0) return;
 
         _summaryGameId = AmongUsClient.Instance.GameId;
+        Info($"[Chat] Game end: summary to show back in lobby {_summaryGameId}");
     }
 
     [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
@@ -57,6 +58,7 @@ public static class LobbyChatPatches
         }
 
         var gameId = AmongUsClient.Instance.GameId;
+        Info($"[Chat] Lobby messages: lobby {gameId}, summary of {_summaryGameId?.ToString(BetterOtherRolesPlugin.Culture) ?? "none"} (setting {Settings.ShowLobbySummary.Value}), welcome done {_welcomeDone} (setting {Settings.ShowWelcomeMessage.Value})");
         if (_summaryGameId != null)
         {
             if (_summaryGameId == gameId && Settings.ShowLobbySummary.Value)

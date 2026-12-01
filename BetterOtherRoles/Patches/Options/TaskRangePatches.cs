@@ -68,6 +68,8 @@ public static class TaskRangePatches
         {
             options.SetInt(option, Math.Min(_savedNumbers.Value.Get(option), counts.Get(option)));
         }
+
+        Info($"[TaskRange] Deal of the tasks on map {options.MapId}: map has {counts}, host set {_savedNumbers.Value}, used common {options.GetInt(Int32OptionNames.NumCommonTasks)}, short {options.GetInt(Int32OptionNames.NumShortTasks)}, long {options.GetInt(Int32OptionNames.NumLongTasks)}");
     }
 
     /// <summary>
@@ -91,6 +93,7 @@ public static class TaskRangePatches
             options.SetInt(option, _savedNumbers.Value.Get(option));
         }
 
+        Info($"[TaskRange] Task numbers of the host given back: {_savedNumbers.Value}");
         _savedNumbers = null;
     }
 
@@ -109,6 +112,7 @@ public static class TaskRangePatches
         var prefabs = AmongUsClient.Instance ? AmongUsClient.Instance.ShipPrefabs : null;
         if (prefabs == null || mapId < 0 || mapId >= prefabs.Count)
         {
+            Warning($"[TaskRange] Map {mapId} has no prefab: tasks not counted");
             Loading.Remove(mapId);
             yield break;
         }
@@ -120,6 +124,7 @@ public static class TaskRangePatches
         {
             var ship = handle.Result ? handle.Result.GetComponent<ShipStatus>() : null;
             if (ship) Remember(mapId, CountTypes(ship!));
+            Info($"[TaskRange] Prefab of map {mapId} counted: {(ship ? CountTypes(ship!).ToString() : "no ShipStatus")}");
         }
         finally
         {
@@ -160,6 +165,7 @@ public static class TaskRangePatches
     {
         if (!Counts.TryGetValue(mapId, out var counts)) counts = Fallback;
 
+        Info($"[TaskRange] Ranges of map {mapId}: {counts}{(Counts.ContainsKey(mapId) ? string.Empty : " (fallback, not counted yet)")}");
         foreach (var option in Object.FindObjectsOfType<NumberOption>())
         {
             if (!option || !TaskOptions.Contains(option.intOptionName)) continue;
@@ -169,6 +175,7 @@ public static class TaskRangePatches
             if (option.Value > max)
             {
                 // As the "-" button of the game: value saved, then sent to the players.
+                Info($"[TaskRange] {option.intOptionName} lowered from {option.Value} to {max}");
                 option.Value = max;
                 option.UpdateValue();
                 option.OnValueChanged.Invoke(option);

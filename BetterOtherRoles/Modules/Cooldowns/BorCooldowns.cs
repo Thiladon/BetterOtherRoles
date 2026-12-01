@@ -20,6 +20,9 @@ public static class BorCooldowns
     // Vanilla kill timer before PlayerControl.FixedUpdate, to undo its countdown.
     private static float _killTimerBefore;
 
+    // TEMPORARY (debug logs)
+    private static bool _lastPaused;
+
     /// <summary>
     ///     Gets a value indicating whether the local player is busy: in a minigame (task, Polus door, cameras, vitals...)
     ///     or at the admin table when it stops the player (IsOpenStopped, as PlayerControl.CanMove). Not with the plain map
@@ -67,6 +70,10 @@ public static class BorCooldowns
     [HarmonyPostfix]
     public static void FixedUpdatePostfix(PlayerControl __instance)
     {
+        if (__instance.AmOwner && _lastPaused != PausesWhileBusy(__instance))
+            Info($"[Cooldowns] Busy pause {(PausesWhileBusy(__instance) ? "on" : "off")} (busy {IsPlayerBusy}, minigame {(bool)Minigame.Instance}, kill timer {__instance.killTimer:0.#})");
+        if (__instance.AmOwner)
+            _lastPaused = PausesWhileBusy(__instance); // TEMPORARY (debug logs)
         if (__instance.AmOwner && __instance.killTimer < _killTimerBefore && PausesWhileBusy(__instance))
             __instance.SetKillTimer(_killTimerBefore);
     }

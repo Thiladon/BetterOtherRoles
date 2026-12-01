@@ -78,6 +78,7 @@ public static class BorKeybindRules
     /// </summary>
     public static void RefreshNames()
     {
+        Info($"[Keybinds] Role keybind names refreshed: RoleManager ready {DestroyableSingleton<RoleManager>.InstanceExists}, {RoleKeybinds.Count()} role keybinds");
         if (!DestroyableSingleton<RoleManager>.InstanceExists) return;
 
         foreach (var keybind in RoleKeybinds)
@@ -97,6 +98,7 @@ public static class BorKeybindRules
     /// </summary>
     public static void RefreshAdminKeybinds()
     {
+        Info($"[Keybinds] Debug menu keybind assignable in Remap Controls: {BorAdmin.IsAdmin} (action found {BorKeybinds.DebugMenu.RewiredInputAction != null})");
         if (BorKeybinds.DebugMenu.RewiredInputAction is { } action)
             action.userAssignable = BorAdmin.IsAdmin;
     }

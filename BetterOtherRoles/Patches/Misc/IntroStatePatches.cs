@@ -17,6 +17,7 @@ public static class IntroStatePatches
     [HarmonyPostfix]
     public static void IntroCutsceneOnDestroyPostfix()
     {
+        Info("[Intro] Intro over (IntroEnded = true)");
         IntroEnded = true;
     }
 
@@ -24,6 +25,10 @@ public static class IntroStatePatches
     [HarmonyPrefix]
     public static void HudManagerUpdatePrefix()
     {
+        if (TutorialManager.InstanceExists && !IntroEnded)
+            Info("[Intro] Freeplay: IntroEnded = true");
+        if (!TutorialManager.InstanceExists && !AmongUsClient.Instance.IsGameStarted && IntroEnded)
+            Info("[Intro] Game not started: IntroEnded = false");
         if (TutorialManager.InstanceExists)
         {
             // Freeplay has no intro (and the game is not "started" there).

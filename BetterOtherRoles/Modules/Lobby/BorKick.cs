@@ -38,6 +38,7 @@ public static class BorKick
 
         var clientId = player.OwnerId;
         Warning($"Kicking client {clientId} ({player.Data?.PlayerName}): {reasonKey}.");
+        Info($"[Kick] Kick of {player.Data?.PlayerName} (client {clientId}), reason {reasonKey}, args [{string.Join(", ", args)}]");
         BorChat.AddSystemMessage(hostMessage);
         RpcKick(PlayerControl.LocalPlayer, clientId, reasonKey, string.Join(ArgSeparator, args));
         Coroutines.Start(CoKickLater(clientId, reasonKey, args));
@@ -49,8 +50,10 @@ public static class BorKick
     [MethodRpc((uint)BorRpc.Kick)]
     public static void RpcKick(PlayerControl host, int clientId, string reasonKey, string args)
     {
+        Info($"[Kick] RPC from {(host ? host.Data?.PlayerName : "?")}: kick client {clientId}, reason {reasonKey}, for me: {AmongUsClient.Instance.ClientId == clientId}");
         if (AmongUsClient.Instance.ClientId != clientId || AmongUsClient.Instance.AmHost) return;
 
+        Warning($"[Kick] I am kicked by the host: {reasonKey}");
         AmongUsClient.Instance.DisconnectWithReason(Format(reasonKey, args.Length == 0 ? [] : args.Split(ArgSeparator)));
     }
 
@@ -71,6 +74,7 @@ public static class BorKick
         if (!AmongUsClient.Instance || !AmongUsClient.Instance.AmHost || AmongUsClient.Instance.FindClientById(clientId) == null)
             yield break;
 
+        Warning($"[Kick] Client {clientId} still here after {FallbackDelay} s, fallback kick (Reactor method found: {KickWithReasonMethod != null})");
         if (KickWithReasonMethod != null)
         {
             KickWithReasonMethod.Invoke(null, [AmongUsClient.Instance, clientId, Format(reasonKey, args)]);

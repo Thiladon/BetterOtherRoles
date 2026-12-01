@@ -34,10 +34,12 @@ public static class DeputyHandcuffs
     /// <returns><see langword="true"/> if the action must be cancelled (handcuff triggered now, or already active).</returns>
     public static bool TryBlockLocalAction()
     {
+        Info($"[Deputy] Local action checked for handcuffs: active {IsLocalActive}, pending {PlayerControl.LocalPlayer && Pending.Contains(PlayerControl.LocalPlayer.PlayerId)}");
         if (IsLocalActive) return true;
 
         if (!PlayerControl.LocalPlayer || !Pending.Contains(PlayerControl.LocalPlayer.PlayerId)) return false;
 
+        Info("[Deputy] Pending handcuff triggered by a local action: action cancelled");
         RpcTriggerHandcuff(PlayerControl.LocalPlayer);
         return true;
     }
@@ -90,6 +92,7 @@ public static class DeputyHandcuffs
     [HarmonyPostfix]
     public static void IntroCutsceneOnDestroyPostfix()
     {
+        Info($"[Deputy] Handcuffs reset after the intro ({Pending.Count} pending, {Active.Count} active)");
         Pending.Clear();
         Active.Clear();
     }

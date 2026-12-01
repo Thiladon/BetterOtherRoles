@@ -15,9 +15,15 @@ public static class KeybindStoragePatches
 {
     private const string Suffix = "|mod=" + BetterOtherRolesPlugin.Id;
 
+    // TEMPORARY (debug logs)
+    private static bool _logged;
+
     [HarmonyPostfix]
     public static void Postfix(ref string __result)
     {
         __result += Suffix;
+        if (!_logged)
+            Info($"[Keybinds] Rewired keys saved apart: base key {__result}");
+        _logged = true; // TEMPORARY (debug logs)
     }
 }

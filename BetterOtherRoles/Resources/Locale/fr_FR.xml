@@ -239,6 +239,17 @@
   <string name="BetterOtherRoles.Option.Thief.VentCooldown">Délai des ventilations</string>
   <string name="BetterOtherRoles.Option.Thief.VentStartCooldown">Délai de départ des ventilations</string>
   <string name="BetterOtherRoles.Option.Thief.VentDuration">Durée max dans les ventilations</string>
+  <!-- Undertaker - Impostor Support -->
+  <string name="BetterOtherRoles.Role.Undertaker">Croque-mort</string>
+  <string name="BetterOtherRoles.Role.Undertaker.IntroBlurb">Traînez les corps pour les cacher</string>
+  <string name="BetterOtherRoles.Role.Undertaker.TabDescription">Traînez les corps pour les cacher ; impossible de tuer pendant le traînage</string>
+  <string name="BetterOtherRoles.Role.UndertakerDrag">Traîner</string>
+  <string name="BetterOtherRoles.Role.UndertakerDrop">Lâcher</string>
+  <!-- Undertaker Options -->
+  <string name="BetterOtherRoles.Option.Undertaker.DragCooldown">Délai pour traîner</string>
+  <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Délai de départ pour traîner</string>
+  <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Vitesse pendant le traînage</string>
+  <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Ventilations avec un corps</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

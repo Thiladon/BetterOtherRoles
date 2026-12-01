@@ -15,6 +15,7 @@ public static class BorCommandUtils
     /// <param name="message">The message, already translated.</param>
     public static void Reply(string message)
     {
+        Info($"[Command] Reply: {message}");
         BorChat.AddSystemMessage(message);
     }
 

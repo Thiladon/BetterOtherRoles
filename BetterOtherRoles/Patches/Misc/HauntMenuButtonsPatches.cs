@@ -44,6 +44,7 @@ public static class HauntMenuButtonsPatches
 
         var menu = __instance.transform;
         var parent = menu.parent;
+        Info($"[Haunt] Menu opened, map button shown, moved under the HUD: {parent && parent != hud.transform}");
         if (!parent || parent == hud.transform) return;
 
         var target = hud.transform.InverseTransformPoint(parent.TransformPoint(__instance.TargetPosition));
@@ -60,6 +61,7 @@ public static class HauntMenuButtonsPatches
     {
         if (!IsHauntMenuOpen || opts.Mode != MapOptions.Modes.Normal) return true;
 
+        Info($"[Haunt] Map button over the haunt menu: {(__instance.IsOpen ? "close" : "open")} the map, tracking {PlayerControl.LocalPlayer.isTrackingPlayer}");
         if (__instance.IsOpen)
         {
             __instance.Close();
@@ -89,7 +91,11 @@ public static class HauntMenuButtonsPatches
     [HarmonyPatch(typeof(MatchInfoGuide), nameof(MatchInfoGuide.Open))]
     [HarmonyPrefix]
     [HarmonyPriority(Priority.First + 100)]
-    public static void GuideOpenPrefix() => _openingGuide = IsHauntMenuOpen;
+    public static void GuideOpenPrefix()
+    {
+        Info($"[Haunt] Role guide opens, haunt menu kept: {IsHauntMenuOpen}");
+        _openingGuide = IsHauntMenuOpen;
+    }
 
     [HarmonyPatch(typeof(MatchInfoGuide), nameof(MatchInfoGuide.Open))]
     [HarmonyFinalizer]
@@ -97,7 +103,11 @@ public static class HauntMenuButtonsPatches
 
     [HarmonyPatch(typeof(HauntMenuMinigame), nameof(HauntMenuMinigame.Close))]
     [HarmonyPrefix]
-    public static bool HauntClosePrefix() => !_openingGuide;
+    public static bool HauntClosePrefix()
+    {
+        Info($"[Haunt] Close haunt menu: {(_openingGuide ? "skipped (guide opening)" : "allowed")}");
+        return !_openingGuide;
+    }
 
     /// <summary>
     ///     MiraAPI hides the guide button (and its group: Debug, zoom) while a minigame is open

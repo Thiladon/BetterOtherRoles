@@ -61,6 +61,7 @@ public static class BorRoleGuarantees
     /// <param name="args">The arguments of /set.</param>
     public static void Request(string args)
     {
+        Info($"[Guarantee] /set request \"{args}\", run by the host itself: {AmongUsClient.Instance.AmHost}");
         if (AmongUsClient.Instance.AmHost)
         {
             Run(args, AmongUsClient.Instance.ClientId);
@@ -68,6 +69,7 @@ public static class BorRoleGuarantees
         }
 
         _pending = args;
+        Info("[Guarantee] Asking the host for a challenge");
         Rpc<ChallengeRequestRpc>.Instance.SendTo(PlayerControl.LocalPlayer, AmongUsClient.Instance.HostId, string.Empty);
     }
 
@@ -76,6 +78,7 @@ public static class BorRoleGuarantees
     [HarmonyPostfix]
     public static void OnGameJoinedPostfix()
     {
+        Info($"[Guarantee] Game joined: {Guarantees.Count} guarantees and {Challenges.Count} challenges forgotten");
         Guarantees.Clear();
         Challenges.Clear();
         _pending = null;
@@ -125,6 +128,7 @@ public static class BorRoleGuarantees
         }
 
         Guarantees[player.PlayerId] = guarantee;
+        Info($"[Guarantee] {name} guaranteed {typed} (role {roleId?.ToString(BetterOtherRolesPlugin.Culture) ?? "none"}, faction {faction}) by client {requesterId}");
         Reply(requesterId, roleId == null ? "DoneFaction" : "DoneRole", name, typed);
     }
 
@@ -252,6 +256,7 @@ public static class BorRoleGuarantees
         {
             var inGame = players.Any(x => x.PlayerId == guarantee.PlayerId && x.PlayerName == guarantee.PlayerName);
             var refusal = inGame ? Check(guarantee, [.. kept.Values], players.Count) : ("Left", Array.Empty<string>());
+            Info($"[Guarantee] Game start: {guarantee.PlayerName} -> {guarantee.Value}, in game {inGame}, refusal {refusal?.Key ?? "none"}");
             if (refusal == null)
             {
                 kept[guarantee.PlayerId] = guarantee;
@@ -273,6 +278,7 @@ public static class BorRoleGuarantees
     {
         var impostors = guarantees.Values.Count(x => x.Faction == BorFaction.Impostor);
         var others = guarantees.Count - impostors;
+        Info($"[Guarantee] Impostor count {count} with {impostors} guaranteed impostors and {others} other guarantees ({players} players): {Math.Max(impostors, Math.Min(Math.Max(count, impostors), players - others))}");
         return Math.Max(impostors, Math.Min(Math.Max(count, impostors), players - others));
     }
 
@@ -337,6 +343,7 @@ public static class BorRoleGuarantees
         impostorRoles.AddRange(impostorList.Select(x => x.Id));
         crewmateRoles.Clear();
         crewmateRoles.AddRange(crewmateList.Select(x => x.Id));
+        Info($"[Guarantee] Roles adjusted: impostor roles [{string.Join(", ", impostorRoles)}], other roles [{string.Join(", ", crewmateRoles)}]");
 
         static bool Exclusive(RoleBehaviour role, ushort otherId) =>
             otherId != (ushort)role.Role && BorRoleSelector.GetModRole(otherId) is { } other && BorRoleSelector.AreExclusive(role, other);
@@ -424,6 +431,7 @@ public static class BorRoleGuarantees
         void Give(PlayerControl player, ushort roleId)
         {
             left.Remove(player);
+            Info($"[Guarantee] Assign: {player.Data?.PlayerName} -> role {(RoleTypes)roleId} (guaranteed: {guarantees.ContainsKey(player.PlayerId)})");
             player.RpcSetRole((RoleTypes)roleId);
         }
     }
@@ -431,6 +439,7 @@ public static class BorRoleGuarantees
     // Host: an answer for the admin who asked, translated on its side.
     private static void Reply(int requesterId, string key, params string[] args)
     {
+        Info($"[Guarantee] Reply to client {requesterId}: {key} [{string.Join(", ", args)}]");
         if (requesterId == AmongUsClient.Instance.ClientId)
         {
             Show(key, args);
@@ -473,6 +482,7 @@ public static class BorRoleGuarantees
 
         public override void Handle(PlayerControl innerNetObject, string? data)
         {
+            Info($"[Guarantee] Challenge request RPC from {(innerNetObject ? innerNetObject.Data?.PlayerName : "?")}, am host {AmongUsClient.Instance.AmHost}");
             if (!AmongUsClient.Instance.AmHost || !innerNetObject || !PlayerControl.LocalPlayer) return;
 
             var challenge = RandomNumberGenerator.GetBytes(32);
@@ -495,12 +505,14 @@ public static class BorRoleGuarantees
 
         public override void Handle(PlayerControl innerNetObject, string? data)
         {
+            Info($"[Guarantee] Challenge RPC received, from the host {innerNetObject && innerNetObject.OwnerId == AmongUsClient.Instance.HostId}, request pending {_pending != null}");
             if (!innerNetObject || innerNetObject.OwnerId != AmongUsClient.Instance.HostId || _pending == null || data == null) return;
 
             var request = _pending;
             _pending = null;
             var challenge = Convert.FromBase64String(data);
             var signature = BorAdminSignature.Sign(challenge, request);
+            Info($"[Guarantee] Request \"{request}\" signed: {signature != null}");
             if (signature == null)
             {
                 Show("NotVerified", []);
@@ -544,6 +556,7 @@ public static class BorRoleGuarantees
                 verified = false;
             }
 
+            Info($"[Guarantee] Signed request RPC from {innerNetObject.Data?.PlayerName} (client {requesterId}): parts {parts.Length}, challenge known {known}, verified {verified}");
             if (verified)
                 Run(parts[2], requesterId);
             else
@@ -565,6 +578,7 @@ public static class BorRoleGuarantees
 
         public override void Handle(PlayerControl innerNetObject, string? data)
         {
+            Info($"[Guarantee] Reply RPC received, from the host {innerNetObject && innerNetObject.OwnerId == AmongUsClient.Instance.HostId}, admin {BorAdmin.IsAdmin}");
             if (!innerNetObject || innerNetObject.OwnerId != AmongUsClient.Instance.HostId || !BorAdmin.IsAdmin || string.IsNullOrEmpty(data)) return;
 
             var parts = data.Split(Separator);

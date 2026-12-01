@@ -15,6 +15,7 @@ public static class ChatClearPatches
         if (!HudManager.InstanceExists || !HudManager.Instance.Chat) return;
 
         var chat = HudManager.Instance.Chat;
+        Info("[Chat] Game start: chat cleared");
         BorImpostorChat.Clear();
         BorInfoHistory.Clear();
         chat.chatBubblePool.ReclaimAll();

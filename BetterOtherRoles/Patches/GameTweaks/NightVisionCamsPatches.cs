@@ -36,6 +36,8 @@ public static class NightVisionCamsPatches
     private static readonly List<GameObject> Overlays = [];
     private static Minigame? _minigame;
 
+    private static bool _lastShown; // TEMPORARY (debug logs)
+
     // Renderers hidden for the cams, given back after.
     private static readonly List<Renderer> Hidden = [];
 
@@ -60,11 +62,15 @@ public static class NightVisionCamsPatches
     {
         if (_minigame != minigame)
         {
+            Info($"[NightVision] Cams opened: {minigame.name}, {viewports.Length} screen(s), {cameras.Length} camera(s)");
             _minigame = minigame;
             Overlays.Clear();
         }
 
         var shown = ShouldShow();
+        if (shown != _lastShown)
+            Info($"[NightVision] Night look {(shown ? "on" : "off")} (option {Options.NightVisionCams.Value}, impostors ignore {Options.ImpostorsIgnoreNightVision.Value})");
+        _lastShown = shown; // TEMPORARY (debug logs)
         SetOverlays(viewports, shown);
         foreach (var camera in cameras)
         {
@@ -107,6 +113,8 @@ public static class NightVisionCamsPatches
             {
                 if (viewport) Overlays.Add(MakeOverlay(viewport, sprite));
             }
+
+            Info($"[NightVision] {Overlays.Count} overlay(s) created");
         }
 
         foreach (var overlay in Overlays)

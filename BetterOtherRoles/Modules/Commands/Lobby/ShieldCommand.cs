@@ -42,6 +42,7 @@ public sealed class ShieldCommand : BorCommand
         }
 
         // Told to everyone.
+        Info($"[Shield] /shield: {player.Data.PlayerName} chosen for the next game (was {BorFirstKillShield.NextShielded ?? "nobody"})");
         BorFirstKillShield.Choose(player.Data.PlayerName);
         PlayerControl.LocalPlayer.RpcShieldMoved(string.Empty, player.Data.PlayerName, false);
     }

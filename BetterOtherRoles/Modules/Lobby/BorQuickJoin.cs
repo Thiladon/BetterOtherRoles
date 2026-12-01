@@ -30,6 +30,7 @@ public static class BorQuickJoin
     [HarmonyPostfix]
     public static void JoinGamePostfix(InnerNetClient __instance)
     {
+        Info($"[QuickJoin] JoinGame, game id {__instance.GameId} ({GameCode.IntToGameName(__instance.GameId)}), kept: {__instance.GameId != 0}");
         if (__instance.GameId != 0)
             _gameId = __instance.GameId;
     }
@@ -39,6 +40,7 @@ public static class BorQuickJoin
     public static void OnEnablePostfix(EnterCodeManager __instance)
     {
         _joinAttempted = false;
+        Info($"[QuickJoin] Enter Code screen opened, previous lobby: {(_gameId != 0 ? GameCode.IntToGameName(_gameId) : "none")}");
         if (!_panel)
             CreatePanel(__instance);
 
@@ -63,6 +65,7 @@ public static class BorQuickJoin
         if (JoinPressed() && !_joinAttempted)
         {
             _joinAttempted = true;
+            Info($"[QuickJoin] Join key pressed: joining {GameCode.IntToGameName(_gameId)}");
             AmongUsClient.Instance.StartCoroutine(AmongUsClient.Instance.CoFindGameInfoFromCodeAndJoin(_gameId));
         }
 

@@ -66,6 +66,7 @@ public static class LobbySizeOptionPatches
             behaviour.SetAsPlayer();
 
         _option = behaviour.TryCast<NumberOption>();
+        Info($"[LobbySize] Lobby size row created in the Main tab (host {AmongUsClient.Instance && AmongUsClient.Instance.AmHost})");
         AddToController(menu);
     }
 
@@ -76,6 +77,7 @@ public static class LobbySizeOptionPatches
     {
         if (_option && !Mathf.Approximately(_option!.Value, value))
         {
+            Info($"[LobbySize] Lobby size row refreshed: {_option.Value} -> {value}");
             _option.Value = value;
             _option.UpdateValue();
         }

@@ -49,6 +49,7 @@ public static class DevLoginRetryPatches
     {
         yield return new WaitForSecondsRealtime(delay);
 
+        Info($"[DevLogin] Retrying the Epic login now (manager alive: {(bool)manager})");
         if (manager)
             manager.RetryAuthAndLoginImpl(manager.successCallback, manager.onLoginFailedCallback);
     }

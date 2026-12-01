@@ -68,6 +68,7 @@ public static class BorThief
     [HarmonyPrefix]
     public static void CoStartGamePrefix()
     {
+        Info($"[Thief] Game start: {FormerThieves.Count} former Thieves and {Robbed.Count} robbed players cleared");
         FormerThieves.Clear();
         Robbed.Clear();
     }
@@ -88,6 +89,7 @@ public static class BorThief
             if ((resultFlags & MurderResultFlags.Succeeded) == 0 || (resultFlags & MurderResultFlags.FailedProtected) != 0) return;
             if (!source || source == target || source.Data == null || source.Data.IsDead || source.Data.Role is not ThiefRole) return;
 
+            Info($"[Thief] {source.Data.PlayerName} kills {(target && target.Data != null ? target.Data.PlayerName : "?")}: can steal {CanSteal(target)} (flags {resultFlags})");
             if (CanSteal(target))
                 Steal(source, target);
         }
@@ -106,6 +108,8 @@ public static class BorThief
             // A Thief who stole the Sheriff: its tasks count now (TaskCountPatches).
             if (GameData.Instance)
                 GameData.Instance.RecomputeTaskCounts();
+
+            Info($"[Thief] {thief.Data.PlayerName} stole {stolen} from {victim.Data.PlayerName} (victim keeps its team: {OptionGroupSingleton<ThiefOptions>.Instance.VictimKeepsTeam})");
         }
     }
 }

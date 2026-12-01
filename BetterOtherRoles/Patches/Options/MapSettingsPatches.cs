@@ -80,11 +80,13 @@ public static class MapSettingsPatches
     public static void MenuInitializePostfix(GameOptionsMenu __instance)
     {
         var banner = FindBanner(__instance);
+        Info($"[Map] Settings tab initialized: banner found {(bool)banner}");
         if (!banner) return;
 
         var container = banner!.parent;
         _menu = __instance;
         _anchor = FindFirstVanillaHeader(banner);
+        Info($"[Map] First game category header: {(_anchor ? _anchor!.name : "not found")}");
         if (!_anchor) return;
 
         Headers.Clear();
@@ -120,6 +122,7 @@ public static class MapSettingsPatches
             }
         }
 
+        Info($"[Map] Map settings rows: {Rows.Count} for {entries.Count} entries, {Headers.Count} header(s)");
         _shownKey = -1;
         Layout();
     }
@@ -213,11 +216,14 @@ public static class MapSettingsPatches
             var number = row!.TryCast<NumberOption>();
             if (number && !Mathf.Approximately(number!.Value, value))
             {
+                Info($"[Map] Row {row.name} updated from the host: {number.Value} -> {value}");
                 number.Value = value;
                 continue;
             }
 
             var choice = row.TryCast<StringOption>();
+            if (choice && choice!.Value != (int)value)
+                Info($"[Map] Row {row.name} updated from the host: {choice.Value} -> {(int)value}");
             if (choice && choice!.Value != (int)value) choice.Value = (int)value;
         }
     }
@@ -236,6 +242,7 @@ public static class MapSettingsPatches
         if (infos == null || infos.Count == 0) return;
 
         var sections = ShownBySection();
+        Info($"[Map] Lobby settings view: maps shown {string.Join(", ", ShownMaps())}, settings per category {string.Join("/", sections.Select(x => x.Count))}");
         if (sections.All(x => x.Count == 0)) return;
 
         // Height of each category: header, lines of 2 panels, then the gap before the next category (as the game does).
@@ -323,6 +330,7 @@ public static class MapSettingsPatches
 
         var count = row.Values.Length;
         row.Value = ((row.Value + step) % count + count) % count;
+        Info($"[Map] {row.name} set to choice {row.Value}/{count}");
         row.OnValueChanged.Invoke(row);
         return false;
     }
@@ -415,6 +423,7 @@ public static class MapSettingsPatches
         }
 
         _room = room;
+        Info($"[Map] Map settings layout: maps shown {string.Join(", ", ShownMaps())}, key {_shownKey}, room {_room}, game categories moved by {_room - _applied}");
         MoveGameCategories(_room - _applied);
         _applied = _room;
         UpdateController();

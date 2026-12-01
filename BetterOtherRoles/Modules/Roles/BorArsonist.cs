@@ -86,9 +86,11 @@ public static class BorArsonist
     [MethodRpc((uint)BorRpc.ArsonistDouse)]
     public static void RpcDouse(PlayerControl arsonist, byte targetId)
     {
+        Info($"[Arsonist] Douse RPC received from {(arsonist ? arsonist.Data.PlayerName : "?")} on player {targetId} (is Arsonist: {arsonist && AliveRolePatches.GetRole(arsonist) is ArsonistRole})");
         if (!arsonist || AliveRolePatches.GetRole(arsonist) is not ArsonistRole) return;
 
         Doused.Add(targetId);
+        Info($"[Arsonist] {arsonist.Data.PlayerName} doused player {targetId}, {LeftToDouse(arsonist)} left");
     }
 
     /// <summary>
@@ -98,10 +100,12 @@ public static class BorArsonist
     [MethodRpc((uint)BorRpc.ArsonistIgnite)]
     public static void RpcIgnite(PlayerControl arsonist)
     {
+        Info($"[Arsonist] Ignite RPC received from {(arsonist && arsonist.Data != null ? arsonist.Data.PlayerName : "?")} (host: {AmongUsClient.Instance.AmHost}, dead: {arsonist && arsonist.Data != null && arsonist.Data.IsDead}, is Arsonist: {arsonist && arsonist.Data != null && arsonist.Data.Role is ArsonistRole}, left to douse: {(arsonist ? LeftToDouse(arsonist) : -1)})");
         // Sent again on each click: a game over blocked by the Debug Mode can be sent again once the ends are allowed.
         if (!AmongUsClient.Instance.AmHost || !arsonist || arsonist.Data == null || arsonist.Data.IsDead) return;
         if (arsonist.Data.Role is not ArsonistRole || LeftToDouse(arsonist) > 0) return;
 
+        Info($"[Arsonist] {arsonist.Data.PlayerName} ignites: win sent");
         CustomGameOver.Trigger<BorNeutralGameOver>([arsonist.Data]);
     }
 
@@ -110,6 +114,7 @@ public static class BorArsonist
     [HarmonyPrefix]
     public static void CoStartGamePrefix()
     {
+        Info($"[Arsonist] Game start: {Doused.Count} doused and {Icons.Count} icons cleared");
         Doused.Clear();
         Icons.Clear();
     }
@@ -134,6 +139,8 @@ public static class BorArsonist
             icon.transform.localScale = Vector3.one * IconScale;
             Icons[player.PlayerId] = icon;
         }
+
+        Info($"[Arsonist] End of the intro: {Icons.Count} player icons created for the local Arsonist");
     }
 
     // The icons of the living players in a row, faded until doused; hidden once the Arsonist is dead.

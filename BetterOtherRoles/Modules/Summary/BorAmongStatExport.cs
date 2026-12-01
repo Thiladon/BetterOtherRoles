@@ -55,6 +55,7 @@ public static class BorAmongStatExport
         _mapName = MapName((MapNames)options.MapId);
         _totalTasks = options.GetInt(Int32OptionNames.NumCommonTasks) + options.GetInt(Int32OptionNames.NumLongTasks) +
                       options.GetInt(Int32OptionNames.NumShortTasks);
+        Info($"[AmongStat] Game end: map {_mapName}, {_totalTasks} tasks per player");
     }
 
     // The winners are known on the end game screen.
@@ -62,6 +63,7 @@ public static class BorAmongStatExport
     [HarmonyPostfix]
     public static void SetEverythingUpPostfix()
     {
+        Info($"[AmongStat] End game screen: host {AmongUsClient.Instance && AmongUsClient.Instance.AmHost}, freeplay {TutorialManager.InstanceExists}, {BorGameHistory.Players.Count} players in the history");
         if (!AmongUsClient.Instance || !AmongUsClient.Instance.AmHost || TutorialManager.InstanceExists ||
             BorGameHistory.Players.Count == 0)
             return;
@@ -69,6 +71,7 @@ public static class BorAmongStatExport
         try
         {
             var spectators = BorGameHistory.Players.Where(x => x.IsSpectator).Select(x => x.PlayerName).ToList();
+            Info($"[AmongStat] Spectators: {string.Join(", ", spectators)}");
             Write(MakeGame(), spectators);
         }
         catch (Exception e)
@@ -122,6 +125,7 @@ public static class BorAmongStatExport
 
         _lobbyCode = code;
         _filePath = path;
+        Info($"[AmongStat] New file for lobby {code}: {path}");
         return path;
     }
 

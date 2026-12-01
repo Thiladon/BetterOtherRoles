@@ -47,6 +47,7 @@ public static class TextSelectionPatches
         // The rich text shows the selection mark; the text typed is shown as is (Plain), "<" can be typed in the chat.
         if (box.outputText)
             box.outputText.richText = true;
+        Info($"[TextSelection] Selection enabled on {box.name} (area {(area ? area!.name : "none")})");
         States[box.Pointer] = new State { Area = area };
     }
 
@@ -75,6 +76,7 @@ public static class TextSelectionPatches
         if (!States.TryGetValue(box.Pointer, out var state) || !TryGetRange(box, state, out var start, out var end)) return false;
 
         // SetText moves the caret by the change of length: from the end of the selection to its start.
+        Info($"[TextSelection] {box.name}: selection {start}-{end} deleted ({end - start} characters)");
         box.caretPos = end;
         box.SetText(box.text.Remove(start, end - start));
         state.Anchor = -1;
@@ -119,6 +121,7 @@ public static class TextSelectionPatches
         else if (delete && state.SavedCaret < text.Length)
         {
             // The character after the caret: SetText moves the caret back by one, so it is put after it first.
+            Info($"[TextSelection] {__instance.name}: Delete at {state.SavedCaret}");
             __instance.caretPos = state.SavedCaret + 1;
             __instance.SetText(text.Remove(state.SavedCaret, 1));
             state.Edited = true;
@@ -178,6 +181,7 @@ public static class TextSelectionPatches
         var selectAll = BorLetterKeys.GetKeyDown('A');
         if (control && selectAll)
         {
+            Info($"[TextSelection] {__instance.name}: Ctrl+A ({length} characters)");
             state.Anchor = 0;
             caret = length;
         }
@@ -216,6 +220,7 @@ public static class TextSelectionPatches
         if (!IsOver(__instance, state, world)) return;
 
         var index = IndexAt(__instance, world);
+        Info($"[TextSelection] {__instance.name}: focus given by a click, caret at {index}");
         __instance.caretPos = index;
         state.Anchor = index;
         state.Dragging = Input.GetMouseButton(0);
@@ -233,6 +238,7 @@ public static class TextSelectionPatches
     {
         if (!__instance.hasFocus || !States.TryGetValue(__instance.Pointer, out var state)) return true;
 
+        Info($"[TextSelection] {__instance.name}: lose focus {(!Input.GetMouseButton(0) || !IsOver(__instance, state, MouseWorld()) ? "allowed" : "refused (click in the box)")}");
         return !Input.GetMouseButton(0) || !IsOver(__instance, state, MouseWorld());
     }
 
@@ -324,6 +330,7 @@ public static class TextSelectionPatches
             state.ClickCount = again ? state.ClickCount + 1 : 1;
             state.LastClickTime = Time.unscaledTime;
             state.LastClickIndex = index;
+            Info($"[TextSelection] {box.name}: click {state.ClickCount} at {index} (shift {shift})");
 
             switch (state.ClickCount)
             {
@@ -398,6 +405,7 @@ public static class TextSelectionPatches
         if (output.text == shown) return;
 
         output.text = shown;
+        Info($"[TextSelection] {box.name}: mark {(state.Marked ? "shown" : "removed")}, caret {box.caretPos}, anchor {state.Anchor}, {text.Length} characters");
         output.ForceMeshUpdate(true, true);
 
         // The game sized the chat box on the text with its tags applied ("<size=500>"): sized again on the text shown.

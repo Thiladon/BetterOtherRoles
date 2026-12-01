@@ -63,6 +63,7 @@ public sealed class DeputyHandcuffButton : BorTargetButton<PlayerControl>
 
     protected override void OnClick()
     {
+        Info($"[Deputy] Handcuff button clicked: target {(Target ? Target!.Data.PlayerName : "none")}, uses left {UsesLeft}/{MaxUses}, cooldown {Cooldown}");
         if (Target == null) return;
 
         DeputyHandcuffs.RpcHandcuff(PlayerControl.LocalPlayer, Target);

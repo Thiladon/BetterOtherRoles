@@ -239,6 +239,17 @@
   <string name="BetterOtherRoles.Option.Thief.VentCooldown">Vent Cooldown</string>
   <string name="BetterOtherRoles.Option.Thief.VentStartCooldown">Vent Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Thief.VentDuration">Max Time In Vents</string>
+  <!-- Undertaker - Impostor Support -->
+  <string name="BetterOtherRoles.Role.Undertaker">Undertaker</string>
+  <string name="BetterOtherRoles.Role.Undertaker.IntroBlurb">Drag bodies to hide them</string>
+  <string name="BetterOtherRoles.Role.Undertaker.TabDescription">Drag bodies to hide them; you cannot kill while dragging</string>
+  <string name="BetterOtherRoles.Role.UndertakerDrag">Drag</string>
+  <string name="BetterOtherRoles.Role.UndertakerDrop">Drop</string>
+  <!-- Undertaker Options -->
+  <string name="BetterOtherRoles.Option.Undertaker.DragCooldown">Drag Cooldown</string>
+  <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Drag Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Speed Modifier While Dragging</string>
+  <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Can Vent While Dragging</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

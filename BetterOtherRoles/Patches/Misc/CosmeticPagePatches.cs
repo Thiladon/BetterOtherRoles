@@ -48,6 +48,7 @@ public static class CosmeticPagePatches
                 page = 0;
 
             var pagination = __instance.gameObject.AddComponent<InventoryTabPaginationBehaviour>();
+            Info($"[Cosmetics] {key} opened again on the kept page {page}");
             CurrentTab.SetValue(pagination, page);
         }
     }
@@ -58,6 +59,8 @@ public static class CosmeticPagePatches
     public static void PageChangedPostfix(InventoryTabPaginationBehaviour __instance)
     {
         var key = __instance.tab ? GetKey(__instance.tab) : null;
+        if (key != null)
+            Info($"[Cosmetics] {key} page kept: {__instance.CurrentTab}");
         if (key != null)
             Pages[key] = __instance.CurrentTab;
     }

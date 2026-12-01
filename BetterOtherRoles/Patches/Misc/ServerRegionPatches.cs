@@ -52,6 +52,7 @@ public static class ServerRegionPatches
     {
         var regions = __instance.AvailableRegions?.ToList() ?? [];
         var current = __instance.CurrentRegion;
+        Info($"[Region] Servers loaded: {regions.Count} regions, current {current?.Name ?? "none"}");
         var changed = false;
         foreach (var (name, address, _) in ModdedServers)
         {
@@ -61,6 +62,7 @@ public static class ServerRegionPatches
             // Same server written by BetterOtherRoles 1.7 (name with a color tag): replaced in place.
             var region = CreateRegion(name, address);
             var old = regions.FindIndex(x => ColorTags.Replace(x.Name, string.Empty) == name);
+            Info($"[Region] Modded server {name} ({address}) missing: {(old >= 0 ? "replaces the BOR 1.7 one" : "added")}");
             if (old >= 0)
             {
                 if (current != null && current.Name == regions[old].Name)
@@ -83,6 +85,7 @@ public static class ServerRegionPatches
             __instance.CurrentRegion = current;
 
         __instance.SaveServers();
+        Info($"[Region] Server list saved, current region {__instance.CurrentRegion?.Name ?? "none"}");
         Info($"Server list: {ModdedServers.Length} modded servers checked, missing ones added.");
     }
 
@@ -93,6 +96,7 @@ public static class ServerRegionPatches
         var buttons = __instance.GetComponentsInChildren<ServerListButton>()
             .OrderByDescending(x => x.transform.localPosition.y)
             .ToList();
+        Info($"[Region] Server list shown: {buttons.Count} servers, current region {(ServerManager.InstanceExists ? ServerManager.Instance.CurrentRegion?.Name : null) ?? "none"}");
         PlaceInRows(buttons);
 
         foreach (var button in buttons)

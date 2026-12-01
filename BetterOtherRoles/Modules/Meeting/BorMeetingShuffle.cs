@@ -37,6 +37,7 @@ public static class BorMeetingShuffle
     [MethodRpc((uint)BorRpc.MeetingSeed)]
     public static void RpcMeetingSeed(this PlayerControl host, int seed)
     {
+        Info($"[Meeting] RPC MeetingSeed from {(host ? host.Data.PlayerName : "null")} (owner {(host ? host.OwnerId : -1)}, host id {AmongUsClient.Instance.HostId}): seed {seed}");
         if (!host || host.OwnerId != AmongUsClient.Instance.HostId) return;
 
         _seed = seed;
@@ -50,6 +51,7 @@ public static class BorMeetingShuffle
     [HarmonyPostfix]
     public static void SortButtonsPostfix(MeetingHud __instance)
     {
+        Info($"[Meeting] SortButtons: shuffle option {OptionGroupSingleton<GameplayOptions>.Instance.ShuffleMeetingOrder.Value}");
         if (!OptionGroupSingleton<GameplayOptions>.Instance.ShuffleMeetingOrder.Value) return;
 
         // Same list on every client before the draw: sorted by id, as the game places them.
@@ -59,5 +61,6 @@ public static class BorMeetingShuffle
         var shuffled = alive.OrderBy(_ => random.Next()).ToArray();
         for (var i = 0; i < shuffled.Length; i++)
             shuffled[i].transform.localPosition = places[i];
+        Info($"[Meeting] Order shuffled with seed {_seed}: {string.Join(", ", shuffled.Select(x => x.PlayerId))}");
     }
 }

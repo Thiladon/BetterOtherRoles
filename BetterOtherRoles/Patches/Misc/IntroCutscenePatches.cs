@@ -21,6 +21,8 @@ public static class IntroCutscenePatches
         foreach (var button in CustomButtonManager.Buttons)
         {
             if (button.GetType().Assembly == borAssembly)
+                Info($"[Buttons] Intro over: {button.Name} timer reset to {button.InitialCooldown}");
+            if (button.GetType().Assembly == borAssembly)
                 button.SetTimer(button.InitialCooldown);
         }
     }

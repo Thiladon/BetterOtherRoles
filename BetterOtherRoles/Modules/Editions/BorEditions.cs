@@ -52,6 +52,7 @@ public static class BorEditions
         var eterzx = config.Bind("Special Edition Flags", "Eterzx", "Unknown", "Password to unlock Eterzx special hats");
         IsDingus = Hash(dingus.Value) == DingusHash;
         IsEterzx = Hash(eterzx.Value) == EterzxHash;
+        Info($"[Editions] Dingus {IsDingus}, Eterzx {IsEterzx}");
         if (IsDingus || IsEterzx)
             Info($"Special editions: Dingus {IsDingus}, Eterzx {IsEterzx}");
     }
@@ -70,6 +71,8 @@ public static class BorEditions
 
         for (var i = ids.Count - 1; i >= 0; i--)
         {
+            if (groups.GetGroupNameByIndex(i) == EterzxGroup)
+                Info($"[Editions] Eterzx hats page left out (group {i} of {ids.Count})");
             if (groups.GetGroupNameByIndex(i) == EterzxGroup)
                 ids.RemoveAt(i);
         }

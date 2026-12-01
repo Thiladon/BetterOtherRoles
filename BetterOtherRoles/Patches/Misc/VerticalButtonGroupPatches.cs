@@ -47,6 +47,7 @@ public static class VerticalButtonGroupPatches
     public static bool Add(GameObject button)
     {
         var guide = HudManager.InstanceExists ? HudManager.Instance.MatchInfoButton : null;
+        Info($"[VerticalGroup] Add {button.name} under the guide button: {(bool)guide}");
         if (!guide) return false;
 
         button.transform.SetParent(guide!.transform, false);
@@ -131,6 +132,7 @@ public static class VerticalButtonGroupPatches
                 TemplateSizes[key] = size;
             }
 
+            Info($"[VerticalGroup] {button.name} {name} icon set to {texture.name} (scale {scale})");
             var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), size.Pivot, texture.width / (size.Width * scale));
             sprite.name = texture.name;
             renderer.sprite = sprite;
@@ -225,6 +227,7 @@ public static class VerticalButtonGroupPatches
         }
 
         var frame = _frame!;
+        Info($"[VerticalGroup] Rebuild: shown [{string.Join(", ", GetAddedButtons(guide).Where(x => x.gameObject.activeSelf).Select(x => x.name))}], {members.Count} panels, spacing {spacing:0.###}, in meeting {(bool)MeetingHud.Instance}");
         if (members.Count < 2)
         {
             // The guide button alone keeps its own frame.

@@ -25,6 +25,8 @@ public static class MedScanPatches
 
     private static Vector3 _offset;
 
+    private static bool _walkLogged; // TEMPORARY (debug logs)
+
     private static GameTweaksOptions Options => OptionGroupSingleton<GameTweaksOptions>.Instance;
 
     /// <summary>
@@ -48,9 +50,12 @@ public static class MedScanPatches
     public static void BeginPostfix()
     {
         _offset = Vector3.zero;
+        _walkLogged = false; // TEMPORARY (debug logs)
+        Info($"[MedScan] Scan opened, parallel scans: {Options.ParallelMedScans.Value}, random position: {Options.RandomScanPosition.Value}, scanner found: {ShipStatus.Instance && ShipStatus.Instance.MedScanner}");
         if (!Options.RandomScanPosition.Value || !ShipStatus.Instance || !ShipStatus.Instance.MedScanner) return;
 
         var platform = FindPlatform();
+        Info($"[MedScan] Platform: {(platform ? platform!.name : "not found")}");
         if (!platform) return;
 
         // Uniform in the ellipse: square root of the radius.
@@ -58,6 +63,7 @@ public static class MedScanPatches
         var angle = Random.Range(0f, 2f * Mathf.PI);
         var radius = Mathf.Sqrt(Random.value);
         _offset = new Vector3(Mathf.Cos(angle) * radius * size.x * WidthPart, Mathf.Sin(angle) * radius * size.y * HeightPart, 0f);
+        Info($"[MedScan] Random offset {_offset} (platform size {size})");
     }
 
     /// <summary>
@@ -82,6 +88,9 @@ public static class MedScanPatches
 
             __state = scanner!.Offset;
             scanner.Offset += _offset;
+            if (!_walkLogged)
+                Info($"[MedScan] Walk to pad: scanner offset {__state.Value} -> {scanner.Offset}");
+            _walkLogged = true;
         }
 
         public static void Postfix(Vector3? __state)

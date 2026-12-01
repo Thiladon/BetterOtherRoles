@@ -19,6 +19,7 @@ public static class GhostVotePatches
 
         // The icon the game just made, last child of the area.
         var icon = parent.GetChild(parent.childCount - 1).GetComponent<SpriteRenderer>();
+        Info($"[GhostVote] Anonymous vote icon colored as {voterPlayer.PlayerName} (color {voterPlayer.DefaultOutfit.ColorId}, icon found {(bool)icon})");
         if (icon)
             PlayerMaterial.SetColors(voterPlayer.DefaultOutfit.ColorId, icon);
     }

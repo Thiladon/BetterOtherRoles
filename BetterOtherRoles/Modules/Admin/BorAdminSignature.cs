@@ -51,6 +51,7 @@ public static class BorAdminSignature
     /// <returns>The signature, or null without the admin key.</returns>
     public static byte[]? Sign(byte[] challenge, string request)
     {
+        Info($"[Admin] Signing request \"{request}\", signer ready: {_signer != null}");
         return _signer?.SignData(Message(challenge, request), HashAlgorithmName.SHA256);
     }
 
@@ -69,6 +70,7 @@ public static class BorAdminSignature
         {
             using var verifier = ECDsa.Create();
             verifier.ImportSubjectPublicKeyInfo(Convert.FromBase64String(PublicKey), out _);
+            Info($"[Admin] Verifying signature of request \"{request}\": {verifier.VerifyData(Message(challenge, request), signature, HashAlgorithmName.SHA256)}");
             return verifier.VerifyData(Message(challenge, request), signature, HashAlgorithmName.SHA256);
         }
         catch (Exception e)

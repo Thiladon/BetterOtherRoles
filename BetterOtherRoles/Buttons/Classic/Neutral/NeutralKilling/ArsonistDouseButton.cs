@@ -96,12 +96,14 @@ public sealed class ArsonistDouseButton : BorTargetButton<PlayerControl>
 
     public override void ClickHandler()
     {
+        Info($"[Arsonist] Douse button clicked: dousing {EffectActive}, everyone doused {EveryoneDoused}, timer {Timer:0.##}, target {(Target ? Target!.Data.PlayerName : "none")}");
         if (EffectActive) return;
 
         if (EveryoneDoused)
         {
             if (Timer > 0 || !CanUse()) return;
 
+            Info("[Arsonist] Ignite sent");
             BorArsonist.RpcIgnite(PlayerControl.LocalPlayer);
             return;
         }
@@ -111,6 +113,7 @@ public sealed class ArsonistDouseButton : BorTargetButton<PlayerControl>
 
     protected override void OnClick()
     {
+        Info($"[Arsonist] Dousing starts on {(Target ? Target!.Data.PlayerName : "none")} for {EffectDuration} s (hold to douse: {LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance.HoldToDouse.Value})");
         _douseTarget = Target;
         BorSounds.Play("arsonistDouse");
     }
@@ -119,6 +122,7 @@ public sealed class ArsonistDouseButton : BorTargetButton<PlayerControl>
     {
         var target = _douseTarget;
         _douseTarget = null;
+        Info($"[Arsonist] Dousing over: target {(target ? target!.Data.PlayerName : "none")}, still close {(target && IsClose(target!))}");
         if (!target || !IsClose(target!)) return;
 
         BorArsonist.RpcDouse(PlayerControl.LocalPlayer, target!.PlayerId);
@@ -140,6 +144,7 @@ public sealed class ArsonistDouseButton : BorTargetButton<PlayerControl>
         // The target moved away (BOR), or the button let go while held down: canceled, no cooldown.
         if (EffectActive && ((hold && !IsHeld()) || !_douseTarget || !IsClose(_douseTarget!)))
         {
+            Info($"[Arsonist] Dousing canceled ({(hold && !IsHeld() ? "button let go" : "target gone or too far")}), no cooldown");
             _douseTarget = null;
             EffectActive = false;
             Timer = 0f;
@@ -153,6 +158,7 @@ public sealed class ArsonistDouseButton : BorTargetButton<PlayerControl>
         var ignite = EveryoneDoused;
         if (ignite == _ignite || !Button) return;
 
+        Info($"[Arsonist] Button shows {(ignite ? "Ignite" : "Douse")}");
         _ignite = ignite;
         OverrideSprite((ignite ? BorAssets.ArsonistIgniteButton : BorAssets.ArsonistDouseButton).LoadAsset());
         OverrideName(ignite ? MiraLocaleManager.Get("BetterOtherRoles.Role.ArsonistIgnite", "Ignite") : Name);

@@ -45,12 +45,14 @@ public static class EndGameSummaryPatches
     [HarmonyPostfix]
     public static void SetEverythingUpPostfix(EndGameManager __instance)
     {
+        Info($"[EndGame] SetEverythingUp: title \"{__instance.WinText.text}\", {BorGameHistory.Players.Count} players in history, {EndGameResult.CachedWinners.Count} winners, freeplay {TutorialManager.InstanceExists}");
         if (TutorialManager.InstanceExists || BorGameHistory.Players.Count == 0) return;
 
         ShowWinnerRoles(__instance);
 
         // The neutral role that won, under "Victory" / "Defeat" (BetterOtherRoles 1.7.1 "Jester Wins").
         var neutralWin = Modules.GameOver.BorNeutralGameOver.GetWinLine();
+        Info($"[EndGame] Neutral win line: {neutralWin ?? "none"}");
         if (neutralWin != null)
             __instance.WinText.text += $"\n<size=55%>{neutralWin}</size>";
 
@@ -70,6 +72,7 @@ public static class EndGameSummaryPatches
             var winner = winners[i];
             var record = BorGameHistory.Players.FirstOrDefault(x => x.PlayerName == winner.PlayerName);
             var role = record?.Roles.LastOrDefault();
+            Info($"[EndGame] Winner {i}: {winner.PlayerName} (you {winner.IsYou}), last role {role?.Name ?? "none (not in history)"}");
             if (role == null) continue;
 
             var player = players[i];
@@ -102,6 +105,7 @@ public static class EndGameSummaryPatches
         foreach (var record in BorSummaryText.GetPlayers())
         {
             var winner = winners.Contains(record.PlayerName);
+            Info($"[EndGame] Summary line: {BorSummaryText.GetLine(record, winner, true)}");
             full.AppendLine(BorSummaryText.GetLine(record, winner, true));
             (index % 2 == 0 ? left : right).AppendLine(BorSummaryText.GetLine(record, winner, false));
             index++;
@@ -109,6 +113,7 @@ public static class EndGameSummaryPatches
 
         // The spectators at the end: under the list, in the column of the next player.
         var spectators = BorSummaryText.GetSpectatorsLine();
+        Info($"[EndGame] Spectators line: {spectators ?? "none"}");
         if (spectators != null)
         {
             full.AppendLine(spectators);
@@ -134,6 +139,7 @@ public static class EndGameSummaryPatches
         void Show()
         {
             var mode = Settings.EndSummary.Value;
+            Info($"[EndGame] Summary shown as {mode}");
             listText.SetActive(mode == EndSummaryDisplay.LeftSide);
             leftText.SetActive(mode == EndSummaryDisplay.Split);
             rightText.SetActive(mode == EndSummaryDisplay.Split);
@@ -209,6 +215,7 @@ public static class EndGameSummaryPatches
             aspect.DistanceFromEdge += new Vector3(fromRight ? -x : x, fromTop ? -y : y, 0f);
         }
 
+        Info($"[EndGame] Summary button made at {button.transform.position}, aspect position {(bool)aspect}");
         var translator = button.GetComponentInChildren<TextTranslatorTMP>(true);
         if (translator)
         {

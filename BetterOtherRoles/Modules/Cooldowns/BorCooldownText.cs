@@ -16,6 +16,9 @@ public static class BorCooldownText
 {
     private const float DecimalsLimit = 10f;
 
+    // TEMPORARY (debug logs)
+    private static CooldownDisplay? _lastDisplay;
+
     /// <summary>
     ///     Gets whether a cooldown is shown with tenths of a second.
     /// </summary>
@@ -23,6 +26,9 @@ public static class BorCooldownText
     /// <returns>True with tenths, false with whole seconds (game text).</returns>
     public static bool UsesDecimals(float timer)
     {
+        if (_lastDisplay != LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance?.CooldownDisplay.Value)
+            Info($"[Cooldowns] Cooldown display: {LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance?.CooldownDisplay.Value}");
+        _lastDisplay = LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance?.CooldownDisplay.Value; // TEMPORARY (debug logs)
         return LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance?.CooldownDisplay.Value switch
         {
             CooldownDisplay.Decimals => true,

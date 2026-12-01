@@ -16,6 +16,20 @@ public class BorLocalSettingsTab(ConfigFile config) : LocalSettingsTab(config)
     /// </summary>
     public override string TabName => "BetterOtherRoles.LocalSettings.Tab";
 
+    // TEMPORARY (debug logs)
+    public override void OnOptionChanged(ConfigEntryBase configEntry)
+    {
+        base.OnOptionChanged(configEntry);
+        Info($"[LocalSettings] {configEntry.Definition.Section} / {configEntry.Definition.Key} = {configEntry.BoxedValue}");
+    }
+
+    // TEMPORARY (debug logs)
+    public override void Open()
+    {
+        Info("[LocalSettings] BetterOtherRoles tab opened");
+        base.Open();
+    }
+
     /// <summary>
     ///     Gets whether the player goes back to the lobby by itself at the end of a game (TOU-Mira 1.7.9 AutoRejoin).
     /// </summary>

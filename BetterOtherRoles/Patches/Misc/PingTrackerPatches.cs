@@ -37,6 +37,12 @@ public static class PingTrackerPatches
     private static bool? _lobbyAutoSizing;
     private static float _lobbyFontSize;
 
+    // TEMPORARY (debug logs)
+    private static string? _lastState;
+
+    // TEMPORARY (debug logs)
+    private static float _lastShift;
+
     // In the lobby: centered at the top of the screen (BOR 1.7.1).
     private static readonly Vector3 LobbyDistance = new(0f, 0.1f, 0f);
 
@@ -75,6 +81,9 @@ public static class PingTrackerPatches
         ping = $"<size={PingSize}>{ping}</size>";
 
         var place = GetPlace();
+        if (_lastState != $"{place}|{settings?.ShowFps.Value}|{BorSpectatorCamera.ModeText}|{BorEditions.IsDingus}")
+            Info($"[Ping] Place {place}, show FPS {settings?.ShowFps.Value}, camera line \"{BorSpectatorCamera.ModeText ?? "none"}\", Dingus {BorEditions.IsDingus}, game bottom {GameBottom:0.##}");
+        _lastState = $"{place}|{settings?.ShowFps.Value}|{BorSpectatorCamera.ModeText}|{BorEditions.IsDingus}"; // TEMPORARY (debug logs)
         switch (place)
         {
             case Place.Game:
@@ -172,6 +181,9 @@ public static class PingTrackerPatches
         if (!taskPanel) return;
 
         var shift = GameBottom + TaskListGap - taskPanel.openPosition.y;
+        if (Mathf.Abs(shift - _lastShift) > 0.01f)
+            Info($"[Ping] Task panel {__instance.name} lowered by {shift:0.##} (game bottom {GameBottom:0.##})");
+        _lastShift = shift; // TEMPORARY (debug logs)
         if (shift <= 0f) return;
 
         var place = __instance.transform.localPosition;

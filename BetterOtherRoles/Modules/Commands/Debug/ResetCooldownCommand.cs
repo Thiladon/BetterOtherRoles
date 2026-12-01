@@ -27,6 +27,7 @@ public sealed class ResetCooldownCommand : BorCommand
         }
 
         var target = player!;
+        Info($"[Command] /resetcd: {target.Data.PlayerName}");
         target.RpcResetCooldowns();
         BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.ResetCooldown.Done", "Cooldowns of {0} reset.")
             .Replace("{0}", target.Data.PlayerName));

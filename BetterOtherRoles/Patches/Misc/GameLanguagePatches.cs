@@ -15,8 +15,9 @@ namespace BetterOtherRoles.Patches.Misc;
 public static class GameLanguagePatches
 {
     [HarmonyPostfix]
-    public static void SetLanguagePostfix()
+    public static void SetLanguagePostfix(SupportedLangs language)
     {
+        Info($"[Language] Game language set to {language}: texts refreshed, settings menu open {(bool)GameSettingMenu.Instance}");
         BorLocale.RefreshTexts();
 
         var view = Object.FindObjectOfType<LobbyViewSettingsPane>();
@@ -34,6 +35,7 @@ public static class GameLanguagePatches
     private static IEnumerator CoReopenSettings()
     {
         yield return null;
+        Info($"[Language] Reopen the settings menu: {!GameSettingMenu.Instance && GameStartManager.InstanceExists && LobbyBehaviour.Instance}");
         if (!GameSettingMenu.Instance && GameStartManager.InstanceExists && LobbyBehaviour.Instance)
             GameStartManager.Instance.ClickEdit();
     }

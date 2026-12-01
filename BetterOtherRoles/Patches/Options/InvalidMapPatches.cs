@@ -19,6 +19,7 @@ public static class InvalidMapPatches
 
         var options = GameOptionsManager.Instance.CurrentGameOptions;
         var mapId = options.MapId;
+        Info($"[Map] Lobby start: map {mapId}, maps in this game version {AmongUsClient.Instance.ShipPrefabs.Count}");
         if (mapId < AmongUsClient.Instance.ShipPrefabs.Count) return;
 
         Warning($"Map {mapId} does not exist in this game version: back to The Skeld.");

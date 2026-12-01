@@ -75,6 +75,7 @@ public static class OptionNotificationPatches
             sprite = role.Configuration.IconTmp;
         }
 
+        Info($"[Options] Option changed: {translation.GetString(key)} ({key}) set to {value}, owner {owner ?? "none"}, host {AmongUsClient.Instance && AmongUsClient.Instance.AmHost}");
         if (owner == null) return true;
 
         var icon = sprite ? $"<sprite name=\"{sprite!.name}\">" : string.Empty;

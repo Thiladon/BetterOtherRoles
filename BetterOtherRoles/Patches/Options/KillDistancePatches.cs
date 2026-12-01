@@ -29,6 +29,7 @@ public static class KillDistancePatches
     public static void Apply()
     {
         NormalGameOptionsV12.KillDistances = Distances;
+        Info($"[KillDistance] Kill distances of the game replaced: {string.Join(", ", Distances)}");
     }
 
     /// <summary>
@@ -43,6 +44,7 @@ public static class KillDistancePatches
         __instance.KillDistance = 0;
         __result = __instance.AreInvalid(maxExpectedPlayers);
         __instance.KillDistance = VeryShort;
+        Info($"[KillDistance] Settings with Very Short checked again: invalid {__result}");
     }
 
     /// <summary>
@@ -110,6 +112,7 @@ public static class KillDistancePatches
     private static bool Move(StringOption option, int step)
     {
         var place = Math.Clamp(Array.IndexOf(MenuOrder, option.Value) + step, 0, MenuOrder.Length - 1);
+        Info($"[KillDistance] Kill distance {option.Value} -> {MenuOrder[place]} ({Distances[MenuOrder[place]]})");
         option.Value = MenuOrder[place];
         option.UpdateValue();
         option.OnValueChanged.Invoke(option);

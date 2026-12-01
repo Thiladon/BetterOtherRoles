@@ -33,6 +33,8 @@ public static class ColorTypePatches
             var name = Modules.Roles.BorArsonist.GetMark(data.Object) +
                        (show ? $"{data.PlayerName}{thiefMark} ({BorColorType.GetLetter(data)})" : data.PlayerName + thiefMark);
             if (area.NameText.text != name)
+                Info($"[ColorType] Meeting name of {data.PlayerName}: \"{area.NameText.text}\" -> \"{name}\" (show {show}, color {data.DefaultOutfit.ColorId}, letter {BorColorType.GetLetter(data)})");
+            if (area.NameText.text != name)
                 area.NameText.text = name;
         }
     }

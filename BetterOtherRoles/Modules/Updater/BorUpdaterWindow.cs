@@ -57,6 +57,7 @@ public static class BorUpdaterWindow
         if (popup == null) return;
 
         _popup = popup;
+        Info($"[Updater] Update v{release.Version} offered on the main menu");
         var question = popup.AddText(0.75f, TextWidth, 1.2f, 2.4f);
         question.text = Format("Offer", "A new update is available (v{0}). Do you want to download it?", release.Version);
 
@@ -70,12 +71,14 @@ public static class BorUpdaterWindow
 
         popup.AddButton(Get("Yes", "Yes"), -BottomX, BottomY, BottomWidth, () =>
         {
+            Info($"[Updater] Offer of v{release.Version}: Yes (don't ask again: {skip})");
             Save(skip, release);
             popup.Close();
             Coroutines.Start(CoOpenLater(release));
         });
         popup.AddButton(Get("No", "No"), BottomX, BottomY, BottomWidth, () =>
         {
+            Info($"[Updater] Offer of v{release.Version}: No (don't ask again: {skip})");
             Save(skip, release);
             popup.Close();
         });
@@ -108,6 +111,7 @@ public static class BorUpdaterWindow
         (_install, _installText) = popup.AddButton(string.Empty, -BottomX, BottomY, BottomWidth, OnInstall);
         popup.AddButton(Get("Close", "Close"), BottomX, BottomY, BottomWidth, popup.Close);
 
+        Info($"[Updater] Updater window opened on {selected?.Github.Tag ?? "the newest update"}, install at once: {install}");
         _betas = BorUpdater.ShowBetas || selected is { Github.Prerelease: true };
         _status = string.Empty;
         _busy = false;
@@ -171,6 +175,7 @@ public static class BorUpdaterWindow
 
         var selected = _releases.Count > 0 ? _releases[_index] : null;
         _betas = !_betas;
+        Info($"[Updater] Betas shown: {_betas}");
         _status = string.Empty;
         Fill(selected);
     }
@@ -221,6 +226,7 @@ public static class BorUpdaterWindow
         if (_busy || _releases.Count == 0) return;
 
         _busy = true;
+        Info($"[Updater] Install clicked: {_releases[_index].Github.Tag} (installed {BorUpdater.InstalledVersion})");
         _status = Get("StartingInstaller", "The installer takes over: the game closes and starts again once updated.");
         Refresh();
         Coroutines.Start(CoStartInstaller(_releases[_index]));

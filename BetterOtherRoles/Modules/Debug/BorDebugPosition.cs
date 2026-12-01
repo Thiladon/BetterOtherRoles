@@ -17,6 +17,7 @@ public static class BorDebugPosition
     {
         var player = PlayerControl.LocalPlayer;
         var ship = ShipStatus.Instance;
+        Info($"[Debug] Note position asked (player: {(bool)player}, ship: {(bool)ship})");
         if (!player || !ship) return;
 
         var position = (Vector2)player.transform.position;

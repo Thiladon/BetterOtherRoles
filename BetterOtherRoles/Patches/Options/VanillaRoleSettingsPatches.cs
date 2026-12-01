@@ -42,6 +42,7 @@ public static class VanillaRoleSettingsPatches
         if (_shownDisabled == disabled || __instance.roleChances == null) return;
 
         _shownDisabled = disabled;
+        Info($"[Options] Vanilla role rows refreshed: disabled {disabled}");
         foreach (var row in __instance.roleChances)
         {
             if (IsVanillaRow(row))

@@ -55,6 +55,7 @@ public static class DleksMapPatches
         }
 
         var background = map.Find("Background")?.GetComponent<SpriteRenderer>();
+        Info($"[Map] dlekS minimap mirrored (map {__instance.GetInstanceID()}), background found {(bool)background}");
         if (background)
         {
             background!.flipX = !background.flipX;
@@ -134,6 +135,7 @@ public static class DleksMapPatches
         if (__instance.AllMapIcons.ToArray().Any(x => x.Name == MapNames.Dleks)) return;
 
         // Shown right after The Skeld (the buttons follow the list order, each one keeps its map id).
+        Info($"[Map] dlekS added to the map picker at index {PickerIndex}");
         __instance.AllMapIcons.Insert(PickerIndex, new MapIconByName
         {
             Name = MapNames.Dleks,
@@ -159,6 +161,7 @@ public static class DleksMapPatches
             return;
         }
 
+        Info("[Map] dlekS logo added to the lobby map icons");
         __instance.AllMapIcons.Insert((int)MapNames.Dleks, new MapIconByName
         {
             Name = MapNames.Dleks,
@@ -233,6 +236,7 @@ public static class DleksMapPatches
         dleksButton.OnPressEvent = fungleButton.OnPressEvent;
         dleksButton.transform.position = new Vector3(fungleButton.transform.position.x, __instance.buttons[0].transform.position.y + 0.7f, fungleButton.transform.position.z);
         __instance.buttons = new List<FreeplayPopoverButton>(__instance.buttons) { dleksButton }.ToArray();
+        Info($"[Map] dlekS button added to the freeplay popover at {dleksButton.transform.position}");
     }
 
     // TOU-Mira: rewritten to fix issues on Epic Games.
@@ -247,6 +251,7 @@ public static class DleksMapPatches
         }
 
         AmongUsClient.Instance.TutorialMapId = (int)button.Map;
+        Info($"[Map] Freeplay map chosen: {button.Map}");
         __instance.hostGameButton.OnClick();
         return false;
     }
@@ -282,6 +287,7 @@ public static class DleksMapPatches
             }
 
             var mapId = Mathf.Clamp(GameOptionsManager.Instance.CurrentGameOptions.MapId, 0, Constants.MapNames.Length - 1);
+            Info($"[Map] Host starts the game: loading map {mapId} ({(MapNames)mapId}), option {GameOptionsManager.Instance.CurrentGameOptions.MapId}");
             client.ShipLoadingAsyncHandle = client.ShipPrefabs[mapId].InstantiateAsync();
             wrapper.SetRecentReturn(client.ShipLoadingAsyncHandle);
             wrapper.SetState(1);

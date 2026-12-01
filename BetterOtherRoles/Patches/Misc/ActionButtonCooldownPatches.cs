@@ -19,7 +19,16 @@ public static class ActionButtonCooldownPatches
     /// </summary>
     public static void Clear()
     {
+        Info($"[Cooldowns] Vanilla button timers cleared ({Timers.Count})");
         Timers.Clear();
+    }
+
+    // TEMPORARY (debug logs)
+    private static void LogNewCountdown(ActionButton button, float timer, float maxTimer)
+    {
+        var last = Timers.TryGetValue(button.Pointer, out var known) ? known.Last : 0f;
+        if (timer > last)
+            Info($"[Cooldowns] New countdown on {button.name}: {timer:0.#} s (game max {maxTimer:0.#} s, shadow from {timer:0.#} s)");
     }
 
     // Vanilla buttons (kill button, ...): SetCoolDown(timer, maxTimer).
@@ -27,6 +36,7 @@ public static class ActionButtonCooldownPatches
     [HarmonyPatch(nameof(ActionButton.SetCoolDown))]
     public static void SetCoolDownPrefix(ActionButton __instance, float __0, ref float __1)
     {
+        LogNewCountdown(__instance, __0, __1); // TEMPORARY (debug logs)
         var start = Track(Timers, __instance.Pointer, __0);
         if (start > 0f)
             __1 = start;

@@ -38,6 +38,7 @@ public static class BorReleases
         var releases = (JsonSerializer.Deserialize<List<GithubRelease>>(json) ?? [])
             .Where(x => !x.Draft && x.Assets.Exists(a => a.Name == ModAsset))
             .ToList();
+        Info($"[Updater] {releases.Count} releases of BOR-MiraAPI on GitHub: {string.Join(", ", releases.Select(x => x.Tag))}");
 
         var infos = await Task.WhenAll(releases.Select(x => ReadInfoAsync(client, x))).ConfigureAwait(false);
         return releases.Zip(infos, (release, info) => info == null ? null : new BorRelease(release, info))

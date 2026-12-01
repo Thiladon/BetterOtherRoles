@@ -39,6 +39,7 @@ public static class TestModePatches
     /// </summary>
     public static void ForceEndGame(GameOverReason reason)
     {
+        Info($"[TestMode] Forced game end: {reason}");
         _forceEndGame = true;
         try
         {
@@ -60,6 +61,7 @@ public static class TestModePatches
         where T : CustomGameOver
     {
         _forcedReason = CustomGameOver.GameOverReason<T>();
+        Info($"[TestMode] Forced custom game over {typeof(T).Name} (reason {_forcedReason})");
         CustomGameOver.Trigger<T>(winners);
     }
 
@@ -73,6 +75,7 @@ public static class TestModePatches
     [MethodRpc((uint)BorRpc.DebugGameEnds)]
     private static void RpcSetGameEnds(PlayerControl host, bool allowed)
     {
+        Info($"[TestMode] GameEnds RPC from {(host ? host.Data?.PlayerName : "?")}: allowed {allowed}, from the host {host && host.OwnerId == AmongUsClient.Instance.HostId}");
         if (!host || host.OwnerId != AmongUsClient.Instance.HostId) return;
 
         GameEndsAllowed = allowed;
@@ -84,6 +87,7 @@ public static class TestModePatches
     [HarmonyPrefix]
     public static void CoStartGamePrefix()
     {
+        Info($"[TestMode] Game start: game ends blocked again, Debug Mode active {BorDevOptions.IsTestModeActive}");
         GameEndsAllowed = false;
         _forcedReason = null;
         _lastBlocked = null;
@@ -102,6 +106,7 @@ public static class TestModePatches
         if (__instance.MinPlayers == minPlayers) return;
 
         // The start button is only refreshed when the player count changes: force it.
+        Info($"[TestMode] Minimum players {__instance.MinPlayers} -> {minPlayers} (Debug Mode active {BorDevOptions.IsTestModeActive})");
         __instance.MinPlayers = minPlayers;
         __instance.LastPlayerCount = -1;
     }
@@ -111,6 +116,8 @@ public static class TestModePatches
     private static void TurnOffWithoutAdminKey()
     {
         var option = OptionGroupSingleton<BorDevOptions>.Instance.TestMode;
+        if (AmongUsClient.Instance.AmHost && !BorAdmin.IsAdmin && option.Value && PlayerControl.LocalPlayer)
+            Info("[TestMode] Debug Mode turned off: host without the admin key");
         if (AmongUsClient.Instance.AmHost && !BorAdmin.IsAdmin && option.Value && PlayerControl.LocalPlayer)
             option.SetValue(false);
     }
@@ -146,6 +153,7 @@ public static class TestModePatches
 
         if (_forcedReason == endReason)
         {
+            Info($"[TestMode] Forced game end let through: {endReason}");
             _forcedReason = null;
             return true;
         }
@@ -158,6 +166,9 @@ public static class TestModePatches
     }
 
     private static GameOverReason? _lastBlocked;
+
+    // TEMPORARY (debug logs)
+    private static bool? _loggedSpawnWindow;
 
     // ---------------------------------------------------------------------------------------------------------------
     // Chat kept during the game (the commands are in Modules/Commands)
@@ -175,6 +186,9 @@ public static class TestModePatches
 
         var chatShown = __instance.Chat.chatButton.gameObject.activeInHierarchy;
         var spawnWindow = Minigame.Instance && Minigame.Instance.TryCast<SpawnInMinigame>();
+        if (_loggedSpawnWindow != spawnWindow)
+            Info($"[TestMode] Host chat in game: spawn room window {spawnWindow}, chat shown {chatShown}");
+        _loggedSpawnWindow = spawnWindow; // TEMPORARY (debug logs)
         if (spawnWindow && chatShown)
             __instance.Chat.SetVisible(false);
         else if (!spawnWindow && !chatShown)
@@ -197,6 +211,8 @@ public static class TestModePatches
             _debugButton = CreateDebugButton(guide);
 
         var visible = BorDebugActions.CanUse && IntroStatePatches.IntroEnded;
+        if (_debugButton!.activeSelf != visible)
+            Info($"[TestMode] Debug button visible: {visible}");
         if (_debugButton!.activeSelf != visible)
             _debugButton.SetActive(visible);
     }

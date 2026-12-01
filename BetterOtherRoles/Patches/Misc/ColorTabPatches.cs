@@ -84,6 +84,7 @@ public static class ColorTabPatches
         var rows = Mathf.CeilToInt(chips.Count / (float)Columns);
         var spacing = __instance.YOffset * scale;
         var scroller = __instance.scroller;
+        Info($"[ColorTab] {chips.Count} colors sorted ({slots.Count - Order.Count(x => x < chips.Count)} not in the BOR order), {rows} rows, {visibleRows} visible, scroll max {(rows > visibleRows ? (rows - visibleRows + 0.5f) * spacing : 0f):0.##}");
         scroller.SetBoundsMax(rows > visibleRows ? (rows - visibleRows + 0.5f) * spacing : 0f, scroller.ContentXBounds.max);
     }
 
@@ -94,6 +95,7 @@ public static class ColorTabPatches
         {
             if (text.name.EndsWith(RaisedMark, StringComparison.Ordinal) || IsInChip(text.transform, chips)) continue;
 
+            Info($"[ColorTab] Title \"{text.name}\" raised");
             text.transform.localPosition += new Vector3(0f, TitleRaise / text.transform.parent.lossyScale.y, 0f);
             text.name += RaisedMark;
             return;

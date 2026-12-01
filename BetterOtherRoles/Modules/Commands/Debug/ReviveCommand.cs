@@ -30,6 +30,7 @@ public sealed class ReviveCommand : BorCommand
             return;
         }
 
+        Info($"[Command] /revive: {player.Data.PlayerName}");
         player.RpcRevive();
         BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.Revive.Done", "{0} is alive again.")
             .Replace("{0}", player.Data.PlayerName));

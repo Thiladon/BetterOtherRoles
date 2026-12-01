@@ -95,6 +95,7 @@ public static class BorSpectatorCamera
         else
             next = (current + step + players.Count) % players.Count;
 
+        Info($"[SpectatorCam] Follow {step}: {(current < 0 ? "self" : players[current].Data.PlayerName)} -> {players[next].Data.PlayerName} ({players.Count} players)");
         camera.SetTarget(players[next]);
     }
 
@@ -104,6 +105,7 @@ public static class BorSpectatorCamera
         if (!CanUse()) return;
 
         var local = PlayerControl.LocalPlayer;
+        Info($"[SpectatorCam] Back on self, ghost hidden {Hidden.Contains(local.PlayerId)} (shown again if hidden)");
         HudManager.Instance.PlayerCam.SetTarget(local);
         // On the local player. Not Send(LocalPlayer, value): a PlayerControl converts to bool (Unity), so the call goes
         // to Send(data, immediately) and the value sent is always true.
@@ -113,6 +115,8 @@ public static class BorSpectatorCamera
     // The ghost of the spectator hidden, when it is not already.
     private static void HideSelf()
     {
+        if (!Hidden.Contains(PlayerControl.LocalPlayer.PlayerId))
+            Info("[SpectatorCam] Own ghost hidden for everyone (RPC sent)");
         if (!Hidden.Contains(PlayerControl.LocalPlayer.PlayerId)) Rpc<HiddenRpc>.Instance.Send(true);
     }
 
@@ -122,11 +126,14 @@ public static class BorSpectatorCamera
 
         HideSelf();
         _hudHidden = !_hudHidden;
+        Info($"[SpectatorCam] Interface hidden: {_hudHidden}");
         HudManager.Instance.SetHudActive(!_hudHidden);
     }
 
     private static void ToggleFixed()
     {
+        if (CanUse())
+            Info($"[SpectatorCam] Fixed camera: {!_fixed}");
         if (CanUse()) _fixed = !_fixed;
     }
 
@@ -135,6 +142,7 @@ public static class BorSpectatorCamera
     [HarmonyPostfix]
     public static void ShipStartPostfix()
     {
+        Info($"[SpectatorCam] Ship start: camera reset (fixed {_fixed}, interface hidden {_hudHidden}, {Hidden.Count} hidden ghosts cleared)");
         _fixed = false;
         _hudHidden = false;
         Hidden.Clear();
@@ -172,6 +180,7 @@ public static class BorSpectatorCamera
 
         public override void Handle(PlayerControl innerNetObject, bool data)
         {
+            Info($"[SpectatorCam] RPC HiddenRpc from {(innerNetObject ? innerNetObject.Data.PlayerName : "null")}: hidden {data}, spectator {innerNetObject && BorSpectators.IsSpectator(innerNetObject.Data)}");
             if (!innerNetObject || !BorSpectators.IsSpectator(innerNetObject.Data)) return;
 
             if (data)
@@ -180,6 +189,7 @@ public static class BorSpectatorCamera
                 Hidden.Remove(innerNetObject.PlayerId);
 
             innerNetObject.Visible = SeenHere(innerNetObject);
+            Info($"[SpectatorCam] Ghost of {innerNetObject.Data.PlayerName} seen here: {SeenHere(innerNetObject)}");
         }
     }
 
@@ -200,6 +210,7 @@ public static class BorSpectatorCamera
     {
         if (_hiding || !isActive || !_hudHidden || !localPlayer || !BorSpectators.IsSpectator(localPlayer.Data)) return;
 
+        Info("[SpectatorCam] Game showed the interface again: kept hidden");
         _hiding = true;
         try
         {

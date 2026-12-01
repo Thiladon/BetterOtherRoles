@@ -82,6 +82,7 @@ public sealed class VultureEatButton : BorTargetButton<DeadBody>
 
     protected override void OnClick()
     {
+        Info($"[Vulture] Eat button clicked: target body {(Target ? Target!.ParentId.ToString(BetterOtherRolesPlugin.Culture) : "none")}");
         if (!Target) return;
 
         BorVulture.RpcEat(PlayerControl.LocalPlayer, Target!.ParentId);

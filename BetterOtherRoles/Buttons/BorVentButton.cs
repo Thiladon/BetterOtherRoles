@@ -58,11 +58,13 @@ public abstract class BorVentButton : BorTargetButton<Vent>
 
     public override void ClickHandler()
     {
+        Info($"[VentMode] {GetType().Name} clicked: can use {CanUse()}, in vent {(PlayerControl.LocalPlayer && PlayerControl.LocalPlayer.inVent)}, target vent {(Target ? Target!.Id : -1)}, mode {Mode}, timer {Timer:0.##}");
         if (!CanUse()) return;
 
         var local = PlayerControl.LocalPlayer;
         if (local.inVent)
         {
+            Info($"[VentMode] {GetType().Name}: leaves the vent early, cooldown {Cooldown}");
             // Out before the end of the time in the vent: the cooldown.
             ExitVent();
             EffectActive = false;
@@ -72,6 +74,7 @@ public abstract class BorVentButton : BorTargetButton<Vent>
 
         if (Target == null) return;
 
+        Info($"[VentMode] {GetType().Name}: enters vent {Target.Id}, mode {Mode} (arrows {Mode == BorVentMode.Full}), time in vent {EffectDuration} (0: no limit)");
         local.MyPhysics.RpcEnterVent(Target.Id);
         Target.SetButtons(Mode == BorVentMode.Full);
         if (EffectDuration > 0)
@@ -92,6 +95,7 @@ public abstract class BorVentButton : BorTargetButton<Vent>
 
     public override void OnEffectEnd()
     {
+        Info($"[VentMode] {GetType().Name}: time in the vent over, out of the vent");
         ExitVent();
     }
 

@@ -44,4 +44,6 @@ public enum BorRpc : uint
     ArsonistDouse,
     ArsonistIgnite,
     VultureEat,
+    UndertakerDrag,
+    UndertakerDrop,
 }

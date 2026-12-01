@@ -45,6 +45,7 @@ public static class HatNamePatches
             .ThenBy(x => x.index)
             .Select(x => x.hat)
             .ToArray();
+        Info($"[HatNames] Unlocked hats sorted: {hats.Length} hats, {hats.Count(x => Authors.ContainsKey(x.name))} of BetterOtherRoles");
         __result = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<HatData>(sorted);
     }
 
@@ -83,6 +84,8 @@ public static class HatNamePatches
             }
         }
 
+        if (changed)
+            Info($"[HatNames] Hat name labels added, {chips.Count} chips, Y bounds recalculated");
         if (changed)
             __instance.scroller.CalculateAndSetYBounds(chips.Count, __instance.NumPerRow, __instance.NumRowsVisible / RowSpacing, __instance.YOffset * RowSpacing);
     }

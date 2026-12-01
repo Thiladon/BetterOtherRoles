@@ -66,6 +66,7 @@ public sealed class ThiefKillButton : BorTargetButton<PlayerControl>, IBorKillBu
 
         // The role is stolen during the kill, on every client (BorThief.MurderPatch).
         var victim = BorThief.CanSteal(Target) ? Target : PlayerControl.LocalPlayer;
+        Info($"[Thief] shoots {Target.Data.PlayerName} ({Target.Data.Role.Role}): {(victim == Target ? "steal" : "suicide")} (can kill Sheriff {OptionGroupSingleton<ThiefOptions>.Instance.CanKillSheriff}, in vent {Target.inVent})");
         PlayerControl.LocalPlayer.RpcCustomMurder(victim, MeetingCheck.OutsideMeeting);
         ResetTarget();
     }

@@ -45,6 +45,7 @@ public static class SaveFilePatches
         // The game reads the file into the data already loaded: the lists are added to, not replaced. Without clearing them,
         // they double on every launch (announcements read: 2^26 entries, an 805 MB profile, the game frozen at startup).
         var settings = DataManager.Settings;
+        Info($"[SaveFiles] Reload from {BorSettings} and {BorPlayer} (settings loaded {settings != null}, player loaded {DataManager.Player != null})");
         if (settings != null)
         {
             settings.Multiplayer?.quickChatFavorites?.Clear();
@@ -84,12 +85,15 @@ public static class SaveFilePatches
     {
         var path = __instance.serverInfoFileJson;
         if (!string.IsNullOrEmpty(path) && Path.GetFileName(path) == VanillaRegions)
+            Info($"[SaveFiles] Server list redirected to {BorRegions}");
+        if (!string.IsNullOrEmpty(path) && Path.GetFileName(path) == VanillaRegions)
             __instance.serverInfoFileJson = Path.Combine(Path.GetDirectoryName(path) ?? string.Empty, BorRegions);
     }
 
     // Only a file the game wrote as valid JSON is copied: otherwise the game starts from its default values.
     private static void CopyOnce(string source, string destination)
     {
+        Info($"[SaveFiles] {Path.GetFileName(destination)}: exists {File.Exists(destination)}, vanilla {Path.GetFileName(source)} exists {File.Exists(source)}");
         if (File.Exists(destination) || !File.Exists(source)) return;
 
         try

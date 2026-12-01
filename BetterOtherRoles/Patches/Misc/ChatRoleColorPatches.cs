@@ -33,6 +33,7 @@ public static class ChatRoleColorPatches
         if (!localRole || !role) return;
 
         var color = NameColorPatches.GetKnownColor(localRole!, sourcePlayer, role!);
+        Info($"[ChatColor] Bubble of {sourcePlayer.Data.PlayerName} ({role!.NiceName}) seen by {localRole!.NiceName}: {(color.HasValue ? "#" + UnityEngine.ColorUtility.ToHtmlStringRGB(color.Value) : "game color")}");
         if (color != null)
             bubble.NameText.color = color.Value;
     }

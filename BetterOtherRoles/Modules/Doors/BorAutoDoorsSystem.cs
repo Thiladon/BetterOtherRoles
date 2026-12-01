@@ -87,6 +87,7 @@ public sealed class BorAutoDoorsSystem(nint cppPtr) : Il2CppSystem.Object(cppPtr
             if ((bits & (1U << i)) != 0U) doors[i].Deserialize(reader);
         }
 
+        Info($"[Doors] Auto doors received, dirty bits {bits}: {string.Join(", ", doors.Select((x, i) => (x, i)).Where(d => (bits & (1U << d.i)) != 0U).Select(d => $"{d.x.name}({d.x.Room}) open={d.x.IsOpen}"))}");
         BorDoorRules.ApplyNewlyClosed(before);
     }
 
@@ -100,6 +101,7 @@ public sealed class BorAutoDoorsSystem(nint cppPtr) : Il2CppSystem.Object(cppPtr
             doors[i].SetDoorway(false);
             BorDoorRules.ApplyClosed(doors[i]);
             _dirtyBits |= 1U << i;
+            Info($"[Doors] Auto door {doors[i].name} (index {i}) of {room} closed");
         }
     }
 

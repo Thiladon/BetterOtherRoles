@@ -24,10 +24,16 @@ public static class MapGhostPatches
     // Icons of the other players, by player id (children of the map, destroyed with it).
     private static readonly Dictionary<byte, SpriteRenderer> Icons = [];
 
+    private static bool _lastVisible; // TEMPORARY (debug logs)
+
     [HarmonyPatch("FixedUpdate")]
     [HarmonyPostfix]
     public static void FixedUpdatePostfix(MapBehaviour __instance)
     {
+        var visible = CanSee() && ShipStatus.Instance && __instance.HerePoint && !IsAdminMap(__instance); // TEMPORARY (debug logs)
+        if (visible != _lastVisible)
+            Info($"[Map] Ghost map icons {(visible ? "shown" : "hidden")} (can see {CanSee()}, admin map {IsAdminMap(__instance)})");
+        _lastVisible = visible; // TEMPORARY (debug logs)
         if (!CanSee() || !ShipStatus.Instance || !__instance.HerePoint || IsAdminMap(__instance))
         {
             SetAllShown(false);
@@ -77,6 +83,7 @@ public static class MapGhostPatches
         var herePoint = map.HerePoint;
         icon = Object.Instantiate(herePoint, herePoint.transform.parent);
         icon.name = $"BorMapPlayer{playerId}";
+        Info($"[Map] Ghost map icon created for player {playerId}");
         foreach (var collider in icon.GetComponentsInChildren<Collider2D>(true))
         {
             Object.Destroy(collider);

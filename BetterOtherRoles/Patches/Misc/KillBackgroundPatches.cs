@@ -49,6 +49,8 @@ public static class KillBackgroundPatches
     public static void Prefix(OverlayKillAnimation __instance, KillOverlay parent)
     {
         var flames = FindFlames(parent);
+        if (!flames)
+            Warning("[KillBackground] BackgroundFlame not found in the overlay");
         if (!flames) return;
 
         // Not one of ours: the game's (the overlay is made again with the HUD).
@@ -61,6 +63,7 @@ public static class KillBackgroundPatches
 
         var mode = OptionGroupSingleton<GameplayOptions>.Instance.KillBackgroundColor.Value;
         var role = mode == KillBackground.Red ? null : FindKillerRole(__instance);
+        Info($"[KillBackground] Mode {mode}, killer role {(role ? role!.NiceName : "none (game flames)")}{(role ? ", faction " + BorRoleSelector.GetFaction(role!) : string.Empty)}");
         if (!role)
         {
             flames!.sprite = _gameSprite;
@@ -81,6 +84,8 @@ public static class KillBackgroundPatches
         }
 
         var body = __instance.killerParts ? __instance.killerParts.cosmetics.currentBodySprite.BodySprite : null;
+        if (!body)
+            Warning("[KillBackground] No killer body sprite: role mask not applied");
         if (!body) return;
 
         if (!_roleMaterial) _roleMaterial = new Material(body!.sharedMaterial);

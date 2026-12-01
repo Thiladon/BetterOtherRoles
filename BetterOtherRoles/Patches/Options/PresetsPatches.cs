@@ -292,6 +292,7 @@ public static class PresetsPatches
 
             Popups.Confirm(Format("ConfirmLoad", "Load the preset {0}?", name), () =>
             {
+                Info($"[Preset] Load of preset {name} confirmed");
                 preset.LoadPreset();
                 _message = string.Empty;
                 Refresh(tab);
@@ -323,6 +324,7 @@ public static class PresetsPatches
                     return;
                 }
 
+                Info($"[Preset] Name {value} already used by preset {existing}: asking to replace it");
                 Popups.ConfirmLater(Format("ConfirmReplace", "The preset {0} already exists. Replace it?", existing), () => onName(existing), () => onRefused(value));
             });
         }
@@ -341,6 +343,7 @@ public static class PresetsPatches
 
             Popups.Confirm(Format("ConfirmDelete", "Do you really want to delete the preset {0}?", name), () =>
             {
+                Info($"[Preset] Delete of preset {name} confirmed");
                 BorPresets.Delete(name);
                 _selected = string.Empty;
                 RefreshMethod.Invoke(null, null);
@@ -364,6 +367,7 @@ public static class PresetsPatches
         {
             var name = BorPresets.TryGetActive(out var active, out var changed) && !changed ? active : BorPresets.ImportedName;
             GUIUtility.systemCopyBuffer = BorPresets.Export(name);
+            Info($"[Preset] Export code of \"{name}\" copied to the clipboard ({GUIUtility.systemCopyBuffer.Length} characters)");
             ShowFadingMessage(tab, Get("Copied", "Code copied to the clipboard!"));
         }
 
@@ -411,6 +415,7 @@ public static class PresetsPatches
         {
             if (!BorPresets.TryReadCode(GUIUtility.systemCopyBuffer, out var name, out var values))
             {
+                Info("[Preset] Import refused: no valid code in the clipboard");
                 Popups.Inform(Get("ClipboardInvalid", "The clipboard is empty or holds a code not compatible with the mod, please copy a valid code before importing."), Get("Cancel", "Cancel"));
                 return;
             }
@@ -979,6 +984,7 @@ public static class PresetsPatches
             }
 
             config.Save();
+            Info($"[Preset] Preset \"{__instance.Name}\" of {__instance.Plugin.PluginId} loaded, option values written to the plugin config");
 
             if (__instance.Plugin.PluginId == BetterOtherRolesPlugin.Id)
             {
@@ -1017,6 +1023,7 @@ public static class PresetsPatches
                 _ => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase),
             });
             PresetsProperty.SetValue(plugin, presets.ToArray());
+            Info($"[Preset] Presets of {plugin.PluginId} read and sorted: {string.Join(", ", presets.Select(x => x.Name))}");
         }
 
         [HarmonyPatch(typeof(PresetManager), nameof(PresetManager.LoadPresets))]

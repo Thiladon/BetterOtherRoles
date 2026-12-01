@@ -62,6 +62,7 @@ public sealed class SizeCommand : BorCommand
         }
 
         // Sent to the players and saved by MiraAPI; the option then writes it to the vanilla settings.
+        Info($"[LobbySize] /size: MaxPlayers {current} -> {size}");
         option.SetValue(size);
         BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.Size.Changed", "Lobby size changed to {0} players.")
             .Replace("{0}", BorCommandUtils.ToText(size)));

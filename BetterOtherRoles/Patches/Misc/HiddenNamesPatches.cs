@@ -23,9 +23,15 @@ public static class HiddenNamesPatches
 {
     private static readonly HashSet<byte> Hidden = [];
 
+    // TEMPORARY (debug logs)
+    private static NameSight? _lastMode;
+
     public static void Postfix(HudManager __instance)
     {
         var mode = GetMode(__instance);
+        if (_lastMode != mode)
+            Info($"[HiddenNames] Mode {_lastMode?.ToString() ?? "none"} -> {mode}");
+        _lastMode = mode; // TEMPORARY (debug logs)
         if (mode == NameSight.Basic)
         {
             if (Hidden.Count > 0) ShowAll();
@@ -61,6 +67,10 @@ public static class HiddenNamesPatches
 
     private static void SetShown(PlayerControl player, bool shown)
     {
+        if (shown && Hidden.Contains(player.PlayerId))
+            Info($"[HiddenNames] {player.Data.PlayerName} shown (in sight {BorSight.InSight(player)}, same room {BorSight.InSameRoom(PlayerControl.LocalPlayer, player)}, on cams {BorSight.OnWatchedCams(player)})");
+        if (!shown && !Hidden.Contains(player.PlayerId))
+            Info($"[HiddenNames] {player.Data.PlayerName} hidden (mode {_lastMode})");
         if (shown)
         {
             if (Hidden.Remove(player.PlayerId))
@@ -86,6 +96,7 @@ public static class HiddenNamesPatches
     // Out of the game, dead or option off: every hidden name back.
     private static void ShowAll()
     {
+        Info($"[HiddenNames] Show all ({Hidden.Count} hidden)");
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             if (player && player.cosmetics && Hidden.Contains(player.PlayerId))

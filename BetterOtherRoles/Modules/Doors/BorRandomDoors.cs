@@ -23,9 +23,11 @@ public static class BorRandomDoors
     public static void Draw()
     {
         var map = (MapNames)GameOptionsManager.Instance.CurrentGameOptions.MapId;
+        Info($"[Doors] Random doors check on {map}: option {OptionGroupSingleton<DoorOptions>.Instance.Get(map)?.ToString() ?? "map doors"}");
         if (OptionGroupSingleton<DoorOptions>.Instance.Get(map) != BorDoorType.Random) return;
 
         var type = Roll(BorDoors.NativeType(map) ?? BorDoorType.None);
+        Info($"[Doors] Random doors drawn for {map}: {type}, sent to everyone");
         RpcSetDoors(PlayerControl.LocalPlayer, (int)type);
     }
 
@@ -37,12 +39,14 @@ public static class BorRandomDoors
     public static BorDoorType Roll(BorDoorType fallback)
     {
         var types = OptionGroupSingleton<RandomDoorOptions>.Instance.Types.Where(x => x.Chance.Value > 0).ToList();
+        Info($"[Doors] Roll: types with a chance: {string.Join(", ", types.Select(x => $"{x.Type}={x.Chance.Value}%"))}, fallback {fallback}");
         if (types.Count == 0) return fallback;
 
         if (types.Exists(x => x.Chance.Value >= 100))
             types = types.Where(x => x.Chance.Value >= 100).ToList();
 
         var roll = UnityEngine.Random.Range(0f, types.Sum(x => x.Chance.Value));
+        Info($"[Doors] Roll {roll} of {types.Sum(x => x.Chance.Value)} among {types.Count} type(s)");
         foreach (var (type, chance) in types)
         {
             if (roll < chance.Value) return type;
@@ -62,8 +66,10 @@ public static class BorRandomDoors
     [MethodRpc((uint)BorRpc.RandomDoors)]
     private static void RpcSetDoors(PlayerControl host, int type)
     {
+        Info($"[Doors] RPC random doors received from {(host && host.Data ? host.Data.PlayerName : "?")} (owner {(host ? host.OwnerId : -1)}, host id {AmongUsClient.Instance.HostId}): type {type}, defined {Enum.IsDefined(typeof(BorDoorType), type)}");
         if (!host || host.OwnerId != AmongUsClient.Instance.HostId || !Enum.IsDefined(typeof(BorDoorType), type)) return;
 
         Drawn = (BorDoorType)type;
+        Info($"[Doors] Random doors set: {Drawn}");
     }
 }

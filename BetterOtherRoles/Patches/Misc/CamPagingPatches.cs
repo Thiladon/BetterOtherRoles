@@ -67,6 +67,7 @@ public static class CamPagingPatches
         var direction = ReadDirection();
         if (direction != 0)
         {
+            Info($"[Cams] Camera changed by key: direction {direction}, from camera {__instance.currentCamera}");
             __instance.NextCamera(direction);
             return;
         }
@@ -107,6 +108,7 @@ public static class CamPagingPatches
         if (direction == 0 && !wasStatic) return;
 
         _timer = 0f;
+        Info($"[Cams] Skeld cams page: direction {direction}, page {_page} -> {(direction != 0 ? (_page + direction + pages) % pages : _page)} of {pages}, comms fixed again {wasStatic}");
         if (direction != 0)
         {
             _page = (_page + direction + pages) % pages;
@@ -173,6 +175,7 @@ public static class CamPagingPatches
 
         if (_page >= pages) _page = 0;
         LightDots();
+        Info($"[Cams] {pages} page dot(s) made under the Skeld cams");
     }
 
     private static void LightDots()
@@ -225,6 +228,8 @@ public static class CamPagingPatches
         if (settings == null || !settings.AutoCams.Value) return false;
 
         _timer += Time.deltaTime;
+        if (_timer >= settings.AutoCamsDelay.Value)
+            Info($"[Cams] Automatic change due after {_timer:0.00} s (delay {settings.AutoCamsDelay.Value})");
         return _timer >= settings.AutoCamsDelay.Value;
     }
 }

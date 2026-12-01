@@ -28,6 +28,8 @@ public static class TaskListPatches
         // Hidden again each frame: the game shows it again with the HUD (HudManager.SetHudActive, after the intro, a
         // meeting or a task). Shown again only when hidden here (the game may hide it itself).
         var hide = AliveRolePatches.GetRole(local) is IBorRole { HasTaskList: false };
+        if (hide != _hidden) // TEMPORARY (debug logs)
+            Info($"[TaskList] Task list of {local.Data.PlayerName} {(hide ? "hidden" : "shown again")} (dead: {local.Data.IsDead})");
         if (hide)
         {
             if (panel.gameObject.activeSelf)

@@ -50,6 +50,7 @@ public sealed class SetNameCommand : BorCommand
             return;
         }
 
+        Info($"[Command] /setname: {local.Data?.PlayerName} asks the host for the name \"{args}\"");
         local.CmdCheckName(args);
         BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.SetName.Done", "Your name is now {0}, until the end of the next game.")
             .Replace("{0}", args));

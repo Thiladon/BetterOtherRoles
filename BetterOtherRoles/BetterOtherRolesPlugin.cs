@@ -97,6 +97,9 @@ public partial class BetterOtherRolesPlugin : BasePlugin, IMiraPlugin
         SaveFilePatches.ReloadData();
         WindowTitlePatches.Apply();
         KillDistancePatches.Apply();
+
+        // TEMPORARY (debug logs for the live tests): first call and number of calls of every patch.
+        Modules.Debug.BorDebugLogs.InstallTrace(Harmony);
         AddComponent<BorFpsCounter>();
 
         Info($"{Name} loaded!");

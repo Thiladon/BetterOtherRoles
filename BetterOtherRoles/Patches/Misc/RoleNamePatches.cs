@@ -32,6 +32,12 @@ public static class RoleNamePatches
     private const string MeetingTextName = "BorRoleName";
     private const string TasksTabTextName = "TabText_TMP";
 
+    // TEMPORARY (debug logs)
+    private static readonly System.Collections.Generic.Dictionary<byte, string> LastGameLines = new();
+
+    // TEMPORARY (debug logs)
+    private static readonly System.Collections.Generic.Dictionary<byte, string> LastMeetingLines = new();
+
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
     [HarmonyPostfix]
     public static void HudUpdatePostfix(HudManager __instance)
@@ -44,6 +50,7 @@ public static class RoleNamePatches
 
             // Grows away from the name, which stays in place: from its bottom with the line above, from its top below.
             var above = Settings.RoleInGame.Value == RolePlace.Above;
+            LogLineChange(LastGameLines, player, GetInfoLine(localRole, player, false, GameSize), above ? "game, above" : "game, below"); // TEMPORARY (debug logs)
             if (SetText(player.cosmetics.nameText, Compose(localRole, player, above)))
                 player.cosmetics.nameText.alignment = above ? TextAlignmentOptions.Bottom : TextAlignmentOptions.Top;
         }
@@ -68,6 +75,7 @@ public static class RoleNamePatches
             if (!player || !player!.Data) continue;
 
             var line = GetInfoLine(localRole, player, true, null);
+            LogLineChange(LastMeetingLines, player!, line, Settings.RoleInMeeting.Value == RolePlace.Above ? "meeting, above" : "meeting, below"); // TEMPORARY (debug logs)
             var text = GetMeetingText(area, line.Length > 0);
             if (!text) continue;
 
@@ -169,6 +177,16 @@ public static class RoleNamePatches
         text.color = Color.white;
         text.text = string.Empty;
         return text;
+    }
+
+    // TEMPORARY (debug logs)
+    private static void LogLineChange(System.Collections.Generic.Dictionary<byte, string> lastLines, PlayerControl player, string line, string place)
+    {
+        if (lastLines.TryGetValue(player.PlayerId, out var last) && last == line) return;
+
+        lastLines[player.PlayerId] = line;
+        var role = AliveRolePatches.GetRole(player);
+        Info($"[RoleName] {player.Data.PlayerName} ({place}): \"{line}\" (role {(role ? role!.NiceName : "none")}, own {player.AmOwner}, ghost sees roles {BorGhostInfo.SeesRoles}, progress {Settings.PlayerProgress.Value})");
     }
 
     // Written only when it changed.

@@ -33,6 +33,7 @@ public sealed class BorNeutralGameOver : CustomGameOver
     public override bool VerifyCondition(PlayerControl playerControl, NetworkedPlayerInfo[] winners)
     {
         _winners = [.. winners.Where(x => x).Select(x => x.PlayerId)];
+        Info($"[GameOver] Neutral game over received: winners {string.Join(", ", winners.Where(x => x).Select(x => x.PlayerName))}");
         return true;
     }
 
@@ -63,6 +64,7 @@ public sealed class BorNeutralGameOver : CustomGameOver
     {
         var winners = EndGameResult.CachedWinners.ToArray().Select(x => x.PlayerName).ToHashSet();
         var role = BorGameHistory.Players.Where(x => winners.Contains(x.PlayerName)).Select(x => x.Roles.LastOrDefault()).FirstOrDefault(x => x != null);
+        Info($"[GameOver] Neutral end screen: winning role {(role != null ? role.Name : "not found in the history")}");
         if (role != null)
             endGameManager.BackgroundBar.material.SetColor("_Color", role.Color);
     }
@@ -80,9 +82,11 @@ public static class NeutralGhostWinPatches
         if (!__instance.Player) return;
 
         var role = AliveRolePatches.GetRole(__instance.Player);
+        var before = __result; // TEMPORARY (debug logs)
         if (role is BetterOtherRoles.Roles.Other.FallenRole)
             __result = false;
         else if (role is ICustomRole { Team: ModdedRoleTeams.Custom } and IBorRole)
             __result = BorNeutralGameOver.IsWinner(__instance.Player, gameOverReason);
+        Info($"[NeutralWin] Ghost {__instance.Player.Data.PlayerName} (alive role {(role ? role!.NiceName : "none")}): DidWin {before} -> {__result} ({gameOverReason})");
     }
 }

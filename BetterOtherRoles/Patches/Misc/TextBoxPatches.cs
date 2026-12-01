@@ -48,6 +48,7 @@ public static class TextBoxPatches
         pipe.rectTransform.sizeDelta = new Vector2(PipeWidth, PipeHeight);
         pipe.rectTransform.pivot = new Vector2(0.5f - (PipeRight / PipeWidth), 0.5f + (PipeDown / PipeHeight));
         box.Pipe = pipe.GetComponent<MeshRenderer>();
+        Info($"[TextBox] Caret added to {box.name}");
         CaretBoxes.Add(box.Pointer);
     }
 
@@ -58,6 +59,8 @@ public static class TextBoxPatches
     /// <param name="box">The text box.</param>
     public static void FixCaret(TextBoxTMP box)
     {
+        if (box && box.Pipe)
+            Info($"[TextBox] Caret of {box.name} placed by BOR");
         if (box && box.Pipe)
             CaretBoxes.Add(box.Pointer);
     }
@@ -78,6 +81,7 @@ public static class TextBoxPatches
         text.text = placeholder;
         text.color = color;
         Placeholders[box.Pointer] = text;
+        Info($"[TextBox] Placeholder \"{placeholder}\" added to {box.name}");
         RefreshPlaceholder(box);
     }
 
@@ -92,6 +96,8 @@ public static class TextBoxPatches
         }
 
         var shown = !box.hasFocus && string.IsNullOrEmpty(box.text);
+        if (placeholder.gameObject.activeSelf != shown)
+            Info($"[TextBox] Placeholder of {box.name} {(shown ? "shown" : "hidden")} (focus {box.hasFocus})");
         if (placeholder.gameObject.activeSelf != shown)
             placeholder.gameObject.SetActive(shown);
     }

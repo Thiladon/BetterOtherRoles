@@ -50,6 +50,7 @@ public static class BorCommandManager
         var space = text.IndexOfAny([' ', '\t']);
         var name = space < 0 ? text[1..] : text[1..space];
         var args = space < 0 ? string.Empty : text[(space + 1)..].Trim();
+        Info($"[Command] {(PlayerControl.LocalPlayer ? PlayerControl.LocalPlayer.Data?.PlayerName : "?")} typed /{name} with args \"{args}\" (host: {AmongUsClient.Instance.AmHost}, admin: {Admin.BorAdmin.IsAdmin})");
         RunCommand(name, args);
 
         __instance.freeChatField.Clear();
@@ -65,6 +66,7 @@ public static class BorCommandManager
         var command = Find(name);
         if (command == null || (command.Access == CommandAccess.Admin && !Admin.BorAdmin.IsAdmin))
         {
+            Info($"[Command] /{name} refused: unknown (found: {command != null})");
             BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.Unknown", "Unknown command: /{0}. Type /help for the list.")
                 .Replace("{0}", name));
             return;
@@ -73,13 +75,16 @@ public static class BorCommandManager
         var refusal = GetRefusal(command);
         if (refusal != null)
         {
+            Info($"[Command] /{command.Name} refused (access {command.Access}, place {command.Place}): {refusal}");
             BorCommandUtils.Reply(refusal);
             return;
         }
 
         try
         {
+            Info($"[Command] /{command.Name} accepted, running with args \"{args}\"");
             command.Run(args);
+            Info($"[Command] /{command.Name} done");
         }
         catch (Exception e)
         {

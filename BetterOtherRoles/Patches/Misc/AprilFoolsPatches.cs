@@ -15,6 +15,8 @@ namespace BetterOtherRoles.Patches.Misc;
 [HarmonyPatch]
 public static class AprilFoolsPatches
 {
+    private static bool _bodyLogged; // TEMPORARY (debug logs)
+
     [HarmonyPatch(typeof(AprilFoolsMode), nameof(AprilFoolsMode.ShouldHorseAround))]
     [HarmonyPatch(typeof(AprilFoolsMode), nameof(AprilFoolsMode.ShouldHorseModeMainMenu))]
     [HarmonyPatch(typeof(AprilFoolsMode), nameof(AprilFoolsMode.ShouldShowAprilFoolsToggle))]
@@ -30,6 +32,10 @@ public static class AprilFoolsPatches
     [HarmonyPostfix]
     public static void GetBodyTypePostfix(ref PlayerBodyTypes __result)
     {
+        if (!_bodyLogged && __result is PlayerBodyTypes.Horse or PlayerBodyTypes.Long or PlayerBodyTypes.Classic or PlayerBodyTypes.LongSeeker)
+            Info($"[Map] April Fools body type {__result} replaced (logged once)");
+        if (__result is PlayerBodyTypes.Horse or PlayerBodyTypes.Long or PlayerBodyTypes.Classic or PlayerBodyTypes.LongSeeker)
+            _bodyLogged = true; // TEMPORARY (debug logs)
         __result = __result switch
         {
             PlayerBodyTypes.Horse or PlayerBodyTypes.Long or PlayerBodyTypes.Classic => PlayerBodyTypes.Normal,

@@ -28,6 +28,7 @@ public static class KeybindManagerPatches
             MiraGlobalKeybinds.ModifierTertiaryAbility,
         ];
         KeybindManager.Keybinds.RemoveAll(generic.Contains);
+        Info($"[Keybinds] Rewired init: generic MiraAPI keybinds removed, {KeybindManager.Keybinds.Count} keybinds left");
     }
 
     [HarmonyPostfix]
@@ -39,6 +40,7 @@ public static class KeybindManagerPatches
         BorKeybinds.ZoomOut.OnActivate(() => BorZoom.Step(true));
         BorKeybinds.ZoomIn.OnActivate(() => BorZoom.Step(false));
         Modules.Spectators.BorSpectatorCamera.RegisterKeys();
+        Info("[Keybinds] Rewired init done: Debug menu, zoom and spectator camera keys registered");
     }
 
     // The role names are written when Remap Controls opens (ControlMapperPatches), not here: Rewired starts

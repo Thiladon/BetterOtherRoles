@@ -37,6 +37,7 @@ public static class BorLobbySize
         var options = GameOptionsManager.Instance.CurrentGameOptions;
         if (options.MaxPlayers == size) return;
 
+        Info($"[LobbySize] Lobby size {options.MaxPlayers} -> {size}, synced to the players");
         options.SetInt(Int32OptionNames.MaxPlayers, size);
         if (GameManager.Instance)
             GameManager.Instance.LogicOptions.SyncOptions();
@@ -56,6 +57,7 @@ public static class BorLobbySize
     {
         _creationSize = Math.Clamp(settings.MaxPlayers, (int)MinSize, (int)MaxSize);
         _pendingCreationSize = true;
+        Info($"[LobbySize] Lobby creation: size chosen {_creationSize}, server gets {(int)MaxSize}");
         settings.SetInt(Int32OptionNames.MaxPlayers, (int)MaxSize);
     }
 
@@ -71,6 +73,7 @@ public static class BorLobbySize
             PlayerControl.LocalPlayer)
         {
             _pendingCreationSize = false;
+            Info($"[LobbySize] Creation size {_creationSize} given to the MaxPlayers option");
             OptionGroupSingleton<LobbyOptions>.Instance.MaxPlayers.SetValue(_creationSize);
         }
     }
@@ -100,6 +103,7 @@ public static class BorLobbySize
 
         // allClients already holds the new player.
         var size = (int)OptionGroupSingleton<LobbyOptions>.Instance.MaxPlayers.Value;
+        Info($"[LobbySize] {client.PlayerName} (client {client.Id}) joins: {__instance.allClients.Count} clients, size {size}");
         if (__instance.allClients.Count <= size) return true;
 
         Info($"Lobby full ({size} players): {client.PlayerName} refused.");

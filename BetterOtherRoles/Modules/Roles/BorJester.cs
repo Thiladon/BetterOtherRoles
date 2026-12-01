@@ -30,6 +30,12 @@ public static class BorJester
     // Host: the game over was sent.
     private static bool _ended;
 
+    // TEMPORARY (debug logs)
+    private static IntPtr _lastRefusedMinigame;
+
+    // TEMPORARY (debug logs)
+    private static bool? _lastGameOverDueToDeath;
+
     /// <summary>
     ///     Gets whether a player was voted out as the Jester.
     /// </summary>
@@ -42,6 +48,7 @@ public static class BorJester
     [HarmonyPrefix]
     public static void CoStartGamePrefix()
     {
+        Info($"[Jester] Game start: {VotedOut.Count} voted out Jesters cleared");
         VotedOut.Clear();
         VotedOutNames.Clear();
         _ended = false;
@@ -52,10 +59,13 @@ public static class BorJester
     public static void EjectionHandler(EjectionEvent @event)
     {
         var exiled = @event.ExileController?.initData?.networkedPlayer?.Object;
+        Info($"[Jester] Ejection: {(exiled ? exiled!.Data.PlayerName : "nobody")}, Jester: {exiled && AliveRolePatches.GetRole(exiled!) is JesterRole}");
         if (!exiled || AliveRolePatches.GetRole(exiled!) is not JesterRole) return;
 
         VotedOut.Add(exiled!.PlayerId);
-        VotedOutNames.Add(exiled.Data.PlayerName);    }
+        VotedOutNames.Add(exiled.Data.PlayerName);
+        Info($"[Jester] {exiled.Data.PlayerName} voted out");
+    }
 
     // Host: once the ejection is over, the Jester wins before any other end of the game. The game checks the end at
     // each frame, also during the ejection: no other end meanwhile (the impostors could win by the vote first).
@@ -68,9 +78,13 @@ public static class BorJester
         if (_ended || ExileController.Instance) return false;
 
         var winners = VotedOut.Select(x => GameData.Instance.GetPlayerById(x)).Where(x => x).ToList();
+        if (winners.Count == 0) // TEMPORARY (debug logs)
+            Warning("[Jester] Voted out Jesters not found in the game data: no Jester win");
         if (winners.Count == 0) return true;
 
-        _ended = true;        CustomGameOver.Trigger<BorNeutralGameOver>(winners);
+        _ended = true;
+        Info($"[Jester] win sent: {string.Join(", ", winners.Select(x => x.PlayerName))}");
+        CustomGameOver.Trigger<BorNeutralGameOver>(winners);
         return false;
     }
 
@@ -83,6 +97,9 @@ public static class BorJester
     {
         if (VotedOut.Count > 0 && (!Options.BorDevOptions.IsTestModeActive || Patches.Misc.TestModePatches.GameEndsAllowed))
             __result = true;
+        if (VotedOut.Count > 0 && _lastGameOverDueToDeath != __result) // TEMPORARY (debug logs)
+            Info($"[Jester] Game over due to death after the Jester ejection: {__result} (test mode {Options.BorDevOptions.IsTestModeActive}, ends allowed {Patches.Misc.TestModePatches.GameEndsAllowed})");
+        _lastGameOverDueToDeath = VotedOut.Count > 0 ? __result : null; // TEMPORARY (debug logs)
     }
 
     // End game screen: the Jester who won is shown alive (voted out, it won).
@@ -94,6 +111,8 @@ public static class BorJester
 
         foreach (var winner in EndGameResult.CachedWinners.ToArray())
         {
+            if (VotedOutNames.Contains(winner.PlayerName)) // TEMPORARY (debug logs)
+                Info($"[Jester] End screen: {winner.PlayerName} shown alive");
             if (VotedOutNames.Contains(winner.PlayerName))
                 winner.IsDead = false;
         }
@@ -107,6 +126,9 @@ public static class BorJester
         var local = PlayerControl.LocalPlayer;
         if (!local || local.Data == null || local.Data.Role is not JesterRole || OptionGroupSingleton<JesterOptions>.Instance.CanCallEmergency) return;
 
+        if (_lastRefusedMinigame != __instance.Pointer) // TEMPORARY (debug logs)
+            Info("[Jester] Emergency button refused to the Jester");
+        _lastRefusedMinigame = __instance.Pointer; // TEMPORARY (debug logs)
         __instance.StatusText.text = MiraLocaleManager.Get("BetterOtherRoles.Role.Jester.NoEmergency", "The Jester can't start an emergency meeting");
         __instance.NumberText.text = string.Empty;
         __instance.ClosedLid.gameObject.SetActive(true);
