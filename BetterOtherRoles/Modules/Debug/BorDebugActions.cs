@@ -72,7 +72,8 @@ public static class BorDebugActions
         return PlayerControl.AllPlayerControls.ToArray()
             .Where(x => x && x.Data != null && !x.Data.Disconnected)
             .Select(x => AliveRolePatches.GetRole(x))
-            .Where(x => x is ICustomRole { Team: ModdedRoleTeams.Custom } and IBorRole)
+            // The Thief never wins as a Thief.
+            .Where(x => x is ICustomRole { Team: ModdedRoleTeams.Custom } and IBorRole and not BetterOtherRoles.Roles.Neutral.ThiefRole)
             .GroupBy(x => x!.Role)
             .Select(x => x.First()!)
             .ToList();

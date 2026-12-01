@@ -28,7 +28,10 @@ public static class ColorTypePatches
             var data = GameData.Instance.GetPlayerById(area.PlayerId);
             if (!data) continue;
 
-            var name = Modules.Roles.BorArsonist.GetMark(data.Object) + (show ? $"{data.PlayerName} ({BorColorType.GetLetter(data)})" : data.PlayerName);
+            // The "$" of a former Thief before the color type, as in BetterOtherRoles 1.7.1.
+            var thiefMark = Modules.Roles.BorThief.GetMark(data.Object);
+            var name = Modules.Roles.BorArsonist.GetMark(data.Object) +
+                       (show ? $"{data.PlayerName}{thiefMark} ({BorColorType.GetLetter(data)})" : data.PlayerName + thiefMark);
             if (area.NameText.text != name)
                 area.NameText.text = name;
         }

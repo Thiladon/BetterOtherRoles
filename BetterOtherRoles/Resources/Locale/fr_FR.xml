@@ -224,6 +224,25 @@
   <string name="BetterOtherRoles.Option.Vulture.VentCooldown">Délai des ventilations</string>
   <string name="BetterOtherRoles.Option.Vulture.VentStartCooldown">Délai de départ des ventilations</string>
   <string name="BetterOtherRoles.Option.Vulture.VentDuration">Durée max dans les ventilations</string>
+  <!-- Thief - Neutral Killing -->
+  <string name="BetterOtherRoles.Role.Thief">Voleur</string>
+  <string name="BetterOtherRoles.Role.Thief.IntroBlurb">Volez le rôle d'un tueur en le tuant</string>
+  <string name="BetterOtherRoles.Role.Thief.TabDescription">Tuez un tueur pour voler son rôle ; tuez quelqu'un d'autre et vous mourez</string>
+  <string name="BetterOtherRoles.Role.ThiefKill">Tuer</string>
+  <!-- Thief Options -->
+  <string name="BetterOtherRoles.Option.Thief.Cooldown">Délai pour tuer</string>
+  <string name="BetterOtherRoles.Option.Thief.StartCooldown">Délai de départ pour tuer</string>
+  <string name="BetterOtherRoles.Option.Thief.CanKillSheriff">Peut tuer le Shérif</string>
+  <string name="BetterOtherRoles.Option.Thief.ImpostorVision">A la vision d'imposteur</string>
+  <string name="BetterOtherRoles.Option.Thief.VictimKeepsTeam">La victime garde son équipe</string>
+  <string name="BetterOtherRoles.Option.Thief.VentMode">Ventilations</string>
+  <string name="BetterOtherRoles.Option.Thief.VentCooldown">Délai des ventilations</string>
+  <string name="BetterOtherRoles.Option.Thief.VentStartCooldown">Délai de départ des ventilations</string>
+  <string name="BetterOtherRoles.Option.Thief.VentDuration">Durée max dans les ventilations</string>
+  <!-- Fallen - a player robbed by the Thief -->
+  <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
+  <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
+  <string name="BetterOtherRoles.Role.Fallen.TabDescription">Un voleur vous a volé votre rôle</string>
   <!-- MiraAPI keys without a French translation in MiraAPI 0.6.0 -->
   <string name="MiraApi">Mira API</string>
   <string name="MiraApi.VisualsUi">Visuels/Interface</string>
@@ -761,6 +780,8 @@ Installe la même version que l'hôte.</string>
   <string name="BetterOtherRoles.Summary.DiedToSheriff">Justice</string>
   <string name="BetterOtherRoles.Summary.Suicide">Suicide</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Bavure</string>
+  <string name="BetterOtherRoles.Summary.DiedToThief">Volé(e)</string>
+  <string name="BetterOtherRoles.Summary.SuicideThief">Vol raté</string>
   <string name="BetterOtherRoles.Summary.Ejected">Éjecté(e)</string>
   <string name="BetterOtherRoles.Summary.Disconnected">Déconnecté(e)</string>
   <string name="BetterOtherRoles.Summary.ChatTitle">Résumé de la dernière partie :</string>

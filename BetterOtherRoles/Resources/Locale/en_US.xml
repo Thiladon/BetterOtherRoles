@@ -224,6 +224,25 @@
   <string name="BetterOtherRoles.Option.Vulture.VentCooldown">Vent Cooldown</string>
   <string name="BetterOtherRoles.Option.Vulture.VentStartCooldown">Vent Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Vulture.VentDuration">Max Time In Vents</string>
+  <!-- Thief - Neutral Killing -->
+  <string name="BetterOtherRoles.Role.Thief">Thief</string>
+  <string name="BetterOtherRoles.Role.Thief.IntroBlurb">Steal a killers role by killing them</string>
+  <string name="BetterOtherRoles.Role.Thief.TabDescription">Kill a killer to steal their role; kill anyone else and you die</string>
+  <string name="BetterOtherRoles.Role.ThiefKill">Kill</string>
+  <!-- Thief Options -->
+  <string name="BetterOtherRoles.Option.Thief.Cooldown">Thief Cooldown</string>
+  <string name="BetterOtherRoles.Option.Thief.StartCooldown">Thief Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Thief.CanKillSheriff">Thief Can Kill Sheriff</string>
+  <string name="BetterOtherRoles.Option.Thief.ImpostorVision">Thief Has Impostor Vision</string>
+  <string name="BetterOtherRoles.Option.Thief.VictimKeepsTeam">The Stolen Player Keeps His Team</string>
+  <string name="BetterOtherRoles.Option.Thief.VentMode">Vents</string>
+  <string name="BetterOtherRoles.Option.Thief.VentCooldown">Vent Cooldown</string>
+  <string name="BetterOtherRoles.Option.Thief.VentStartCooldown">Vent Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Thief.VentDuration">Max Time In Vents</string>
+  <!-- Fallen - a player robbed by the Thief -->
+  <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
+  <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
+  <string name="BetterOtherRoles.Role.Fallen.TabDescription">A thief stole your role</string>
   <!-- Gameplay options -->
   <string name="BetterOtherRoles.Options.Groups.Gameplay">Gameplay</string>
   <string name="BetterOtherRoles.Options.Groups.Shield">Shield Options</string>
@@ -693,6 +712,8 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.DiedToSheriff">Justice</string>
   <string name="BetterOtherRoles.Summary.Suicide">Suicide</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Misfire</string>
+  <string name="BetterOtherRoles.Summary.DiedToThief">Robbed</string>
+  <string name="BetterOtherRoles.Summary.SuicideThief">Failed Theft</string>
   <string name="BetterOtherRoles.Summary.Ejected">Ejected</string>
   <string name="BetterOtherRoles.Summary.Disconnected">Disconnected</string>
   <string name="BetterOtherRoles.Summary.ChatTitle">Summary of the last game:</string>

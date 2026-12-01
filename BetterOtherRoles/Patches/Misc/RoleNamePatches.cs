@@ -94,7 +94,7 @@ public static class RoleNamePatches
     // The name, with the line of the role and progress above or below it.
     private static string Compose(RoleBehaviour localRole, PlayerControl player, bool above)
     {
-        var name = BorArsonist.GetMark(player) + player.Data.PlayerName;
+        var name = BorArsonist.GetMark(player) + player.Data.PlayerName + BorThief.GetMark(player);
         var line = GetInfoLine(localRole, player, false, GameSize);
         if (line.Length == 0) return name;
 

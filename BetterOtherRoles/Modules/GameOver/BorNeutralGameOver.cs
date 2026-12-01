@@ -32,7 +32,8 @@ public sealed class BorNeutralGameOver : CustomGameOver
 
     public override bool VerifyCondition(PlayerControl playerControl, NetworkedPlayerInfo[] winners)
     {
-        _winners = [.. winners.Where(x => x).Select(x => x.PlayerId)];        return true;
+        _winners = [.. winners.Where(x => x).Select(x => x.PlayerId)];
+        return true;
     }
 
     /// <summary>
@@ -69,7 +70,7 @@ public sealed class BorNeutralGameOver : CustomGameOver
 
 /// <summary>
 ///     A neutral role that died (now a crewmate ghost) does not win with the crew: its win is its own (the Jester voted
-///     out wins as a ghost).
+///     out wins as a ghost). Nor does a player robbed by the Thief (Fallen), who never wins.
 /// </summary>
 [HarmonyPatch(typeof(CrewmateGhostRole), nameof(CrewmateGhostRole.DidWin))]
 public static class NeutralGhostWinPatches
@@ -79,7 +80,9 @@ public static class NeutralGhostWinPatches
         if (!__instance.Player) return;
 
         var role = AliveRolePatches.GetRole(__instance.Player);
-        if (role is ICustomRole { Team: ModdedRoleTeams.Custom } and IBorRole)
+        if (role is BetterOtherRoles.Roles.Other.FallenRole)
+            __result = false;
+        else if (role is ICustomRole { Team: ModdedRoleTeams.Custom } and IBorRole)
             __result = BorNeutralGameOver.IsWinner(__instance.Player, gameOverReason);
     }
 }

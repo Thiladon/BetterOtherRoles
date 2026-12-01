@@ -146,7 +146,8 @@ public static class BorGameHistory
         record.Roles.Add(new RoleRecord(role.Role, name, english, NameColorPatches.GetRoleColor(role)));
         record.Team = role.TeamType;
         record.IsImpostor = role.IsImpostor;
-        record.IsSpectator = Spectators.BorSpectators.IsSpectator(player.Data);    }
+        record.IsSpectator = Spectators.BorSpectators.IsSpectator(player.Data);
+    }
 
     // Roles of the game in English, whatever the language (export of the game, BorAmongStatExport).
     private static string VanillaEnglishName(RoleTypes role) => role switch
@@ -221,7 +222,9 @@ public static class BorGameHistory
 
         var record = GetOrAdd(target);
         record.DeathRound = CurrentRound;
-        record.KillerRolePart = GetIdPart(source);
+
+        // Robbed by the Thief: its role is already the stolen one.
+        record.KillerRolePart = Roles.BorThief.WasRobbed(target) ? "Thief" : GetIdPart(source);
 
         if (source == target)
         {
