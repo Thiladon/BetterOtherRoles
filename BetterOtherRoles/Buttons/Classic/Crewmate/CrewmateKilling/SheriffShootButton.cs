@@ -51,7 +51,8 @@ public sealed class SheriffShootButton : BorTargetButton<PlayerControl>, IBorKil
 
     public override PlayerControl? GetTarget()
     {
-        return PlayerControl.LocalPlayer.GetClosestPlayer(true, Distance);
+        // A player in a vent with the option only (Modules.Kills.BorVentKills).
+        return PlayerControl.LocalPlayer.GetClosestPlayer(true, Distance, predicate: x => Modules.Kills.BorVentKills.CanTarget(PlayerControl.LocalPlayer, x));
     }
 
     public override void SetOutline(bool active)

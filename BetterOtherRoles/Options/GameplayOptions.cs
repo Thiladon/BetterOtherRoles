@@ -87,6 +87,15 @@ public sealed class GameplayOptions : AbstractOptionGroup
                 "BetterOtherRoles.Option.Gameplay.HideVentAnimationsNever"]);
 
     /// <summary>
+    ///     Gets who may kill a player hidden in a vent, standing over that vent (<see cref="Modules.Kills.BorVentKills"/>):
+    ///     nobody (as in the game), the impostors, or every killer.
+    /// </summary>
+    public ModdedEnumOption<VentKill> VentKills { get; } =
+        new("BetterOtherRoles.Option.Gameplay.VentKills", VentKill.Impostors,
+            ["BetterOtherRoles.Option.Gameplay.VentKillsOff", "BetterOtherRoles.Option.Gameplay.VentKillsImpostors",
+                "BetterOtherRoles.Option.Gameplay.VentKillsAllKillers"]);
+
+    /// <summary>
     ///     Gets whether the living players are shown in a random order in meetings, the same for everyone
     ///     (BetterOtherRoles 1.7.1 RandomizePlayersInMeeting, <see cref="Modules.Meeting.BorMeetingShuffle"/>).
     /// </summary>
@@ -98,6 +107,16 @@ public sealed class GameplayOptions : AbstractOptionGroup
     /// </summary>
     public ModdedNumberOption AddedMeetingDeathTime { get; } =
         new("BetterOtherRoles.Option.Gameplay.AddedMeetingDeathTime", 5f, 0f, 15f, 1f, MiraNumberSuffixes.Seconds);
+}
+
+/// <summary>
+///     Who may kill a player hidden in a vent.
+/// </summary>
+public enum VentKill
+{
+    Off,
+    Impostors,
+    AllKillers,
 }
 
 /// <summary>
