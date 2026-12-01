@@ -6,7 +6,8 @@ namespace BetterOtherRoles.Roles.Impostor;
 
 /// <summary>
 ///     Undertaker (BetterOtherRoles 1.7.1): an impostor who drags the bodies to hide them (<see cref="BorUndertaker"/>,
-///     <see cref="Buttons.Impostor.UndertakerDragButton"/>). It cannot kill while dragging a body.
+///     <see cref="Buttons.Impostor.UndertakerDragButton"/>). It cannot kill while dragging a body
+///     (<see cref="BorUndertaker.FindClosestTargetPostfix"/>).
 /// </summary>
 public sealed class UndertakerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IBorRole
 {
@@ -24,7 +25,4 @@ public sealed class UndertakerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IBorRo
         DefaultRoleCount = 1,
         DefaultChance = 0,
     };
-
-    // No kill target while dragging a body (BetterOtherRoles 1.7.1 impostorSetTarget): the kill button is greyed.
-    public override PlayerControl FindClosestTarget() => BorUndertaker.IsDragging(Player) ? null! : base.FindClosestTarget();
 }
