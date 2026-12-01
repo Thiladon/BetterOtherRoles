@@ -25,11 +25,17 @@ public static class TaskListPatches
         var panel = __instance.TaskPanel;
         if (!panel || !local || local.Data == null) return;
 
-        // Shown again only when hidden here (the game may hide it itself).
+        // Hidden again each frame: the game shows it again with the HUD (HudManager.SetHudActive, after the intro, a
+        // meeting or a task). Shown again only when hidden here (the game may hide it itself).
         var hide = AliveRolePatches.GetRole(local) is IBorRole { HasTaskList: false };
-        if (hide == _hidden) return;
+        if (hide)
+        {
+            if (panel.gameObject.activeSelf)
+                panel.gameObject.SetActive(false);
+        }
+        else if (_hidden)
+            panel.gameObject.SetActive(true);
 
         _hidden = hide;
-        panel.gameObject.SetActive(!hide);
     }
 }

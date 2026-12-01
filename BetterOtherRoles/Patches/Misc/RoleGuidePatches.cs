@@ -420,6 +420,9 @@ public static class RoleGuidePatches
         // Gap MiraAPI adds between two groups of a settings page.
         private const float GroupGap = 0.2f;
 
+        // Part of that gap removed under a folded banner: the folded banners are closer to each other.
+        private const float FoldedGapReduction = 0.1f;
+
         // Open banners, kept while the game runs.
         private static readonly HashSet<Type> ExpandedRoles = [];
 
@@ -486,6 +489,9 @@ public static class RoleGuidePatches
         {
             var children = Enumerable.Range(0, page.childCount).Select(page.GetChild).ToList();
             var headerIndexes = children.Select((x, i) => (x, i)).Where(x => x.x.GetComponent<CategoryHeaderMasked>()).Select(x => x.i).ToList();
+
+            // Measured on the places given by MiraAPI: the headers above are already moved up.
+            var originalY = children.Select(x => x.localPosition.y).ToList();
             var shift = 0f;
             for (var i = 0; i < children.Count; i++)
             {
@@ -503,8 +509,8 @@ public static class RoleGuidePatches
                 var next = headerIndexes.FirstOrDefault(x => x > i, -1);
                 if (header >= 0 && next >= 0)
                 {
-                    var line = (children[header].localPosition.y - children[next].localPosition.y - GroupGap) / 2f;
-                    shift += Mathf.Max(line, 0f);
+                    var line = (originalY[header] - originalY[next] - GroupGap) / 2f;
+                    shift += Mathf.Max(line, 0f) + FoldedGapReduction;
                 }
             }
         }

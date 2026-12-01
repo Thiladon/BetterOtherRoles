@@ -10,15 +10,13 @@ namespace BetterOtherRoles.Patches.Options;
 ///     as the game) links them: a count of 0 sets the chance to 0, a count back from 0 sets it to 50 %, a chance of 0
 ///     sets the count to 0 and a chance back from 0 sets it to 1. Here they are apart:
 ///     - the count only changes the count: the chance stays in the config at 0, shown as it is, and is given back when
-///       the count goes up again (50 % if it was 0), also after a restart and in the presets;
+///       the count goes up again (0 % stays 0 %), also after a restart and in the presets;
 ///     - the chance only changes the chance, and its buttons are disabled while the count is 0.
 ///     The steps and the loops of MiraAPI are kept (5 % with Shift, 100 % then 0 %, 0 then the most).
 /// </summary>
 [HarmonyPatch]
 public static class RoleChanceMemoryPatches
 {
-    private const int DefaultChance = 50;
-
     [HarmonyPatch(typeof(OptionsPatches), "HandleRoleCount")]
     [HarmonyPrefix]
     public static bool HandleRoleCountPrefix(RoleOptionSetting instance, int direction, ref bool __result)
@@ -33,10 +31,7 @@ public static class RoleChanceMemoryPatches
             count = instance.Role.MaxCount;
 
         if (instance.roleMaxCount == 0 && count > 0)
-        {
-            var kept = customRole.GetChance() ?? 0;
-            instance.roleChance = kept > 0 ? kept : DefaultChance;
-        }
+            instance.roleChance = customRole.GetChance() ?? 0;
 
         instance.roleMaxCount = count;
         instance.OnValueChanged.Invoke(instance);
@@ -72,5 +67,14 @@ public static class RoleChanceMemoryPatches
 
         __instance.ChanceMinusBtn.SetInteractable(false);
         __instance.ChancePlusBtn.SetInteractable(false);
+    }
+
+    // At the opening of the role settings: MiraAPI makes the chance buttons of each new line interactable.
+    [HarmonyPatch(typeof(RoleSettingMenuPatches), "CreateQuotaOption")]
+    [HarmonyPostfix]
+    public static void CreateQuotaOptionPostfix(RoleOptionSetting? __result)
+    {
+        if (__result)
+            AdjustChanceButtonsPostfix(__result!);
     }
 }
