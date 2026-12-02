@@ -48,6 +48,13 @@ public static class RoleNamePatches
         {
             if (!player || !player.Data || !player.cosmetics || !player.cosmetics.nameText) continue;
 
+            // Camouflage: no name, no role line.
+            if (BorCamouflager.IsActive)
+            {
+                SetText(player.cosmetics.nameText, string.Empty);
+                continue;
+            }
+
             // Grows away from the name, which stays in place: from its bottom with the line above, from its top below.
             var above = Settings.RoleInGame.Value == RolePlace.Above;
             LogLineChange(LastGameLines, player, GetInfoLine(localRole, player, false, GameSize), above ? "game, above" : "game, below"); // TEMPORARY (debug logs)

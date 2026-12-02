@@ -55,4 +55,5 @@ public enum BorRpc : uint
     TricksterLightsOut,
     VampireBite,
     VampireGarlic,
+    CamouflagerCamouflage,
 }

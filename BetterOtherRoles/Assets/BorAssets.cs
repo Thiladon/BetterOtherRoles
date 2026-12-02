@@ -99,6 +99,9 @@ public static class BorAssets
 
     public static LoadableAsset<Sprite> GarlicBackground { get; } = Resource("BetterOtherRoles.Resources.Garlic.GarlicBackground.png", 60f);
 
+    public static LoadableAsset<Sprite> CamouflagerCamoButton { get; } =
+        Resource(ButtonsPath + "CamoButton.png", ButtonPixelsPerUnit);
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 

@@ -316,6 +316,15 @@
   <string name="BetterOtherRoles.Option.Vampire.StartCooldown">Bite Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Vampire.KillDelay">Kill Delay After Bite</string>
   <string name="BetterOtherRoles.Option.Vampire.CanKillNearGarlics">Can Kill Near Garlics</string>
+  <!-- Camouflager - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Camouflager">Camouflager</string>
+  <string name="BetterOtherRoles.Role.Camouflager.IntroBlurb">Camouflage and kill the Crewmates</string>
+  <string name="BetterOtherRoles.Role.Camouflager.TabDescription">Camouflage every player for a while: same look, no names</string>
+  <string name="BetterOtherRoles.Role.CamouflagerAction">Camouflage</string>
+  <!-- Camouflager Options -->
+  <string name="BetterOtherRoles.Option.Camouflager.Cooldown">Camouflager Cooldown</string>
+  <string name="BetterOtherRoles.Option.Camouflager.StartCooldown">Camouflager Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Camouflager.Duration">Camo Duration</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

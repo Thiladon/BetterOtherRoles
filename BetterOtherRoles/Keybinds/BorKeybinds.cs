@@ -187,4 +187,14 @@ public static class BorKeybinds
         "bor_place_garlic",
         "BetterOtherRoles.Role.GarlicAction",
         KeyboardKeyCode.X);
+
+    /// <summary>
+    ///     Gets the Camouflager camouflage keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind CamouflagerCamo { get; } = new BorKeybind(
+        "bor_camouflager_camo",
+        "BetterOtherRoles.Role.CamouflagerAction",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(CamouflagerRole));
 }
