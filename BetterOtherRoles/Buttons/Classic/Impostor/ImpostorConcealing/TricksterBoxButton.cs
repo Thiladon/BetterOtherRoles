@@ -13,7 +13,7 @@ namespace BetterOtherRoles.Buttons.Impostor;
 
 /// <summary>
 ///     Place box button of the Trickster (BetterOtherRoles 1.7.1 placeJackInTheBoxButton): puts a box where the
-///     Trickster stands, until all 3 are placed (<see cref="BorTrickster"/>).
+///     Trickster stands, until all of them are placed (lobby option, 3 by default) (<see cref="BorTrickster"/>).
 /// </summary>
 public sealed class TricksterBoxButton : BorTargetButton<PlayerControl>
 {

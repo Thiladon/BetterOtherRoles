@@ -293,10 +293,11 @@
   <!-- Trickster - Impostor Concealing -->
   <string name="BetterOtherRoles.Role.Trickster">Trickster</string>
   <string name="BetterOtherRoles.Role.Trickster.IntroBlurb">Use your jack-in-the-boxes to surprise others</string>
-  <string name="BetterOtherRoles.Role.Trickster.TabDescription">Place 3 jack-in-the-boxes: after the next meeting they become vents only you can use, then turn the lights off</string>
+  <string name="BetterOtherRoles.Role.Trickster.TabDescription">Place your jack-in-the-boxes: after the next meeting they become vents only you can use, then turn the lights off</string>
   <string name="BetterOtherRoles.Role.TricksterBox">Place Box</string>
   <string name="BetterOtherRoles.Role.TricksterLightsOut">Lights Out</string>
   <!-- Trickster Options -->
+  <string name="BetterOtherRoles.Option.Trickster.BoxCount">Number Of Boxes</string>
   <string name="BetterOtherRoles.Option.Trickster.BoxCooldown">Place Box Cooldown</string>
   <string name="BetterOtherRoles.Option.Trickster.BoxStartCooldown">Place Box Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Trickster.LightsOutCooldown">Lights Out Cooldown</string>

@@ -16,7 +16,7 @@ using Object = UnityEngine.Object;
 namespace BetterOtherRoles.Modules.Roles;
 
 /// <summary>
-///     Trickster (BetterOtherRoles 1.7.1 Trickster and JackInTheBox, <see cref="TricksterRole"/>): up to 3 boxes are
+///     Trickster (BetterOtherRoles 1.7.1 Trickster and JackInTheBox, <see cref="TricksterRole"/>): boxes (3 by default) are
 ///     placed, seen only by the Trickster and the dead. After the next meeting they become vents linked in a ring, that
 ///     only the Trickster can use. Then it can turn the lights off for a while (the lights of the crew only).
 ///     The state is the same on every client.
@@ -24,7 +24,6 @@ namespace BetterOtherRoles.Modules.Roles;
 [HarmonyPatch]
 public static class BorTrickster
 {
-    private const int BoxLimit = 3;
     private const string VentPrefix = "JackInTheBoxVent_";
     private const int FrameCount = 18;
     private const float AnimationTime = 0.6f;
@@ -54,6 +53,9 @@ public static class BorTrickster
     ///     Gets whether all the boxes are placed.
     /// </summary>
     public static bool LimitReached => Boxes.Count >= BoxLimit;
+
+    // Number of boxes in the game (lobby option, 3 in BetterOtherRoles 1.7.1).
+    private static int BoxLimit => (int)OptionGroupSingleton<TricksterOptions>.Instance.BoxCount.Value;
 
     /// <summary>
     ///     Gets whether the boxes are vents (after the meeting that follows the last box).

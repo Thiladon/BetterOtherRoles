@@ -293,10 +293,11 @@
   <!-- Trickster - Impostor Concealing -->
   <string name="BetterOtherRoles.Role.Trickster">Farceur</string>
   <string name="BetterOtherRoles.Role.Trickster.IntroBlurb">Surprenez les autres avec vos boîtes à surprise</string>
-  <string name="BetterOtherRoles.Role.Trickster.TabDescription">Placez 3 boîtes à surprise : après la prochaine réunion, elles deviennent des ventilations que vous seul pouvez utiliser, puis éteignez les lumières</string>
+  <string name="BetterOtherRoles.Role.Trickster.TabDescription">Placez vos boîtes à surprise : après la prochaine réunion, elles deviennent des ventilations que vous seul pouvez utiliser, puis éteignez les lumières</string>
   <string name="BetterOtherRoles.Role.TricksterBox">Placer une boîte</string>
   <string name="BetterOtherRoles.Role.TricksterLightsOut">Éteindre</string>
   <!-- Trickster Options -->
+  <string name="BetterOtherRoles.Option.Trickster.BoxCount">Nombre de boîtes</string>
   <string name="BetterOtherRoles.Option.Trickster.BoxCooldown">Délai pour placer une boîte</string>
   <string name="BetterOtherRoles.Option.Trickster.BoxStartCooldown">Délai de départ pour placer une boîte</string>
   <string name="BetterOtherRoles.Option.Trickster.LightsOutCooldown">Délai pour éteindre les lumières</string>
