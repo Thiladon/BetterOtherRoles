@@ -163,6 +163,8 @@ public static class BorSummaryText
     private static string GetDeath(PlayerRecord record, bool full, Palette colors)
     {
         var death = new StringBuilder($"<color={colors.Death}>").Append(GetCause(record));
+        if (record.Death == DeathCause.Suicide && record.MisguessedRole is { } misguess)
+            death.Append(" (").Append(misguess.Color.ToTextColor()).Append(misguess.Name).Append("</color>)");
         if (full && record.KillerName != null)
             death.Append(' ').Append(string.Format(BetterOtherRolesPlugin.Culture, Get("KilledBy", "by {0}"), record.KillerName));
 

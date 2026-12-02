@@ -3,6 +3,7 @@ using AmongUs.GameOptions;
 using BetterOtherRoles.Assets;
 using BetterOtherRoles.Modifiers.Universal;
 using BetterOtherRoles.Modules.Debug;
+using BetterOtherRoles.Modules.Meeting;
 using BetterOtherRoles.Modules.Spectators;
 using BetterOtherRoles.Options.Roles.Impostor;
 using BetterOtherRoles.Patches.Roles;
@@ -10,8 +11,6 @@ using BetterOtherRoles.Roles;
 using BetterOtherRoles.Roles.Impostor;
 using BetterOtherRoles.Roles.Other;
 using HarmonyLib;
-using MiraAPI.Events;
-using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Networking;
@@ -38,6 +37,9 @@ public static class BorGuesser
 
     // Guesses made in the game, per guesser, on every client.
     private static readonly Dictionary<byte, int> ShotsUsed = [];
+
+    // Death animation waiting for the murder, per dying player.
+    private static readonly Dictionary<byte, byte> PendingAnimations = [];
 
     private static bool _shotThisMeeting;
     private static byte _currentTarget = byte.MaxValue;
@@ -139,6 +141,7 @@ public static class BorGuesser
     {
         Info("[Guesser] Reset: no guess made");
         ShotsUsed.Clear();
+        PendingAnimations.Clear();
         _shotThisMeeting = false;
         _currentTarget = byte.MaxValue;
         _menu = null;
@@ -149,9 +152,12 @@ public static class BorGuesser
     ///     read the guess in the chat (BetterOtherRoles 1.7.1).
     /// </summary>
     [MethodRpc((uint)BorRpc.GuesserShoot, LocalHandling = RpcLocalHandling.Before)]
-    public static void RpcGuesserShoot(this PlayerControl guesser, byte targetId, byte dyingId, ushort roleId)
+    public static void RpcGuesserShoot(this PlayerControl guesser, byte targetId, byte dyingId, ushort roleId, byte animation)
     {
         if (!guesser || guesser.Data == null) return;
+
+        // The death animation plays on the line when the murder comes (AfterMurderHandler).
+        PendingAnimations[dyingId] = animation;
 
         var used = ShotsUsed.TryGetValue(guesser.PlayerId, out var count) ? count + 1 : 1;
         ShotsUsed[guesser.PlayerId] = used;
@@ -162,6 +168,9 @@ public static class BorGuesser
         var roleName = role ? GetRoleName(role!) : roleId.ToString(CultureInfo.InvariantCulture);
         Info($"[Guesser] Guess RPC received: {guesser.Data.PlayerName} guessed {roleName} for {(target != null ? target.PlayerName : "?")}, " +
              $"{(dying != null ? dying.PlayerName : "?")} dies, {used} guess(es) used");
+
+        if (role && dyingId == guesser.PlayerId)
+            Summary.BorGameHistory.SetMisguess(guesser, role!.Role, roleName, GetRoleColor(role));
 
         if (dying != null && dying.Object && dying.Object.AmOwner && HudManager.Instance)
             HudManager.Instance.KillOverlay.ShowKillAnimation(guesser.Data, dying);
@@ -175,15 +184,18 @@ public static class BorGuesser
     }
 
     /// <summary>
-    ///     A death in the meeting: the target button of the dead player goes away, and the guess phone closes if it was
-    ///     open on them; all of them when the local guesser dies.
+    ///     A death in the meeting, once on every client (<see cref="BorMeetingDeaths"/>): its death animation, the target
+    ///     button of the dead player goes away, and the guess phone closes if it was open on them; all of them when the
+    ///     local guesser dies.
     /// </summary>
-    [RegisterEvent]
-    public static void AfterMurderHandler(AfterMurderEvent @event)
+    /// <param name="target">The dead player.</param>
+    public static void OnMeetingDeath(PlayerControl target)
     {
         var meeting = MeetingHud.Instance;
-        var target = @event.Target;
         if (!meeting || !target) return;
+
+        if (PendingAnimations.Remove(target.PlayerId, out var animation))
+            BorMeetingDeathAnimation.Play(target.PlayerId, animation);
 
         if (target.AmOwner)
         {
@@ -223,22 +235,15 @@ public static class BorGuesser
         var local = PlayerControl.LocalPlayer;
         var target = GameData.Instance.GetPlayerById(targetId);
         Info($"[Guesser] Target button of {(target != null ? target.PlayerName : "?")} clicked (state {(meeting ? meeting.state.ToString() : "none")})");
-        if (!CanGuess(meeting, local, target, out var settings)) return;
+        if (!CanGuess(meeting, local, target, out _)) return;
         if (Minigame.Instance) return;
 
         _currentTarget = targetId;
         var player = target!.Object;
         var entries = GetGuessableRoles(local)
-            .Select(role => new BorPhoneMenu.Entry(GetRoleName(role), GetRoleColor(role), menu => menu.Show([Confirm(player, role, settings!)]), true))
+            .Select(role => new BorPhoneMenu.Entry(GetRoleName(role), GetRoleColor(role), _ => Guess(player, role), Confirm: true))
             .OrderBy(x => x.Text, StringComparer.CurrentCultureIgnoreCase);
         _menu = BorPhoneMenu.Open(entries);
-    }
-
-    private static BorPhoneMenu.Entry Confirm(PlayerControl target, RoleBehaviour role, BorGuesserSettings settings)
-    {
-        var text = string.Format(CultureInfo.CurrentCulture, MiraLocaleManager.Get("BetterOtherRoles.Guesser.Confirm", "Guess {0} ({1} left)"),
-            GetRoleName(role), ShotsLeft(PlayerControl.LocalPlayer, settings));
-        return new BorPhoneMenu.Entry(text, GetRoleColor(role), _ => Guess(target, role));
     }
 
     private static void Guess(PlayerControl target, RoleBehaviour role)
@@ -270,7 +275,7 @@ public static class BorGuesser
             RemoveButtons(meeting!, null);
         _shotThisMeeting = !multiple;
 
-        local.RpcGuesserShoot(target.PlayerId, dying.PlayerId, (ushort)role.Role);
+        local.RpcGuesserShoot(target.PlayerId, dying.PlayerId, (ushort)role.Role, BorMeetingDeathAnimation.RandomId());
         local.RpcAdvancedCustomMurder(dying, MeetingCheck.ForMeeting, isIndirect: false, ignoreDefense: settings.KillsThroughShield,
             resetKillTimer: false, createDeadBody: false, teleportMurderer: false, showKillAnim: false);
     }
@@ -281,7 +286,7 @@ public static class BorGuesser
         var reason = string.Empty;
         if (!meeting)
             reason = "no meeting";
-        else if (meeting!.state is not (MeetingHud.MeetingStates.NotVoted or MeetingHud.MeetingStates.Voted))
+        else if (meeting!.state is not (MeetingHud.MeetingStates.Discussion or MeetingHud.MeetingStates.NotVoted or MeetingHud.MeetingStates.Voted))
             reason = $"meeting state {meeting.state}";
         else if (settings == null)
             reason = "not a living guesser";

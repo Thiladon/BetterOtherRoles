@@ -254,7 +254,6 @@
   <string name="BetterOtherRoles.Role.EvilGuesser">Evil Guesser</string>
   <string name="BetterOtherRoles.Role.EvilGuesser.IntroBlurb">Guess and shoot</string>
   <string name="BetterOtherRoles.Role.EvilGuesser.TabDescription">In a meeting, guess the role of a player with the target on their line: right, they die; wrong, you die</string>
-  <string name="BetterOtherRoles.Guesser.Confirm">Guess {0} ({1} left)</string>
   <string name="BetterOtherRoles.Guesser.DeadChat">{0} guessed the role {1} for {2}!</string>
   <!-- Evil Guesser Options -->
   <string name="BetterOtherRoles.Option.EvilGuesser.NumberOfShots">Number Of Shots</string>

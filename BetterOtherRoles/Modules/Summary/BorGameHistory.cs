@@ -270,6 +270,19 @@ public static class BorGameHistory
         return MiraLocaleManager.Get(MiraLanguage.English, key, modifier.ModifierName);
     }
 
+    /// <summary>
+    ///     A wrong guess: the role the guesser named, shown with its death in the summary.
+    /// </summary>
+    /// <param name="guesser">The guesser.</param>
+    /// <param name="role">The role named.</param>
+    /// <param name="name">Its translated name.</param>
+    /// <param name="color">Its color.</param>
+    public static void SetMisguess(PlayerControl guesser, RoleTypes role, string name, Color color)
+    {
+        GetOrAdd(guesser).MisguessedRole = new RoleRecord(role, name, name, color);
+        Info($"[Summary] Wrong guess of {guesser.Data.PlayerName}: {role}");
+    }
+
     private static PlayerRecord GetOrAdd(PlayerControl player)
     {
         if (Records.TryGetValue(player.PlayerId, out var record)) return record;
@@ -387,6 +400,11 @@ public sealed class PlayerRecord(byte playerId, string playerName)
     public string? KillerName { get; set; }
 
     public string? KillerRolePart { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the role a guesser named wrongly before dying (TOU-Mira 1.7.9 misguess summary).
+    /// </summary>
+    public RoleRecord? MisguessedRole { get; set; }
 
     public List<VictimRecord> Victims { get; } = [];
 }

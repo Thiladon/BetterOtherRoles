@@ -205,6 +205,9 @@ public sealed class BorPhoneMenu : CustomPaginableMenu
     // The back arrow is under the close button.
     private const float BackArrowDown = 0.6f;
 
+    // Confirm and cancel buttons a little smaller than on a meeting line.
+    private const float ConfirmScale = 0.8f;
+
     private static readonly FieldInfo SearchTextField = AccessTools.Field(typeof(CustomPaginableMenu), "searchText");
     private static readonly FieldInfo SearchBoxField = AccessTools.Field(typeof(CustomPaginableMenu), "searchTextbox");
     private static readonly MethodInfo FilteredEntriesMethod = AccessTools.Method(typeof(CustomPaginableMenu), "GetFilteredEntries");
@@ -217,6 +220,8 @@ public sealed class BorPhoneMenu : CustomPaginableMenu
     private readonly Stack<List<Entry>> _history = new();
     private List<Entry> _entries = [];
     private GameObject? _backArrow;
+    private GameObject? _confirm;
+    private GameObject? _cancel;
 
     /// <summary>
     ///     Gets the menu open on screen, or null.
@@ -324,13 +329,107 @@ public sealed class BorPhoneMenu : CustomPaginableMenu
 
     private void OnEntryClick(Entry? entry)
     {
-        Info($"[Debug] Debug menu entry clicked: {(entry != null ? entry.Text : "none")} (opens a list: {entry?.Opens})");
+        Info($"[Debug] Debug menu entry clicked: {(entry != null ? entry.Text : "none")} (opens a list: {entry?.Opens}, confirm: {entry?.Confirm})");
         if (entry == null) return;
 
+        if (entry.Confirm && ShowConfirm(entry)) return;
+
+        Run(entry);
+    }
+
+    private void Run(Entry entry)
+    {
         if (!entry.Opens)
             ForceClose();
 
         entry.OnClick(this);
+    }
+
+    // Confirm (✓) and cancel (✗) buttons of the vote (meeting) on the panel of the entry; false when they cannot be made
+    // (no meeting), the entry then acts at once.
+    private bool ShowConfirm(Entry entry)
+    {
+        var buttons = MeetingHud.Instance ? MeetingHud.Instance.playerStates.FirstOrDefault(x => x && x.Buttons)?.Buttons : null;
+        var confirm = buttons ? buttons!.transform.Find("ConfirmButton") : null;
+        var cancel = buttons ? buttons!.transform.Find("CancelButton") : null;
+        var panel = EntryPanels.FirstOrDefault(x => x && x.gameObject.activeInHierarchy && x.NameText.text == entry.Text);
+        if (!confirm || !cancel || !panel)
+        {
+            Info($"[Debug] No confirm buttons for {entry.Text} (meeting buttons {(bool)confirm}, panel {(bool)panel}): acts at once");
+            return false;
+        }
+
+        HideConfirm();
+        var bounds = PanelBounds(panel!);
+        Info($"[Debug] Confirm buttons on {entry.Text}: panel from x {bounds.min.x:0.##} to {bounds.max.x:0.##}, y {bounds.center.y:0.##}");
+        _confirm = CopyButton(confirm!, panel!, new Vector3(bounds.max.x - 0.66f, bounds.center.y, bounds.center.z - 1f), () =>
+        {
+            Info($"[Debug] {entry.Text} confirmed");
+            HideConfirm();
+            Run(entry);
+        });
+        _cancel = CopyButton(cancel!, panel!, new Vector3(bounds.max.x - 0.25f, bounds.center.y, bounds.center.z - 1f), () =>
+        {
+            Info($"[Debug] {entry.Text} cancelled");
+            HideConfirm();
+        });
+        return true;
+    }
+
+    // The white plate of the panel: all its shown sprites together (its Background alone is smaller).
+    private static Bounds PanelBounds(ShapeshifterPanel panel)
+    {
+        var bounds = panel.Background.bounds;
+        foreach (var renderer in panel.GetComponentsInChildren<SpriteRenderer>())
+        {
+            if (renderer.enabled && renderer.sprite)
+                bounds.Encapsulate(renderer.bounds);
+        }
+
+        return bounds;
+    }
+
+    private static GameObject CopyButton(Transform template, ShapeshifterPanel panel, Vector3 position, Action onClick)
+    {
+        var parent = panel.transform;
+        var copy = Object.Instantiate(template.gameObject, parent);
+        copy.name = "Bor" + template.name;
+        copy.layer = parent.gameObject.layer;
+        copy.SetActive(true);
+        copy.transform.position = position;
+        copy.transform.localScale = template.lossyScale.x > 0f ? template.localScale * (template.lossyScale.x / copy.transform.lossyScale.x) : copy.transform.localScale;
+        copy.transform.localScale *= ConfirmScale;
+
+        // The vote buttons are drawn with the masked material of their meeting line: here, the material and the mask of the
+        // panel they are on.
+        var background = panel.Background;
+        foreach (var renderer in copy.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            Info($"[Debug] Confirm button part {renderer.name}: sprite {(renderer.sprite ? renderer.sprite.name : "none")}, enabled {renderer.enabled}, " +
+                 $"color {renderer.color}, shader {(renderer.sharedMaterial ? renderer.sharedMaterial.shader.name : "none")}, mask {renderer.maskInteraction}");
+            renderer.sharedMaterial = background.material;
+            renderer.maskInteraction = background.maskInteraction;
+        }
+
+        var button = copy.GetComponent<PassiveButton>();
+        if (button)
+        {
+            button.OnClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            button.OnClick.AddListener(onClick);
+        }
+
+        return copy;
+    }
+
+    private void HideConfirm()
+    {
+        if (_confirm)
+            Object.Destroy(_confirm);
+        if (_cancel)
+            Object.Destroy(_cancel);
+
+        _confirm = null;
+        _cancel = null;
     }
 
     // Copy of the close button, with an arrow, under it; shown when there is a list to go back to.
@@ -433,7 +532,8 @@ public sealed class BorPhoneMenu : CustomPaginableMenu
     /// <param name="OnClick">The action; after the menu is closed, unless it opens another list.</param>
     /// <param name="Opens">Whether the action shows another list in the menu (<see cref="Show"/>).</param>
     /// <param name="Player">The player shown, or null for a text alone.</param>
-    public sealed record Entry(string Text, Color Color, Action<BorPhoneMenu> OnClick, bool Opens = false, PlayerControl? Player = null);
+    /// <param name="Confirm">Whether the action waits for the confirm button of the vote (cancel button next to it).</param>
+    public sealed record Entry(string Text, Color Color, Action<BorPhoneMenu> OnClick, bool Opens = false, PlayerControl? Player = null, bool Confirm = false);
 }
 
 /// <summary>

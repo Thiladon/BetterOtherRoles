@@ -11,6 +11,7 @@ public static class BorAssets
 {
     private const string ButtonsPath = "BetterOtherRoles.Resources.Buttons.";
     private const string MenusPath = "BetterOtherRoles.Resources.Menus.";
+    private const string MeetingDeathPath = "BetterOtherRoles.Resources.MeetingDeath.";
 
     // BetterOtherRoles 1.7.1 loads the button sprites with 115 pixels per unit.
     private const float ButtonPixelsPerUnit = 115f;
@@ -45,6 +46,19 @@ public static class BorAssets
 
     // Target on the meeting lines of a guesser (BetterOtherRoles 1.7.1, 150 pixels per unit).
     public static LoadableAsset<Sprite> GuesserTarget { get; } = Resource(ButtonsPath + "TargetIcon.png", 150f);
+
+    // Death animations on a line of the meeting (TOU-Mira 1.7.9), sheets of 296 x 172 frames.
+    public static LoadableAsset<Sprite> MeetingDeathFrontPlayer { get; } = Resource(MeetingDeathPath + "MeetingDeathFrontPlayer.png");
+
+    public static LoadableAsset<Sprite> MeetingDeathFrontBlood { get; } = Resource(MeetingDeathPath + "MeetingDeathFrontBlood.png");
+
+    public static LoadableAsset<Sprite> MeetingDeathRightPlayer { get; } = Resource(MeetingDeathPath + "MeetingDeathRightPlayer.png");
+
+    public static LoadableAsset<Sprite> MeetingDeathRightBlood { get; } = Resource(MeetingDeathPath + "MeetingDeathRightBlood.png");
+
+    public static LoadableAsset<Sprite> MeetingDeathBodyPlayer { get; } = Resource(MeetingDeathPath + "MeetingDeathBodyPlayer.png");
+
+    public static LoadableAsset<Sprite> MeetingDeathBodyBlood { get; } = Resource(MeetingDeathPath + "MeetingDeathBodyBlood.png");
 
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
