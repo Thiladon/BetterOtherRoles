@@ -43,6 +43,16 @@ public static class BorAssets
     public static LoadableAsset<Sprite> UndertakerDropButton { get; } =
         Resource(ButtonsPath + "DropButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> TricksterBoxButton { get; } =
+        Resource(ButtonsPath + "PlaceJackInTheBoxButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> TricksterLightsOutButton { get; } =
+        Resource(ButtonsPath + "LightsOutButton.png", ButtonPixelsPerUnit);
+
+    // Frame of the jack-in-the-box animation (BetterOtherRoles 1.7.1, 18 frames, 175 pixels per unit).
+    public static LoadableAsset<Sprite> TricksterBoxFrame(int index) =>
+        Resource($"BetterOtherRoles.Resources.TricksterAnimation.trickster_box_{index + 1:0000}.png", 175f);
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 
