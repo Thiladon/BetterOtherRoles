@@ -157,4 +157,24 @@ public static class BorKeybinds
         KeyboardKeyCode.G,
         ControllerButton.East,
         typeof(YoyoRole));
+
+    /// <summary>
+    ///     Gets the Trickster place box keybind (BetterOtherRoles 1.7.1 ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind TricksterBox { get; } = new BorKeybind(
+        "bor_trickster_box",
+        "BetterOtherRoles.Role.TricksterBox",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(TricksterRole));
+
+    /// <summary>
+    ///     Gets the Trickster lights out keybind, on the second ability key.
+    /// </summary>
+    public static MiraKeybind TricksterLightsOut { get; } = new BorKeybind(
+        "bor_trickster_lights_out",
+        "BetterOtherRoles.Role.TricksterLightsOut",
+        KeyboardKeyCode.G,
+        ControllerButton.East,
+        typeof(TricksterRole));
 }

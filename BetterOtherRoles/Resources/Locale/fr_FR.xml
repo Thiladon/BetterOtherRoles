@@ -290,6 +290,18 @@
   <string name="BetterOtherRoles.Option.Yoyo.AdminCooldown">Délai de la table d'admin</string>
   <string name="BetterOtherRoles.Option.Yoyo.AdminStartCooldown">Délai de départ de la table d'admin</string>
   <string name="BetterOtherRoles.Option.Yoyo.SilhouetteVisibility">Visibilité des silhouettes</string>
+  <!-- Trickster - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Trickster">Farceur</string>
+  <string name="BetterOtherRoles.Role.Trickster.IntroBlurb">Surprenez les autres avec vos boîtes à surprise</string>
+  <string name="BetterOtherRoles.Role.Trickster.TabDescription">Placez 3 boîtes à surprise : après la prochaine réunion, elles deviennent des ventilations que vous seul pouvez utiliser, puis éteignez les lumières</string>
+  <string name="BetterOtherRoles.Role.TricksterBox">Placer une boîte</string>
+  <string name="BetterOtherRoles.Role.TricksterLightsOut">Éteindre</string>
+  <!-- Trickster Options -->
+  <string name="BetterOtherRoles.Option.Trickster.BoxCooldown">Délai pour placer une boîte</string>
+  <string name="BetterOtherRoles.Option.Trickster.BoxStartCooldown">Délai de départ pour placer une boîte</string>
+  <string name="BetterOtherRoles.Option.Trickster.LightsOutCooldown">Délai pour éteindre les lumières</string>
+  <string name="BetterOtherRoles.Option.Trickster.LightsOutStartCooldown">Délai de départ pour éteindre les lumières</string>
+  <string name="BetterOtherRoles.Option.Trickster.LightsOutDuration">Durée de l'extinction</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

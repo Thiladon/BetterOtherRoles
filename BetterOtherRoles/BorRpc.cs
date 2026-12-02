@@ -51,4 +51,6 @@ public enum BorRpc : uint
     NinjaInvisible,
     YoyoMark,
     YoyoBlink,
+    TricksterPlaceBox,
+    TricksterLightsOut,
 }
