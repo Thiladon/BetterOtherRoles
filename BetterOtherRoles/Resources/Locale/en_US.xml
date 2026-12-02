@@ -250,6 +250,20 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Drag Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Speed Modifier While Dragging</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Can Vent While Dragging</string>
+  <!-- Bomber - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Bomber">Bomber</string>
+  <string name="BetterOtherRoles.Role.Bomber.IntroBlurb">Plant bombs to blow everyone up</string>
+  <string name="BetterOtherRoles.Role.Bomber.TabDescription">Plant a bomb that explodes after a delay and kills every player around it; anyone close to it can defuse it</string>
+  <string name="BetterOtherRoles.Role.BomberPlant">Plant</string>
+  <string name="BetterOtherRoles.Role.BomberDefuse">Defuse</string>
+  <!-- Bomber Options -->
+  <string name="BetterOtherRoles.Option.Bomber.Cooldown">Bomb Cooldown</string>
+  <string name="BetterOtherRoles.Option.Bomber.StartCooldown">Bomb Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Bomber.DestructionTime">Bomb Destruction Time</string>
+  <string name="BetterOtherRoles.Option.Bomber.DestructionRange">Bomb Destruction Range</string>
+  <string name="BetterOtherRoles.Option.Bomber.HearRange">Bomb Hear Range</string>
+  <string name="BetterOtherRoles.Option.Bomber.DefuseDuration">Bomb Defuse Duration</string>
+  <string name="BetterOtherRoles.Option.Bomber.ActiveAfter">Bomb Is Active After</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
@@ -721,6 +735,7 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.Killed">Killed</string>
   <string name="BetterOtherRoles.Summary.KilledBy">by {0}</string>
   <string name="BetterOtherRoles.Summary.DiedToSheriff">Justice</string>
+  <string name="BetterOtherRoles.Summary.DiedToBomber">Bombed</string>
   <string name="BetterOtherRoles.Summary.Suicide">Suicide</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Misfire</string>
   <string name="BetterOtherRoles.Summary.DiedToThief">Robbed</string>
