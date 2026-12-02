@@ -1,4 +1,5 @@
 using BetterOtherRoles.Assets;
+using BetterOtherRoles.Modifiers.Universal;
 using BetterOtherRoles.Modules.Kills;
 using BetterOtherRoles.Modules.Roles;
 using BetterOtherRoles.Modules.Spectators;
@@ -7,6 +8,7 @@ using BetterOtherRoles.Roles.Impostor;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Keybinds;
+using MiraAPI.Modifiers;
 using MiraAPI.Networking;
 using MiraAPI.Translation;
 using MiraAPI.Utilities;
@@ -53,7 +55,9 @@ public sealed class NinjaButton : BorTargetButton<PlayerControl>, IBorKillButton
         var local = PlayerControl.LocalPlayer;
         if (BorNinja.Marked && BorNinja.Marked!.Data != null && !BorNinja.Marked.Data.Disconnected) return BorNinja.Marked;
 
-        return local.GetClosestPlayer(true, Distance, predicate: x => BorVentKills.CanTarget(local, x) && !BorSpectators.IsSpectator(x.Data));
+        // Not a player protected by the shield of the first death: they cannot be marked.
+        return local.GetClosestPlayer(true, Distance, predicate: x =>
+            BorVentKills.CanTarget(local, x) && !BorSpectators.IsSpectator(x.Data) && !x.HasModifier<FirstKillShieldModifier>());
     }
 
     public override void SetOutline(bool active)

@@ -22,8 +22,9 @@ namespace BetterOtherRoles.Modules.Roles;
 [HarmonyPatch]
 public static class BorNinja
 {
-    // Alpha of the Ninja for the ones who still see it (BetterOtherRoles 1.7.1: 0.1).
-    private const float FaintAlpha = 0.1f;
+    // Alpha of the Ninja for the ones who still see it (BetterOtherRoles 1.7.1: 0.1 on a black shadow; 0.2 here, with
+    // its colors and cosmetics).
+    private const float FaintAlpha = 0.2f;
 
     // Traces on the ground, on every client.
     private static readonly List<Trace> Traces = [];
@@ -141,9 +142,10 @@ public static class BorNinja
             return;
         }
 
-        if (Marked && (Marked!.Data == null || Marked.Data.Disconnected))
+        // A marked player who left or died: the mark is cancelled, the Ninja can mark someone else.
+        if (Marked && (Marked!.Data == null || Marked.Data.Disconnected || Marked.Data.IsDead))
         {
-            Info("[Ninja] Mark cleared (marked player gone)");
+            Info("[Ninja] Mark cleared (marked player gone or dead)");
             Marked = null;
         }
 
@@ -153,27 +155,8 @@ public static class BorNinja
             return;
         }
 
-        var marked = Marked!;
-        var position = marked.transform.position;
-        var shown = !marked.Data.IsDead;
-        if (!shown)
-        {
-            var body = Object.FindObjectsOfType<DeadBody>().FirstOrDefault(x => x && x.ParentId == marked.PlayerId);
-            if (body)
-            {
-                shown = true;
-                position = body!.transform.position;
-            }
-        }
-
-        if (!shown)
-        {
-            DestroyArrow();
-            return;
-        }
-
         _arrow ??= new BorArrow(Color.black);
-        _arrow.Update(position);
+        _arrow.Update(Marked!.transform.position);
     }
 
     private static void DestroyArrow()
@@ -201,7 +184,12 @@ public static class BorNinja
             {
                 Info("[Ninja] Invisibility time over, visible again");
                 RpcInvisible(player, false);
+                continue;
             }
+
+            // Every frame: the game draws the hat, the visor and the pet again at full alpha.
+            if (CanSeeInvisible())
+                SetAlpha(player, FaintAlpha);
         }
     }
 
@@ -243,12 +231,20 @@ public static class BorNinja
         if (!ninja!.inVent && !MeetingHud.Instance) ninja.Visible = true;
     }
 
+    // The body and all the cosmetics (hat, visor, skin, pet) at the same alpha, as the game does for the Phantom.
     private static void SetAlpha(PlayerControl player, float alpha)
     {
-        if (!player.cosmetics) return;
+        var cosmetics = player.cosmetics;
+        if (!cosmetics) return;
 
-        var sprite = player.cosmetics.currentBodySprite;
-        if (sprite != null && sprite.BodySprite) sprite.BodySprite.color = new Color(1f, 1f, 1f, alpha);
+        var sprite = cosmetics.currentBodySprite;
+        if (sprite == null || !sprite.BodySprite) return;
+
+        cosmetics.SetPhantomRoleAlpha(alpha);
+
+        // The game leaves the skin of the classic body as it is.
+        if (cosmetics.skin && cosmetics.skin.layer)
+            cosmetics.skin.layer.color = new Color(cosmetics.skin.layer.color.r, cosmetics.skin.layer.color.g, cosmetics.skin.layer.color.b, alpha);
     }
 
     private static void Reset()
