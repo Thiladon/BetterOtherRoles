@@ -250,6 +250,25 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Drag Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Speed Modifier While Dragging</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Can Vent While Dragging</string>
+  <!-- Sticky Bomber - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.StickyBomber">Sticky Bomber</string>
+  <string name="BetterOtherRoles.Role.StickyBomber.IntroBlurb">Stick a bomb on a player</string>
+  <string name="BetterOtherRoles.Role.StickyBomber.TabDescription">Stick a bomb on a player; it passes from player to player and explodes on its carrier</string>
+  <string name="BetterOtherRoles.Role.StickyBomberAction">Stick Bomb</string>
+  <string name="BetterOtherRoles.Role.StickyBomberTransfer">Give Bomb</string>
+  <string name="BetterOtherRoles.StickyBomber.Carrying">You have a sticky bomb.</string>
+  <string name="BetterOtherRoles.StickyBomber.CarryingTimer">You have a sticky bomb, it will explode in {0} seconds.</string>
+  <!-- Sticky Bomber Options -->
+  <string name="BetterOtherRoles.Option.StickyBomber.Cooldown">Sticky Bomb Cooldown</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.StartCooldown">Sticky Bomb Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.FirstDelay">Sticky Bomb First Delay</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.OtherDelay">Sticky Bomb Other Delay</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.Duration">Sticky Bomb Timer</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.ShowTimer">Display Remaining Time</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.CanReceiveBomb">Sticky Bomber Can Receive His Own Bomb</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.CanGiveBombToShielded">Shielded Players Can Receive Bomb</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.HasKillButton">Has Kill Button</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.TriggerBothCooldowns">Trigger Both Cooldown</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
@@ -725,6 +744,7 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Misfire</string>
   <string name="BetterOtherRoles.Summary.DiedToThief">Robbed</string>
   <string name="BetterOtherRoles.Summary.SuicideThief">Failed Theft</string>
+  <string name="BetterOtherRoles.Summary.DiedToStickyBomber">Blown Up</string>
   <string name="BetterOtherRoles.Summary.Ejected">Ejected</string>
   <string name="BetterOtherRoles.Summary.Disconnected">Disconnected</string>
   <string name="BetterOtherRoles.Summary.ChatTitle">Summary of the last game:</string>

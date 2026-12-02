@@ -43,6 +43,12 @@ public static class BorAssets
     public static LoadableAsset<Sprite> UndertakerDropButton { get; } =
         Resource(ButtonsPath + "DropButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> StickyBombButton { get; } =
+        Resource(ButtonsPath + "StickyBombButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> StickyBombTransferButton { get; } =
+        Resource(ButtonsPath + "StickyBombTransferButton.png", ButtonPixelsPerUnit);
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 

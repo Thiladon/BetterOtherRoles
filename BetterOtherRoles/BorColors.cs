@@ -43,6 +43,7 @@ public static class BorColors
     public static Color Mafioso => Palette.ImpostorRed;
     public static Color Morphling => Palette.ImpostorRed;
     public static Color Ninja => Palette.ImpostorRed;
+    public static Color StickyBomber => Palette.ImpostorRed;
     public static Color Trickster => Palette.ImpostorRed;
     public static Color Undertaker => Palette.ImpostorRed;
     public static Color Vampire => Palette.ImpostorRed;

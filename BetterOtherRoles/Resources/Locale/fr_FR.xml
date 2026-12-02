@@ -250,6 +250,25 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Délai de départ pour traîner</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Vitesse pendant le traînage</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Ventilations avec un corps</string>
+  <!-- Sticky Bomber - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.StickyBomber">Poseur de bombe</string>
+  <string name="BetterOtherRoles.Role.StickyBomber.IntroBlurb">Collez une bombe sur un joueur</string>
+  <string name="BetterOtherRoles.Role.StickyBomber.TabDescription">Collez une bombe sur un joueur ; elle passe de joueur en joueur et explose sur celui qui la porte</string>
+  <string name="BetterOtherRoles.Role.StickyBomberAction">Coller la bombe</string>
+  <string name="BetterOtherRoles.Role.StickyBomberTransfer">Donner la bombe</string>
+  <string name="BetterOtherRoles.StickyBomber.Carrying">Vous avez une bombe collée.</string>
+  <string name="BetterOtherRoles.StickyBomber.CarryingTimer">Vous avez une bombe collée, elle explosera dans {0} secondes.</string>
+  <!-- Sticky Bomber Options -->
+  <string name="BetterOtherRoles.Option.StickyBomber.Cooldown">Délai de la bombe</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.StartCooldown">Délai de départ de la bombe</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.FirstDelay">Délai avant que le premier porteur le sache</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.OtherDelay">Délai avant que les autres porteurs le sachent</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.Duration">Minuterie de la bombe</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.ShowTimer">Afficher le temps restant</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.CanReceiveBomb">Le poseur peut recevoir sa propre bombe</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.CanGiveBombToShielded">Les joueurs protégés peuvent recevoir la bombe</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.HasKillButton">A un bouton de meurtre</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.TriggerBothCooldowns">Lier les deux délais</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
@@ -793,6 +812,7 @@ Installe la même version que l'hôte.</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Bavure</string>
   <string name="BetterOtherRoles.Summary.DiedToThief">Volé(e)</string>
   <string name="BetterOtherRoles.Summary.SuicideThief">Vol raté</string>
+  <string name="BetterOtherRoles.Summary.DiedToStickyBomber">Explosé(e)</string>
   <string name="BetterOtherRoles.Summary.Ejected">Éjecté(e)</string>
   <string name="BetterOtherRoles.Summary.Disconnected">Déconnecté(e)</string>
   <string name="BetterOtherRoles.Summary.ChatTitle">Résumé de la dernière partie :</string>
