@@ -43,6 +43,9 @@ public static class BorAssets
     public static LoadableAsset<Sprite> UndertakerDropButton { get; } =
         Resource(ButtonsPath + "DropButton.png", ButtonPixelsPerUnit);
 
+    // Target on the meeting lines of a guesser (BetterOtherRoles 1.7.1, 150 pixels per unit).
+    public static LoadableAsset<Sprite> GuesserTarget { get; } = Resource(ButtonsPath + "TargetIcon.png", 150f);
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 

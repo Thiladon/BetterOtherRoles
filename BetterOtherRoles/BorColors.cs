@@ -38,6 +38,7 @@ public static class BorColors
     public static Color Camouflager => Palette.ImpostorRed;
     public static Color Cleaner => Palette.ImpostorRed;
     public static Color Eraser => Palette.ImpostorRed;
+    public static Color EvilGuesser => Palette.ImpostorRed;
     public static Color Godfather => Palette.ImpostorRed;
     public static Color Janitor => Palette.ImpostorRed;
     public static Color Mafioso => Palette.ImpostorRed;
