@@ -46,4 +46,5 @@ public enum BorRpc : uint
     VultureEat,
     UndertakerDrag,
     UndertakerDrop,
+    GuesserShoot,
 }

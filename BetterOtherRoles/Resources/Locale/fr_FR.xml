@@ -250,6 +250,16 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Délai de départ pour traîner</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Vitesse pendant le traînage</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Ventilations avec un corps</string>
+  <!-- Evil Guesser - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.EvilGuesser">Devin maléfique</string>
+  <string name="BetterOtherRoles.Role.EvilGuesser.IntroBlurb">Devinez et tirez</string>
+  <string name="BetterOtherRoles.Role.EvilGuesser.TabDescription">En réunion, devinez le rôle d'un joueur avec la cible sur sa ligne : juste, il meurt ; faux, vous mourez</string>
+  <string name="BetterOtherRoles.Guesser.Confirm">Deviner {0} ({1} restant(s))</string>
+  <string name="BetterOtherRoles.Guesser.DeadChat">{0} a deviné le rôle {1} pour {2} !</string>
+  <!-- Evil Guesser Options -->
+  <string name="BetterOtherRoles.Option.EvilGuesser.NumberOfShots">Nombre de tirs</string>
+  <string name="BetterOtherRoles.Option.EvilGuesser.MultipleShotsPerMeeting">Plusieurs tirs par réunion</string>
+  <string name="BetterOtherRoles.Option.EvilGuesser.KillsThroughShield">Les tirs ignorent le bouclier</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
@@ -793,6 +803,8 @@ Installe la même version que l'hôte.</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Bavure</string>
   <string name="BetterOtherRoles.Summary.DiedToThief">Volé(e)</string>
   <string name="BetterOtherRoles.Summary.SuicideThief">Vol raté</string>
+  <string name="BetterOtherRoles.Summary.DiedToEvilGuesser">Deviné</string>
+  <string name="BetterOtherRoles.Summary.SuicideEvilGuesser">Mauvaise devinette</string>
   <string name="BetterOtherRoles.Summary.Ejected">Éjecté(e)</string>
   <string name="BetterOtherRoles.Summary.Disconnected">Déconnecté(e)</string>
   <string name="BetterOtherRoles.Summary.ChatTitle">Résumé de la dernière partie :</string>

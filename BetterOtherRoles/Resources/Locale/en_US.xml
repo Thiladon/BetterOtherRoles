@@ -250,6 +250,16 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Drag Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Speed Modifier While Dragging</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Can Vent While Dragging</string>
+  <!-- Evil Guesser - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.EvilGuesser">Evil Guesser</string>
+  <string name="BetterOtherRoles.Role.EvilGuesser.IntroBlurb">Guess and shoot</string>
+  <string name="BetterOtherRoles.Role.EvilGuesser.TabDescription">In a meeting, guess the role of a player with the target on their line: right, they die; wrong, you die</string>
+  <string name="BetterOtherRoles.Guesser.Confirm">Guess {0} ({1} left)</string>
+  <string name="BetterOtherRoles.Guesser.DeadChat">{0} guessed the role {1} for {2}!</string>
+  <!-- Evil Guesser Options -->
+  <string name="BetterOtherRoles.Option.EvilGuesser.NumberOfShots">Number Of Shots</string>
+  <string name="BetterOtherRoles.Option.EvilGuesser.MultipleShotsPerMeeting">Can Shoot Multiple Times Per Meeting</string>
+  <string name="BetterOtherRoles.Option.EvilGuesser.KillsThroughShield">Guesses Ignore The Shield</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
@@ -725,6 +735,8 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Misfire</string>
   <string name="BetterOtherRoles.Summary.DiedToThief">Robbed</string>
   <string name="BetterOtherRoles.Summary.SuicideThief">Failed Theft</string>
+  <string name="BetterOtherRoles.Summary.DiedToEvilGuesser">Guessed</string>
+  <string name="BetterOtherRoles.Summary.SuicideEvilGuesser">Wrong Guess</string>
   <string name="BetterOtherRoles.Summary.Ejected">Ejected</string>
   <string name="BetterOtherRoles.Summary.Disconnected">Disconnected</string>
   <string name="BetterOtherRoles.Summary.ChatTitle">Summary of the last game:</string>
