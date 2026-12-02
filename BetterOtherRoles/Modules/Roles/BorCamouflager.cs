@@ -21,6 +21,7 @@ public static class BorCamouflager
     private const int CamouflageColor = 6;
 
     private static float _timer;
+    private static bool _applied;
 
     /// <summary>
     ///     Gets whether every player is camouflaged now.
@@ -39,6 +40,7 @@ public static class BorCamouflager
         if (!camouflager || camouflager.Data == null || camouflager.Data.Role is not CamouflagerRole) return;
 
         _timer = duration;
+        _applied = true;
         Apply();
     }
 
@@ -71,10 +73,11 @@ public static class BorCamouflager
         Info($"[Camouflager] {PlayerControl.AllPlayerControls.Count} players camouflaged");
     }
 
-    // The looks back, for the players still camouflaged.
+    // The looks back, for the players still camouflaged. A flag of its own: the countdown is already at 0 when it ends.
     private static void Reset()
     {
-        var wasActive = _timer > 0f;
+        var wasActive = _applied;
+        _applied = false;
         _timer = 0f;
         if (!wasActive) return;
 
@@ -118,5 +121,6 @@ public static class BorCamouflager
     {
         Info("[Camouflager] Reset for a new game");
         _timer = 0f;
+        _applied = false;
     }
 }

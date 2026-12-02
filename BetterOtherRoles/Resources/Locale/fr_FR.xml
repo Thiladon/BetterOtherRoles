@@ -317,13 +317,13 @@
   <string name="BetterOtherRoles.Option.Vampire.KillDelay">Délai avant la mort après la morsure</string>
   <string name="BetterOtherRoles.Option.Vampire.CanKillNearGarlics">Peut tuer près de l'ail</string>
   <!-- Camouflager - Impostor Concealing -->
-  <string name="BetterOtherRoles.Role.Camouflager">Caméléon</string>
+  <string name="BetterOtherRoles.Role.Camouflager">Camoufleur</string>
   <string name="BetterOtherRoles.Role.Camouflager.IntroBlurb">Camouflez tout le monde et tuez l'équipage</string>
   <string name="BetterOtherRoles.Role.Camouflager.TabDescription">Camouflez tous les joueurs un moment : même apparence, aucun nom</string>
   <string name="BetterOtherRoles.Role.CamouflagerAction">Camouflage</string>
   <!-- Camouflager Options -->
-  <string name="BetterOtherRoles.Option.Camouflager.Cooldown">Délai du Caméléon</string>
-  <string name="BetterOtherRoles.Option.Camouflager.StartCooldown">Délai de départ du Caméléon</string>
+  <string name="BetterOtherRoles.Option.Camouflager.Cooldown">Délai du camouflage</string>
+  <string name="BetterOtherRoles.Option.Camouflager.StartCooldown">Délai de départ du camouflage</string>
   <string name="BetterOtherRoles.Option.Camouflager.Duration">Durée du camouflage</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
