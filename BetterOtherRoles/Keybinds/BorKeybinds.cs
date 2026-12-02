@@ -179,11 +179,12 @@ public static class BorKeybinds
         typeof(TricksterRole));
 
     /// <summary>
-    ///     Gets the keybind placing a garlic, for every player (BetterOtherRoles 1.7.1 ActionPlaceGarlic, G there: H here,
-    ///     G being the second ability key of the roles, which a universal action cannot share).
+    ///     Gets the keybind placing a garlic, for every player (BetterOtherRoles 1.7.1 ActionPlaceGarlic, G there: X here,
+    ///     G being the second ability key of the roles, which a universal action cannot share; X is at the same place on
+    ///     QWERTY and AZERTY).
     /// </summary>
     public static MiraKeybind PlaceGarlic { get; } = new BorKeybind(
         "bor_place_garlic",
         "BetterOtherRoles.Role.GarlicAction",
-        KeyboardKeyCode.H);
+        KeyboardKeyCode.X);
 }

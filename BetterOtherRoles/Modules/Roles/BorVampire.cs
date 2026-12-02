@@ -106,17 +106,18 @@ public static class BorVampire
         Kill(vampire);
     }
 
-    // The bitten player of a Vampire dies, then the bite is over (whether the kill works or not).
-    private static void Kill(PlayerControl vampire)
+    // The bitten player of a Vampire dies, then the bite is over (whether the kill works or not). At a meeting, the kill
+    // is not refused for being in the meeting.
+    private static void Kill(PlayerControl vampire, MeetingCheck meetingCheck = MeetingCheck.OutsideMeeting)
     {
         if (!Bitten.TryGetValue(vampire.PlayerId, out var targetId)) return;
 
         RpcSetBitten(vampire, byte.MaxValue);
         var target = FindPlayer(targetId);
         var alive = vampire.Data != null && !vampire.Data.IsDead && target && target!.Data != null && !target.Data.IsDead;
-        Info($"[Vampire] Bite of {vampire.PlayerId} on {targetId}: kill {(alive ? "sent" : "refused (dead player)")}");
+        Info($"[Vampire] Bite of {vampire.PlayerId} on {targetId}: kill {(alive ? "sent" : "refused (dead player)")} ({meetingCheck})");
         if (alive)
-            vampire.RpcCustomMurder(target!, MeetingCheck.OutsideMeeting, true, false, true, false, false, true);
+            vampire.RpcCustomMurder(target!, meetingCheck, true, false, true, false, false, true);
     }
 
     private static PlayerControl? FindPlayer(byte id)
@@ -129,30 +130,20 @@ public static class BorVampire
         return null;
     }
 
-    // A meeting is called by this client: the players bitten die first (BetterOtherRoles 1.7.1 handleVampireBiteOnBodyReport).
-    [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CmdReportDeadBody))]
-    [HarmonyPrefix]
-    public static void CmdReportDeadBodyPrefix(PlayerControl __instance)
-    {
-        if (!__instance.AmOwner || Bitten.Count == 0) return;
-
-        foreach (var id in Bitten.Keys.ToList())
-        {
-            var vampire = FindPlayer(id);
-            Info($"[Vampire] Meeting called: bite of {id} ends (vampire found {(bool)vampire})");
-            if (vampire)
-                Kill(vampire!);
-            else
-                Bitten.Remove(id);
-        }
-    }
-
-    // A meeting starts, on every client: no bite goes over it.
+    // A meeting starts, on every client (whoever called it, body or button): the players bitten die, the kill being
+    // sent by the client of their Vampire (BetterOtherRoles 1.7.1 handleVampireBiteOnBodyReport); no bite goes over it.
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.StartMeeting))]
     [HarmonyPrefix]
     public static void StartMeetingPrefix()
     {
-        Info($"[Vampire] Meeting starts: {Bitten.Count} bite(s) cleared");
+        Info($"[Vampire] Meeting starts: {Bitten.Count} bite(s) end");
+        foreach (var id in Bitten.Keys.ToList())
+        {
+            var vampire = FindPlayer(id);
+            if (vampire && vampire!.AmOwner)
+                Kill(vampire, MeetingCheck.Ignore);
+        }
+
         Bitten.Clear();
     }
 
