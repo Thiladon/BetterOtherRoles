@@ -102,6 +102,12 @@ public static class BorAssets
     public static LoadableAsset<Sprite> CamouflagerCamoButton { get; } =
         Resource(ButtonsPath + "CamoButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> MorphlingSampleButton { get; } =
+        Resource(ButtonsPath + "SampleButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> MorphlingMorphButton { get; } =
+        Resource(ButtonsPath + "MorphButton.png", ButtonPixelsPerUnit);
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 

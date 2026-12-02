@@ -325,6 +325,16 @@
   <string name="BetterOtherRoles.Option.Camouflager.Cooldown">Délai du camouflage</string>
   <string name="BetterOtherRoles.Option.Camouflager.StartCooldown">Délai de départ du camouflage</string>
   <string name="BetterOtherRoles.Option.Camouflager.Duration">Durée du camouflage</string>
+  <!-- Morphling - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Morphling">Métamorphe</string>
+  <string name="BetterOtherRoles.Role.Morphling.IntroBlurb">Changez d'apparence pour ne pas être démasqué</string>
+  <string name="BetterOtherRoles.Role.Morphling.TabDescription">Prélevez un échantillon d'un joueur, puis prenez son apparence</string>
+  <string name="BetterOtherRoles.Role.MorphlingMorph">Métamorphose</string>
+  <string name="BetterOtherRoles.Role.MorphlingSample">Échantillon</string>
+  <!-- Morphling Options -->
+  <string name="BetterOtherRoles.Option.Morphling.Cooldown">Délai du Métamorphe</string>
+  <string name="BetterOtherRoles.Option.Morphling.StartCooldown">Délai de départ du Métamorphe</string>
+  <string name="BetterOtherRoles.Option.Morphling.Duration">Durée de la métamorphose</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
