@@ -250,6 +250,24 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Drag Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Speed Modifier While Dragging</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Can Vent While Dragging</string>
+  <!-- Yo-Yo - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Yoyo">Yo-Yo</string>
+  <string name="BetterOtherRoles.Role.Yoyo.IntroBlurb">Blink to a marked location and back</string>
+  <string name="BetterOtherRoles.Role.Yoyo.TabDescription">Mark a location, blink to it, and you are brought back after a time</string>
+  <string name="BetterOtherRoles.Role.YoyoAction">Yo-Yo Mark / Blink</string>
+  <string name="BetterOtherRoles.Role.YoyoMark">Mark Location</string>
+  <string name="BetterOtherRoles.Role.YoyoBlink">Blink</string>
+  <string name="BetterOtherRoles.Role.YoyoReturning">Returning...</string>
+  <string name="BetterOtherRoles.Role.YoyoAdmin">Admin</string>
+  <!-- Yo-Yo Options -->
+  <string name="BetterOtherRoles.Option.Yoyo.Cooldown">Mark Location Cooldown</string>
+  <string name="BetterOtherRoles.Option.Yoyo.StartCooldown">Mark Location Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Yoyo.BlinkDuration">Blink Duration</string>
+  <string name="BetterOtherRoles.Option.Yoyo.MarkStaysOverMeeting">Marked Location Stays After Meeting</string>
+  <string name="BetterOtherRoles.Option.Yoyo.HasAdminTable">Has Admin Table</string>
+  <string name="BetterOtherRoles.Option.Yoyo.AdminCooldown">Admin Table Cooldown</string>
+  <string name="BetterOtherRoles.Option.Yoyo.AdminStartCooldown">Admin Table Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Yoyo.SilhouetteVisibility">Silhouette Visibility</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

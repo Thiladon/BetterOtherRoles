@@ -250,6 +250,24 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Délai de départ pour traîner</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Vitesse pendant le traînage</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Ventilations avec un corps</string>
+  <!-- Yo-Yo - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Yoyo">Yo-Yo</string>
+  <string name="BetterOtherRoles.Role.Yoyo.IntroBlurb">Sautez vers un lieu marqué, puis revenez</string>
+  <string name="BetterOtherRoles.Role.Yoyo.TabDescription">Marquez un lieu, sautez-y, et vous serez ramené à votre point de départ après un moment</string>
+  <string name="BetterOtherRoles.Role.YoyoAction">Yo-Yo : marquer / sauter</string>
+  <string name="BetterOtherRoles.Role.YoyoMark">Marquer le lieu</string>
+  <string name="BetterOtherRoles.Role.YoyoBlink">Sauter</string>
+  <string name="BetterOtherRoles.Role.YoyoReturning">Retour...</string>
+  <string name="BetterOtherRoles.Role.YoyoAdmin">Admin</string>
+  <!-- Yo-Yo Options -->
+  <string name="BetterOtherRoles.Option.Yoyo.Cooldown">Délai pour marquer</string>
+  <string name="BetterOtherRoles.Option.Yoyo.StartCooldown">Délai de départ pour marquer</string>
+  <string name="BetterOtherRoles.Option.Yoyo.BlinkDuration">Durée avant le retour</string>
+  <string name="BetterOtherRoles.Option.Yoyo.MarkStaysOverMeeting">Le lieu marqué reste après une réunion</string>
+  <string name="BetterOtherRoles.Option.Yoyo.HasAdminTable">Table d'admin</string>
+  <string name="BetterOtherRoles.Option.Yoyo.AdminCooldown">Délai de la table d'admin</string>
+  <string name="BetterOtherRoles.Option.Yoyo.AdminStartCooldown">Délai de départ de la table d'admin</string>
+  <string name="BetterOtherRoles.Option.Yoyo.SilhouetteVisibility">Visibilité des silhouettes</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

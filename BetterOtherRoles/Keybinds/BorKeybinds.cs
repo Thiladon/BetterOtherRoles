@@ -127,4 +127,24 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(UndertakerRole));
+
+    /// <summary>
+    ///     Gets the Yo-Yo mark / blink keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind Yoyo { get; } = new BorKeybind(
+        "bor_yoyo_action",
+        "BetterOtherRoles.Role.YoyoAction",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(YoyoRole));
+
+    /// <summary>
+    ///     Gets the Yo-Yo admin table keybind (second ability: G / East; BetterOtherRoles 1.7.1 used N).
+    /// </summary>
+    public static MiraKeybind YoyoAdmin { get; } = new BorKeybind(
+        "bor_yoyo_admin",
+        "BetterOtherRoles.Role.YoyoAdmin",
+        KeyboardKeyCode.G,
+        ControllerButton.East,
+        typeof(YoyoRole));
 }
