@@ -69,6 +69,15 @@ public static class BorAssets
     // Trace left by the Ninja (BetterOtherRoles 1.7.1, 225 pixels per unit).
     public static LoadableAsset<Sprite> NinjaTrace { get; } = Resource("BetterOtherRoles.Resources.Hud.NinjaTrace.png", 225f);
 
+    public static LoadableAsset<Sprite> YoyoMarkButton { get; } =
+        Resource(ButtonsPath + "YoyoMarkButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> YoyoBlinkButton { get; } =
+        Resource(ButtonsPath + "YoyoBlinkButton.png", ButtonPixelsPerUnit);
+
+    // Silhouette of the Yo-Yo (BetterOtherRoles 1.7.1, 225 pixels per unit).
+    public static LoadableAsset<Sprite> YoyoSilhouette { get; } = Resource("BetterOtherRoles.Resources.Hud.YoyoSilhouette.png", 225f);
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 

@@ -49,4 +49,6 @@ public enum BorRpc : uint
     GuesserShoot,
     NinjaTrace,
     NinjaInvisible,
+    YoyoMark,
+    YoyoBlink,
 }
