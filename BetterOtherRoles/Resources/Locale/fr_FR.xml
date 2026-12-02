@@ -303,6 +303,19 @@
   <string name="BetterOtherRoles.Option.Trickster.LightsOutCooldown">Délai pour éteindre les lumières</string>
   <string name="BetterOtherRoles.Option.Trickster.LightsOutStartCooldown">Délai de départ pour éteindre les lumières</string>
   <string name="BetterOtherRoles.Option.Trickster.LightsOutDuration">Durée de l'extinction</string>
+  <!-- Vampire - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Vampire">Vampire</string>
+  <string name="BetterOtherRoles.Role.Vampire.IntroBlurb">Tuez les équipiers à coups de morsures</string>
+  <string name="BetterOtherRoles.Role.Vampire.TabDescription">Mordez les équipiers : ils meurent après un délai ou à la prochaine réunion ; l'ail les protège</string>
+  <string name="BetterOtherRoles.Role.VampireBite">Mordre</string>
+  <string name="BetterOtherRoles.Role.VampireKill">Tuer</string>
+  <string name="BetterOtherRoles.Role.Garlic">Ail</string>
+  <string name="BetterOtherRoles.Role.GarlicAction">Poser de l'ail</string>
+  <!-- Vampire Options -->
+  <string name="BetterOtherRoles.Option.Vampire.Cooldown">Délai de morsure</string>
+  <string name="BetterOtherRoles.Option.Vampire.StartCooldown">Délai de départ de morsure</string>
+  <string name="BetterOtherRoles.Option.Vampire.KillDelay">Délai avant la mort après la morsure</string>
+  <string name="BetterOtherRoles.Option.Vampire.CanKillNearGarlics">Peut tuer près de l'ail</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

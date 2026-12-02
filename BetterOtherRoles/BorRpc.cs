@@ -53,4 +53,6 @@ public enum BorRpc : uint
     YoyoBlink,
     TricksterPlaceBox,
     TricksterLightsOut,
+    VampireBite,
+    VampireGarlic,
 }
