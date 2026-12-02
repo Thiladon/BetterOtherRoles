@@ -28,14 +28,12 @@ public static class BorUndertaker
     // while walking).
     private const float SlideSpeed = 10f;
 
-    // Space kept between the body and a wall.
-    private const float WallMargin = 0.2f;
 
-    // Small shifts of BetterOtherRoles 1.7.1 by direction (DirectionOffset): turned off for now (1 to put them back).
-    private const float DirectionOffsetScale = 0f;
+    // Small shifts of BetterOtherRoles 1.7.1 by direction (DirectionOffset): 0 to turn them off.
+    private const float DirectionOffsetScale = 1f;
 
-    // Distance of the body behind the Undertaker (BetterOtherRoles 1.7.1 UndertakerUpdate).
-    private const float BehindDistance = 2f / 3f;
+    // Distance of the body behind the Undertaker (BetterOtherRoles 1.7.1 UndertakerUpdate: 2/3, too far).
+    private const float BehindDistance = 0.5f;
 
     // Components of a diagonal direction (BetterOtherRoles 1.7.1 Direction).
     private const float Diagonal = 0.70710677f;
@@ -44,7 +42,7 @@ public static class BorUndertaker
     private static readonly Dictionary<byte, DeadBody> Dragged = [];
 
     // Place each body slides towards, by Undertaker player id.
-    private static readonly Dictionary<byte, Vector3> Places = [];
+    private static readonly Dictionary<byte, Vector2> Places = [];
 
     /// <summary>
     ///     Gets whether a player is dragging a body.
@@ -90,6 +88,9 @@ public static class BorUndertaker
         // No place yet: the body stays where it is until the Undertaker moves.
         Places.Remove(undertaker.PlayerId);
         Info($"[Undertaker] {undertaker.Data.PlayerName} drags the body of {bodyId}");
+
+        // TEMPORARY (debug logs)
+        Info($"[Undertaker] Body {bodyId}: scale {body!.transform.lossyScale}, collider offset {body.myCollider.offset}");
     }
 
     /// <summary>
@@ -175,51 +176,32 @@ public static class BorUndertaker
         var id = undertaker.PlayerId;
         var position = undertaker.transform.position;
 
+        // The places are positions of the body transform, as in BetterOtherRoles 1.7.1.
         // In a vent: on the vent of the Undertaker (TOU-Mira 1.7.9), and kept there once out until it moves.
         if (undertaker.inVent)
         {
-            var onVent = new Vector3(position.x, position.y, position.y / 1000f);
-            body.transform.position = onVent;
-            Places[id] = onVent;
+            body.transform.position = new Vector3(position.x, position.y, position.y / 1000f);
+            Places[id] = position;
             return;
         }
 
-        // Walking: the place of BetterOtherRoles 1.7.1, behind the Undertaker, stopped before a wall. Standing still: the
-        // last place is kept.
-        var from = undertaker.GetTruePosition();
+        // Walking: the place of BetterOtherRoles 1.7.1 behind the Undertaker. Standing still: the last place is kept.
         var direction = undertaker.MyPhysics.body.velocity.normalized;
         if (direction != Vector2.zero)
-        {
-            var place = position - (Vector3)(direction * BehindDistance) + (Vector3)body.myCollider.offset + (DirectionOffset(direction) * DirectionOffsetScale);
+            Places[id] = (Vector2)position - (direction * BehindDistance) + body.myCollider.offset + ((Vector2)DirectionOffset(direction) * DirectionOffsetScale);
 
-            Places[id] = StopBeforeWall(from, place, position.z + 0.005f);
-        }
-
-        // Slides towards its place (TOU-Mira 1.7.9 DragModifier.Update), without going through a wall.
         if (!Places.TryGetValue(id, out var target)) return;
 
-        var next = Vector3.Lerp(body.transform.position, target, SlideSpeed * Time.deltaTime);
-        body.transform.position = StopBeforeWall(from, next, next.z);
+        // Wall rule of BetterOtherRoles 1.7.1 UndertakerUpdate: a wall between the Undertaker and the place puts the body
+        // on the Undertaker.
+        if (PhysicsHelpers.AnythingBetween(undertaker.GetTruePosition(), target, Constants.ShipAndObjectsMask, false))
+            target = position;
+
+        // Slides towards its place (TOU-Mira 1.7.9 DragModifier.Update).
+        var next = Vector2.Lerp(body.transform.position, target, SlideSpeed * Time.deltaTime);
+        body.transform.position = new Vector3(next.x, next.y, position.z + 0.005f);
     }
 
-    // The place, or the last point before the first wall between the Undertaker and it.
-    private static Vector3 StopBeforeWall(Vector2 from, Vector3 place, float z)
-    {
-        var delta = (Vector2)place - from;
-        var distance = delta.magnitude;
-        if (distance <= 0f) return new Vector3(place.x, place.y, z);
-
-        var direction = delta / distance;
-        foreach (var hit in Physics2D.RaycastAll(from, direction, distance, Constants.ShipAndObjectsMask))
-        {
-            if (!hit.collider || hit.collider.isTrigger) continue;
-
-            var stop = hit.point - (direction * WallMargin);
-            return new Vector3(stop.x, stop.y, z);
-        }
-
-        return new Vector3(place.x, place.y, z);
-    }
 
     // Small shifts of the place behind the Undertaker, by direction (BetterOtherRoles 1.7.1 UndertakerUpdate).
     private static Vector3 DirectionOffset(Vector2 direction)
