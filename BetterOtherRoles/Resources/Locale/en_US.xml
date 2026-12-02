@@ -250,6 +250,13 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Drag Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Speed Modifier While Dragging</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Can Vent While Dragging</string>
+  <!-- Cleaner - Impostor Support -->
+  <string name="BetterOtherRoles.Role.Cleaner">Cleaner</string>
+  <string name="BetterOtherRoles.Role.Cleaner.IntroBlurb">Kill everyone and leave no traces</string>
+  <string name="BetterOtherRoles.Role.Cleaner.TabDescription">Clean up dead bodies; cleaning and killing share one cooldown</string>
+  <string name="BetterOtherRoles.Role.CleanerClean">Clean</string>
+  <!-- Cleaner Options -->
+  <string name="BetterOtherRoles.Option.Cleaner.Cooldown">Cleaner Cooldown</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

@@ -127,4 +127,14 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(UndertakerRole));
+
+    /// <summary>
+    ///     Gets the Cleaner clean keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind CleanerClean { get; } = new BorKeybind(
+        "bor_cleaner_clean",
+        "BetterOtherRoles.Role.CleanerClean",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(CleanerRole));
 }
