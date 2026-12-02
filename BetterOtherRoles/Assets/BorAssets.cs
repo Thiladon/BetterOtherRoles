@@ -43,6 +43,17 @@ public static class BorAssets
     public static LoadableAsset<Sprite> UndertakerDropButton { get; } =
         Resource(ButtonsPath + "DropButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> VampireBiteButton { get; } =
+        Resource(ButtonsPath + "VampireButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> GarlicButton { get; } =
+        Resource(ButtonsPath + "GarlicButton.png", ButtonPixelsPerUnit);
+
+    // Garlic placed on the map and the disc turning behind it (BetterOtherRoles 1.7.1, 300 and 60 pixels per unit).
+    public static LoadableAsset<Sprite> Garlic { get; } = Resource("BetterOtherRoles.Resources.Garlic.Garlic.png", 300f);
+
+    public static LoadableAsset<Sprite> GarlicBackground { get; } = Resource("BetterOtherRoles.Resources.Garlic.GarlicBackground.png", 60f);
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 

@@ -250,6 +250,19 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Drag Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Speed Modifier While Dragging</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Can Vent While Dragging</string>
+  <!-- Vampire - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Vampire">Vampire</string>
+  <string name="BetterOtherRoles.Role.Vampire.IntroBlurb">Kill the Crewmates with your bites</string>
+  <string name="BetterOtherRoles.Role.Vampire.TabDescription">Bite the crewmates: they die after a delay or at the next meeting; garlics protect them</string>
+  <string name="BetterOtherRoles.Role.VampireBite">Bite</string>
+  <string name="BetterOtherRoles.Role.VampireKill">Kill</string>
+  <string name="BetterOtherRoles.Role.Garlic">Garlic</string>
+  <string name="BetterOtherRoles.Role.GarlicAction">Place Garlic</string>
+  <!-- Vampire Options -->
+  <string name="BetterOtherRoles.Option.Vampire.Cooldown">Bite Cooldown</string>
+  <string name="BetterOtherRoles.Option.Vampire.StartCooldown">Bite Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Vampire.KillDelay">Kill Delay After Bite</string>
+  <string name="BetterOtherRoles.Option.Vampire.CanKillNearGarlics">Can Kill Near Garlics</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
