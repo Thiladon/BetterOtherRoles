@@ -250,6 +250,16 @@
   <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Drag Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Speed Modifier While Dragging</string>
   <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Can Vent While Dragging</string>
+  <!-- Morphling - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Morphling">Morphling</string>
+  <string name="BetterOtherRoles.Role.Morphling.IntroBlurb">Change your look to not get caught</string>
+  <string name="BetterOtherRoles.Role.Morphling.TabDescription">Sample a player, then change your look to theirs</string>
+  <string name="BetterOtherRoles.Role.MorphlingMorph">Morph</string>
+  <string name="BetterOtherRoles.Role.MorphlingSample">Sample</string>
+  <!-- Morphling Options -->
+  <string name="BetterOtherRoles.Option.Morphling.Cooldown">Morphling Cooldown</string>
+  <string name="BetterOtherRoles.Option.Morphling.StartCooldown">Morphling Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Morphling.Duration">Morph Duration</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

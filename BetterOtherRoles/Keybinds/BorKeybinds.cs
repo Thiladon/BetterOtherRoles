@@ -127,4 +127,14 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(UndertakerRole));
+
+    /// <summary>
+    ///     Gets the Morphling sample / morph keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind MorphlingMorph { get; } = new BorKeybind(
+        "bor_morphling_morph",
+        "BetterOtherRoles.Role.MorphlingMorph",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(MorphlingRole));
 }
