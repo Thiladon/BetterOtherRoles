@@ -127,4 +127,14 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(UndertakerRole));
+
+    /// <summary>
+    ///     Gets the Ninja mark / assassinate keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind NinjaMark { get; } = new BorKeybind(
+        "bor_ninja_mark",
+        "BetterOtherRoles.Role.NinjaMark",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(NinjaRole));
 }

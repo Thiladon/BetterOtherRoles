@@ -60,6 +60,15 @@ public static class BorAssets
 
     public static LoadableAsset<Sprite> MeetingDeathBodyBlood { get; } = Resource(MeetingDeathPath + "MeetingDeathBodyBlood.png");
 
+    public static LoadableAsset<Sprite> NinjaMarkButton { get; } =
+        Resource(ButtonsPath + "NinjaMarkButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> NinjaAssassinateButton { get; } =
+        Resource(ButtonsPath + "NinjaAssassinateButton.png", ButtonPixelsPerUnit);
+
+    // Trace left by the Ninja (BetterOtherRoles 1.7.1, 225 pixels per unit).
+    public static LoadableAsset<Sprite> NinjaTrace { get; } = Resource("BetterOtherRoles.Resources.Hud.NinjaTrace.png", 225f);
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 

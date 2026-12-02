@@ -47,4 +47,6 @@ public enum BorRpc : uint
     UndertakerDrag,
     UndertakerDrop,
     GuesserShoot,
+    NinjaTrace,
+    NinjaInvisible,
 }

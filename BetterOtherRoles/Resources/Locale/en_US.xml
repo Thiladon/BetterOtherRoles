@@ -259,6 +259,19 @@
   <string name="BetterOtherRoles.Option.EvilGuesser.NumberOfShots">Number Of Shots</string>
   <string name="BetterOtherRoles.Option.EvilGuesser.MultipleShotsPerMeeting">Can Shoot Multiple Times Per Meeting</string>
   <string name="BetterOtherRoles.Option.EvilGuesser.KillsThroughShield">Guesses Ignore The Shield</string>
+  <!-- Ninja - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Ninja">Ninja</string>
+  <string name="BetterOtherRoles.Role.Ninja.IntroBlurb">Mark a player, then assassinate it</string>
+  <string name="BetterOtherRoles.Role.Ninja.TabDescription">Mark a player, then jump to it and kill it while invisible</string>
+  <string name="BetterOtherRoles.Role.NinjaMark">Mark</string>
+  <string name="BetterOtherRoles.Role.NinjaAssassinate">Assassinate</string>
+  <!-- Ninja Options -->
+  <string name="BetterOtherRoles.Option.Ninja.Cooldown">Mark Cooldown</string>
+  <string name="BetterOtherRoles.Option.Ninja.StartCooldown">Mark Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Ninja.KnowsTargetLocation">Knows Location Of Target</string>
+  <string name="BetterOtherRoles.Option.Ninja.TraceTime">Trace Duration</string>
+  <string name="BetterOtherRoles.Option.Ninja.TraceColorTime">Time Till Trace Color Has Faded</string>
+  <string name="BetterOtherRoles.Option.Ninja.InvisibleDuration">Time The Ninja Is Invisible</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
