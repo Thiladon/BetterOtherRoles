@@ -57,4 +57,5 @@ public enum BorRpc : uint
     VampireGarlic,
     CamouflagerCamouflage,
     MorphlingMorph,
+    MorphlingUnmorph,
 }

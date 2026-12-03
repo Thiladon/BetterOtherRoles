@@ -1,7 +1,9 @@
+using BetterOtherRoles.Options.Roles.Impostor;
 using BetterOtherRoles.Roles.Impostor;
 using HarmonyLib;
 using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Player;
+using MiraAPI.GameOptions;
 using Reactor.Networking.Attributes;
 using Reactor.Networking.Rpc;
 using UnityEngine;
@@ -75,8 +77,29 @@ public static class BorMorphling
         }
 
         Morphs[morphling.PlayerId] = new Morph(target, duration);
+
+        // Under the camouflage, the Morphling stays camouflaged; it takes the look when the camouflage ends
+        // (BetterOtherRoles 1.7.1 morphlingAndCamouflagerUpdate).
+        if (BorCamouflager.IsActive)
+        {
+            Info($"[Morphling] {morphling.Data.PlayerName} morphed into {target.Data.PlayerName} under the camouflage: look kept for its end");
+            return;
+        }
+
         morphling.RawSetOutfit(target.Data.Outfits[PlayerOutfitType.Default], PlayerOutfitType.Shapeshifted);
         Info($"[Morphling] {morphling.Data.PlayerName} looks like {target.Data.PlayerName} (color {target.Data.DefaultOutfit.ColorId})");
+    }
+
+    /// <summary>
+    ///     Gets the look of a morphed player (the one of its target), or null when it is not morphed.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The outfit of its target, or null.</returns>
+    public static NetworkedPlayerInfo.PlayerOutfit? GetMorphOutfit(PlayerControl player)
+    {
+        if (!Morphs.TryGetValue(player.PlayerId, out var morph) || !morph.Target || morph.Target.Data == null) return null;
+
+        return morph.Target.Data.Outfits[PlayerOutfitType.Default];
     }
 
     // Puts the own outfit back, on this client only (every client does it).
@@ -101,16 +124,30 @@ public static class BorMorphling
         Sampled = null;
     }
 
-    // A meeting starts, on every client: every morph ends and the sample is lost (BetterOtherRoles 1.7.1).
+    /// <summary>
+    ///     Sends to everyone that the Morphling ends its morph before its time (option <see cref="MorphlingOptions.CanUnmorph"/>).
+    /// </summary>
+    /// <param name="morphling">The Morphling.</param>
+    [MethodRpc((uint)BorRpc.MorphlingUnmorph, LocalHandling = RpcLocalHandling.Before)]
+    public static void RpcUnmorph(PlayerControl morphling)
+    {
+        if (morphling)
+            Reset(morphling.PlayerId, "unmorph");
+    }
+
+    // A meeting starts, on every client: every morph ends, and the sample is lost unless the option keeps it
+    // (BetterOtherRoles 1.7.1 loses it).
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.StartMeeting))]
     [HarmonyPrefix]
     public static void StartMeetingPrefix()
     {
-        Info($"[Morphling] Meeting starts: {Morphs.Count} morphs ended, sample {(Sampled ? Sampled!.Data.PlayerName : "none")} lost");
+        var keep = OptionGroupSingleton<MorphlingOptions>.Instance.KeepSample;
+        Info($"[Morphling] Meeting starts: {Morphs.Count} morphs ended, sample {(Sampled ? Sampled!.Data.PlayerName : "none")} {(keep ? "kept" : "lost")}");
         foreach (var id in Morphs.Keys.ToList())
             Reset(id, "meeting");
 
-        Sampled = null;
+        if (!keep)
+            Sampled = null;
     }
 
     [RegisterEvent]

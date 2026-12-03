@@ -88,6 +88,15 @@ public static class BorCamouflager
         {
             if (!player || player.Data == null || player.CurrentOutfitType != PlayerOutfitType.MushroomMixup) continue;
 
+            // A Morphling still morphed takes the look of its target again.
+            var morph = BorMorphling.GetMorphOutfit(player);
+            if (morph != null)
+            {
+                Info($"[Camouflager] {player.Data.PlayerName} still morphed: look of its target again");
+                player.RawSetOutfit(morph, PlayerOutfitType.Shapeshifted);
+                continue;
+            }
+
             player.RawSetOutfit(player.Data.DefaultOutfit, PlayerOutfitType.Default);
         }
     }

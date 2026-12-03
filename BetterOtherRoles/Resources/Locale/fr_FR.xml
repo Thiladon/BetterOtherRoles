@@ -331,10 +331,14 @@
   <string name="BetterOtherRoles.Role.Morphling.TabDescription">Prélevez un échantillon d'un joueur, puis prenez son apparence</string>
   <string name="BetterOtherRoles.Role.MorphlingMorph">Métamorphose</string>
   <string name="BetterOtherRoles.Role.MorphlingSample">Échantillon</string>
+  <string name="BetterOtherRoles.Role.MorphlingUnmorph">Démorpher</string>
+  <string name="BetterOtherRoles.Morphling.Sampled">Vous avez échantillonné {0}</string>
   <!-- Morphling Options -->
   <string name="BetterOtherRoles.Option.Morphling.Cooldown">Délai du Métamorphe</string>
   <string name="BetterOtherRoles.Option.Morphling.StartCooldown">Délai de départ du Métamorphe</string>
   <string name="BetterOtherRoles.Option.Morphling.Duration">Durée de la métamorphose</string>
+  <string name="BetterOtherRoles.Option.Morphling.KeepSample">L'échantillon reste après une réunion</string>
+  <string name="BetterOtherRoles.Option.Morphling.CanUnmorph">Peut se démorpher</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

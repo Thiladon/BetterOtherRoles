@@ -27,13 +27,20 @@ public abstract class BorTargetButton<T> : CustomActionButton<T>
     /// </summary>
     protected virtual bool FollowsKillTimer => false;
 
+    /// <summary>
+    ///     Gets a value indicating whether the button shakes in the last 3 seconds of its effect, as the game does.
+    /// </summary>
+    protected virtual bool ShakesAtEffectEnd => true;
+
     public override void FixedUpdateHandler(PlayerControl playerControl)
     {
         if (Timer >= 0)
         {
             // An effect keeps running; a cooldown pauses in a vent (always) and while busy (BorCooldowns).
+            // Not before the game starts either, as the kill timer: the intro is over (IntroCutscene destroyed, start
+            // cooldowns set) but the game still shows the spawn choice and fades in (HudManager.CoShowIntro).
             var effectRunning = HasEffect && EffectActive;
-            if (!TimerPaused &&
+            if (!TimerPaused && !HudManager.Instance.IsIntroDisplayed &&
                 (effectRunning || (!playerControl.inVent && !BorCooldowns.PausesWhileBusy(playerControl))) &&
                 (!FollowsKillTimer || playerControl.IsKillTimerEnabled))
                 Timer -= Time.deltaTime;
@@ -68,6 +75,10 @@ public abstract class BorTargetButton<T> : CustomActionButton<T>
             if (EffectActive && EffectDuration > 0)
             {
                 Button.SetFillUp(Timer, EffectDuration);
+
+                // The game shakes the button in the last 3 s of an effect: not for a short one (Morphling sample).
+                if (!ShakesAtEffectEnd)
+                    Button.graphic.transform.localPosition = Button.position;
                 BorCooldownText.SetText(Button, BorCooldownText.UsesDecimals(Timer)
                     ? BorCooldownText.Format(Timer)
                     : Timer.ToString(CooldownTimerFormatString, NumberFormatInfo.InvariantInfo));

@@ -1,5 +1,6 @@
 using BetterOtherRoles.Roles.Impostor;
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
 using MiraAPI.Utilities;
@@ -23,4 +24,16 @@ public sealed class MorphlingOptions : AbstractRoleOptionGroup<MorphlingRole>
     /// </summary>
     public ModdedNumberOption Duration { get; } =
         new("BetterOtherRoles.Option.Morphling.Duration", 10f, 1f, 20f, 0.5f, MiraNumberSuffixes.Seconds);
+
+    /// <summary>
+    ///     Gets whether the sample stays after a meeting (TOU-Mira 1.7.9; BetterOtherRoles 1.7.1 loses it).
+    /// </summary>
+    [ModdedToggleOption("BetterOtherRoles.Option.Morphling.KeepSample")]
+    public bool KeepSample { get; set; } = false;
+
+    /// <summary>
+    ///     Gets whether a click during the morph ends it (TOU-Mira 1.7.9 Unmorph).
+    /// </summary>
+    [ModdedToggleOption("BetterOtherRoles.Option.Morphling.CanUnmorph")]
+    public bool CanUnmorph { get; set; } = false;
 }
