@@ -30,7 +30,7 @@ public static class ColorTypePatches
 
             // The "$" of a former Thief before the color type, as in BetterOtherRoles 1.7.1.
             var thiefMark = Modules.Roles.BorThief.GetMark(data.Object);
-            var name = Modules.Roles.BorArsonist.GetMark(data.Object) +
+            var name = Modules.Roles.BorArsonist.GetMark(data.Object) + Modules.Roles.BorBountyHunter.GetMark(data.Object) +
                        (show ? $"{data.PlayerName}{thiefMark} ({BorColorType.GetLetter(data)})" : data.PlayerName + thiefMark);
             if (area.NameText.text != name)
                 Info($"[ColorType] Meeting name of {data.PlayerName}: \"{area.NameText.text}\" -> \"{name}\" (show {show}, color {data.DefaultOutfit.ColorId}, letter {BorColorType.GetLetter(data)})");

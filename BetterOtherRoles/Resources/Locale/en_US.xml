@@ -339,6 +339,17 @@
   <string name="BetterOtherRoles.Option.Morphling.Duration">Morph Duration</string>
   <string name="BetterOtherRoles.Option.Morphling.KeepSample">Sample Stays After Meeting</string>
   <string name="BetterOtherRoles.Option.Morphling.CanUnmorph">Can Unmorph</string>
+  <!-- Bounty Hunter - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.BountyHunter">Bounty Hunter</string>
+  <string name="BetterOtherRoles.Role.BountyHunter.IntroBlurb">Hunt your bounty</string>
+  <string name="BetterOtherRoles.Role.BountyHunter.TabDescription">Killing your bounty shortens your kill cooldown, killing anyone else lengthens it</string>
+  <string name="BetterOtherRoles.Role.BountyHunter.Mark">(bounty)</string>
+  <!-- Bounty Hunter Options -->
+  <string name="BetterOtherRoles.Option.BountyHunter.BountyDuration">Duration After the Bounty Changes</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.ReducedCooldown">Cooldown After Killing the Bounty</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.PunishmentTime">Additional Cooldown After Killing Others</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.ShowArrow">Show Arrow Pointing Towards the Bounty</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.ArrowUpdateInterval">Bounty Arrow Update Interval</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

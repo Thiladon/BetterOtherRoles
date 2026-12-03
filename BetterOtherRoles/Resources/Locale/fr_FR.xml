@@ -339,6 +339,17 @@
   <string name="BetterOtherRoles.Option.Morphling.Duration">Durée de la métamorphose</string>
   <string name="BetterOtherRoles.Option.Morphling.KeepSample">L'échantillon reste après une réunion</string>
   <string name="BetterOtherRoles.Option.Morphling.CanUnmorph">Peut se démorpher</string>
+  <!--Bounty Hunter - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.BountyHunter">Chasseur de primes</string>
+  <string name="BetterOtherRoles.Role.BountyHunter.IntroBlurb">Traquez votre prime</string>
+  <string name="BetterOtherRoles.Role.BountyHunter.TabDescription">Tuer votre prime raccourcit votre délai de meurtre, tuer quelqu'un d'autre l'allonge</string>
+  <string name="BetterOtherRoles.Role.BountyHunter.Mark">(prime)</string>
+  <!-- Bounty Hunter Options -->
+  <string name="BetterOtherRoles.Option.BountyHunter.BountyDuration">Durée avant le changement de prime</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.ReducedCooldown">Délai après avoir tué la prime</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.PunishmentTime">Délai supplémentaire après un autre meurtre</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.ShowArrow">Flèche vers la prime</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.ArrowUpdateInterval">Intervalle de mise à jour de la flèche</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
