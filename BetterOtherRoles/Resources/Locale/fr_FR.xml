@@ -350,6 +350,13 @@
   <string name="BetterOtherRoles.Option.BountyHunter.PunishmentTime">Délai supplémentaire après un autre meurtre</string>
   <string name="BetterOtherRoles.Option.BountyHunter.ShowArrow">Flèche vers la prime</string>
   <string name="BetterOtherRoles.Option.BountyHunter.ArrowUpdateInterval">Intervalle de mise à jour de la flèche</string>
+  <!-- Cleaner - Impostor Support -->
+  <string name="BetterOtherRoles.Role.Cleaner">Nettoyeur</string>
+  <string name="BetterOtherRoles.Role.Cleaner.IntroBlurb">Tuez tout le monde sans laisser de traces</string>
+  <string name="BetterOtherRoles.Role.Cleaner.TabDescription">Faites disparaître les corps ; nettoyer et tuer partagent le même délai</string>
+  <string name="BetterOtherRoles.Role.CleanerClean">Nettoyer</string>
+  <!-- Cleaner Options -->
+  <string name="BetterOtherRoles.Option.Cleaner.Cooldown">Délai pour nettoyer</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

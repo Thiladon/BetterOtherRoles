@@ -59,4 +59,5 @@ public enum BorRpc : uint
     MorphlingMorph,
     MorphlingUnmorph,
     BountyHunterBounty,
+    CleanerClean,
 }
