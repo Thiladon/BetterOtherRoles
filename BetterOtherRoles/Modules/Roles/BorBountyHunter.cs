@@ -49,6 +49,9 @@ public static class BorBountyHunter
     // The local player is a living Bounty Hunter and its bounty system runs.
     private static bool _hunting;
 
+    // Last state of the display during a meeting or an exile, for the logs.
+    private static bool _hiddenByMeeting;
+
     private static PlayerControl? _bounty;
     private static float _bountyTimer;
     private static float _arrowTimer;
@@ -198,7 +201,14 @@ public static class BorBountyHunter
         if (!_bounty || _bountyTimer <= 0f || _bounty!.HasModifier<FirstKillShieldModifier>())
             PickBounty(local!);
 
-        var meeting = MeetingHud.Instance;
+        // Hidden during the meeting and the exile animation that follows it.
+        var meeting = MeetingHud.Instance || ExileController.Instance;
+        if (meeting != _hiddenByMeeting)
+        {
+            _hiddenByMeeting = meeting;
+            Info($"[BountyHunter] Bounty display {(meeting ? "hidden (meeting or exile)" : "shown again")}");
+        }
+
         if (_icon) _icon!.gameObject.SetActive(_bounty && !meeting);
         if (_text)
         {
