@@ -72,4 +72,7 @@ public enum BorRpc : uint
     EngineerFixLights,
     EngineerUsedRepair,
     DetectiveReport,
+    MedicShield,
+    MedicShieldAttempt,
+    MedicReport,
 }

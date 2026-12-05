@@ -479,6 +479,23 @@
   <string name="BetterOtherRoles.Option.Detective.FootprintDuration">Footprint Duration</string>
   <string name="BetterOtherRoles.Option.Detective.ReportNameDuration">Time Where Detective Reports Will Have Name</string>
   <string name="BetterOtherRoles.Option.Detective.ReportColorDuration">Time Where Detective Reports Will Have Color Type</string>
+  <!-- Medic - Crewmate Protective -->
+  <string name="BetterOtherRoles.Role.Medic">Medic</string>
+  <string name="BetterOtherRoles.Role.Medic.IntroBlurb">Protect someone with your shield</string>
+  <string name="BetterOtherRoles.Role.Medic.TabDescription">Protect other players</string>
+  <string name="BetterOtherRoles.Role.MedicShield">Shield</string>
+  <string name="BetterOtherRoles.Role.Medic.Report">Body Report: Killed {0}s ago!</string>
+  <!-- Medic Options -->
+  <string name="BetterOtherRoles.Option.Medic.ShowShielded">Show Shielded Player</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowEveryone">Everyone</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowShieldedAndMedic">Shielded + Medic</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowMedic">Medic</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowAttemptToShielded">Shielded Player Sees Murder Attempt</string>
+  <string name="BetterOtherRoles.Option.Medic.ShieldActivation">Shield Will Be Activated</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationInstantly">Instantly</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationVisibleAfterMeeting">Instantly, Visible After Meeting</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationAfterMeeting">After Meeting</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowAttemptToMedic">Medic Sees Murder Attempt On Shielded Player</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

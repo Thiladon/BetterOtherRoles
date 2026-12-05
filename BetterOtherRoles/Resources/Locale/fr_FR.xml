@@ -479,6 +479,23 @@
   <string name="BetterOtherRoles.Option.Detective.FootprintDuration">Durée des traces de pas</string>
   <string name="BetterOtherRoles.Option.Detective.ReportNameDuration">Temps où le rapport donne le nom</string>
   <string name="BetterOtherRoles.Option.Detective.ReportColorDuration">Temps où le rapport donne le type de couleur</string>
+  <!-- Medic - Crewmate Protective -->
+  <string name="BetterOtherRoles.Role.Medic">Médecin</string>
+  <string name="BetterOtherRoles.Role.Medic.IntroBlurb">Protégez quelqu'un avec votre bouclier</string>
+  <string name="BetterOtherRoles.Role.Medic.TabDescription">Protégez les autres joueurs</string>
+  <string name="BetterOtherRoles.Role.MedicShield">Bouclier</string>
+  <string name="BetterOtherRoles.Role.Medic.Report">Rapport du corps : tué il y a {0} s !</string>
+  <!-- Medic Options -->
+  <string name="BetterOtherRoles.Option.Medic.ShowShielded">Joueur protégé visible par</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowEveryone">Tout le monde</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowShieldedAndMedic">Protégé + Médecin</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowMedic">Médecin</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowAttemptToShielded">Le protégé voit la tentative de meurtre</string>
+  <string name="BetterOtherRoles.Option.Medic.ShieldActivation">Activation du bouclier</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationInstantly">Immédiate</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationVisibleAfterMeeting">Immédiate, visible après réunion</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationAfterMeeting">Après la réunion</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowAttemptToMedic">Le Médecin voit la tentative de meurtre</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
