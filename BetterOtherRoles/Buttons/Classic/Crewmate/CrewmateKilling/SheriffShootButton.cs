@@ -76,7 +76,7 @@ public sealed class SheriffShootButton : BorTargetButton<PlayerControl>, IBorKil
     {
         var role = target.Data.Role;
 
-        return role.IsImpostor || (role is ICustomRole { Team: ModdedRoleTeams.Custom } &&
+        return role.IsImpostor || Modules.Roles.BorSpy.DiesToSheriff(role) || (role is ICustomRole { Team: ModdedRoleTeams.Custom } &&
             OptionGroupSingleton<SheriffOptions>.Instance.CanKillNeutrals);
         
     }

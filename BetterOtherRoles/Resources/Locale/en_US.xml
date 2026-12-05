@@ -544,6 +544,15 @@
   <string name="BetterOtherRoles.Option.Snitch.Targets">Targets</string>
   <string name="BetterOtherRoles.Option.Snitch.TargetsEvil">All Evil Players</string>
   <string name="BetterOtherRoles.Option.Snitch.TargetsKillers">Killing Players</string>
+  <!-- Spy - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Spy">Spy</string>
+  <string name="BetterOtherRoles.Role.Spy.IntroBlurb">Confuse the [color=#FF1919FF]Impostors[/color]</string>
+  <string name="BetterOtherRoles.Role.Spy.TabDescription">Confuse the Impostors</string>
+  <!-- Spy Options -->
+  <string name="BetterOtherRoles.Option.Spy.CanDieToSheriff">Spy Can Die To Sheriff</string>
+  <string name="BetterOtherRoles.Option.Spy.ImpostorsCanKillAnyone">Impostors Can Kill Anyone If There Is A Spy</string>
+  <string name="BetterOtherRoles.Option.Spy.CanEnterVents">Spy Can Enter Vents</string>
+  <string name="BetterOtherRoles.Option.Spy.HasImpostorVision">Spy Has Impostor Vision</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
