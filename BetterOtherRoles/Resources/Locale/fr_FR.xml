@@ -381,6 +381,24 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Durée de l'incantation</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Déclencher aussi le délai de meurtre</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voter contre la sorcière sauve les cibles</string>
+  <!-- Snitch - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Snitch">Balance</string>
+  <string name="BetterOtherRoles.Role.Snitch.IntroBlurb">Finissez vos tâches pour trouver les [color=#FF1919FF]Imposteurs[/color]</string>
+  <string name="BetterOtherRoles.Role.Snitch.TabDescription">Finissez vos tâches</string>
+  <string name="BetterOtherRoles.Role.Snitch.Alive">La Balance est en vie : {0}/{1}</string>
+  <string name="BetterOtherRoles.Role.Snitch.Dead">La Balance est morte !</string>
+  <string name="BetterOtherRoles.Role.Snitch.ChatTitle">Rôles mauvais encore en vie :</string>
+  <string name="BetterOtherRoles.Role.Snitch.ChatLine">- {0}, vu pour la dernière fois : {1}</string>
+  <string name="BetterOtherRoles.Role.Snitch.OpenFields">à découvert</string>
+  <!-- Snitch Options -->
+  <string name="BetterOtherRoles.Option.Snitch.LeftTasksForReveal">Tâches restantes pour être révélée</string>
+  <string name="BetterOtherRoles.Option.Snitch.Mode">Mode d'information</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeChat">Chat</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeMap">Carte</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeChatAndMap">Chat et carte</string>
+  <string name="BetterOtherRoles.Option.Snitch.Targets">Cibles</string>
+  <string name="BetterOtherRoles.Option.Snitch.TargetsEvil">Tous les joueurs mauvais</string>
+  <string name="BetterOtherRoles.Option.Snitch.TargetsKillers">Les tueurs</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
