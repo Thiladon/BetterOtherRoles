@@ -368,6 +368,19 @@
   <string name="BetterOtherRoles.Option.Cleaner.MustStayInRange">Le corps doit rester à portée</string>
   <string name="BetterOtherRoles.Option.Cleaner.MustStayStill">Doit rester immobile pendant le nettoyage</string>
   <string name="BetterOtherRoles.Option.Cleaner.CanKillWithTeammate">Peut tuer avec un coéquipier encore en vie</string>
+  <!-- Witch - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Witch">Sorcière</string>
+  <string name="BetterOtherRoles.Role.Witch.IntroBlurb">Jetez un sort à vos ennemis</string>
+  <string name="BetterOtherRoles.Role.Witch.TabDescription">Jetez un sort à un joueur : il meurt après la prochaine réunion</string>
+  <string name="BetterOtherRoles.Role.WitchAction">Sort</string>
+  <!-- Witch Options -->
+  <string name="BetterOtherRoles.Option.Witch.Cooldown">Délai du sort</string>
+  <string name="BetterOtherRoles.Option.Witch.StartCooldown">Délai de départ du sort</string>
+  <string name="BetterOtherRoles.Option.Witch.AdditionalCooldown">Délai supplémentaire par sort</string>
+  <string name="BetterOtherRoles.Option.Witch.CanSpellAnyone">Peut ensorceler n'importe qui</string>
+  <string name="BetterOtherRoles.Option.Witch.Duration">Durée de l'incantation</string>
+  <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Déclencher aussi le délai de meurtre</string>
+  <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voter contre la sorcière sauve les cibles</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
@@ -911,6 +924,7 @@ Installe la même version que l'hôte.</string>
   <string name="BetterOtherRoles.Summary.Suicide">Suicide</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Bavure</string>
   <string name="BetterOtherRoles.Summary.DiedToThief">Volé(e)</string>
+  <string name="BetterOtherRoles.Summary.DiedToWitch">Ensorcelé(e)</string>
   <string name="BetterOtherRoles.Summary.SuicideThief">Vol raté</string>
   <string name="BetterOtherRoles.Summary.DiedToEvilGuesser">Deviné</string>
   <string name="BetterOtherRoles.Summary.SuicideEvilGuesser">Mauvaise devinette</string>

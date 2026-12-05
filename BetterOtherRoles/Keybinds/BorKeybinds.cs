@@ -217,4 +217,14 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(CleanerRole));
+
+    /// <summary>
+    ///     Gets the Witch spell keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind WitchSpell { get; } = new BorKeybind(
+        "bor_witch_spell",
+        "BetterOtherRoles.Role.WitchAction",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(WitchRole));
 }

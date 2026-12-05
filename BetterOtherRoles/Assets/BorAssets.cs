@@ -111,6 +111,13 @@ public static class BorAssets
     public static LoadableAsset<Sprite> CleanerCleanButton { get; } =
         Resource(ButtonsPath + "CleanButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> WitchSpellButton { get; } =
+        Resource(ButtonsPath + "SpellButton.png", ButtonPixelsPerUnit);
+
+    // Spell shown on the meeting line of a spelled player (BetterOtherRoles 1.7.1, 225 pixels per unit).
+    public static LoadableAsset<Sprite> WitchSpelled { get; } =
+        Resource(ButtonsPath + "SpellButtonMeeting.png", 225f);
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 

@@ -368,6 +368,19 @@
   <string name="BetterOtherRoles.Option.Cleaner.MustStayInRange">Body Must Stay In Range</string>
   <string name="BetterOtherRoles.Option.Cleaner.MustStayStill">Must Stay Still While Cleaning</string>
   <string name="BetterOtherRoles.Option.Cleaner.CanKillWithTeammate">Can Kill With A Teammate Still Alive</string>
+  <!-- Witch - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Witch">Witch</string>
+  <string name="BetterOtherRoles.Role.Witch.IntroBlurb">Cast a spell upon your foes</string>
+  <string name="BetterOtherRoles.Role.Witch.TabDescription">Cast a spell upon a player: they die after the next meeting</string>
+  <string name="BetterOtherRoles.Role.WitchAction">Spell</string>
+  <!-- Witch Options -->
+  <string name="BetterOtherRoles.Option.Witch.Cooldown">Spell Casting Cooldown</string>
+  <string name="BetterOtherRoles.Option.Witch.StartCooldown">First Spell Casting Cooldown</string>
+  <string name="BetterOtherRoles.Option.Witch.AdditionalCooldown">Additional Cooldown</string>
+  <string name="BetterOtherRoles.Option.Witch.CanSpellAnyone">Can Spell Anyone</string>
+  <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
+  <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
+  <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
@@ -843,6 +856,7 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.Suicide">Suicide</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Misfire</string>
   <string name="BetterOtherRoles.Summary.DiedToThief">Robbed</string>
+  <string name="BetterOtherRoles.Summary.DiedToWitch">Witched</string>
   <string name="BetterOtherRoles.Summary.SuicideThief">Failed Theft</string>
   <string name="BetterOtherRoles.Summary.DiedToEvilGuesser">Guessed</string>
   <string name="BetterOtherRoles.Summary.SuicideEvilGuesser">Wrong Guess</string>
