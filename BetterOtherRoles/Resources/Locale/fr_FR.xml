@@ -381,6 +381,24 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Durée de l'incantation</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Déclencher aussi le délai de meurtre</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voter contre la sorcière sauve les cibles</string>
+  <!-- Portalmaker - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Portalmaker">Créateur de portails</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.IntroBlurb">Vous pouvez créer des portails</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.TabDescription">Placez deux portails : après la prochaine réunion, tout le monde peut les emprunter, et vous savez qui l'a fait</string>
+  <string name="BetterOtherRoles.Role.PortalmakerPlace">Placer un portail</string>
+  <string name="BetterOtherRoles.Role.PortalUse">Utiliser le portail</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogTitle">Journal des portails :</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogTime">il y a {0} s : </string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogUsed">{0} a emprunté le portail</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogPlayer">Un joueur ({0})</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogCamouflaged">Un joueur camouflé</string>
+  <!-- Portalmaker Options -->
+  <string name="BetterOtherRoles.Option.Portalmaker.Cooldown">Délai pour placer un portail</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.StartCooldown">Délai de départ pour placer un portail</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.UsePortalCooldown">Délai d'utilisation des portails</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.LogOnlyColorType">Le journal ne montre que le type de couleur</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.LogShowsTime">Le journal montre l'heure</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.CanPortalFromAnywhere">Peut rejoindre un portail de n'importe où</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

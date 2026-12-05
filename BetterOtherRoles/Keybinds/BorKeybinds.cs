@@ -227,4 +227,23 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(WitchRole));
+
+    /// <summary>
+    ///     Gets the Portalmaker place portal keybind, on the role ability key as in BetterOtherRoles 1.7.1
+    ///     (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind PortalmakerPlace { get; } = new BorKeybind(
+        "bor_portalmaker_place",
+        "BetterOtherRoles.Role.PortalmakerPlace",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(PortalmakerRole));
+
+    /// <summary>
+    ///     Gets the keybind using a portal, for every player (BetterOtherRoles 1.7.1 ActionUsePortal, P).
+    /// </summary>
+    public static MiraKeybind UsePortal { get; } = new BorKeybind(
+        "bor_use_portal",
+        "BetterOtherRoles.Role.PortalUse",
+        KeyboardKeyCode.P);
 }

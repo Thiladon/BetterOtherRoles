@@ -111,6 +111,12 @@ public static class BorAssets
     public static LoadableAsset<Sprite> CleanerCleanButton { get; } =
         Resource(ButtonsPath + "CleanButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> PortalmakerPlaceButton { get; } =
+        Resource(ButtonsPath + "PlacePortalButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> UsePortalButton { get; } =
+        Resource(ButtonsPath + "UsePortalButton.png", ButtonPixelsPerUnit);
+
     public static LoadableAsset<Sprite> WitchSpellButton { get; } =
         Resource(ButtonsPath + "SpellButton.png", ButtonPixelsPerUnit);
 
