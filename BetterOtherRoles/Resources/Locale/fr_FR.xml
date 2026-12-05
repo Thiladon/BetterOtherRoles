@@ -381,6 +381,34 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Durée de l'incantation</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Déclencher aussi le délai de meurtre</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voter contre la sorcière sauve les cibles</string>
+  <!-- Medium - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Medium">Médium</string>
+  <string name="BetterOtherRoles.Role.Medium.IntroBlurb">Interrogez les âmes des morts</string>
+  <string name="BetterOtherRoles.Role.Medium.TabDescription">Interrogez les âmes des morts</string>
+  <string name="BetterOtherRoles.Role.MediumQuestion">Interroger</string>
+  <string name="BetterOtherRoles.Role.Medium.Soul">Âme de {0} :</string>
+  <string name="BetterOtherRoles.Role.Medium.SheriffSuicide">Aïe, ce tir de Shérif s'est retourné contre moi.</string>
+  <string name="BetterOtherRoles.Role.Medium.ThiefSuicide">J'ai voulu lui voler son arme dans la poche, mais il était juste content de me voir.</string>
+  <string name="BetterOtherRoles.Role.Medium.ImpostorTeamkill">Je crois qu'on m'a pris pour l'Espion, y en a-t-il seulement un ?</string>
+  <string name="BetterOtherRoles.Role.Medium.BodyCleaned">Mon cadavre est devenu une œuvre d'art ou... et voilà, il a disparu.</string>
+  <string name="BetterOtherRoles.Role.Medium.PlainRole">J'étais {0}, sans autre rôle.</string>
+  <string name="BetterOtherRoles.Role.Medium.Role">Si mon rôle n'a pas été repris, il n'y a plus de {0} dans la partie.</string>
+  <string name="BetterOtherRoles.Role.Medium.KillerLighter">Je n'en suis pas sûr, mais je crois qu'une couleur claire m'a tué.</string>
+  <string name="BetterOtherRoles.Role.Medium.KillerDarker">Je n'en suis pas sûr, mais je crois qu'une couleur foncée m'a tué.</string>
+  <string name="BetterOtherRoles.Role.Medium.Time">Si j'ai bien compté, je suis mort {0} s avant le début de la réunion.</string>
+  <string name="BetterOtherRoles.Role.Medium.KillerRole">On dirait que mon tueur est {0}.</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveKillersOne">Quand vous avez demandé, {0} tueur était encore en vie</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveKillersMany">Quand vous avez demandé, {0} tueurs étaient encore en vie</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveVentUsersOne">Quand vous avez demandé, {0} joueur pouvant utiliser les ventilations était encore en vie</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveVentUsersMany">Quand vous avez demandé, {0} joueurs pouvant utiliser les ventilations étaient encore en vie</string>
+  <string name="BetterOtherRoles.Role.Medium.AlivePassiveNeutralsOne">Quand vous avez demandé, {0} joueur neutre ne pouvant pas tuer était encore en vie</string>
+  <string name="BetterOtherRoles.Role.Medium.AlivePassiveNeutralsMany">Quand vous avez demandé, {0} joueurs neutres ne pouvant pas tuer étaient encore en vie</string>
+  <!-- Medium Options -->
+  <string name="BetterOtherRoles.Option.Medium.Cooldown">Délai de l'interrogatoire</string>
+  <string name="BetterOtherRoles.Option.Medium.StartCooldown">Délai de départ de l'interrogatoire</string>
+  <string name="BetterOtherRoles.Option.Medium.Duration">Durée de l'interrogatoire</string>
+  <string name="BetterOtherRoles.Option.Medium.OneTimeUse">Chaque âme n'est interrogée qu'une fois</string>
+  <string name="BetterOtherRoles.Option.Medium.ChanceAdditionalInfo">Chance d'une information en plus</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

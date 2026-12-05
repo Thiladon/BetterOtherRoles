@@ -381,6 +381,34 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
+  <!-- Medium - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Medium">Medium</string>
+  <string name="BetterOtherRoles.Role.Medium.IntroBlurb">Question the souls of the dead to gain information</string>
+  <string name="BetterOtherRoles.Role.Medium.TabDescription">Question the souls</string>
+  <string name="BetterOtherRoles.Role.MediumQuestion">Question</string>
+  <string name="BetterOtherRoles.Role.Medium.Soul">{0}'s Soul:</string>
+  <string name="BetterOtherRoles.Role.Medium.SheriffSuicide">Yikes, that Sheriff shot backfired.</string>
+  <string name="BetterOtherRoles.Role.Medium.ThiefSuicide">I tried to steal the gun from their pocket, but they were just happy to see me.</string>
+  <string name="BetterOtherRoles.Role.Medium.ImpostorTeamkill">I guess they confused me for the Spy, is there even one?</string>
+  <string name="BetterOtherRoles.Role.Medium.BodyCleaned">Is my dead body some kind of art now or... aaand it's gone.</string>
+  <string name="BetterOtherRoles.Role.Medium.PlainRole">I was a {0} without another role.</string>
+  <string name="BetterOtherRoles.Role.Medium.Role">If my role hasn't been saved, there's no {0} in the game anymore.</string>
+  <string name="BetterOtherRoles.Role.Medium.KillerLighter">I'm not sure, but I guess a lighter color killed me.</string>
+  <string name="BetterOtherRoles.Role.Medium.KillerDarker">I'm not sure, but I guess a darker color killed me.</string>
+  <string name="BetterOtherRoles.Role.Medium.Time">If I counted correctly, I died {0}s before the next meeting started.</string>
+  <string name="BetterOtherRoles.Role.Medium.KillerRole">It seems like my killer is the {0}.</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveKillersOne">When you asked, {0} killer was still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveKillersMany">When you asked, {0} killers were still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveVentUsersOne">When you asked, {0} player who can use vents was still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveVentUsersMany">When you asked, {0} players who can use vents were still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AlivePassiveNeutralsOne">When you asked, {0} player who is neutral but cannot kill was still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AlivePassiveNeutralsMany">When you asked, {0} players who are neutral but cannot kill were still alive</string>
+  <!-- Medium Options -->
+  <string name="BetterOtherRoles.Option.Medium.Cooldown">Medium Questioning Cooldown</string>
+  <string name="BetterOtherRoles.Option.Medium.StartCooldown">Medium Questioning Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Medium.Duration">Medium Questioning Duration</string>
+  <string name="BetterOtherRoles.Option.Medium.OneTimeUse">Each Soul Can Only Be Questioned Once</string>
+  <string name="BetterOtherRoles.Option.Medium.ChanceAdditionalInfo">Chance That The Answer Contains Additional Information</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

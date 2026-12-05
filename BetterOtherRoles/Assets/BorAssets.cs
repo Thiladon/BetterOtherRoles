@@ -121,6 +121,11 @@ public static class BorAssets
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 
+    // Soul seen by the Medium and its question button (BetterOtherRoles 1.7.1 Soul.png, MediumButton.png).
+    public static LoadableAsset<Sprite> MediumSoul { get; } = Resource("BetterOtherRoles.Resources.Hud.Soul.png", 500f);
+
+    public static LoadableAsset<Sprite> MediumQuestionButton { get; } = Resource(ButtonsPath + "MediumQuestionButton.png", ButtonPixelsPerUnit);
+
     public static LoadableAsset<Sprite> DeputyHandcuffed { get; } =
         Resource(ButtonsPath + "DeputyHandcuffed.png", ButtonPixelsPerUnit);
 
