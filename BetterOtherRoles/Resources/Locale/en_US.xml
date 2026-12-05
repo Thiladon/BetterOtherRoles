@@ -381,6 +381,27 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
+  <!-- Trapper - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Trapper">Trapper</string>
+  <string name="BetterOtherRoles.Role.Trapper.IntroBlurb">Place traps to find the [color=#FF1919FF]Impostors[/color]</string>
+  <string name="BetterOtherRoles.Role.Trapper.TabDescription">Place traps</string>
+  <string name="BetterOtherRoles.Role.TrapperPlace">Place Trap</string>
+  <string name="BetterOtherRoles.Role.Trapper.Logs">Trap Logs:</string>
+  <string name="BetterOtherRoles.Role.Trapper.TrapTitle">Trap {0}:</string>
+  <string name="BetterOtherRoles.Role.Trapper.Good">Good Role</string>
+  <string name="BetterOtherRoles.Role.Trapper.Evil">Evil Role</string>
+  <!-- Trapper Options -->
+  <string name="BetterOtherRoles.Option.Trapper.Cooldown">Trapper Cooldown</string>
+  <string name="BetterOtherRoles.Option.Trapper.StartCooldown">Trapper Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Trapper.MaxCharges">Max Traps Charges</string>
+  <string name="BetterOtherRoles.Option.Trapper.RechargeTasks">Number Of Tasks Needed For Recharging</string>
+  <string name="BetterOtherRoles.Option.Trapper.TriggersToReveal">Trap Needed Trigger To Reveal</string>
+  <string name="BetterOtherRoles.Option.Trapper.AnonymousMap">Show Anonymous Map</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoType">Trap Information Type</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoRole">Role</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoGoodEvil">Good/Evil Role</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoName">Name</string>
+  <string name="BetterOtherRoles.Option.Trapper.TrapDuration">Trap Duration</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

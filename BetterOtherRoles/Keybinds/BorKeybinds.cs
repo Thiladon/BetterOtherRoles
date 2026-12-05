@@ -227,4 +227,14 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(WitchRole));
+
+    /// <summary>
+    ///     Gets the Trapper trap keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind TrapperPlace { get; } = new BorKeybind(
+        "bor_trapper_place",
+        "BetterOtherRoles.Role.TrapperPlace",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(TrapperRole));
 }

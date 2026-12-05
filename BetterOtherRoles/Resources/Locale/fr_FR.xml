@@ -381,6 +381,27 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Durée de l'incantation</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Déclencher aussi le délai de meurtre</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voter contre la sorcière sauve les cibles</string>
+  <!-- Trapper - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Trapper">Trappeur</string>
+  <string name="BetterOtherRoles.Role.Trapper.IntroBlurb">Posez des pièges pour trouver les [color=#FF1919FF]Imposteurs[/color]</string>
+  <string name="BetterOtherRoles.Role.Trapper.TabDescription">Posez des pièges</string>
+  <string name="BetterOtherRoles.Role.TrapperPlace">Poser un piège</string>
+  <string name="BetterOtherRoles.Role.Trapper.Logs">Journal des pièges :</string>
+  <string name="BetterOtherRoles.Role.Trapper.TrapTitle">Piège {0} :</string>
+  <string name="BetterOtherRoles.Role.Trapper.Good">Rôle gentil</string>
+  <string name="BetterOtherRoles.Role.Trapper.Evil">Rôle mauvais</string>
+  <!-- Trapper Options -->
+  <string name="BetterOtherRoles.Option.Trapper.Cooldown">Délai du piège</string>
+  <string name="BetterOtherRoles.Option.Trapper.StartCooldown">Délai de départ du piège</string>
+  <string name="BetterOtherRoles.Option.Trapper.MaxCharges">Charges maximum de pièges</string>
+  <string name="BetterOtherRoles.Option.Trapper.RechargeTasks">Tâches pour une charge de plus</string>
+  <string name="BetterOtherRoles.Option.Trapper.TriggersToReveal">Joueurs piégés pour révéler</string>
+  <string name="BetterOtherRoles.Option.Trapper.AnonymousMap">Carte anonyme</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoType">Information du piège</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoRole">Rôle</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoGoodEvil">Gentil / mauvais</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoName">Nom</string>
+  <string name="BetterOtherRoles.Option.Trapper.TrapDuration">Durée d'immobilisation</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
