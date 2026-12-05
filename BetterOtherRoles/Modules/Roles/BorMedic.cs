@@ -2,6 +2,7 @@ using System.Collections;
 using BetterOtherRoles.Assets;
 using BetterOtherRoles.Options.Roles.Crewmate;
 using BetterOtherRoles.Roles.Crewmate;
+using BetterOtherRoles.Utilities;
 using HarmonyLib;
 using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
@@ -13,6 +14,7 @@ using Reactor.Networking.Attributes;
 using Reactor.Networking.Rpc;
 using Reactor.Utilities;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace BetterOtherRoles.Modules.Roles;
 
@@ -108,7 +110,7 @@ public static class BorMedic
     }
 
     /// <summary>
-    ///     A kill on a shielded player failed: the flash, for whom the options say.
+    ///     A kill on a shielded player failed: the shield animation for the attacker, the flash for whom the options say.
     /// </summary>
     /// <param name="attacker">The attacker.</param>
     /// <param name="targetId">The id of the shielded player.</param>
@@ -120,6 +122,9 @@ public static class BorMedic
         var local = PlayerControl.LocalPlayer;
         Info($"[Medic] Kill attempt on {targetId} by {(attacker && attacker.Data != null ? attacker.Data.PlayerName : "?")}, medic {(medic ? medic!.Data.PlayerName : "none")}");
         if (medic == null || !local) return;
+
+        // The attacker sees the shield animation of the game (as the first death shield), not in meetings (the Guesser).
+        if (attacker && attacker.AmOwner && !MeetingHud.Instance) BorShieldEffects.PlayFailedKill(target!.Object);
 
         var shieldedSees = local.PlayerId == targetId && Options.ShowAttemptToShielded.Value &&
                            (MeetingAfterShield.Contains(medic.PlayerId) || Options.ShieldActivation.Value != MedicShieldActivation.VisibleAfterMeeting);
@@ -300,19 +305,22 @@ public static class BorMedic
         return data ? data!.Object : null;
     }
 
-    // BOR showFlash: a red flash, half a second.
+    // BOR showFlash: a red flash, half a second, with its message above the middle of the screen (a copy of the text of
+    // the kill button timer, half its size, 2 units up).
     private static IEnumerator CoFlash()
     {
-        var screen = HudManager.Instance ? HudManager.Instance.FullScreen : null;
+        var hud = HudManager.Instance;
+        var screen = hud ? hud.FullScreen : null;
         if (!screen) yield break;
 
+        var message = CreateFlashMessage(hud);
         var wasActive = screen!.gameObject.activeSelf;
         screen.gameObject.SetActive(true);
         screen.enabled = true;
         var color = Palette.ImpostorRed;
         for (var time = 0f; time < FlashTime; time += Time.deltaTime)
         {
-            if (!screen) yield break;
+            if (!screen) break;
 
             var progress = time / FlashTime;
             color.a = Mathf.Clamp01((progress < 0.5f ? progress : 1f - progress) * 2f * 0.75f);
@@ -320,9 +328,24 @@ public static class BorMedic
             yield return null;
         }
 
+        if (message) Object.Destroy(message!.gameObject);
         if (!screen) yield break;
 
         screen.color = Color.clear;
         screen.gameObject.SetActive(wasActive);
+    }
+
+    private static TMPro.TextMeshPro? CreateFlashMessage(HudManager hud)
+    {
+        var timer = hud.KillButton ? hud.KillButton.cooldownTimerText : null;
+        if (!timer) return null;
+
+        var message = Object.Instantiate(timer, hud.transform);
+        message!.text = MiraLocaleManager.Get("BetterOtherRoles.Role.Medic.AttemptFlash", "Failed Murder Attempt on Shielded Player");
+        message.enableWordWrapping = false;
+        message.transform.localScale = Vector3.one * 0.5f;
+        message.transform.localPosition += new Vector3(0f, 2f, -69f);
+        message.gameObject.SetActive(true);
+        return message;
     }
 }

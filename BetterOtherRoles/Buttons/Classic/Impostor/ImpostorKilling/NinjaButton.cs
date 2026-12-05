@@ -55,9 +55,11 @@ public sealed class NinjaButton : BorTargetButton<PlayerControl>, IBorKillButton
         var local = PlayerControl.LocalPlayer;
         if (BorNinja.Marked && BorNinja.Marked!.Data != null && !BorNinja.Marked.Data.Disconnected) return BorNinja.Marked;
 
-        // Not a player protected by the shield of the first death: they cannot be marked.
-        return local.GetClosestPlayer(true, Distance, predicate: x =>
-            BorVentKills.CanTarget(local, x) && !BorSpectators.IsSpectator(x.Data) && !x.HasModifier<FirstKillShieldModifier>());
+        // Not a player protected by the shield of the first death: they cannot be marked. Crewmates only, never the Spy,
+        // unless the impostors can kill anyone with a Spy in the game (BOR ninjaSetTarget).
+        return local.GetClosestPlayer(BorSpy.IncludeImpostorTargets, Distance, predicate: x =>
+            BorVentKills.CanTarget(local, x) && !BorSpectators.IsSpectator(x.Data) && !x.HasModifier<FirstKillShieldModifier>() &&
+            BorSpy.IsImpostorTarget(x));
     }
 
     public override void SetOutline(bool active)

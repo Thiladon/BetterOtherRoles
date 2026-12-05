@@ -208,15 +208,30 @@ public static class BorSnitch
         }
     }
 
-    // BOR Helpers.isEvil / isKiller, from the role of the player.
+    // BOR Helpers.isEvil / isKiller, from the role of the player: the role while alive, the dead targets see the text too.
     private static bool IsTarget(PlayerControl player)
     {
-        var role = player.Data.Role;
+        var role = Patches.Roles.AliveRolePatches.GetRole(player);
         if (!role) return false;
-        if (role.IsImpostor) return true;
+        if (role!.IsImpostor) return true;
         if (role is not ICustomRole { Team: ModdedRoleTeams.Custom }) return false;
 
         return Options.Targets.Value == SnitchTargets.EvilPlayers || role is not IBorRole bor || !NonKillingNeutrals.Contains(bor.IdPart);
+    }
+
+    /// <summary>
+    ///     Gets whether a Snitch of the game, alive or dead, has done all its tasks (BOR guesserCantGuessSnitchIfTaksDone).
+    /// </summary>
+    /// <returns>Whether one has.</returns>
+    public static bool AnySnitchTasksDone()
+    {
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            if (!player || player.Data == null || Patches.Roles.AliveRolePatches.GetRole(player) is not SnitchRole) continue;
+            if (TasksLeft(player.Data, out _, out var total) == 0 && total > 0) return true;
+        }
+
+        return false;
     }
 
     private static int TasksLeft(NetworkedPlayerInfo data, out int done, out int total)

@@ -40,6 +40,11 @@ public static class BorSwapper
     // The local Swapper.
     private static int _charges;
     private static int _rechargeAt;
+
+    /// <summary>
+    ///     Gets the swaps left of the local Swapper.
+    /// </summary>
+    public static int Charges => _charges;
     private static readonly Dictionary<byte, SpriteRenderer> Checks = [];
     private static readonly List<byte> Selected = [];
     private static bool _confirmed;

@@ -49,12 +49,13 @@ public sealed class StickyBombButton : BorTargetButton<PlayerControl>
             Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(BorColors.StickyBomber));
     }
 
-    // A player with the shield of the first kill gets no bomb, unless the option allows it.
+    // A player with the shield of the first kill or of a Medic gets no bomb, unless the option allows it.
     public override bool CanUse()
     {
         if (!base.CanUse() || PlayerControl.LocalPlayer.Data.IsDead || BorStickyBomber.HasBomb(PlayerControl.LocalPlayer)) return false;
 
-        return !Target || OptionGroupSingleton<StickyBomberOptions>.Instance.CanGiveBombToShielded || !Target!.HasModifier<FirstKillShieldModifier>();
+        return !Target || OptionGroupSingleton<StickyBomberOptions>.Instance.CanGiveBombToShielded ||
+               (!Target!.HasModifier<FirstKillShieldModifier>() && !BorMedic.IsShielded(Target));
     }
 
     protected override void OnClick()

@@ -88,6 +88,7 @@ public static class BorRoleSelector
         foreach (var role in CustomRoleManager.CustomRoleBehaviours)
         {
             if (role is not ICustomRole || role.IsDead || !CustomRoleUtils.CanSpawnOnCurrentMode(role)) continue;
+            if (role is ISpawnConditionRole condition && !condition.CanSpawn(impostorPlayers)) continue;
 
             var chance = roleOptions.GetChancePerGame(role.Role);
             if (chance <= 0) continue;

@@ -116,13 +116,16 @@ public static class BorStickyBomber
     /// <summary>
     ///     Gets the closest player the Sticky Bomber or a carrier may give a bomb to, in the kill distance.
     /// </summary>
-    /// <param name="includeImpostors">Whether impostors may get it (a carrier gives it to anyone, not the Sticky Bomber).</param>
+    /// <param name="includeImpostors">Whether impostors may get it (a carrier gives it to anyone). The Sticky Bomber
+    /// follows the kill rules of the Spy instead (BOR StickyBomberSetTarget): impostors too with a Spy and the option,
+    /// never the Spy otherwise.</param>
     /// <returns>The player, or null.</returns>
     public static PlayerControl? FindTarget(bool includeImpostors)
     {
         var local = PlayerControl.LocalPlayer;
         var distance = GameManager.Instance.LogicOptions.GetKillDistance();
-        return local.GetClosestPlayer(includeImpostors, distance, predicate: x => !Spectators.BorSpectators.IsSpectator(x.Data) && Kills.BorVentKills.CanTarget(local, x));
+        return local.GetClosestPlayer(includeImpostors || BorSpy.IncludeImpostorTargets, distance, predicate: x =>
+            !Spectators.BorSpectators.IsSpectator(x.Data) && Kills.BorVentKills.CanTarget(local, x) && (includeImpostors || BorSpy.IsImpostorTarget(x)));
     }
 
     // Start of a game, on every client.

@@ -2,6 +2,7 @@ using AmongUs.GameOptions;
 using BetterOtherRoles.Assets;
 using BetterOtherRoles.Modifiers.Universal;
 using BetterOtherRoles.Modules.Roles;
+using BetterOtherRoles.Modules.Shield;
 using BetterOtherRoles.Modules.Spectators;
 using BetterOtherRoles.Options.Roles.Impostor;
 using BetterOtherRoles.Roles.Impostor;
@@ -19,8 +20,9 @@ namespace BetterOtherRoles.Buttons.Impostor;
 /// <summary>
 ///     Spell button of the Witch (BetterOtherRoles 1.7.1 witchSpellButton): one press, then the Witch stays close to its
 ///     target for the spell duration (canceled when the target moves away, no cooldown), then the target is spelled
-///     (<see cref="BorWitch"/>) unless a shield stops it. Each spell adds <see cref="WitchOptions.AdditionalCooldown"/>
-///     to the cooldown, and restarts the kill cooldown with <see cref="WitchOptions.TriggerBothCooldowns"/>.
+///     (<see cref="BorWitch"/>). On a shielded player (first death, Medic), the casting is done but the spell does not work.
+///     Each spell adds <see cref="WitchOptions.AdditionalCooldown"/> to the cooldown, and restarts the kill cooldown with
+///     <see cref="WitchOptions.TriggerBothCooldowns"/>.
 /// </summary>
 public sealed class WitchSpellButton : BorTargetButton<PlayerControl>
 {
@@ -49,13 +51,15 @@ public sealed class WitchSpellButton : BorTargetButton<PlayerControl>
 
     public override bool Enabled(RoleBehaviour? role) => role is WitchRole;
 
-    // The closest player (not an impostor unless allowed); while casting, only the player being spelled (BOR witchSetTarget).
+    // The closest player: not an impostor unless allowed or while a Spy is in the game (then the impostors and the Spy
+    // too, so the Spy cannot be told apart); while casting, only the player being spelled (BOR witchSetTarget).
     public override PlayerControl? GetTarget()
     {
         if (EffectActive) return _castTarget && IsClose(_castTarget!) ? _castTarget : null;
 
-        var anyone = OptionGroupSingleton<WitchOptions>.Instance.CanSpellAnyone;
-        return PlayerControl.LocalPlayer.GetClosestPlayer(true, Distance, predicate: x => !BorSpectators.IsSpectator(x.Data) && (anyone || !x.Data.Role.IsImpostor));
+        var anyone = OptionGroupSingleton<WitchOptions>.Instance.CanSpellAnyone || BorSpy.AnySpy;
+        return PlayerControl.LocalPlayer.GetClosestPlayer(true, Distance, predicate: x =>
+            !BorSpectators.IsSpectator(x.Data) && (anyone || !x.Data.Role.IsImpostor));
     }
 
     private bool IsClose(PlayerControl player) =>
@@ -70,6 +74,8 @@ public sealed class WitchSpellButton : BorTargetButton<PlayerControl>
     }
 
     public override bool CanUse() => EffectActive || (base.CanUse() && PlayerControl.LocalPlayer.CanMove);
+
+    private static bool IsShielded(PlayerControl player) => player.HasModifier<FirstKillShieldModifier>() || BorMedic.IsShielded(player);
 
     /// <summary>
     ///     Starts the cooldown again, when the Witch kills (BOR Witch Button Sync).
@@ -99,17 +105,30 @@ public sealed class WitchSpellButton : BorTargetButton<PlayerControl>
         _castTarget = null;
         var close = target && IsClose(target!);
         Info($"[Witch] Casting over: target {(target ? target!.Data.PlayerName : "none")}, still close {close}");
+        // Gone or too far: no spell, no cooldown.
         if (!target || !close)
         {
             Timer = 0f;
             return;
         }
 
-        // A shield stops the spell, but the Witch pays the cooldown (BOR BlankKill).
+        // Shielded (first death, Medic): the casting is done, but the spell does not work; no cooldown, and the Witch
+        // sees the shield as with a kill.
         var victim = target!;
-        var blocked = victim.HasModifier<FirstKillShieldModifier>();
-        Info($"[Witch] Spell on {victim.Data.PlayerName}: {(blocked ? "stopped by the shield" : "cast")}");
-        if (!blocked) BorWitch.RpcSpell(PlayerControl.LocalPlayer, victim.PlayerId);
+        if (IsShielded(victim))
+        {
+            Info($"[Witch] Spell on {victim.Data.PlayerName} stopped by a shield: no spell, no cooldown (Medic {BorMedic.IsShielded(victim)})");
+            Timer = 0f;
+            BorSounds.Play("fail");
+            if (BorMedic.IsShielded(victim))
+                BorMedic.RpcAttempt(PlayerControl.LocalPlayer, victim.PlayerId);
+            else
+                BorFirstKillShield.PlayStopped(victim);
+            return;
+        }
+
+        Info($"[Witch] Spell on {victim.Data.PlayerName}: cast");
+        BorWitch.RpcSpell(PlayerControl.LocalPlayer, victim.PlayerId);
 
         var options = OptionGroupSingleton<WitchOptions>.Instance;
         BorWitch.CooldownAddition += options.AdditionalCooldown.Value;

@@ -2,6 +2,7 @@ using BetterOtherRoles.LocalSettings;
 using BetterOtherRoles.Modules.Roles;
 using BetterOtherRoles.Patches.Roles;
 using BetterOtherRoles.Roles;
+using BetterOtherRoles.Roles.Crewmate;
 using HarmonyLib;
 using MiraAPI.LocalSettings;
 using MiraAPI.Roles;
@@ -126,6 +127,10 @@ public static class RoleNamePatches
         {
             var roleName = role is ICustomRole custom ? custom.RoleName : role!.NiceName;
             line = $"<color=#{ColorUtility.ToHtmlStringRGBA(NameColorPatches.GetRoleColor(role!))}>{roleName}</color>";
+
+            // The swaps left of the local Swapper, out of meetings (BOR playerInfoText; meetings show "Swaps: n").
+            if (!inMeeting && player.AmOwner && role is SwapperRole)
+                line += $"<color=#{ColorUtility.ToHtmlStringRGBA(BorColors.Swapper)}> ({BorSwapper.Charges})</color>";
         }
 
         if (ShowsProgress(player, inMeeting) && TryGetProgress(role, player, inMeeting, out var progress))

@@ -57,8 +57,10 @@ public sealed class VampireBiteButton : BorTargetButton<PlayerControl>, IBorKill
 
     public override PlayerControl? GetTarget()
     {
-        // Never an impostor; a player in a vent with the option only.
-        return PlayerControl.LocalPlayer.GetClosestPlayer(false, Distance, predicate: x => BorVentKills.CanTarget(PlayerControl.LocalPlayer, x));
+        // Never an impostor nor the Spy, unless the impostors can kill anyone with a Spy in the game (BOR
+        // vampireSetTarget); a player in a vent with the option only.
+        return PlayerControl.LocalPlayer.GetClosestPlayer(BorSpy.IncludeImpostorTargets, Distance, predicate: x =>
+            BorVentKills.CanTarget(PlayerControl.LocalPlayer, x) && BorSpy.IsImpostorTarget(x));
     }
 
     public override void SetOutline(bool active)

@@ -61,7 +61,8 @@ public sealed class StickyBombTransferButton : BorTargetButton<PlayerControl>
     {
         if (!base.CanUse() || !BorStickyBomber.LocalMayGive(out _)) return false;
 
-        return !Target || OptionGroupSingleton<StickyBomberOptions>.Instance.CanGiveBombToShielded || !Target!.HasModifier<FirstKillShieldModifier>();
+        return !Target || OptionGroupSingleton<StickyBomberOptions>.Instance.CanGiveBombToShielded ||
+               (!Target!.HasModifier<FirstKillShieldModifier>() && !BorMedic.IsShielded(Target));
     }
 
     protected override void OnClick()

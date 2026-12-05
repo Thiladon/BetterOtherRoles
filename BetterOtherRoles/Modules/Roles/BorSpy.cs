@@ -58,6 +58,29 @@ public static class BorSpy
     }
 
     /// <summary>
+    ///     Gets whether the abilities of the impostors that follow the kill rules (Vampire, Ninja, Sticky Bomber) may target
+    ///     the impostors too: with a Spy alive and <see cref="SpyOptions.ImpostorsCanKillAnyone"/> (BOR vampireSetTarget,
+    ///     ninjaSetTarget, StickyBomberSetTarget).
+    /// </summary>
+    public static bool IncludeImpostorTargets => Options.ImpostorsCanKillAnyone.Value && AnySpy;
+
+    /// <summary>
+    ///     Gets whether an ability of the impostors that follows the kill rules may target this player: never the Spy, unless
+    ///     the impostors can kill anyone.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>Whether it may.</returns>
+    public static bool IsImpostorTarget(PlayerControl player) =>
+        Options.ImpostorsCanKillAnyone.Value || player.Data == null || player.Data.Role is not SpyRole;
+
+    /// <summary>
+    ///     Gets whether a player is the Spy.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>Whether they are.</returns>
+    public static bool IsSpy(PlayerControl player) => player.Data != null && player.Data.Role is SpyRole;
+
+    /// <summary>
     ///     Gets whether the Sheriff kills this player as the Spy.
     /// </summary>
     /// <param name="role">The role of the target.</param>

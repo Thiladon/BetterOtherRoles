@@ -20,7 +20,8 @@ namespace BetterOtherRoles.Modules.Roles;
 ///     the next meeting. Her spells show on the meeting for everyone (<see cref="MeetingStartPostfix"/>, the star of
 ///     BOR), and the dead who see the other info see the star before the name (<see cref="GetMark"/>). Once the ejection
 ///     is over, the host kills the spelled players (ExileControllerPatch): none when the Witch was voted out and
-///     <see cref="WitchOptions.VoteSavesTargets"/> is on. The Witch need not be alive (BOR); the killer is her.
+///     <see cref="WitchOptions.VoteSavesTargets"/> is on; the killer is her. A Witch killed otherwise (not voted out)
+///     loses her spells (<see cref="WitchKilledHandler"/>).
 /// </summary>
 [HarmonyPatch]
 public static class BorWitch
@@ -46,16 +47,36 @@ public static class BorWitch
     public static bool IsSpelled(PlayerControl? player) => player && Spelled.ContainsKey(player!.PlayerId);
 
     /// <summary>
+    ///     Gets the players spelled by a Witch in this round, for its role tab (TOU-Mira 1.7.9 Spellslinger tab).
+    /// </summary>
+    /// <param name="witch">The Witch.</param>
+    /// <returns>The players, in the order of their id.</returns>
+    public static IEnumerable<PlayerControl> GetSpelledBy(PlayerControl witch) =>
+        Spelled.Where(x => x.Value == witch.PlayerId).OrderBy(x => x.Key)
+            .Select(x => GameData.Instance ? GameData.Instance.GetPlayerById(x.Key)?.Object : null)
+            .Where(x => x)!;
+
+    /// <summary>
     ///     Gets the mark shown before the name of a spelled player, for the dead who see the other info
-    ///     (<see cref="BorGhostInfo.SeesTasks"/>); empty otherwise. Not in a meeting: the spell shows there as an image.
+    ///     (<see cref="BorGhostInfo.SeesTasks"/>) and for the living Witch on her own targets (TOU-Mira 1.7.9 Spellslinger);
+    ///     empty otherwise. Not in a meeting: the spell shows there as an image.
     /// </summary>
     /// <param name="player">The player.</param>
     /// <returns>The mark, with its space.</returns>
     public static string GetMark(PlayerControl? player)
     {
-        if (!IsSpelled(player) || MeetingHud.Instance || !BorGhostInfo.SeesTasks) return string.Empty;
+        if (!IsSpelled(player) || MeetingHud.Instance) return string.Empty;
+        if (!BorGhostInfo.SeesTasks && !IsOwnTarget(player!)) return string.Empty;
 
         return $"<color=#{ColorUtility.ToHtmlStringRGBA(BorColors.Witch)}>{Star}</color> ";
+    }
+
+    // A player spelled by the local living Witch.
+    private static bool IsOwnTarget(PlayerControl player)
+    {
+        var local = PlayerControl.LocalPlayer;
+        return local && local.Data != null && !local.Data.IsDead && local.Data.Role is WitchRole &&
+               Spelled.TryGetValue(player.PlayerId, out var witchId) && witchId == local.PlayerId;
     }
 
     /// <summary>
@@ -153,6 +174,22 @@ public static class BorWitch
             overlay.sprite = sprite;
             Info($"[Witch] Spell shown on the line of player {area.PlayerId}");
         }
+    }
+
+    // A Witch killed (not voted out), on every client: her spells are gone.
+    [RegisterEvent]
+    public static void WitchKilledHandler(AfterMurderEvent @event)
+    {
+        var witch = @event.Target;
+        if (!witch || AliveRolePatches.GetRole(witch) is not WitchRole) return;
+
+        var removed = Spelled.Where(x => x.Value == witch.PlayerId).Select(x => x.Key).ToList();
+        foreach (var targetId in removed)
+        {
+            Spelled.Remove(targetId);
+        }
+
+        Info($"[Witch] Witch {witch.Data.PlayerName} killed: {removed.Count} spells removed, {Spelled.Count} left");
     }
 
     // The Witch kills (BOR Witch Button Sync): the spell cooldown starts again too.

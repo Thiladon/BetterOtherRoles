@@ -59,13 +59,15 @@ public static class BorGuesser
         if (player.Data.Role is EvilGuesserRole)
         {
             var options = OptionGroupSingleton<EvilGuesserOptions>.Instance;
-            return new BorGuesserSettings((int)options.NumberOfShots.Value, options.MultipleShotsPerMeeting, options.KillsThroughShield);
+            return new BorGuesserSettings((int)options.NumberOfShots.Value, options.MultipleShotsPerMeeting, options.KillsThroughShield,
+                options.CanGuessSpy, options.CantGuessSnitchTasksDone);
         }
 
         if (player.Data.Role is NiceGuesserRole)
         {
             var options = OptionGroupSingleton<NiceGuesserOptions>.Instance;
-            return new BorGuesserSettings((int)options.NumberOfShots.Value, options.MultipleShotsPerMeeting.Value, options.KillsThroughShield.Value);
+            return new BorGuesserSettings((int)options.NumberOfShots.Value, options.MultipleShotsPerMeeting.Value, options.KillsThroughShield.Value,
+                true, options.CantGuessSnitchTasksDone.Value);
         }
 
         return null;
@@ -85,7 +87,9 @@ public static class BorGuesser
 
     /// <summary>
     ///     Roles shown in the guess list: Crewmate, Impostor and the mod roles that can spawn (chance and count above 0,
-    ///     with the roles that come with them), without the role of the guesser.
+    ///     with the roles that come with them, the spawn condition of the role met), without the role of the guesser.
+    ///     As in BetterOtherRoles 1.7.1 (MeetingPatch): the Spy only if the guesser may guess it, the Snitch not once a
+    ///     Snitch has done all its tasks (options).
     /// </summary>
     /// <param name="guesser">The guesser.</param>
     /// <returns>The roles.</returns>
@@ -93,11 +97,17 @@ public static class BorGuesser
     {
         var roleOptions = GameOptionsManager.Instance.CurrentGameOptions.RoleOptions;
         var own = guesser.Data.Role.Role;
+        var settings = GetSettings(guesser);
+        var impostors = PlayerControl.AllPlayerControls.ToArray().Count(x => x && Patches.Roles.AliveRolePatches.GetRole(x) is { IsImpostor: true });
+        var hideSnitch = settings is { CantGuessSnitchTasksDone: true } && Roles.BorSnitch.AnySnitchTasksDone();
         var ids = new HashSet<RoleTypes> { RoleTypes.Crewmate, RoleTypes.Impostor };
         foreach (var role in CustomRoleManager.CustomRoleBehaviours)
         {
             if (role is not ICustomRole || role.IsDead || role is FallenRole or SpectatorRole) continue;
             if (!CustomRoleUtils.CanSpawnOnCurrentMode(role)) continue;
+            if (role is ISpawnConditionRole condition && !condition.CanSpawn(impostors)) continue;
+            if (role is SpyRole && settings is { CanGuessSpy: false }) continue;
+            if (role is SnitchRole && hideSnitch) continue;
             if (roleOptions.GetChancePerGame(role.Role) <= 0 || roleOptions.GetNumPerGame(role.Role) <= 0) continue;
 
             ids.Add(role.Role);
@@ -266,6 +276,9 @@ public static class BorGuesser
         {
             Info($"[Guesser] Guess on {target.Data.PlayerName} refused: shielded");
             BorSounds.Play("fail");
+
+            // The Medic's shield tells of the kill attempt (BOR ShieldedMurderAttempt: the flash for whom the options say).
+            if (Roles.BorMedic.IsShielded(target)) Roles.BorMedic.RpcAttempt(local, target.PlayerId);
             return;
         }
 
@@ -356,4 +369,11 @@ public static class BorGuesser
 /// <param name="Shots">Guesses in the game.</param>
 /// <param name="MultipleShotsPerMeeting">Whether several guesses can be made in the same meeting.</param>
 /// <param name="KillsThroughShield">Whether a right guess kills a shielded player.</param>
-public sealed record BorGuesserSettings(int Shots, bool MultipleShotsPerMeeting, bool KillsThroughShield);
+/// <param name="CanGuessSpy">Whether the Spy is in the guess list.</param>
+/// <param name="CantGuessSnitchTasksDone">Whether the Snitch leaves the guess list once a Snitch has done all its tasks.</param>
+public sealed record BorGuesserSettings(
+    int Shots,
+    bool MultipleShotsPerMeeting,
+    bool KillsThroughShield,
+    bool CanGuessSpy,
+    bool CantGuessSnitchTasksDone);

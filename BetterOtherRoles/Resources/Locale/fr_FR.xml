@@ -259,6 +259,8 @@
   <string name="BetterOtherRoles.Option.EvilGuesser.NumberOfShots">Nombre de tirs</string>
   <string name="BetterOtherRoles.Option.EvilGuesser.MultipleShotsPerMeeting">Plusieurs tirs par réunion</string>
   <string name="BetterOtherRoles.Option.EvilGuesser.KillsThroughShield">Les tirs ignorent le bouclier</string>
+  <string name="BetterOtherRoles.Option.EvilGuesser.CanGuessSpy">Peut deviner l'Espion</string>
+  <string name="BetterOtherRoles.Option.EvilGuesser.CantGuessSnitchTasksDone">Ne peut pas deviner la Balance quand ses tâches sont finies</string>
   <!-- Ninja - Impostor Killing -->
   <string name="BetterOtherRoles.Role.Ninja">Ninja</string>
   <string name="BetterOtherRoles.Role.Ninja.IntroBlurb">Marquez un joueur, puis assassinez-le</string>
@@ -373,6 +375,8 @@
   <string name="BetterOtherRoles.Role.Witch.IntroBlurb">Jetez un sort à vos ennemis</string>
   <string name="BetterOtherRoles.Role.Witch.TabDescription">Jetez un sort à un joueur : il meurt après la prochaine réunion</string>
   <string name="BetterOtherRoles.Role.WitchAction">Sort</string>
+  <string name="BetterOtherRoles.Role.Witch.TabSpelled">Ensorcelés cette manche :</string>
+  <string name="BetterOtherRoles.Role.Witch.TabNone">Aucun</string>
   <!-- Witch Options -->
   <string name="BetterOtherRoles.Option.Witch.Cooldown">Délai du sort</string>
   <string name="BetterOtherRoles.Option.Witch.StartCooldown">Délai de départ du sort</string>
@@ -485,6 +489,7 @@
   <string name="BetterOtherRoles.Role.Medic.TabDescription">Protégez les autres joueurs</string>
   <string name="BetterOtherRoles.Role.MedicShield">Bouclier</string>
   <string name="BetterOtherRoles.Role.Medic.Report">Rapport du corps : tué il y a {0} s !</string>
+  <string name="BetterOtherRoles.Role.Medic.AttemptFlash">Tentative de meurtre ratée sur le joueur protégé</string>
   <!-- Medic Options -->
   <string name="BetterOtherRoles.Option.Medic.ShowShielded">Joueur protégé visible par</string>
   <string name="BetterOtherRoles.Option.Medic.ShowEveryone">Tout le monde</string>
@@ -579,6 +584,7 @@
   <string name="BetterOtherRoles.Option.NiceGuesser.NumberOfShots">Nombre de tirs</string>
   <string name="BetterOtherRoles.Option.NiceGuesser.MultipleShotsPerMeeting">Plusieurs tirs par réunion</string>
   <string name="BetterOtherRoles.Option.NiceGuesser.KillsThroughShield">Les tirs ignorent le bouclier</string>
+  <string name="BetterOtherRoles.Option.NiceGuesser.CantGuessSnitchTasksDone">Ne peut pas deviner la Balance quand ses tâches sont finies</string>
   <!-- Medium - Crewmate Investigative -->
   <string name="BetterOtherRoles.Role.Medium">Médium</string>
   <string name="BetterOtherRoles.Role.Medium.IntroBlurb">Interrogez les âmes des morts</string>

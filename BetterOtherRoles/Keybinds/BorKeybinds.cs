@@ -239,13 +239,13 @@ public static class BorKeybinds
         typeof(BomberRole));
 
     /// <summary>
-    ///     Gets the defuse keybind: any player can defuse a bomb (BetterOtherRoles 1.7.1 ActionDefuseBomb), so no role.
+    ///     Gets the defuse keybind: any player can defuse a bomb (BetterOtherRoles 1.7.1 ActionDefuseBomb, G there: C here,
+    ///     G / East being the second ability key of the roles, which a universal action cannot share), so no role.
     /// </summary>
     public static MiraKeybind BomberDefuse { get; } = new BorKeybind(
         "bor_bomber_defuse",
         "BetterOtherRoles.Role.BomberDefuse",
-        KeyboardKeyCode.G,
-        ControllerButton.East);
+        KeyboardKeyCode.C);
 
     /// <summary>
     ///     Gets the Sticky Bomber bomb keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).

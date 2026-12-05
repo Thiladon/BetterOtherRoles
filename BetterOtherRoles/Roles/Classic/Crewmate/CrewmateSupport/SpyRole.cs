@@ -9,7 +9,7 @@ namespace BetterOtherRoles.Roles.Crewmate;
 /// <summary>
 ///     Spy (BetterOtherRoles 1.7.1): a crewmate the impostors take for one of them (<see cref="BorSpy"/>).
 /// </summary>
-public sealed class SpyRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IBorRole, IHasImpostorVision, IBorVentRole
+public sealed class SpyRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IBorRole, IHasImpostorVision, IBorVentRole, ISpawnConditionRole
 {
     public string IdPart => "Spy";
 
@@ -23,6 +23,9 @@ public sealed class SpyRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IBorRole, IHa
     public BorVentMode VentMode => OptionGroupSingleton<SpyOptions>.Instance.CanEnterVents.Value ? BorVentMode.Hide : BorVentMode.None;
 
     public bool HasImpostorVision => OptionGroupSingleton<SpyOptions>.Instance.HasImpostorVision.Value;
+
+    // Only with more than one impostor, the role is otherwise useless (BetterOtherRoles 1.7.1 RoleAssignmentPatch).
+    public bool CanSpawn(int impostorCount) => impostorCount > 1;
 
     public CustomRoleConfiguration Configuration => new(this)
     {

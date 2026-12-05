@@ -64,9 +64,12 @@ public sealed class ThiefKillButton : BorTargetButton<PlayerControl>, IBorKillBu
     {
         if (Target == null) return;
 
-        // The role is stolen during the kill, on every client (BorThief.MurderPatch).
-        var victim = BorThief.CanSteal(Target) ? Target : PlayerControl.LocalPlayer;
-        Info($"[Thief] shoots {Target.Data.PlayerName} ({Target.Data.Role.Role}): {(victim == Target ? "steal" : "suicide")} (can kill Sheriff {OptionGroupSingleton<ThiefOptions>.Instance.CanKillSheriff}, in vent {Target.inVent})");
+        // The role is stolen during the kill, on every client (BorThief.MurderPatch). A shielded target stops the kill
+        // before the Thief's own check, as in BetterOtherRoles 1.7.1 (checkMuderAttempt): no suicide, no steal, the
+        // Medic's shield fails the kill (BorMedic.BeforeMurderHandler).
+        var shielded = BorMedic.IsShielded(Target);
+        var victim = shielded || BorThief.CanSteal(Target) ? Target : PlayerControl.LocalPlayer;
+        Info($"[Thief] shoots {Target.Data.PlayerName} ({Target.Data.Role.Role}): {(victim == Target ? "steal" : "suicide")}, shielded {shielded} (can kill Sheriff {OptionGroupSingleton<ThiefOptions>.Instance.CanKillSheriff}, in vent {Target.inVent})");
         PlayerControl.LocalPlayer.RpcCustomMurder(victim, MeetingCheck.OutsideMeeting);
         ResetTarget();
     }
