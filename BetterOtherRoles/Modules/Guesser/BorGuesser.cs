@@ -5,9 +5,11 @@ using BetterOtherRoles.Modifiers.Universal;
 using BetterOtherRoles.Modules.Debug;
 using BetterOtherRoles.Modules.Meeting;
 using BetterOtherRoles.Modules.Spectators;
+using BetterOtherRoles.Options.Roles.Crewmate;
 using BetterOtherRoles.Options.Roles.Impostor;
 using BetterOtherRoles.Patches.Roles;
 using BetterOtherRoles.Roles;
+using BetterOtherRoles.Roles.Crewmate;
 using BetterOtherRoles.Roles.Impostor;
 using BetterOtherRoles.Roles.Other;
 using HarmonyLib;
@@ -25,7 +27,7 @@ namespace BetterOtherRoles.Modules.Guesser;
 
 /// <summary>
 ///     Guess of a role in a meeting (BetterOtherRoles 1.7.1 Guesser: MeetingHudPatch.guesserOnClick, RPC guesserShoot),
-///     for every guesser role (<see cref="GetSettings"/>; today the <see cref="EvilGuesserRole"/>). A target button on
+///     for every guesser role (<see cref="GetSettings"/>; the <see cref="EvilGuesserRole"/> and the <see cref="NiceGuesserRole"/>). A target button on
 ///     each living line opens a phone with the roles that can spawn; a role, then its confirmation, makes the guess.
 ///     Right, the player dies; wrong, the guesser dies. The death in the meeting is handled by
 ///     <see cref="Meeting.BorMeetingDeaths"/> (votes given back, line set dead).
@@ -58,6 +60,12 @@ public static class BorGuesser
         {
             var options = OptionGroupSingleton<EvilGuesserOptions>.Instance;
             return new BorGuesserSettings((int)options.NumberOfShots.Value, options.MultipleShotsPerMeeting, options.KillsThroughShield);
+        }
+
+        if (player.Data.Role is NiceGuesserRole)
+        {
+            var options = OptionGroupSingleton<NiceGuesserOptions>.Instance;
+            return new BorGuesserSettings((int)options.NumberOfShots.Value, options.MultipleShotsPerMeeting.Value, options.KillsThroughShield.Value);
         }
 
         return null;
