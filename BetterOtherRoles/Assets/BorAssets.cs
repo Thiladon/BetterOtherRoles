@@ -50,6 +50,9 @@ public static class BorAssets
     // Target on the meeting lines of a guesser (BetterOtherRoles 1.7.1, 150 pixels per unit).
     public static LoadableAsset<Sprite> GuesserTarget { get; } = Resource(ButtonsPath + "TargetIcon.png", 150f);
 
+    // Check of the Swapper on the lines of the meeting (BetterOtherRoles 1.7.1 SwapperCheck.png).
+    public static LoadableAsset<Sprite> SwapperCheck { get; } = Resource(ButtonsPath + "SwapperCheck.png", 150f);
+
     // Death animations on a line of the meeting (TOU-Mira 1.7.9), sheets of 296 x 172 frames.
     public static LoadableAsset<Sprite> MeetingDeathFrontPlayer { get; } = Resource(MeetingDeathPath + "MeetingDeathFrontPlayer.png");
 
