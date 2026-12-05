@@ -102,6 +102,12 @@ public static class BorAssets
     public static LoadableAsset<Sprite> CamouflagerCamoButton { get; } =
         Resource(ButtonsPath + "CamoButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> TrackerTrackButton { get; } =
+        Resource(ButtonsPath + "TrackerTrackButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> TrackerCorpsesButton { get; } =
+        Resource(ButtonsPath + "TrackerCorpsesButton.png", ButtonPixelsPerUnit);
+
     public static LoadableAsset<Sprite> MorphlingSampleButton { get; } =
         Resource(ButtonsPath + "SampleButton.png", ButtonPixelsPerUnit);
 
