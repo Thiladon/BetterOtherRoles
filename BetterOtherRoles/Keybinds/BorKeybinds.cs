@@ -316,4 +316,24 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(MedicRole));
+
+    /// <summary>
+    ///     Gets the Tracker track keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind TrackerTrack { get; } = new BorKeybind(
+        "bor_tracker_track",
+        "BetterOtherRoles.Role.TrackerTrack",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(BorTrackerRole));
+
+    /// <summary>
+    ///     Gets the Tracker corpses tracking keybind, on the second ability key.
+    /// </summary>
+    public static MiraKeybind TrackerCorpses { get; } = new BorKeybind(
+        "bor_tracker_corpses",
+        "BetterOtherRoles.Role.TrackerCorpses",
+        KeyboardKeyCode.G,
+        ControllerButton.East,
+        typeof(BorTrackerRole));
 }

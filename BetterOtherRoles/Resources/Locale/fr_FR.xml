@@ -509,6 +509,23 @@
   <string name="BetterOtherRoles.Option.Swapper.CanOnlySwapOthers">Ne peut échanger que les autres</string>
   <string name="BetterOtherRoles.Option.Swapper.InitialCharges">Échanges au départ</string>
   <string name="BetterOtherRoles.Option.Swapper.RechargeTasks">Tâches pour un échange de plus</string>
+  <!-- Tracker - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Tracker">Traqueur</string>
+  <string name="BetterOtherRoles.Role.Tracker.IntroBlurb">Traquez les [color=#FF1919FF]Imposteurs[/color]</string>
+  <string name="BetterOtherRoles.Role.Tracker.TabDescription">Traquez les Imposteurs</string>
+  <string name="BetterOtherRoles.Role.TrackerTrack">Traquer</string>
+  <string name="BetterOtherRoles.Role.TrackerCorpses">Traquer les corps</string>
+  <!-- Tracker Options -->
+  <string name="BetterOtherRoles.Option.Tracker.UpdateInterval">Intervalle de mise à jour</string>
+  <string name="BetterOtherRoles.Option.Tracker.ResetTargetAfterMeeting">Nouvelle cible après chaque réunion</string>
+  <string name="BetterOtherRoles.Option.Tracker.CanTrackCorpses">Peut traquer les corps</string>
+  <string name="BetterOtherRoles.Option.Tracker.CorpsesCooldown">Délai du suivi des corps</string>
+  <string name="BetterOtherRoles.Option.Tracker.CorpsesStartCooldown">Délai de départ du suivi des corps</string>
+  <string name="BetterOtherRoles.Option.Tracker.CorpsesDuration">Durée du suivi des corps</string>
+  <string name="BetterOtherRoles.Option.Tracker.TrackingMethod">Position de la cible donnée par</string>
+  <string name="BetterOtherRoles.Option.Tracker.MethodArrow">Flèche seulement</string>
+  <string name="BetterOtherRoles.Option.Tracker.MethodProximity">Détecteur de proximité seulement</string>
+  <string name="BetterOtherRoles.Option.Tracker.MethodBoth">Flèche + proximité</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
