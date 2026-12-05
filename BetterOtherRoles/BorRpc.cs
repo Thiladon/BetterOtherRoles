@@ -65,4 +65,5 @@ public enum BorRpc : uint
     WitchSpell,
     BomberPlant,
     BomberDefuse,
+    StickyBomberGiveBomb,
 }

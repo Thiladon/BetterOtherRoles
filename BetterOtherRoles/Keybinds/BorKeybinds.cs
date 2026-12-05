@@ -246,4 +246,24 @@ public static class BorKeybinds
         "BetterOtherRoles.Role.BomberDefuse",
         KeyboardKeyCode.G,
         ControllerButton.East);
+
+    /// <summary>
+    ///     Gets the Sticky Bomber bomb keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind StickyBomb { get; } = new BorKeybind(
+        "bor_sticky_bomb",
+        "BetterOtherRoles.Role.StickyBomberAction",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(StickyBomberRole));
+
+    /// <summary>
+    ///     Gets the keybind to give the bomb to another player, second ability key (G / East).
+    /// </summary>
+    public static MiraKeybind StickyBombTransfer { get; } = new BorKeybind(
+        "bor_sticky_bomb_transfer",
+        "BetterOtherRoles.Role.StickyBomberTransfer",
+        KeyboardKeyCode.G,
+        ControllerButton.East,
+        typeof(StickyBomberRole));
 }
