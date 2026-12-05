@@ -381,6 +381,14 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
+  <!-- Lighter - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Lighter">Lighter</string>
+  <string name="BetterOtherRoles.Role.Lighter.IntroBlurb">Your light never goes out</string>
+  <string name="BetterOtherRoles.Role.Lighter.TabDescription">Your light never goes out</string>
+  <!-- Lighter Options -->
+  <string name="BetterOtherRoles.Option.Lighter.VisionLightsOn">Vision On Lights On</string>
+  <string name="BetterOtherRoles.Option.Lighter.VisionLightsOff">Vision On Lights Off</string>
+  <string name="BetterOtherRoles.Option.Lighter.FlashlightWidth">Flashlight Width</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
