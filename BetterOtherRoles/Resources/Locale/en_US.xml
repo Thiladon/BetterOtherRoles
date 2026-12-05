@@ -414,6 +414,23 @@
   <string name="BetterOtherRoles.Option.StickyBomber.CanGiveBombToShielded">Shielded Players Can Receive Bomb</string>
   <string name="BetterOtherRoles.Option.StickyBomber.HasKillButton">Has Kill Button</string>
   <string name="BetterOtherRoles.Option.StickyBomber.TriggerBothCooldowns">Trigger Both Cooldown</string>
+  <!-- Mayor - Crewmate Power -->
+  <string name="BetterOtherRoles.Role.Mayor">Mayor</string>
+  <string name="BetterOtherRoles.Role.Mayor.IntroBlurb">Your vote counts twice</string>
+  <string name="BetterOtherRoles.Role.Mayor.TabDescription">Your vote counts twice</string>
+  <string name="BetterOtherRoles.Role.MayorMeeting">Emergency</string>
+  <string name="BetterOtherRoles.Role.MayorDoubleVote">Double Vote: {0}</string>
+  <string name="BetterOtherRoles.Role.MayorDoubleVoteOn">On</string>
+  <string name="BetterOtherRoles.Role.MayorDoubleVoteOff">Off</string>
+  <!-- Mayor Options -->
+  <string name="BetterOtherRoles.Option.Mayor.CanSeeVoteColors">Mayor Can See Vote Colors</string>
+  <string name="BetterOtherRoles.Option.Mayor.TasksNeededToSeeVoteColors">Completed Tasks Needed To See Vote Colors</string>
+  <string name="BetterOtherRoles.Option.Mayor.MeetingButton">Mobile Emergency Button</string>
+  <string name="BetterOtherRoles.Option.Mayor.RemoteMeetings">Number Of Remote Meetings</string>
+  <string name="BetterOtherRoles.Option.Mayor.ChooseSingleVote">Mayor Can Choose Single Vote</string>
+  <string name="BetterOtherRoles.Option.Mayor.SingleVoteOff">Off</string>
+  <string name="BetterOtherRoles.Option.Mayor.SingleVoteBeforeVoting">On (Before Voting)</string>
+  <string name="BetterOtherRoles.Option.Mayor.SingleVoteUntilMeetingEnds">On (Until Meeting Ends)</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

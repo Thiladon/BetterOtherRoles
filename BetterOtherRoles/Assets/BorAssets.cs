@@ -111,6 +111,9 @@ public static class BorAssets
     public static LoadableAsset<Sprite> CleanerCleanButton { get; } =
         Resource(ButtonsPath + "CleanButton.png", ButtonPixelsPerUnit);
 
+    // Mobile emergency button of the Mayor (BetterOtherRoles 1.7.1, 550 pixels per unit).
+    public static LoadableAsset<Sprite> MayorMeetingButton { get; } = Resource(ButtonsPath + "EmergencyButton.png", 550f);
+
     public static LoadableAsset<Sprite> WitchSpellButton { get; } =
         Resource(ButtonsPath + "SpellButton.png", ButtonPixelsPerUnit);
 
