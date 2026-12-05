@@ -381,6 +381,15 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Durée de l'incantation</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Déclencher aussi le délai de meurtre</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voter contre la sorcière sauve les cibles</string>
+  <!-- Spy - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Spy">Espion</string>
+  <string name="BetterOtherRoles.Role.Spy.IntroBlurb">Semez la confusion chez les [color=#FF1919FF]Imposteurs[/color]</string>
+  <string name="BetterOtherRoles.Role.Spy.TabDescription">Semez la confusion chez les Imposteurs</string>
+  <!-- Spy Options -->
+  <string name="BetterOtherRoles.Option.Spy.CanDieToSheriff">Peut être tué par le Shérif</string>
+  <string name="BetterOtherRoles.Option.Spy.ImpostorsCanKillAnyone">Les imposteurs peuvent tuer n'importe qui s'il y a un Espion</string>
+  <string name="BetterOtherRoles.Option.Spy.CanEnterVents">Peut entrer dans les ventilations</string>
+  <string name="BetterOtherRoles.Option.Spy.HasImpostorVision">A la vision des imposteurs</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
