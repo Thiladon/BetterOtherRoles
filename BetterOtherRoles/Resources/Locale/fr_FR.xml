@@ -457,6 +457,14 @@
   <!-- Engineer Options -->
   <string name="BetterOtherRoles.Option.Engineer.NumberOfFixes">Nombre de réparations de sabotage</string>
   <string name="BetterOtherRoles.Option.Engineer.HighlightForImpostors">Les imposteurs voient les ventilations en surbrillance</string>
+  <!-- Lighter - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Lighter">Allumeur</string>
+  <string name="BetterOtherRoles.Role.Lighter.IntroBlurb">Votre lumière ne s'éteint jamais</string>
+  <string name="BetterOtherRoles.Role.Lighter.TabDescription">Votre lumière ne s'éteint jamais</string>
+  <!-- Lighter Options -->
+  <string name="BetterOtherRoles.Option.Lighter.VisionLightsOn">Vision lumières allumées</string>
+  <string name="BetterOtherRoles.Option.Lighter.VisionLightsOff">Vision lumières éteintes</string>
+  <string name="BetterOtherRoles.Option.Lighter.FlashlightWidth">Largeur de la lampe torche</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
