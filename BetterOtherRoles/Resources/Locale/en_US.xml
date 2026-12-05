@@ -381,6 +381,20 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
+  <!-- Detective - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Detective">Detective</string>
+  <string name="BetterOtherRoles.Role.Detective.IntroBlurb">Find the [color=#FF1919FF]Impostors[/color] by examining footprints</string>
+  <string name="BetterOtherRoles.Role.Detective.TabDescription">Examine footprints</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportName">Body Report: The killer appears to be {0}!</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportLighter">Body Report: The killer appears to be a lighter color!</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportDarker">Body Report: The killer appears to be a darker color!</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportTooOld">Body Report: The corpse is too old to gain information from!</string>
+  <!-- Detective Options -->
+  <string name="BetterOtherRoles.Option.Detective.AnonymousFootprints">Anonymous Footprints</string>
+  <string name="BetterOtherRoles.Option.Detective.FootprintInterval">Footprint Interval</string>
+  <string name="BetterOtherRoles.Option.Detective.FootprintDuration">Footprint Duration</string>
+  <string name="BetterOtherRoles.Option.Detective.ReportNameDuration">Time Where Detective Reports Will Have Name</string>
+  <string name="BetterOtherRoles.Option.Detective.ReportColorDuration">Time Where Detective Reports Will Have Color Type</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

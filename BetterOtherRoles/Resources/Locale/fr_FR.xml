@@ -381,6 +381,20 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Durée de l'incantation</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Déclencher aussi le délai de meurtre</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voter contre la sorcière sauve les cibles</string>
+  <!-- Detective - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Detective">Détective</string>
+  <string name="BetterOtherRoles.Role.Detective.IntroBlurb">Trouvez les [color=#FF1919FF]Imposteurs[/color] en examinant les traces de pas</string>
+  <string name="BetterOtherRoles.Role.Detective.TabDescription">Examinez les traces de pas</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportName">Rapport du corps : le tueur semble être {0} !</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportLighter">Rapport du corps : le tueur semble être de couleur claire !</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportDarker">Rapport du corps : le tueur semble être de couleur foncée !</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportTooOld">Rapport du corps : le corps est trop vieux pour en tirer quoi que ce soit !</string>
+  <!-- Detective Options -->
+  <string name="BetterOtherRoles.Option.Detective.AnonymousFootprints">Traces de pas anonymes</string>
+  <string name="BetterOtherRoles.Option.Detective.FootprintInterval">Intervalle des traces de pas</string>
+  <string name="BetterOtherRoles.Option.Detective.FootprintDuration">Durée des traces de pas</string>
+  <string name="BetterOtherRoles.Option.Detective.ReportNameDuration">Temps où le rapport donne le nom</string>
+  <string name="BetterOtherRoles.Option.Detective.ReportColorDuration">Temps où le rapport donne le type de couleur</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
