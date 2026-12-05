@@ -101,7 +101,11 @@ public static class BorCamouflager
         }
     }
 
-    private static bool MushroomMixupActive()
+    /// <summary>
+    ///     Gets whether the mushroom mix-up sabotage of The Fungle is on.
+    /// </summary>
+    /// <returns>Whether it is.</returns>
+    public static bool MushroomMixupActive()
     {
         var fungle = ShipStatus.Instance ? ShipStatus.Instance.TryCast<FungleShipStatus>() : null;
         return fungle && fungle!.IsMushroomMixupActive();

@@ -431,6 +431,24 @@
   <string name="BetterOtherRoles.Option.Mayor.SingleVoteOff">Off</string>
   <string name="BetterOtherRoles.Option.Mayor.SingleVoteBeforeVoting">On (Before Voting)</string>
   <string name="BetterOtherRoles.Option.Mayor.SingleVoteUntilMeetingEnds">On (Until Meeting Ends)</string>
+  <!-- Portalmaker - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Portalmaker">Portalmaker</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.IntroBlurb">You can create portals</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.TabDescription">Place two portals: after the next meeting, everyone can go through them, and you get a log of who did</string>
+  <string name="BetterOtherRoles.Role.PortalmakerPlace">Place Portal</string>
+  <string name="BetterOtherRoles.Role.PortalUse">Use Portal</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogTitle">Portal Log:</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogTime">{0}s ago: </string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogUsed">{0} used the teleporter</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogPlayer">A player ({0})</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogCamouflaged">A camouflaged player</string>
+  <!-- Portalmaker Options -->
+  <string name="BetterOtherRoles.Option.Portalmaker.Cooldown">Portalmaker Cooldown</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.StartCooldown">Portalmaker Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.UsePortalCooldown">Use Portal Cooldown</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.LogOnlyColorType">Portalmaker Log Only Shows Color Type</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.LogShowsTime">Log Shows Time</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.CanPortalFromAnywhere">Can Port To Portal From Everywhere</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

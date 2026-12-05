@@ -67,4 +67,6 @@ public enum BorRpc : uint
     BomberDefuse,
     StickyBomberGiveBomb,
     MayorSetVoteTwice,
+    PortalmakerPlace,
+    PortalmakerUse,
 }

@@ -114,6 +114,12 @@ public static class BorAssets
     // Mobile emergency button of the Mayor (BetterOtherRoles 1.7.1, 550 pixels per unit).
     public static LoadableAsset<Sprite> MayorMeetingButton { get; } = Resource(ButtonsPath + "EmergencyButton.png", 550f);
 
+    public static LoadableAsset<Sprite> PortalmakerPlaceButton { get; } =
+        Resource(ButtonsPath + "PlacePortalButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> UsePortalButton { get; } =
+        Resource(ButtonsPath + "UsePortalButton.png", ButtonPixelsPerUnit);
+
     public static LoadableAsset<Sprite> WitchSpellButton { get; } =
         Resource(ButtonsPath + "SpellButton.png", ButtonPixelsPerUnit);
 
