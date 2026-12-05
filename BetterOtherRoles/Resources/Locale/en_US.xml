@@ -526,6 +526,24 @@
   <string name="BetterOtherRoles.Option.Tracker.MethodArrow">Arrow Only</string>
   <string name="BetterOtherRoles.Option.Tracker.MethodProximity">Proximity Detector Only</string>
   <string name="BetterOtherRoles.Option.Tracker.MethodBoth">Arrow + Proximity</string>
+  <!-- Snitch - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Snitch">Snitch</string>
+  <string name="BetterOtherRoles.Role.Snitch.IntroBlurb">Finish your tasks to find the [color=#FF1919FF]Impostors[/color]</string>
+  <string name="BetterOtherRoles.Role.Snitch.TabDescription">Finish your tasks</string>
+  <string name="BetterOtherRoles.Role.Snitch.Alive">Snitch is alive: {0}/{1}</string>
+  <string name="BetterOtherRoles.Role.Snitch.Dead">Snitch is dead!</string>
+  <string name="BetterOtherRoles.Role.Snitch.ChatTitle">Bad alive roles in game:</string>
+  <string name="BetterOtherRoles.Role.Snitch.ChatLine">- {0}, was last seen {1}</string>
+  <string name="BetterOtherRoles.Role.Snitch.OpenFields">open fields</string>
+  <!-- Snitch Options -->
+  <string name="BetterOtherRoles.Option.Snitch.LeftTasksForReveal">Task Count Where The Snitch Will Be Revealed</string>
+  <string name="BetterOtherRoles.Option.Snitch.Mode">Information Mode</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeChat">Chat</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeMap">Map</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeChatAndMap">Chat &amp; Map</string>
+  <string name="BetterOtherRoles.Option.Snitch.Targets">Targets</string>
+  <string name="BetterOtherRoles.Option.Snitch.TargetsEvil">All Evil Players</string>
+  <string name="BetterOtherRoles.Option.Snitch.TargetsKillers">Killing Players</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
