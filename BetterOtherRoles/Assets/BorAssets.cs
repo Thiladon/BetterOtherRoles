@@ -29,6 +29,9 @@ public static class BorAssets
     public static LoadableAsset<Sprite> DeputyHandcuffButton { get; } =
         Resource(ButtonsPath + "DeputyHandcuffButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> MedicShieldButton { get; } =
+        Resource(ButtonsPath + "MedicShieldButton.png", ButtonPixelsPerUnit);
+
     public static LoadableAsset<Sprite> ArsonistDouseButton { get; } =
         Resource(ButtonsPath + "ArsonistDouseButton.png", ButtonPixelsPerUnit);
 

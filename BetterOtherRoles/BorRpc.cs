@@ -63,4 +63,7 @@ public enum BorRpc : uint
     CleanerFadeStart,
     CleanerFadeCancel,
     WitchSpell,
+    MedicShield,
+    MedicShieldAttempt,
+    MedicReport,
 }

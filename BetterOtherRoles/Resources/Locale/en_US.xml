@@ -381,6 +381,23 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
+  <!-- Medic - Crewmate Protective -->
+  <string name="BetterOtherRoles.Role.Medic">Medic</string>
+  <string name="BetterOtherRoles.Role.Medic.IntroBlurb">Protect someone with your shield</string>
+  <string name="BetterOtherRoles.Role.Medic.TabDescription">Protect other players</string>
+  <string name="BetterOtherRoles.Role.MedicShield">Shield</string>
+  <string name="BetterOtherRoles.Role.Medic.Report">Body Report: Killed {0}s ago!</string>
+  <!-- Medic Options -->
+  <string name="BetterOtherRoles.Option.Medic.ShowShielded">Show Shielded Player</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowEveryone">Everyone</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowShieldedAndMedic">Shielded + Medic</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowMedic">Medic</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowAttemptToShielded">Shielded Player Sees Murder Attempt</string>
+  <string name="BetterOtherRoles.Option.Medic.ShieldActivation">Shield Will Be Activated</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationInstantly">Instantly</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationVisibleAfterMeeting">Instantly, Visible After Meeting</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationAfterMeeting">After Meeting</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowAttemptToMedic">Medic Sees Murder Attempt On Shielded Player</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

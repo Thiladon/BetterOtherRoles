@@ -227,4 +227,14 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(WitchRole));
+
+    /// <summary>
+    ///     Gets the Medic shield keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind MedicShield { get; } = new BorKeybind(
+        "bor_medic_shield",
+        "BetterOtherRoles.Role.MedicShield",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(MedicRole));
 }

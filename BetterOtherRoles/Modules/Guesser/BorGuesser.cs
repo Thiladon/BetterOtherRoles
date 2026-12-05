@@ -254,7 +254,7 @@ public static class BorGuesser
         var local = PlayerControl.LocalPlayer;
         if (!target || !CanGuess(meeting, local, target.Data, out var settings)) return;
 
-        if (!settings!.KillsThroughShield && target.HasModifier<FirstKillShieldModifier>())
+        if (!settings!.KillsThroughShield && (target.HasModifier<FirstKillShieldModifier>() || Roles.BorMedic.IsShielded(target)))
         {
             Info($"[Guesser] Guess on {target.Data.PlayerName} refused: shielded");
             BorSounds.Play("fail");
