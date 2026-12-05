@@ -336,4 +336,25 @@ public static class BorKeybinds
         KeyboardKeyCode.G,
         ControllerButton.East,
         typeof(BorTrackerRole));
+
+    /// <summary>
+    ///     Gets the Security Guard screw keybind (seal a vent, place a camera), on the role ability key as in
+    ///     BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind SecurityGuardScrew { get; } = new BorKeybind(
+        "bor_security_guard_screw",
+        "BetterOtherRoles.Role.SecurityGuardCamera",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(SecurityGuardRole));
+
+    /// <summary>
+    ///     Gets the Security Guard cameras keybind, on the second ability key.
+    /// </summary>
+    public static MiraKeybind SecurityGuardCams { get; } = new BorKeybind(
+        "bor_security_guard_cams",
+        "BetterOtherRoles.Role.SecurityGuardCams",
+        KeyboardKeyCode.G,
+        ControllerButton.East,
+        typeof(SecurityGuardRole));
 }

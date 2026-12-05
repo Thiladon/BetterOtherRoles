@@ -553,6 +553,24 @@
   <string name="BetterOtherRoles.Option.Spy.ImpostorsCanKillAnyone">Les imposteurs peuvent tuer n'importe qui s'il y a un Espion</string>
   <string name="BetterOtherRoles.Option.Spy.CanEnterVents">Peut entrer dans les ventilations</string>
   <string name="BetterOtherRoles.Option.Spy.HasImpostorVision">A la vision des imposteurs</string>
+  <!-- Security Guard - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.SecurityGuard">Garde de sécurité</string>
+  <string name="BetterOtherRoles.Role.SecurityGuard.IntroBlurb">Scellez les ventilations et posez des caméras</string>
+  <string name="BetterOtherRoles.Role.SecurityGuard.TabDescription">Scellez les ventilations et posez des caméras</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardSeal">Sceller</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardCamera">Poser une caméra</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardCams">Sécurité</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardDoorLog">Journal des portes</string>
+  <!-- Security Guard Options -->
+  <string name="BetterOtherRoles.Option.SecurityGuard.Cooldown">Délai des vis</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.StartCooldown">Délai de départ des vis</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.TotalScrews">Nombre de vis</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamPrice">Vis par caméra</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.VentPrice">Vis par ventilation</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamDuration">Durée de la surveillance</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamMaxCharges">Charges maximum de la surveillance</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamRechargeTasks">Tâches pour une charge de plus</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CantMoveDuringCam">Immobile pendant la surveillance</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

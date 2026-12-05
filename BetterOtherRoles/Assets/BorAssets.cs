@@ -166,6 +166,17 @@ public static class BorAssets
     // Footprint seen by the Detective (BetterOtherRoles 1.7.1 Footprint.png), in the color of the player.
     public static LoadableAsset<Sprite> Footprint { get; } = Resource("BetterOtherRoles.Resources.Hud.Footprint.png", 600f);
 
+    // Buttons and sealed vents of the Security Guard (BetterOtherRoles 1.7.1).
+    public static LoadableAsset<Sprite> SecurityGuardSealButton { get; } = Resource(ButtonsPath + "SecurityGuardSealButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> SecurityGuardCameraButton { get; } = Resource(ButtonsPath + "SecurityGuardCameraButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> AnimatedVentSealed { get; } = Resource("BetterOtherRoles.Resources.Vents.AnimatedVentSealed.png", 185f);
+
+    public static LoadableAsset<Sprite> StaticVentSealed { get; } = Resource("BetterOtherRoles.Resources.Vents.StaticVentSealed.png", 160f);
+
+    public static LoadableAsset<Sprite> FungleVentSealed { get; } = Resource("BetterOtherRoles.Resources.Vents.FungleVentSealed.png", 160f);
+
     public static LoadableAsset<Sprite> DeputyHandcuffed { get; } =
         Resource(ButtonsPath + "DeputyHandcuffed.png", ButtonPixelsPerUnit);
 

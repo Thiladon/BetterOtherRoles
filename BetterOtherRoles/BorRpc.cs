@@ -77,4 +77,6 @@ public enum BorRpc : uint
     MedicReport,
     SwapperSwap,
     SnitchShareRoom,
+    SecurityGuardPlaceCamera,
+    SecurityGuardSealVent,
 }
