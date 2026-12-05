@@ -80,4 +80,6 @@ public enum BorRpc : uint
     SecurityGuardPlaceCamera,
     SecurityGuardSealVent,
     MediumSoulInfo,
+    TrapperSetTrap,
+    TrapperTriggerTrap,
 }

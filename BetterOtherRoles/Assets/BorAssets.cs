@@ -182,6 +182,11 @@ public static class BorAssets
 
     public static LoadableAsset<Sprite> MediumQuestionButton { get; } = Resource(ButtonsPath + "MediumQuestionButton.png", ButtonPixelsPerUnit);
 
+    // Trap of the Trapper and its button (BetterOtherRoles 1.7.1 Trapper_Trap_Ingame.png, Trapper_Place_Button.png).
+    public static LoadableAsset<Sprite> TrapperTrap { get; } = Resource("BetterOtherRoles.Resources.Hud.TrapperTrap.png", 300f);
+
+    public static LoadableAsset<Sprite> TrapperPlaceButton { get; } = Resource(ButtonsPath + "TrapperPlaceButton.png", ButtonPixelsPerUnit);
+
     public static LoadableAsset<Sprite> DeputyHandcuffed { get; } =
         Resource(ButtonsPath + "DeputyHandcuffed.png", ButtonPixelsPerUnit);
 
