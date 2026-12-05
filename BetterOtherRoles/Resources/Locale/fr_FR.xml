@@ -449,6 +449,14 @@
   <string name="BetterOtherRoles.Option.Portalmaker.LogOnlyColorType">Le journal ne montre que le type de couleur</string>
   <string name="BetterOtherRoles.Option.Portalmaker.LogShowsTime">Le journal montre l'heure</string>
   <string name="BetterOtherRoles.Option.Portalmaker.CanPortalFromAnywhere">Peut rejoindre un portail de n'importe où</string>
+  <!-- Engineer - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Engineer">Ingénieur</string>
+  <string name="BetterOtherRoles.Role.Engineer.IntroBlurb">Entretenez les systèmes importants du vaisseau</string>
+  <string name="BetterOtherRoles.Role.Engineer.TabDescription">Réparez le vaisseau</string>
+  <string name="BetterOtherRoles.Role.EngineerRepair">Réparer</string>
+  <!-- Engineer Options -->
+  <string name="BetterOtherRoles.Option.Engineer.NumberOfFixes">Nombre de réparations de sabotage</string>
+  <string name="BetterOtherRoles.Option.Engineer.HighlightForImpostors">Les imposteurs voient les ventilations en surbrillance</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>

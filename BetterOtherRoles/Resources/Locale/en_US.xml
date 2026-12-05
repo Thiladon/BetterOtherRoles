@@ -449,6 +449,14 @@
   <string name="BetterOtherRoles.Option.Portalmaker.LogOnlyColorType">Portalmaker Log Only Shows Color Type</string>
   <string name="BetterOtherRoles.Option.Portalmaker.LogShowsTime">Log Shows Time</string>
   <string name="BetterOtherRoles.Option.Portalmaker.CanPortalFromAnywhere">Can Port To Portal From Everywhere</string>
+  <!-- Engineer - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Engineer">Engineer</string>
+  <string name="BetterOtherRoles.Role.Engineer.IntroBlurb">Maintain important systems on the ship</string>
+  <string name="BetterOtherRoles.Role.Engineer.TabDescription">Repair the ship</string>
+  <string name="BetterOtherRoles.Role.EngineerRepair">Repair</string>
+  <!-- Engineer Options -->
+  <string name="BetterOtherRoles.Option.Engineer.NumberOfFixes">Number Of Sabotage Fixes</string>
+  <string name="BetterOtherRoles.Option.Engineer.HighlightForImpostors">Impostors See Vents Highlighted</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

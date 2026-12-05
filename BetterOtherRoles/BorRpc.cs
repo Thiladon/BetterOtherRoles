@@ -69,4 +69,6 @@ public enum BorRpc : uint
     MayorSetVoteTwice,
     PortalmakerPlace,
     PortalmakerUse,
+    EngineerFixLights,
+    EngineerUsedRepair,
 }
