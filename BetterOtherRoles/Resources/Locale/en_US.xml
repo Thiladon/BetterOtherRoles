@@ -381,6 +381,19 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
+  <!-- Swapper - Crewmate Power -->
+  <string name="BetterOtherRoles.Role.Swapper">Swapper</string>
+  <string name="BetterOtherRoles.Role.Swapper.IntroBlurb">Swap votes to exile the [color=#FF1919FF]Impostors[/color]</string>
+  <string name="BetterOtherRoles.Role.Swapper.TabDescription">Swap votes</string>
+  <string name="BetterOtherRoles.Role.Swapper.Swaps">Swaps: {0}</string>
+  <string name="BetterOtherRoles.Role.Swapper.Confirm">Confirm Swap</string>
+  <string name="BetterOtherRoles.Role.Swapper.Swapping">Swapping!</string>
+  <string name="BetterOtherRoles.Role.Swapper.NoEmergency">The Swapper can't start an emergency meeting</string>
+  <!-- Swapper Options -->
+  <string name="BetterOtherRoles.Option.Swapper.CanCallEmergency">Swapper Can Call Emergency Meeting</string>
+  <string name="BetterOtherRoles.Option.Swapper.CanOnlySwapOthers">Swapper Can Only Swap Others</string>
+  <string name="BetterOtherRoles.Option.Swapper.InitialCharges">Initial Swap Charges</string>
+  <string name="BetterOtherRoles.Option.Swapper.RechargeTasks">Number Of Tasks Needed For Recharging</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

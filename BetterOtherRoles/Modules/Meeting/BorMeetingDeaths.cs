@@ -55,6 +55,7 @@ public static class BorMeetingDeaths
 
         Info($"[Meeting] {target.Data.PlayerName} killed during the meeting (from the {from}): had voted {area!.DidVote}, area set dead, state {meeting.state}, victim is me {target.AmOwner}");
         Guesser.BorGuesser.OnMeetingDeath(target);
+        Roles.BorSwapper.OnMeetingDeath(target);
         if (area!.DidVote)
             area.UnsetVote();
         area.SetDead(true);
