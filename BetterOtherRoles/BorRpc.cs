@@ -71,4 +71,5 @@ public enum BorRpc : uint
     PortalmakerUse,
     EngineerFixLights,
     EngineerUsedRepair,
+    DetectiveReport,
 }

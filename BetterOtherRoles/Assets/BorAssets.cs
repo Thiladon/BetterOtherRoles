@@ -151,6 +151,9 @@ public static class BorAssets
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 
+    // Footprint seen by the Detective (BetterOtherRoles 1.7.1 Footprint.png), in the color of the player.
+    public static LoadableAsset<Sprite> Footprint { get; } = Resource("BetterOtherRoles.Resources.Hud.Footprint.png", 600f);
+
     public static LoadableAsset<Sprite> DeputyHandcuffed { get; } =
         Resource(ButtonsPath + "DeputyHandcuffed.png", ButtonPixelsPerUnit);
 
