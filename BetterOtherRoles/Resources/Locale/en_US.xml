@@ -381,6 +381,14 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
+  <!-- Engineer - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Engineer">Engineer</string>
+  <string name="BetterOtherRoles.Role.Engineer.IntroBlurb">Maintain important systems on the ship</string>
+  <string name="BetterOtherRoles.Role.Engineer.TabDescription">Repair the ship</string>
+  <string name="BetterOtherRoles.Role.EngineerRepair">Repair</string>
+  <!-- Engineer Options -->
+  <string name="BetterOtherRoles.Option.Engineer.NumberOfFixes">Number Of Sabotage Fixes</string>
+  <string name="BetterOtherRoles.Option.Engineer.HighlightForImpostors">Impostors See Vents Highlighted</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>

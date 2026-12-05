@@ -63,4 +63,6 @@ public enum BorRpc : uint
     CleanerFadeStart,
     CleanerFadeCancel,
     WitchSpell,
+    EngineerFixLights,
+    EngineerUsedRepair,
 }

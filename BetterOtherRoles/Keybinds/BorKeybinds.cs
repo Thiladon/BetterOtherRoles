@@ -227,4 +227,14 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(WitchRole));
+
+    /// <summary>
+    ///     Gets the Engineer repair keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind EngineerRepair { get; } = new BorKeybind(
+        "bor_engineer_repair",
+        "BetterOtherRoles.Role.EngineerRepair",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(BorEngineerRole));
 }
