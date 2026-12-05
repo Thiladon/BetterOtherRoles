@@ -121,6 +121,17 @@ public static class BorAssets
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 
+    // Buttons and sealed vents of the Security Guard (BetterOtherRoles 1.7.1).
+    public static LoadableAsset<Sprite> SecurityGuardSealButton { get; } = Resource(ButtonsPath + "SecurityGuardSealButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> SecurityGuardCameraButton { get; } = Resource(ButtonsPath + "SecurityGuardCameraButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> AnimatedVentSealed { get; } = Resource("BetterOtherRoles.Resources.Vents.AnimatedVentSealed.png", 185f);
+
+    public static LoadableAsset<Sprite> StaticVentSealed { get; } = Resource("BetterOtherRoles.Resources.Vents.StaticVentSealed.png", 160f);
+
+    public static LoadableAsset<Sprite> FungleVentSealed { get; } = Resource("BetterOtherRoles.Resources.Vents.FungleVentSealed.png", 160f);
+
     public static LoadableAsset<Sprite> DeputyHandcuffed { get; } =
         Resource(ButtonsPath + "DeputyHandcuffed.png", ButtonPixelsPerUnit);
 

@@ -381,6 +381,24 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
+  <!-- Security Guard - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.SecurityGuard">Security Guard</string>
+  <string name="BetterOtherRoles.Role.SecurityGuard.IntroBlurb">Seal vents and place cameras</string>
+  <string name="BetterOtherRoles.Role.SecurityGuard.TabDescription">Seal vents and place cameras</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardSeal">Seal Vent</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardCamera">Place Camera</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardCams">Security</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardDoorLog">Door Log</string>
+  <!-- Security Guard Options -->
+  <string name="BetterOtherRoles.Option.SecurityGuard.Cooldown">Security Guard Cooldown</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.StartCooldown">Security Guard Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.TotalScrews">Security Guard Number Of Screws</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamPrice">Number Of Screws Per Cam</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.VentPrice">Number Of Screws Per Vent</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamDuration">Security Guard Duration</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamMaxCharges">Gadget Max Charges</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamRechargeTasks">Number Of Tasks Needed For Recharging</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CantMoveDuringCam">Cant Move During Cam Duration</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
