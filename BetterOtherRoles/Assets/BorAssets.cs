@@ -118,6 +118,18 @@ public static class BorAssets
     public static LoadableAsset<Sprite> WitchSpelled { get; } =
         Resource(ButtonsPath + "SpellButtonMeeting.png", 225f);
 
+    public static LoadableAsset<Sprite> BomberPlantButton { get; } =
+        Resource(ButtonsPath + "BomberPlantButton.png", ButtonPixelsPerUnit);
+
+    public static LoadableAsset<Sprite> BomberDefuseButton { get; } =
+        Resource(ButtonsPath + "BomberDefuseButton.png", ButtonPixelsPerUnit);
+
+    // Bomb on the ground (BetterOtherRoles 1.7.1, 300 pixels per unit) and its disc showing the hearing range (the
+    // size is set by the module: BetterOtherRoles 1.7.1 loads it with 110 / range pixels per unit).
+    public static LoadableAsset<Sprite> Bomb { get; } = Resource("BetterOtherRoles.Resources.Bomber.Bomb.png", 300f);
+
+    public static LoadableAsset<Sprite> BombBackground { get; } = Resource("BetterOtherRoles.Resources.Bomber.BombBackground.png");
+
     // Arrow on the edge of the screen (BetterOtherRoles 1.7.1, 200 pixels per unit).
     public static LoadableAsset<Sprite> Arrow { get; } = Resource("BetterOtherRoles.Resources.Hud.Arrow.png", 200f);
 

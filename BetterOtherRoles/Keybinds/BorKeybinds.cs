@@ -227,4 +227,23 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(WitchRole));
+
+    /// <summary>
+    ///     Gets the Bomber plant keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind BomberPlant { get; } = new BorKeybind(
+        "bor_bomber_plant",
+        "BetterOtherRoles.Role.BomberPlant",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(BomberRole));
+
+    /// <summary>
+    ///     Gets the defuse keybind: any player can defuse a bomb (BetterOtherRoles 1.7.1 ActionDefuseBomb), so no role.
+    /// </summary>
+    public static MiraKeybind BomberDefuse { get; } = new BorKeybind(
+        "bor_bomber_defuse",
+        "BetterOtherRoles.Role.BomberDefuse",
+        KeyboardKeyCode.G,
+        ControllerButton.East);
 }

@@ -381,6 +381,20 @@
   <string name="BetterOtherRoles.Option.Witch.Duration">Durée de l'incantation</string>
   <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Déclencher aussi le délai de meurtre</string>
   <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voter contre la sorcière sauve les cibles</string>
+  <!-- Bomber - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Bomber">Artificier</string>
+  <string name="BetterOtherRoles.Role.Bomber.IntroBlurb">Posez des bombes pour tout faire sauter</string>
+  <string name="BetterOtherRoles.Role.Bomber.TabDescription">Posez une bombe qui explose après un délai et tue tous les joueurs autour ; toute personne proche peut la désamorcer</string>
+  <string name="BetterOtherRoles.Role.BomberPlant">Poser</string>
+  <string name="BetterOtherRoles.Role.BomberDefuse">Désamorcer</string>
+  <!-- Bomber Options -->
+  <string name="BetterOtherRoles.Option.Bomber.Cooldown">Délai de la bombe</string>
+  <string name="BetterOtherRoles.Option.Bomber.StartCooldown">Délai de départ de la bombe</string>
+  <string name="BetterOtherRoles.Option.Bomber.DestructionTime">Temps avant l'explosion</string>
+  <string name="BetterOtherRoles.Option.Bomber.DestructionRange">Rayon de l'explosion</string>
+  <string name="BetterOtherRoles.Option.Bomber.HearRange">Distance d'écoute de la bombe</string>
+  <string name="BetterOtherRoles.Option.Bomber.DefuseDuration">Durée du désamorçage</string>
+  <string name="BetterOtherRoles.Option.Bomber.ActiveAfter">Bombe active après</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Déchu</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">Vous êtes déchu</string>
@@ -921,6 +935,7 @@ Installe la même version que l'hôte.</string>
   <string name="BetterOtherRoles.Summary.KilledBy">par {0}</string>
   <string name="BetterOtherRoles.Summary.Cleaned">nettoyé(e)</string>
   <string name="BetterOtherRoles.Summary.DiedToSheriff">Justice</string>
+  <string name="BetterOtherRoles.Summary.DiedToBomber">Explosé</string>
   <string name="BetterOtherRoles.Summary.Suicide">Suicide</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Bavure</string>
   <string name="BetterOtherRoles.Summary.DiedToThief">Volé(e)</string>
