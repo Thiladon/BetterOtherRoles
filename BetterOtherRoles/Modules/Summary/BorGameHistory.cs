@@ -283,6 +283,22 @@ public static class BorGameHistory
         Info($"[Summary] Wrong guess of {guesser.Data.PlayerName}: {role}");
     }
 
+    /// <summary>
+    ///     A body cleaned by the Cleaner, on every client: the body shows as cleaned in the summary, and the Cleaner keeps
+    ///     the name and the round of each body it cleaned (AmongStat Cleaned and BodiesCleaned).
+    /// </summary>
+    /// <param name="cleaner">The Cleaner.</param>
+    /// <param name="bodyId">The player of the body.</param>
+    public static void RecordClean(PlayerControl cleaner, byte bodyId)
+    {
+        var body = GameData.Instance ? GameData.Instance.GetPlayerById(bodyId) : null;
+        if (!cleaner || !cleaner.Data || !body || !body!.Object) return;
+
+        GetOrAdd(body.Object).Cleaned = true;
+        GetOrAdd(cleaner).BodiesCleaned.Add(new VictimRecord(body.PlayerName, CurrentRound));
+        Info($"[Summary] Body of {body.PlayerName} cleaned by {cleaner.Data.PlayerName} in round {CurrentRound}");
+    }
+
     private static PlayerRecord GetOrAdd(PlayerControl player)
     {
         if (Records.TryGetValue(player.PlayerId, out var record)) return record;
@@ -407,4 +423,14 @@ public sealed class PlayerRecord(byte playerId, string playerName)
     public RoleRecord? MisguessedRole { get; set; }
 
     public List<VictimRecord> Victims { get; } = [];
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the body of the player was cleaned by the Cleaner.
+    /// </summary>
+    public bool Cleaned { get; set; }
+
+    /// <summary>
+    ///     Gets the bodies the player cleaned as Cleaner, with their round.
+    /// </summary>
+    public List<VictimRecord> BodiesCleaned { get; } = [];
 }

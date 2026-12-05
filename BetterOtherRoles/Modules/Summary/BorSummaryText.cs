@@ -167,6 +167,8 @@ public static class BorSummaryText
             death.Append(" (").Append(misguess.Color.ToTextColor()).Append(misguess.Name).Append("</color>)");
         if (full && record.KillerName != null)
             death.Append(' ').Append(string.Format(BetterOtherRolesPlugin.Culture, Get("KilledBy", "by {0}"), record.KillerName));
+        if (record.Cleaned)
+            death.Append(", ").Append(Get("Cleaned", "cleaned"));
 
         if (record.Death != DeathCause.Alive)
             death.Append(" (").Append(Round(record.DeathRound)).Append(')');

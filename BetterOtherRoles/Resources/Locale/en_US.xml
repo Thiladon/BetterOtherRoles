@@ -355,8 +355,19 @@
   <string name="BetterOtherRoles.Role.Cleaner.IntroBlurb">Kill everyone and leave no traces</string>
   <string name="BetterOtherRoles.Role.Cleaner.TabDescription">Clean up dead bodies; cleaning and killing share one cooldown</string>
   <string name="BetterOtherRoles.Role.CleanerClean">Clean</string>
+  <string name="BetterOtherRoles.Role.CleanerCleaning">Cleaning...</string>
   <!-- Cleaner Options -->
   <string name="BetterOtherRoles.Option.Cleaner.Cooldown">Cleaner Cooldown</string>
+  <string name="BetterOtherRoles.Option.Cleaner.Uses">Cleans Per Game</string>
+  <string name="BetterOtherRoles.Option.Cleaner.Range">Clean Range</string>
+  <string name="BetterOtherRoles.Option.Cleaner.RangeReport">Report</string>
+  <string name="BetterOtherRoles.Option.Cleaner.RangeLong">Long</string>
+  <string name="BetterOtherRoles.Option.Cleaner.RangeMedium">Medium</string>
+  <string name="BetterOtherRoles.Option.Cleaner.RangeShort">Short</string>
+  <string name="BetterOtherRoles.Option.Cleaner.Duration">Clean Duration</string>
+  <string name="BetterOtherRoles.Option.Cleaner.MustStayInRange">Body Must Stay In Range</string>
+  <string name="BetterOtherRoles.Option.Cleaner.MustStayStill">Must Stay Still While Cleaning</string>
+  <string name="BetterOtherRoles.Option.Cleaner.CanKillWithTeammate">Can Kill With A Teammate Still Alive</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
@@ -827,6 +838,7 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.Alive">Alive</string>
   <string name="BetterOtherRoles.Summary.Killed">Killed</string>
   <string name="BetterOtherRoles.Summary.KilledBy">by {0}</string>
+  <string name="BetterOtherRoles.Summary.Cleaned">cleaned</string>
   <string name="BetterOtherRoles.Summary.DiedToSheriff">Justice</string>
   <string name="BetterOtherRoles.Summary.Suicide">Suicide</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Misfire</string>

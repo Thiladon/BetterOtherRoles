@@ -60,4 +60,6 @@ public enum BorRpc : uint
     MorphlingUnmorph,
     BountyHunterBounty,
     CleanerClean,
+    CleanerFadeStart,
+    CleanerFadeCancel,
 }
