@@ -357,4 +357,14 @@ public static class BorKeybinds
         KeyboardKeyCode.G,
         ControllerButton.East,
         typeof(SecurityGuardRole));
+
+    /// <summary>
+    ///     Gets the Medium question keybind, on the role ability key as in BetterOtherRoles 1.7.1 (ActionQuaternary).
+    /// </summary>
+    public static MiraKeybind MediumQuestion { get; } = new BorKeybind(
+        "bor_medium_question",
+        "BetterOtherRoles.Role.MediumQuestion",
+        KeyboardKeyCode.F,
+        ControllerButton.RightTrigger,
+        typeof(MediumRole));
 }

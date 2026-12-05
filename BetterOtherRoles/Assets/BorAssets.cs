@@ -177,6 +177,11 @@ public static class BorAssets
 
     public static LoadableAsset<Sprite> FungleVentSealed { get; } = Resource("BetterOtherRoles.Resources.Vents.FungleVentSealed.png", 160f);
 
+    // Soul seen by the Medium and its question button (BetterOtherRoles 1.7.1 Soul.png, MediumButton.png).
+    public static LoadableAsset<Sprite> MediumSoul { get; } = Resource("BetterOtherRoles.Resources.Hud.Soul.png", 500f);
+
+    public static LoadableAsset<Sprite> MediumQuestionButton { get; } = Resource(ButtonsPath + "MediumQuestionButton.png", ButtonPixelsPerUnit);
+
     public static LoadableAsset<Sprite> DeputyHandcuffed { get; } =
         Resource(ButtonsPath + "DeputyHandcuffed.png", ButtonPixelsPerUnit);
 

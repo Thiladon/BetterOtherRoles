@@ -79,4 +79,5 @@ public enum BorRpc : uint
     SnitchShareRoom,
     SecurityGuardPlaceCamera,
     SecurityGuardSealVent,
+    MediumSoulInfo,
 }
