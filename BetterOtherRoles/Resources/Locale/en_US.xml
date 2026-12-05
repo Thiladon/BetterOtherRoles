@@ -571,6 +571,14 @@
   <string name="BetterOtherRoles.Option.SecurityGuard.CamMaxCharges">Gadget Max Charges</string>
   <string name="BetterOtherRoles.Option.SecurityGuard.CamRechargeTasks">Number Of Tasks Needed For Recharging</string>
   <string name="BetterOtherRoles.Option.SecurityGuard.CantMoveDuringCam">Cant Move During Cam Duration</string>
+  <!-- Nice Guesser - Crewmate Killing -->
+  <string name="BetterOtherRoles.Role.NiceGuesser">Nice Guesser</string>
+  <string name="BetterOtherRoles.Role.NiceGuesser.IntroBlurb">Guess and shoot</string>
+  <string name="BetterOtherRoles.Role.NiceGuesser.TabDescription">In a meeting, guess the role of a player with the target on their line: right, they die; wrong, you die</string>
+  <!-- Nice Guesser Options -->
+  <string name="BetterOtherRoles.Option.NiceGuesser.NumberOfShots">Number Of Shots</string>
+  <string name="BetterOtherRoles.Option.NiceGuesser.MultipleShotsPerMeeting">Can Shoot Multiple Times Per Meeting</string>
+  <string name="BetterOtherRoles.Option.NiceGuesser.KillsThroughShield">Guesses Ignore The Shield</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
@@ -1052,6 +1060,8 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.DiedToEvilGuesser">Guessed</string>
   <string name="BetterOtherRoles.Summary.SuicideEvilGuesser">Wrong Guess</string>
   <string name="BetterOtherRoles.Summary.DiedToStickyBomber">Blown Up</string>
+  <string name="BetterOtherRoles.Summary.DiedToNiceGuesser">Guessed</string>
+  <string name="BetterOtherRoles.Summary.SuicideNiceGuesser">Wrong Guess</string>
   <string name="BetterOtherRoles.Summary.Ejected">Ejected</string>
   <string name="BetterOtherRoles.Summary.Disconnected">Disconnected</string>
   <string name="BetterOtherRoles.Summary.ChatTitle">Summary of the last game:</string>
