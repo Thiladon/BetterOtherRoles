@@ -245,8 +245,12 @@ public static class BorMedic
         Outlined.Clear();
     }
 
-    // The living Medic who shields a player, or null.
-    private static PlayerControl? GetMedic(PlayerControl player)
+    /// <summary>
+    ///     Gets the living Medic who shields a player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The Medic, or null.</returns>
+    public static PlayerControl? GetMedic(PlayerControl player)
     {
         foreach (var (medicId, targetId) in Shields)
         {

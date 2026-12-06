@@ -399,6 +399,7 @@
   <string name="BetterOtherRoles.Option.Bomber.HearRange">Bomb Hear Range</string>
   <string name="BetterOtherRoles.Option.Bomber.DefuseDuration">Bomb Defuse Duration</string>
   <string name="BetterOtherRoles.Option.Bomber.ActiveAfter">Bomb Is Active After</string>
+  <string name="BetterOtherRoles.Option.Bomber.ImpostorsSeeBomb">Impostors See The Bomb When Planted</string>
   <!-- Sticky Bomber - Impostor Killing -->
   <string name="BetterOtherRoles.Role.StickyBomber">Sticky Bomber</string>
   <string name="BetterOtherRoles.Role.StickyBomber.IntroBlurb">Stick a bomb on a player</string>

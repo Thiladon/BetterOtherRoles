@@ -1,5 +1,6 @@
 using BetterOtherRoles.Assets;
 using BetterOtherRoles.Buttons.Impostor;
+using BetterOtherRoles.Modifiers.Universal;
 using BetterOtherRoles.Modules.Spectators;
 using BetterOtherRoles.Options.Roles.Impostor;
 using BetterOtherRoles.Roles.Impostor;
@@ -7,6 +8,7 @@ using BetterOtherRoles.Utilities;
 using HarmonyLib;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
+using MiraAPI.Modifiers;
 using MiraAPI.Networking;
 using Reactor.Networking.Attributes;
 using Reactor.Networking.Rpc;
@@ -17,11 +19,12 @@ namespace BetterOtherRoles.Modules.Roles;
 
 /// <summary>
 ///     Bomber (BetterOtherRoles 1.7.1 Bomber and Bomb, <see cref="BomberRole"/>): the bombs planted, on every client.
-///     A bomb is seen by its Bomber only until it is active (<see cref="BomberOptions.ActiveAfter"/>); then everyone sees
-///     it and hears its fuse around it (<see cref="BomberOptions.HearRange"/>) while it counts down
-///     (<see cref="BomberOptions.DestructionTime"/>). A player within a unit of an active bomb can defuse it. When it
-///     explodes, the client of the Bomber kills the players in the radius (<see cref="BomberOptions.DestructionRange"/>).
-///     A meeting removes the bombs.
+///     A bomb is seen by its Bomber (and the impostors, <see cref="BomberOptions.ImpostorsSeeBomb"/>) only until it is
+///     active (<see cref="BomberOptions.ActiveAfter"/>); then everyone sees it and hears its fuse around it
+///     (<see cref="BomberOptions.HearRange"/>) while it counts down (<see cref="BomberOptions.DestructionTime"/>). A player
+///     within a unit of an active bomb can defuse it. When it explodes, the host kills the players in the radius
+///     (<see cref="BomberOptions.DestructionRange"/>), even when the Bomber died or left; the shielded ones survive with
+///     the shield animation; the screen shakes for those who hear it. A meeting removes the bombs.
 /// </summary>
 [HarmonyPatch]
 public static class BorBomber
@@ -118,7 +121,7 @@ public static class BorBomber
             Range = options.DestructionRange.Value / 10f,
             Hear = options.HearRange.Value / 10f,
         };
-        Create(bomb, bomber.AmOwner);
+        Create(bomb, SeesAtPlant(bomber));
         Bombs[bomber.PlayerId] = bomb;
         Info($"[Bomber] Bomb planted by {bomber.Data.PlayerName}: active after {bomb.ActiveAfter}, explodes {bomb.DestructionTime} later, range {bomb.Range}, hearing {bomb.Hear}");
     }
@@ -135,14 +138,9 @@ public static class BorBomber
         if (!Bombs.TryGetValue(bomberId, out var bomb)) return;
 
         PlayAt("bombDefused", bomb.Position, bomb.Hear);
+
+        // BetterOtherRoles 1.7.1: the Bomber can plant again after the cooldown (Remove).
         Remove(bomb);
-        var bomber = GameData.Instance ? GameData.Instance.GetPlayerById(bomberId)?.Object : null;
-        if (bomber && bomber!.AmOwner)
-        {
-            // BetterOtherRoles 1.7.1: the Bomber can plant again after the cooldown.
-            Info("[Bomber] The bomb was defused: cooldown of the local Bomber restarted");
-            CustomButtonSingleton<BomberPlantButton>.Instance.ResetCooldownAndOrEffect();
-        }
     }
 
     // Start of a game, on every client.
@@ -214,21 +212,42 @@ public static class BorBomber
             Explode(bomb);
     }
 
+    // The local player sees the bomb as soon as it is planted: its Bomber, and the other impostors with the option.
+    private static bool SeesAtPlant(PlayerControl bomber)
+    {
+        if (bomber.AmOwner) return true;
+
+        var local = PlayerControl.LocalPlayer;
+        return OptionGroupSingleton<BomberOptions>.Instance.ImpostorsSeeBomb.Value && local && local.Data != null && local.Data.Role && local.Data.Role.IsImpostor;
+    }
+
+    // On every client: the sound (BOR), the screen shakes around it, the shields show; the host kills.
     private static void Explode(Bomb bomb)
     {
         Info($"[Bomber] Bomb of {bomb.BomberId} explodes at {bomb.Position}");
         var bomber = GameData.Instance ? GameData.Instance.GetPlayerById(bomb.BomberId)?.Object : null;
-        if (bomber && bomber!.AmOwner)
-            KillAround(bomber, bomb);
+        var inRange = PlayersInRange(bomb);
+        foreach (var player in inRange.Where(x => IsShielded(x, inRange)))
+        {
+            // The attacker of the Medic's flash RPC (the Bomber, or the player when it left) gets the animation from it.
+            var attacker = bomber ? bomber! : player;
+            if (BorMedic.IsShielded(player) && attacker.AmOwner) continue;
+
+            BorShieldEffects.PlayFailedKill(player);
+        }
+
+        if (AmongUsClient.Instance.AmHost)
+            KillAround(bomber, inRange);
 
         PlayAt("bombExplosion", bomb.Position, bomb.Hear);
+        Shake(bomb);
         Remove(bomb);
     }
 
-    // Only the client of the Bomber kills, with the positions it sees (BetterOtherRoles 1.7.1: each client checked
-    // itself); the Bomber dies too in the radius. No kill animation.
-    private static void KillAround(PlayerControl bomber, Bomb bomb)
+    // The living players in the radius, with the positions of this client.
+    private static List<PlayerControl> PlayersInRange(Bomb bomb)
     {
+        var players = new List<PlayerControl>();
         foreach (var player in PlayerControl.AllPlayerControls.ToArray())
         {
             if (!player || player.Data == null || player.Data.IsDead || player.Data.Disconnected) continue;
@@ -236,11 +255,61 @@ public static class BorBomber
 
             var distance = Vector2.Distance(player.transform.position, bomb.Position);
             Info($"[Bomber] {player.Data.PlayerName} is {distance:0.##} from the bomb (range {bomb.Range})");
-            if (distance >= bomb.Range) continue;
-
-            Info($"[Bomber] {player.Data.PlayerName} is killed by the bomb");
-            bomber.RpcCustomMurder(player, MeetingCheck.OutsideMeeting, true, false, true, false, false, false);
+            if (distance < bomb.Range) players.Add(player);
         }
+
+        return players;
+    }
+
+    // Whether a player in the radius survives the explosion: the first death shield, or the shield of a Medic who is
+    // not in the radius too (a Medic dying in the explosion takes its shield with it).
+    private static bool IsShielded(PlayerControl player, List<PlayerControl> inRange)
+    {
+        if (player.HasModifier<FirstKillShieldModifier>()) return true;
+
+        // By id: two Il2Cpp wrappers of the same player are not equal.
+        var medic = BorMedic.GetMedic(player);
+        return medic != null && inRange.All(x => x.PlayerId != medic.PlayerId);
+    }
+
+    // The host kills, with the positions it sees, so the bomb kills even when its Bomber died or left (BOR: each client
+    // checked itself); the Bomber dies too in the radius. No kill animation. The killer is the Bomber, or each victim
+    // when it left the game. The victims are chosen first, then all killed at once, through the shields: a shielded
+    // player survives (the Medic gets the flash), unless their Medic is in the radius too.
+    private static void KillAround(PlayerControl? bomber, List<PlayerControl> players)
+    {
+        var victims = new List<PlayerControl>();
+        foreach (var player in players)
+        {
+            if (!IsShielded(player, players))
+            {
+                victims.Add(player);
+                continue;
+            }
+
+            Info($"[Bomber] {player.Data.PlayerName} is shielded: not killed by the bomb (Medic {BorMedic.IsShielded(player)})");
+            if (BorMedic.IsShielded(player)) BorMedic.RpcAttempt(bomber ? bomber! : player, player.PlayerId);
+        }
+
+        foreach (var player in victims)
+        {
+            var killer = bomber ? bomber! : player;
+            Info($"[Bomber] {player.Data.PlayerName} is killed by the bomb (killer {killer.Data.PlayerName}, Medic shield {BorMedic.IsShielded(player)})");
+            killer.RpcAdvancedCustomMurder(player, MeetingCheck.OutsideMeeting, isIndirect: false, ignoreDefense: true, didSucceed: true,
+                resetKillTimer: false, createDeadBody: true, teleportMurderer: false, showKillAnim: false, playKillSound: false);
+        }
+    }
+
+    // The screen shakes for the players who hear the explosion (TOU-Mira 1.7.9, with the game setting).
+    private static void Shake(Bomb bomb)
+    {
+        var local = PlayerControl.LocalPlayer;
+        if (!local || !HudManager.InstanceExists || !HudManager.Instance.PlayerCam) return;
+
+        var distance = Vector2.Distance(local.GetTruePosition(), bomb.Position);
+        Info($"[Bomber] Local player {distance:0.##} from the explosion (hearing {bomb.Hear}): shakes {distance < bomb.Hear}");
+        if (distance < bomb.Hear)
+            HudManager.Instance.PlayerCam.ShakeScreen(0.4f, 1.5f);
     }
 
     private static void Create(Bomb bomb, bool seenByBomber)
@@ -285,6 +354,22 @@ public static class BorBomber
         bomb.Fuse = null;
         if (bomb.Root)
             Object.Destroy(bomb.Root);
+
+        EndCountdown(bomb.BomberId);
+    }
+
+    // The plant button of the local Bomber counts down to the explosion: once the bomb is gone (exploded, defused,
+    // meeting), its cooldown starts.
+    private static void EndCountdown(byte bomberId)
+    {
+        var local = PlayerControl.LocalPlayer;
+        if (!local || local.PlayerId != bomberId) return;
+
+        var button = CustomButtonSingleton<BomberPlantButton>.Instance;
+        if (button == null || !button.EffectActive) return;
+
+        Info($"[Bomber] Bomb of the local Bomber gone: countdown over at {button.Timer:0.##}, cooldown {button.Cooldown} starts");
+        button.ResetCooldownAndOrEffect();
     }
 
     private static void ClearAll()

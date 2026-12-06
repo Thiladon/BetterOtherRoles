@@ -399,6 +399,7 @@
   <string name="BetterOtherRoles.Option.Bomber.HearRange">Distance d'écoute de la bombe</string>
   <string name="BetterOtherRoles.Option.Bomber.DefuseDuration">Durée du désamorçage</string>
   <string name="BetterOtherRoles.Option.Bomber.ActiveAfter">Bombe active après</string>
+  <string name="BetterOtherRoles.Option.Bomber.ImpostorsSeeBomb">Les imposteurs voient la bombe dès la pose</string>
   <!-- Sticky Bomber - Impostor Killing -->
   <string name="BetterOtherRoles.Role.StickyBomber">Poseur de bombe</string>
   <string name="BetterOtherRoles.Role.StickyBomber.IntroBlurb">Collez une bombe sur un joueur</string>

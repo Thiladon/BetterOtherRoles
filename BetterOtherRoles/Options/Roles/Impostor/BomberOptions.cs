@@ -44,4 +44,10 @@ public sealed class BomberOptions : AbstractRoleOptionGroup<BomberRole>
     /// </summary>
     public ModdedNumberOption ActiveAfter { get; } =
         new("BetterOtherRoles.Option.Bomber.ActiveAfter", 3f, 0.5f, 15f, 0.5f, MiraNumberSuffixes.Seconds);
+
+    /// <summary>
+    ///     Gets whether the other impostors see the bomb as soon as it is planted, as its Bomber (TOU-Mira 1.7.9
+    ///     AllImpsSeeBomb); otherwise they see it once it is active, as everyone.
+    /// </summary>
+    public ModdedToggleOption ImpostorsSeeBomb { get; } = new("BetterOtherRoles.Option.Bomber.ImpostorsSeeBomb", true);
 }
