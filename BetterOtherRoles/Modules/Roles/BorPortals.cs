@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Text;
 using BetterOtherRoles.Assets;
+using BetterOtherRoles.Buttons.Crewmate;
 using BetterOtherRoles.Options.Roles.Crewmate;
 using BetterOtherRoles.Roles.Crewmate;
 using BetterOtherRoles.Utilities;
@@ -8,6 +9,7 @@ using HarmonyLib;
 using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
+using MiraAPI.Hud;
 using MiraAPI.Translation;
 using MiraAPI.Utilities.Assets;
 using Reactor.Networking.Attributes;
@@ -31,8 +33,8 @@ public static class BorPortals
     /// </summary>
     public const float TeleportDuration = 3.4166666667f;
 
-    // How close to a portal a player must be to use it.
-    private const float UseDistance = 0.25f;
+    // How close to a portal a player must be to use it (BOR: 0.25, too short for the user).
+    private const float UseDistance = 0.6f;
 
     private const int FrameCount = 205;
     private const string AnimationPath = "BetterOtherRoles.Resources.PortalAnimation.";
@@ -196,8 +198,11 @@ public static class BorPortals
         {
             if (!local) yield break;
 
+            // Not NetTransform.Halt() each frame as BOR: in this game, each Halt moves the local sequence id on, so the
+            // other clients dropped the snaps (and slid the player from one portal to the other).
             local.moveable = false;
-            local.NetTransform.Halt();
+            if (local.MyPhysics && local.MyPhysics.body)
+                local.MyPhysics.body.velocity = Vector2.zero;
             if (!moved && time >= TeleportDuration / 2f && !MeetingHud.Instance)
             {
                 local.NetTransform.RpcSnapTo(exit);
@@ -274,6 +279,15 @@ public static class BorPortals
         First.Root.SetActive(true);
         Second.Root.SetActive(true);
         Open = true;
+
+        // MiraAPI shows the enabled buttons when the HUD comes back, before this: the use buttons are shown here.
+        var role = PlayerControl.LocalPlayer && PlayerControl.LocalPlayer.Data ? PlayerControl.LocalPlayer.Data.Role : null;
+        if (role)
+        {
+            CustomButtonSingleton<UsePortalButton>.Instance.SetActive(true, role!);
+            CustomButtonSingleton<PortalmakerMoveButton>.Instance.SetActive(true, role!);
+        }
+
         Info($"[Portalmaker] Portals open: {First.Room} and {Second.Room}");
     }
 
@@ -323,9 +337,19 @@ public static class BorPortals
             var local = PlayerControl.LocalPlayer;
             Root.SetActive(local && local.Data != null && local.Data.Role is PortalmakerRole);
 
-            var hud = HudManager.Instance;
-            var room = hud && hud.roomTracker && hud.roomTracker.LastRoom ? hud.roomTracker.LastRoom.RoomId : SystemTypes.Outside;
-            Room = TranslationController.Instance.GetString(room);
+            // The room of the portal from its position, the same on every client (not the room tracker of the local HUD).
+            Room = TranslationController.Instance.GetString(FindRoom(position));
+        }
+
+        private static SystemTypes FindRoom(Vector2 position)
+        {
+            foreach (var room in ShipStatus.Instance.AllRooms)
+            {
+                if (room && room.RoomId != SystemTypes.Hallway && room.roomArea && room.roomArea.OverlapPoint(position))
+                    return room.RoomId;
+            }
+
+            return SystemTypes.Outside;
         }
 
         public GameObject Root { get; }

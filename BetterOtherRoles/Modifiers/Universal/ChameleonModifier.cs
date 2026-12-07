@@ -82,24 +82,6 @@ public sealed class ChameleonModifier : BorGameModifier
         }
     }
 
-    // The outline of a target (kill button...) fades with the Chameleon (BetterOtherRoles setPlayerOutline).
-    [HarmonyPatch(typeof(CosmeticsLayer), nameof(CosmeticsLayer.SetOutline))]
-    [HarmonyPostfix]
-    public static void SetOutlinePostfix(CosmeticsLayer __instance)
-    {
-        if (LastMoved.Count == 0) return;
-
-        foreach (var player in PlayerControl.AllPlayerControls)
-        {
-            if (!player || player.cosmetics != __instance || !player.HasModifier<ChameleonModifier>()) continue;
-
-            var body = __instance.currentBodySprite?.BodySprite;
-            var material = body ? body!.material : null;
-            if (material) material!.SetColor("_OutlineColor", material.GetColor("_OutlineColor").SetAlpha(Visibility(player.PlayerId)));
-            return;
-        }
-    }
-
     private static void SetAlpha(PlayerControl player, float visibility, float petVisibility)
     {
         var cosmetics = player.cosmetics;
@@ -109,6 +91,12 @@ public sealed class ChameleonModifier : BorGameModifier
         try
         {
             cosmetics.SetPhantomRoleAlpha(visibility);
+
+            // The outline of a target (kill button...) fades too (BetterOtherRoles setPlayerOutline). Not with a patch
+            // on CosmeticsLayer.SetOutline: patching it loses the color passed (Il2Cpp Nullable<Color>), outlines turn white.
+            var material = cosmetics.currentBodySprite.BodySprite.material;
+            if (material && material.GetFloat("_Outline") > 0f)
+                material.SetColor("_OutlineColor", material.GetColor("_OutlineColor").SetAlpha(visibility));
             if (cosmetics.skin && cosmetics.skin.layer) cosmetics.skin.layer.color = cosmetics.skin.layer.color.SetAlpha(visibility);
             if (cosmetics.currentPet) cosmetics.currentPet.SetAlpha(petVisibility);
             if (AmongUs.Data.DataManager.Settings.Accessibility.ColorBlindMode && cosmetics.colorBlindText)
