@@ -61,7 +61,7 @@ public static class BorVulture
         if (!vulture || vulture.Data == null || AliveRolePatches.GetRole(vulture) is not VultureRole) return;
 
         var body = Helpers.GetBodyById(bodyId);
-        if (!body || body!.Reported) // TEMPORARY (debug logs)
+        if (!body || body!.Reported) // Development Debug Log
             Warning($"[Vulture] Eat refused: body {bodyId} {(body ? "already reported" : "not found")}");
         if (!body || body!.Reported) return;
 
@@ -77,7 +77,7 @@ public static class BorVulture
     public static void CheckEndCriteriaPrefix()
     {
         if (_ended || EatenBodies.Count == 0 || !AmongUsClient.Instance.AmHost || !GameData.Instance) return;
-        LogTestModeBlock(); // TEMPORARY (debug logs)
+        LogTestModeBlock(); // Development Debug Log
         if (Options.BorDevOptions.IsTestModeActive && !Patches.Misc.TestModePatches.GameEndsAllowed) return;
 
         foreach (var (vultureId, eaten) in EatenBodies)
@@ -96,10 +96,10 @@ public static class BorVulture
     // Host: the game over was sent.
     private static bool _ended;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static bool _testModeBlockLogged;
 
-    // TEMPORARY (debug logs): once per state change, whether a Vulture win is blocked by the test mode.
+    // Development Debug Log: once per state change, whether a Vulture win is blocked by the test mode.
     private static void LogTestModeBlock()
     {
         var blocked = Options.BorDevOptions.IsTestModeActive && !Patches.Misc.TestModePatches.GameEndsAllowed && EatenBodies.Values.Any(x => x >= BodiesToWin);

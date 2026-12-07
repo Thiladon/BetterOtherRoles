@@ -48,7 +48,7 @@ public static class DeputyPromotion
     [HarmonyPrefix]
     public static void PlayerControlDiePrefix(PlayerControl __instance)
     {
-        if (__instance.Data?.Role is SheriffRole) // TEMPORARY (debug logs)
+        if (__instance.Data?.Role is SheriffRole) // Development Debug Log
             Info($"[Deputy] Sheriff {__instance.Data.PlayerName} dies: recorded as the lost Sheriff");
         if (__instance.Data?.Role is SheriffRole)
             _lostSheriff = __instance;
@@ -57,7 +57,7 @@ public static class DeputyPromotion
     [RegisterEvent]
     public static void PlayerDeathHandler(PlayerDeathEvent @event)
     {
-        if (@event.Player == _lostSheriff) // TEMPORARY (debug logs)
+        if (@event.Player == _lostSheriff) // Development Debug Log
             Info($"[Deputy] Death of the Sheriff seen, promotion mode {Mode}");
         if (@event.Player == _lostSheriff && Mode == DeputyPromotionMode.Immediately)
             RequestCheck();

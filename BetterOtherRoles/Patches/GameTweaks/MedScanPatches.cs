@@ -25,7 +25,7 @@ public static class MedScanPatches
 
     private static Vector3 _offset;
 
-    private static bool _walkLogged; // TEMPORARY (debug logs)
+    private static bool _walkLogged; // Development Debug Log
 
     private static GameTweaksOptions Options => OptionGroupSingleton<GameTweaksOptions>.Instance;
 
@@ -50,7 +50,7 @@ public static class MedScanPatches
     public static void BeginPostfix()
     {
         _offset = Vector3.zero;
-        _walkLogged = false; // TEMPORARY (debug logs)
+        _walkLogged = false; // Development Debug Log
         Info($"[MedScan] Scan opened, parallel scans: {Options.ParallelMedScans.Value}, random position: {Options.RandomScanPosition.Value}, scanner found: {ShipStatus.Instance && ShipStatus.Instance.MedScanner}");
         if (!Options.RandomScanPosition.Value || !ShipStatus.Instance || !ShipStatus.Instance.MedScanner) return;
 

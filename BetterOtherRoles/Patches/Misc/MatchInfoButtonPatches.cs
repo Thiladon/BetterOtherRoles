@@ -12,7 +12,7 @@ namespace BetterOtherRoles.Patches.Misc;
 [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
 public static class MatchInfoButtonPatches
 {
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static string? _lastReason;
 
     [HarmonyPostfix]
@@ -22,12 +22,12 @@ public static class MatchInfoButtonPatches
 
         if (_lastReason != GetReason())
             Info($"[MatchInfo] Guide button {GetReason()}");
-        _lastReason = GetReason(); // TEMPORARY (debug logs)
+        _lastReason = GetReason(); // Development Debug Log
         if (InLobby() || (AmongUsClient.Instance.IsGameStarted && (!IntroStatePatches.IntroEnded || ExileController.Instance)))
             __instance.MatchInfoButton.gameObject.SetActive(false);
     }
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static string GetReason()
     {
         if (InLobby()) return "hidden (lobby)";

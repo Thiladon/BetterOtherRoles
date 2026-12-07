@@ -14,7 +14,7 @@ public static class VentModePatches
     public static bool SetButtonsPrefix(bool enabled)
     {
         var local = PlayerControl.LocalPlayer;
-        if (enabled) // TEMPORARY (debug logs)
+        if (enabled) // Development Debug Log
             Info($"[VentMode] Vent arrows asked for {(local && local.Data != null ? local.Data.PlayerName : "?")}, mode: {(local && local.Data != null && local.Data.Role is IBorVentRole ventRole ? ventRole.VentMode.ToString() : "not a BOR vent role")} (hidden if Hide)");
         return !enabled || !local || local.Data == null || local.Data.Role is not IBorVentRole role || role.VentMode != BorVentMode.Hide;
     }

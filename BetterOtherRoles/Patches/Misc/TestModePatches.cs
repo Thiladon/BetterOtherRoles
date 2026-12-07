@@ -167,7 +167,7 @@ public static class TestModePatches
 
     private static GameOverReason? _lastBlocked;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static bool? _loggedSpawnWindow;
 
     // ---------------------------------------------------------------------------------------------------------------
@@ -188,7 +188,7 @@ public static class TestModePatches
         var spawnWindow = Minigame.Instance && Minigame.Instance.TryCast<SpawnInMinigame>();
         if (_loggedSpawnWindow != spawnWindow)
             Info($"[TestMode] Host chat in game: spawn room window {spawnWindow}, chat shown {chatShown}");
-        _loggedSpawnWindow = spawnWindow; // TEMPORARY (debug logs)
+        _loggedSpawnWindow = spawnWindow; // Development Debug Log
         if (spawnWindow && chatShown)
             __instance.Chat.SetVisible(false);
         else if (!spawnWindow && !chatShown)

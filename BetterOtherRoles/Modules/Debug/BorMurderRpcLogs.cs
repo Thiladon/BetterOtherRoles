@@ -4,7 +4,7 @@ using Reactor.Networking.Rpc;
 namespace BetterOtherRoles.Modules.Debug;
 
 /// <summary>
-///     TEMPORARY (debug logs): the murder RPCs of MiraAPI received or handled on this client, with the state of the
+///     Development Debug Log: the murder RPCs of MiraAPI received or handled on this client, with the state of the
 ///     target, to see why a kill decided by the host is not done on the other clients (Sticky Bomber, 07/12).
 /// </summary>
 [HarmonyPatch(typeof(MethodRpc), nameof(MethodRpc.UnsafeHandle))]

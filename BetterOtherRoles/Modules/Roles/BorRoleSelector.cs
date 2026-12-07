@@ -39,9 +39,9 @@ public static class BorRoleSelector
     {
         var maxCount = (int)max;
         var minCount = Math.Min((int)min, maxCount);
-        var count = Math.Min(Rng.Next(minCount, maxCount + 1), players); // TEMPORARY (debug logs): was returned directly
+        var count = Math.Min(Rng.Next(minCount, maxCount + 1), players); // Development Debug Log: was returned directly
         Info($"[Assign] count rolled between {minCount} and {maxCount}, {players} players: {count}");
-        return count; // TEMPORARY (debug logs)
+        return count; // Development Debug Log
     }
 
     /// <summary>
@@ -200,7 +200,7 @@ public static class BorRoleSelector
             Info($"[Assign] {Name(roleId)} ({chance} %) failed its chance roll{(blocked.Contains(roleId) ? " (blocked)" : string.Empty)}");
         }
 
-        // TEMPORARY (debug logs): a role id as a name.
+        // Development Debug Log: a role id as a name.
         static string Name(ushort roleId) => GetModRole(roleId) is { } role ? role.GetType().Name : ((AmongUs.GameOptions.RoleTypes)roleId).ToString();
     }
 

@@ -13,7 +13,8 @@ using MiraAPI.Roles;
 namespace BetterOtherRoles.Modules.Debug;
 
 /// <summary>
-///     TEMPORARY logs for the live tests, to remove afterwards (with the [Tag] logs of the roles): the settings at the
+///     Development Debug Log, for the tests in real lobbies (kept on the development branch, removed on main, with the
+///     [Tag] logs marked "Development Debug Log"): the settings at the
 ///     start of each game (vanilla and BetterOtherRoles), the roles given and changed, the clicks on the mod buttons, the
 ///     kills, deaths and ejections, and the end of the game.
 /// </summary>

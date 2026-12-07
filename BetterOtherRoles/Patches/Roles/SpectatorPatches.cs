@@ -168,7 +168,7 @@ public static class SpectatorPatches
     [HarmonyPostfix]
     public static void GhostDidWinPostfix(CrewmateGhostRole __instance, ref bool __result)
     {
-        if (__result && __instance.Player && BorSpectators.IsSpectator(__instance.Player.Data)) // TEMPORARY (debug logs)
+        if (__result && __instance.Player && BorSpectators.IsSpectator(__instance.Player.Data)) // Development Debug Log
             Info($"[Spectator] {__instance.Player.Data.PlayerName} would win as a crewmate ghost: refused");
         if (__result && __instance.Player && BorSpectators.IsSpectator(__instance.Player.Data))
             __result = false;

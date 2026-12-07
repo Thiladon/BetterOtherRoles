@@ -8,7 +8,7 @@ namespace BetterOtherRoles.Patches.Misc;
 [HarmonyPatch(typeof(ModManager), nameof(ModManager.LateUpdate))]
 public static class ModStampPatches
 {
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static bool _logged;
 
     [HarmonyPostfix]
@@ -16,7 +16,7 @@ public static class ModStampPatches
     {
         if (!_logged && __instance.ModStamp && __instance.ModStamp.gameObject.activeSelf)
             Info("[ModStamp] MOD stamp shown by the game: hidden (logged once)");
-        _logged = _logged || (__instance.ModStamp && __instance.ModStamp.gameObject.activeSelf); // TEMPORARY (debug logs)
+        _logged = _logged || (__instance.ModStamp && __instance.ModStamp.gameObject.activeSelf); // Development Debug Log
         if (__instance.ModStamp && __instance.ModStamp.gameObject.activeSelf)
             __instance.ModStamp.gameObject.SetActive(false);
     }

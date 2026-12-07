@@ -19,7 +19,7 @@ public static class KeybindStoragePatches
     [HarmonyPrefix]
     public static bool OnSaveCompletePrefix()
     {
-        Info("[Keybinds] Settings saved: registry keys left as they are"); // TEMPORARY (debug logs)
+        Info("[Keybinds] Settings saved: registry keys left as they are"); // Development Debug Log
         return false;
     }
 
@@ -38,7 +38,7 @@ public static class KeybindStoragePatches
     {
         __result = __instance.inputData.ContainsKey(key) ? __instance.inputData[key] : null;
         if (__result == null)
-            Info($"[Keybinds] Key {key} not in the mod settings: registry ignored"); // TEMPORARY (debug logs)
+            Info($"[Keybinds] Key {key} not in the mod settings: registry ignored"); // Development Debug Log
         return false;
     }
 }

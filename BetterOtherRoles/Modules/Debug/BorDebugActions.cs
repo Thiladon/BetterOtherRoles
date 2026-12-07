@@ -91,7 +91,7 @@ public static class BorDebugActions
             .Where(x => x && x.Data != null && !x.Data.Disconnected && AliveRolePatches.GetRole(x) is { } held && held.Role == role.Role)
             .Select(x => x.Data)
             .ToList();
-        if (winners.Count == 0) // TEMPORARY (debug logs)
+        if (winners.Count == 0) // Development Debug Log
             Warning($"[Debug] forced win of {role.Role} refused: nobody has this role");
         if (winners.Count == 0) return;
 
@@ -119,7 +119,7 @@ public static class BorDebugActions
     /// </summary>
     public static void StartMeeting()
     {
-        if (MeetingHud.Instance || ExileController.Instance) // TEMPORARY (debug logs)
+        if (MeetingHud.Instance || ExileController.Instance) // Development Debug Log
             Warning("[Debug] Start meeting refused: a meeting or an ejection is on");
         if (MeetingHud.Instance || ExileController.Instance) return;
 
@@ -350,7 +350,7 @@ public static class BorDebugActions
         Info($"[Cooldowns] Debug reset cooldowns RPC received for {(player ? player.PlayerId.ToString(BetterOtherRolesPlugin.Culture) : "?")} (owner here: {player && player.AmOwner})");
         if (!player || player.Data?.Role == null) return;
 
-        if (player.Data.Role.IsImpostor) // TEMPORARY (debug logs)
+        if (player.Data.Role.IsImpostor) // Development Debug Log
             Info("[Cooldowns] Sabotage and door cooldowns reset (impostor)");
         if (player.Data.Role.IsImpostor)
             ResetSabotages();

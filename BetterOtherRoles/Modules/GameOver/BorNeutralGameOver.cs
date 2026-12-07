@@ -82,7 +82,7 @@ public static class NeutralGhostWinPatches
         if (!__instance.Player) return;
 
         var role = AliveRolePatches.GetRole(__instance.Player);
-        var before = __result; // TEMPORARY (debug logs)
+        var before = __result; // Development Debug Log
         if (role is BetterOtherRoles.Roles.Other.FallenRole)
             __result = false;
         else if (role is ICustomRole { Team: ModdedRoleTeams.Custom } and IBorRole)

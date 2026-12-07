@@ -27,7 +27,7 @@ public static class KillOverlayHudPatches
     public static void UpdatePrefix(HudManager __instance)
     {
 
-        // TEMPORARY (debug logs)
+        // Development Debug Log
         var wasMeetingAnimation = IsMeetingAnimation;
         IsMeetingAnimation = _meetingShown && __instance.KillOverlay && __instance.KillOverlay.IsOpen;
         if (wasMeetingAnimation != IsMeetingAnimation)

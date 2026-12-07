@@ -146,7 +146,7 @@ public static class RoleAssignmentPatches
         Modules.Modifiers.BorModifierSelector.RecordRole(__instance, __0);
     }
 
-    // TEMPORARY (debug logs): role ids as names.
+    // Development Debug Log: role ids as names.
     private static string Names(IEnumerable<ushort> roles) =>
         "[" + string.Join(", ", roles.Select(x => BorRoleSelector.GetModRole(x) is { } role ? role.GetType().Name : ((RoleTypes)x).ToString())) + "]";
 

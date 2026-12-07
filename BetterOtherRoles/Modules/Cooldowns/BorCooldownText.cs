@@ -16,7 +16,7 @@ public static class BorCooldownText
 {
     private const float DecimalsLimit = 10f;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static CooldownDisplay? _lastDisplay;
 
     /// <summary>
@@ -28,7 +28,7 @@ public static class BorCooldownText
     {
         if (_lastDisplay != LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance?.CooldownDisplay.Value)
             Info($"[Cooldowns] Cooldown display: {LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance?.CooldownDisplay.Value}");
-        _lastDisplay = LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance?.CooldownDisplay.Value; // TEMPORARY (debug logs)
+        _lastDisplay = LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance?.CooldownDisplay.Value; // Development Debug Log
         return LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance?.CooldownDisplay.Value switch
         {
             CooldownDisplay.Decimals => true,

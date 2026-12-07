@@ -123,7 +123,7 @@ public static class BorSpectators
     [HarmonyPrefix]
     public static void HandleDisconnectPrefix(PlayerControl player)
     {
-        if (player && Ids.Contains(player.PlayerId)) // TEMPORARY (debug logs)
+        if (player && Ids.Contains(player.PlayerId)) // Development Debug Log
             Info($"[Spectator] Spectator {player.PlayerId} disconnected: removed from the list");
         if (player)
             Ids.Remove(player.PlayerId);

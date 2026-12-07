@@ -24,16 +24,16 @@ public static class MapGhostPatches
     // Icons of the other players, by player id (children of the map, destroyed with it).
     private static readonly Dictionary<byte, SpriteRenderer> Icons = [];
 
-    private static bool _lastVisible; // TEMPORARY (debug logs)
+    private static bool _lastVisible; // Development Debug Log
 
     [HarmonyPatch("FixedUpdate")]
     [HarmonyPostfix]
     public static void FixedUpdatePostfix(MapBehaviour __instance)
     {
-        var visible = CanSee() && ShipStatus.Instance && __instance.HerePoint && !IsAdminMap(__instance); // TEMPORARY (debug logs)
+        var visible = CanSee() && ShipStatus.Instance && __instance.HerePoint && !IsAdminMap(__instance); // Development Debug Log
         if (visible != _lastVisible)
             Info($"[Map] Ghost map icons {(visible ? "shown" : "hidden")} (can see {CanSee()}, admin map {IsAdminMap(__instance)})");
-        _lastVisible = visible; // TEMPORARY (debug logs)
+        _lastVisible = visible; // Development Debug Log
         if (!CanSee() || !ShipStatus.Instance || !__instance.HerePoint || IsAdminMap(__instance))
         {
             SetAllShown(false);

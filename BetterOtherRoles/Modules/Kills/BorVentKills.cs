@@ -18,10 +18,10 @@ public static class BorVentKills
     // Host: the target of the kill being checked, taken out of its vent for the check of MiraAPI.
     private static PlayerControl? _checkedTarget;
 
-    // TEMPORARY (debug logs): last vent target decision, by killer id (target id and result).
+    // Development Debug Log: last vent target decision, by killer id (target id and result).
     private static readonly Dictionary<byte, (byte Target, bool Valid)> LastVentTargets = [];
 
-    // TEMPORARY (debug logs): logs a vent target decision only when it changes.
+    // Development Debug Log: logs a vent target decision only when it changes.
     private static void LogVentTarget(PlayerControl killer, NetworkedPlayerInfo target, bool valid)
     {
         if (!killer || (LastVentTargets.TryGetValue(killer.PlayerId, out var last) && last == (target.PlayerId, valid))) return;
@@ -65,7 +65,7 @@ public static class BorVentKills
         if (!player.inVent || player.inMovingPlat || target.PlayerId == __instance.Player.PlayerId || !MayKillInVent(__instance.Player)) return;
 
         __result = target.Role.CanBeKilled;
-        LogVentTarget(__instance.Player, target, __result); // TEMPORARY (debug logs)
+        LogVentTarget(__instance.Player, target, __result); // Development Debug Log
     }
 
     // Host: MiraAPI refuses a target in a vent (CheckMurder): out of it while checked.
@@ -86,7 +86,7 @@ public static class BorVentKills
     [HarmonyPostfix]
     public static void CheckMurderPostfix()
     {
-        if (_checkedTarget && _checkedTarget!.Data != null && !_checkedTarget.Data.IsDead) // TEMPORARY (debug logs)
+        if (_checkedTarget && _checkedTarget!.Data != null && !_checkedTarget.Data.IsDead) // Development Debug Log
             Info($"[VentKill] after the host check: {_checkedTarget.Data.PlayerName} not dead, put back in its vent");
         if (_checkedTarget && _checkedTarget!.Data != null && !_checkedTarget.Data.IsDead)
             _checkedTarget.inVent = true;

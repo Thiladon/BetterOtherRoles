@@ -78,7 +78,7 @@ public static class BorUndertaker
         if (!undertaker || undertaker.Data == null || undertaker.Data.IsDead || undertaker.Data.Role is not UndertakerRole) return;
 
         var body = Helpers.GetBodyById(bodyId);
-        if (!body || IsDraggedByAnyone(body!)) // TEMPORARY (debug logs)
+        if (!body || IsDraggedByAnyone(body!)) // Development Debug Log
             Warning($"[Undertaker] Drag refused: body {bodyId} {(body ? "already dragged" : "not found")}");
         if (!body || IsDraggedByAnyone(body!)) return;
 
@@ -89,7 +89,7 @@ public static class BorUndertaker
         Places.Remove(undertaker.PlayerId);
         Info($"[Undertaker] {undertaker.Data.PlayerName} drags the body of {bodyId}");
 
-        // TEMPORARY (debug logs)
+        // Development Debug Log
         Info($"[Undertaker] Body {bodyId}: scale {body!.transform.lossyScale}, collider offset {body.myCollider.offset}");
     }
 

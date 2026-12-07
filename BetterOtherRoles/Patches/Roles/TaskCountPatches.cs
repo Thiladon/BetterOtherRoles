@@ -11,7 +11,7 @@ namespace BetterOtherRoles.Patches.Roles;
 [HarmonyPatch(typeof(GameData), nameof(GameData.RecomputeTaskCounts))]
 public static class TaskCountPatches
 {
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static (int Total, int Completed) _lastCounts = (-1, -1);
 
     public static bool Prefix(GameData __instance)
@@ -42,9 +42,9 @@ public static class TaskCountPatches
 
         __instance.TotalTasks = total;
         __instance.CompletedTasks = completed;
-        if (_lastCounts != (total, completed)) // TEMPORARY (debug logs)
+        if (_lastCounts != (total, completed)) // Development Debug Log
             Info($"[TaskCount] Tasks recomputed: {completed}/{total} (ghosts do tasks: {ghostsDoTasks})");
-        _lastCounts = (total, completed); // TEMPORARY (debug logs)
+        _lastCounts = (total, completed); // Development Debug Log
         return false;
     }
 }

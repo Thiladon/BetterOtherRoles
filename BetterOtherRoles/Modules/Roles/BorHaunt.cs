@@ -66,7 +66,7 @@ public static class BorHaunt
     {
         if (__instance.AmOwner)
             _diedThisRound = !MeetingHud.Instance && !ExileController.Instance;
-        if (__instance.AmOwner) // TEMPORARY (debug logs)
+        if (__instance.AmOwner) // Development Debug Log
             Info($"[Haunt] Local player died, during this round: {_diedThisRound}");
     }
 
@@ -126,7 +126,7 @@ public static class BorHaunt
         {
             if (button.CanInteract())
                 button.SetDisabled();
-            if (!_greyedOut) // TEMPORARY (debug logs)
+            if (!_greyedOut) // Development Debug Log
                 Info($"[Haunt] Haunt button greyed out ({GetRefusal()})");
             _greyedOut = true;
         }

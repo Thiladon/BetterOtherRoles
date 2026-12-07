@@ -54,7 +54,7 @@ public abstract class BorTargetButton<T> : CustomActionButton<T>
         }
 
         // A timer going up means a new countdown: it becomes the reference of the shadow.
-        if (Timer > _lastTimer) // TEMPORARY (debug logs)
+        if (Timer > _lastTimer) // Development Debug Log
             Info($"[Cooldowns] {GetType().Name}: new countdown {Timer:0.##} s (was {_lastTimer:0.##}, effect active {EffectActive})");
         if (Timer > _lastTimer)
             _cooldownStart = Timer;

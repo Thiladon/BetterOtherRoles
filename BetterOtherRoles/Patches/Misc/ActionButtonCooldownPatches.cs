@@ -23,7 +23,7 @@ public static class ActionButtonCooldownPatches
         Timers.Clear();
     }
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static void LogNewCountdown(ActionButton button, float timer, float maxTimer)
     {
         var last = Timers.TryGetValue(button.Pointer, out var known) ? known.Last : 0f;
@@ -36,7 +36,7 @@ public static class ActionButtonCooldownPatches
     [HarmonyPatch(nameof(ActionButton.SetCoolDown))]
     public static void SetCoolDownPrefix(ActionButton __instance, float __0, ref float __1)
     {
-        LogNewCountdown(__instance, __0, __1); // TEMPORARY (debug logs)
+        LogNewCountdown(__instance, __0, __1); // Development Debug Log
         var start = Track(Timers, __instance.Pointer, __0);
         if (start > 0f)
             __1 = start;

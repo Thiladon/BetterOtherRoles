@@ -16,14 +16,14 @@ public class BorLocalSettingsTab(ConfigFile config) : LocalSettingsTab(config)
     /// </summary>
     public override string TabName => "BetterOtherRoles.LocalSettings.Tab";
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     public override void OnOptionChanged(ConfigEntryBase configEntry)
     {
         base.OnOptionChanged(configEntry);
         Info($"[LocalSettings] {configEntry.Definition.Section} / {configEntry.Definition.Key} = {configEntry.BoxedValue}");
     }
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     public override void Open()
     {
         Info("[LocalSettings] BetterOtherRoles tab opened");

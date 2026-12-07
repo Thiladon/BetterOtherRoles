@@ -30,10 +30,10 @@ public static class BorJester
     // Host: the game over was sent.
     private static bool _ended;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static IntPtr _lastRefusedMinigame;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static bool? _lastGameOverDueToDeath;
 
     /// <summary>
@@ -78,7 +78,7 @@ public static class BorJester
         if (_ended || ExileController.Instance) return false;
 
         var winners = VotedOut.Select(x => GameData.Instance.GetPlayerById(x)).Where(x => x).ToList();
-        if (winners.Count == 0) // TEMPORARY (debug logs)
+        if (winners.Count == 0) // Development Debug Log
             Warning("[Jester] Voted out Jesters not found in the game data: no Jester win");
         if (winners.Count == 0) return true;
 
@@ -97,9 +97,9 @@ public static class BorJester
     {
         if (VotedOut.Count > 0 && (!Options.BorDevOptions.IsTestModeActive || Patches.Misc.TestModePatches.GameEndsAllowed))
             __result = true;
-        if (VotedOut.Count > 0 && _lastGameOverDueToDeath != __result) // TEMPORARY (debug logs)
+        if (VotedOut.Count > 0 && _lastGameOverDueToDeath != __result) // Development Debug Log
             Info($"[Jester] Game over due to death after the Jester ejection: {__result} (test mode {Options.BorDevOptions.IsTestModeActive}, ends allowed {Patches.Misc.TestModePatches.GameEndsAllowed})");
-        _lastGameOverDueToDeath = VotedOut.Count > 0 ? __result : null; // TEMPORARY (debug logs)
+        _lastGameOverDueToDeath = VotedOut.Count > 0 ? __result : null; // Development Debug Log
     }
 
     // End game screen: the Jester who won is shown alive (voted out, it won).
@@ -111,7 +111,7 @@ public static class BorJester
 
         foreach (var winner in EndGameResult.CachedWinners.ToArray())
         {
-            if (VotedOutNames.Contains(winner.PlayerName)) // TEMPORARY (debug logs)
+            if (VotedOutNames.Contains(winner.PlayerName)) // Development Debug Log
                 Info($"[Jester] End screen: {winner.PlayerName} shown alive");
             if (VotedOutNames.Contains(winner.PlayerName))
                 winner.IsDead = false;
@@ -126,9 +126,9 @@ public static class BorJester
         var local = PlayerControl.LocalPlayer;
         if (!local || local.Data == null || local.Data.Role is not JesterRole || OptionGroupSingleton<JesterOptions>.Instance.CanCallEmergency) return;
 
-        if (_lastRefusedMinigame != __instance.Pointer) // TEMPORARY (debug logs)
+        if (_lastRefusedMinigame != __instance.Pointer) // Development Debug Log
             Info("[Jester] Emergency button refused to the Jester");
-        _lastRefusedMinigame = __instance.Pointer; // TEMPORARY (debug logs)
+        _lastRefusedMinigame = __instance.Pointer; // Development Debug Log
         __instance.StatusText.text = MiraLocaleManager.Get("BetterOtherRoles.Role.Jester.NoEmergency", "The Jester can't start an emergency meeting");
         __instance.NumberText.text = string.Empty;
         __instance.ClosedLid.gameObject.SetActive(true);

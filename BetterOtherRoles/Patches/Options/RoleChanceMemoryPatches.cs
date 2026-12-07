@@ -46,7 +46,7 @@ public static class RoleChanceMemoryPatches
         if (instance.Role is not ICustomRole) return true;
 
         __result = false;
-        if (instance.roleMaxCount == 0) // TEMPORARY (debug logs)
+        if (instance.roleMaxCount == 0) // Development Debug Log
             Info($"[RoleChance] {((ICustomRole)instance.Role).RoleName}: chance change refused, count is 0");
         if (instance.roleMaxCount == 0) return false;
 

@@ -60,7 +60,7 @@ public static class BorBountyHunter
     private static PoolablePlayer? _icon;
     private static TextMeshPro? _text;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static bool _noTargetLogged;
 
     private static BountyHunterOptions Options => OptionGroupSingleton<BountyHunterOptions>.Instance;

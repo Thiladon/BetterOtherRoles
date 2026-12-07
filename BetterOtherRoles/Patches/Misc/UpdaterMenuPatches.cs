@@ -27,7 +27,7 @@ public static class UpdaterMenuPatches
     private static bool _dirty;
     private static bool _offered;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static string? _lastLayout;
 
     // What the game gives to each button of the row, by object id.
@@ -122,7 +122,7 @@ public static class UpdaterMenuPatches
         var width = (end - start - (2f * gap)) / 3f;
         if (_lastLayout != $"{start:0.###}|{end:0.###}|{gap:0.###}")
             Info($"[Updater] Bottom row cut in three: from {start:0.###} to {end:0.###}, gap {gap:0.###}, width {width:0.###}");
-        _lastLayout = $"{start:0.###}|{end:0.###}|{gap:0.###}"; // TEMPORARY (debug logs)
+        _lastLayout = $"{start:0.###}|{end:0.###}|{gap:0.###}"; // Development Debug Log
 
         credits.Apply(start + (width / 2f), credits.Position.y, width);
         button.Apply(start + (width * 1.5f) + gap, credits.Position.y, width);

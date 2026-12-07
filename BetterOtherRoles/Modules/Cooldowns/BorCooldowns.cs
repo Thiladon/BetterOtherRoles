@@ -20,7 +20,7 @@ public static class BorCooldowns
     // Vanilla kill timer before PlayerControl.FixedUpdate, to undo its countdown.
     private static float _killTimerBefore;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static bool _lastPaused;
 
     /// <summary>
@@ -73,7 +73,7 @@ public static class BorCooldowns
         if (__instance.AmOwner && _lastPaused != PausesWhileBusy(__instance))
             Info($"[Cooldowns] Busy pause {(PausesWhileBusy(__instance) ? "on" : "off")} (busy {IsPlayerBusy}, minigame {(bool)Minigame.Instance}, kill timer {__instance.killTimer:0.#})");
         if (__instance.AmOwner)
-            _lastPaused = PausesWhileBusy(__instance); // TEMPORARY (debug logs)
+            _lastPaused = PausesWhileBusy(__instance); // Development Debug Log
         if (__instance.AmOwner && __instance.killTimer < _killTimerBefore && PausesWhileBusy(__instance))
             __instance.SetKillTimer(_killTimerBefore);
     }

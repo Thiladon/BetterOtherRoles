@@ -164,7 +164,7 @@ public static class BetterSkeldPatches
         Info($"[BetterSkeld] Four groups vent links: {string.Join(" | ", ship.AllVents.Select(DescribeVent))}");
     }
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static string DescribeVent(Vent vent) =>
         $"{vent.name}[L={(vent.Left ? vent.Left.name : "-")},C={(vent.Center ? vent.Center.name : "-")},R={(vent.Right ? vent.Right.name : "-")}]";
 

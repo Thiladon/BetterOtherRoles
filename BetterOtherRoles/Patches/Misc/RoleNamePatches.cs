@@ -33,10 +33,10 @@ public static class RoleNamePatches
     private const string MeetingTextName = "BorRoleName";
     private const string TasksTabTextName = "TabText_TMP";
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static readonly System.Collections.Generic.Dictionary<byte, string> LastGameLines = new();
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static readonly System.Collections.Generic.Dictionary<byte, string> LastMeetingLines = new();
 
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
@@ -58,7 +58,7 @@ public static class RoleNamePatches
 
             // Grows away from the name, which stays in place: from its bottom with the line above, from its top below.
             var above = Settings.RoleInGame.Value == RolePlace.Above;
-            LogLineChange(LastGameLines, player, GetInfoLine(localRole, player, false, GameSize), above ? "game, above" : "game, below"); // TEMPORARY (debug logs)
+            LogLineChange(LastGameLines, player, GetInfoLine(localRole, player, false, GameSize), above ? "game, above" : "game, below"); // Development Debug Log
             if (SetText(player.cosmetics.nameText, Compose(localRole, player, above)))
                 player.cosmetics.nameText.alignment = above ? TextAlignmentOptions.Bottom : TextAlignmentOptions.Top;
         }
@@ -83,7 +83,7 @@ public static class RoleNamePatches
             if (!player || !player!.Data) continue;
 
             var line = GetInfoLine(localRole, player, true, null);
-            LogLineChange(LastMeetingLines, player!, line, Settings.RoleInMeeting.Value == RolePlace.Above ? "meeting, above" : "meeting, below"); // TEMPORARY (debug logs)
+            LogLineChange(LastMeetingLines, player!, line, Settings.RoleInMeeting.Value == RolePlace.Above ? "meeting, above" : "meeting, below"); // Development Debug Log
             var text = GetMeetingText(area, line.Length > 0);
             if (!text) continue;
 
@@ -192,7 +192,7 @@ public static class RoleNamePatches
         return text;
     }
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static void LogLineChange(System.Collections.Generic.Dictionary<byte, string> lastLines, PlayerControl player, string line, string place)
     {
         if (lastLines.TryGetValue(player.PlayerId, out var last) && last == line) return;

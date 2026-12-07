@@ -30,7 +30,7 @@ public static class GhostRoleTabPatches
         var role = GetAliveRole();
         if (_lastKeptRole != role?.RoleName)
             Info($"[RoleTab] Ghost keeps the tab of: {role?.RoleName ?? "none (MiraAPI default)"}");
-        _lastKeptRole = role?.RoleName; // TEMPORARY (debug logs)
+        _lastKeptRole = role?.RoleName; // Development Debug Log
         if (role == null) return true;
 
         if (!MiraHudPatches.RoleTab)
@@ -48,10 +48,10 @@ public static class GhostRoleTabPatches
     // The tab of the role hidden during the meeting by this patch.
     private static bool _hiddenInMeeting;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static string? _lastKeptRole;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static string? _lastPlacement;
 
     /// <summary>
@@ -96,7 +96,7 @@ public static class GhostRoleTabPatches
         {
             if (_lastPlacement != "task list place")
                 Info($"[RoleTab] Tab at the place of the task list (no task list {TaskListPatches.IsHidden}, y {taskPanel!.openPosition.y:0.##})");
-            _lastPlacement = "task list place"; // TEMPORARY (debug logs)
+            _lastPlacement = "task list place"; // Development Debug Log
             var spectatorY = taskPanel!.openPosition.y;
             if (!Mathf.Approximately(panel.openPosition.y, spectatorY))
                 panel.openPosition = new Vector3(panel.openPosition.x, spectatorY, panel.openPosition.z);
@@ -119,7 +119,7 @@ public static class GhostRoleTabPatches
         var y = Mathf.SmoothStep(closedY, openY, taskPanel.timer);
         if (_lastPlacement != $"below tasks, open {taskPanel.open}, gap {_gap:0.##}")
             Info($"[RoleTab] Tab below the task list: open {taskPanel.open}, gap {_gap:0.##}, closed y {closedY:0.##}, open y {openY:0.##}");
-        _lastPlacement = $"below tasks, open {taskPanel.open}, gap {_gap:0.##}"; // TEMPORARY (debug logs)
+        _lastPlacement = $"below tasks, open {taskPanel.open}, gap {_gap:0.##}"; // Development Debug Log
 
         if (!Mathf.Approximately(panel.openPosition.y, y))
             panel.openPosition = new Vector3(panel.openPosition.x, y, panel.openPosition.z);

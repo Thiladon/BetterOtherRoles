@@ -23,7 +23,7 @@ public static class HiddenNamesPatches
 {
     private static readonly HashSet<byte> Hidden = [];
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private static NameSight? _lastMode;
 
     public static void Postfix(HudManager __instance)
@@ -31,7 +31,7 @@ public static class HiddenNamesPatches
         var mode = GetMode(__instance);
         if (_lastMode != mode)
             Info($"[HiddenNames] Mode {_lastMode?.ToString() ?? "none"} -> {mode}");
-        _lastMode = mode; // TEMPORARY (debug logs)
+        _lastMode = mode; // Development Debug Log
         if (mode == NameSight.Basic)
         {
             if (Hidden.Count > 0) ShowAll();

@@ -13,7 +13,7 @@ public sealed class BorFpsCounter(nint cppPtr) : MonoBehaviour(cppPtr)
 {
     private float _deltaTime;
 
-    // TEMPORARY (debug logs)
+    // Development Debug Log
     private bool? _lastLow;
 
     /// <summary>
@@ -28,6 +28,6 @@ public sealed class BorFpsCounter(nint cppPtr) : MonoBehaviour(cppPtr)
             Fps = 1f / _deltaTime;
         if (_lastLow != Fps < 30f)
             Info($"[Fps] {Fps:F0} FPS ({(Fps < 30f ? "below" : "at or above")} 30)");
-        _lastLow = Fps < 30f; // TEMPORARY (debug logs)
+        _lastLow = Fps < 30f; // Development Debug Log
     }
 }
