@@ -94,19 +94,23 @@ public static class BorRoleGuarantees
             return;
         }
 
-        var player = BorCommandUtils.GetPlayers().FirstOrDefault(x => args.StartsWith(x.Data.PlayerName + " ", StringComparison.OrdinalIgnoreCase));
+        // The value is the last word, in English; the player name is everything before it (spaces included).
+        var valueArgs = BorCommandUtils.TakeLastArgument(args, out var typedName);
+        if (typedName.Length == 0)
+        {
+            Reply(requesterId, "Usage");
+            return;
+        }
+
+        var player = BorCommandUtils.FindPlayer(typedName);
         if (!player)
         {
-            var space = args.LastIndexOf(' ');
-            if (space < 0)
-                Reply(requesterId, "Usage");
-            else
-                Reply(requesterId, "NotFound", args[..space]);
+            Reply(requesterId, "NotFound", typedName);
             return;
         }
 
         var name = player!.Data.PlayerName;
-        var value = BorCommandUtils.Normalize(args[(name.Length + 1)..]);
+        var value = BorCommandUtils.Normalize(valueArgs);
         if (value == "none")
         {
             Reply(requesterId, Guarantees.Remove(player.PlayerId) ? "DoneNone" : "NothingToRemove", name);
@@ -115,7 +119,7 @@ public static class BorRoleGuarantees
 
         if (!TryParse(value, out var roleId, out var faction, out var typed))
         {
-            Reply(requesterId, "Unknown", args[(name.Length + 1)..], string.Join(", ", Values()));
+            Reply(requesterId, "Unknown", valueArgs, string.Join(", ", Values()));
             return;
         }
 

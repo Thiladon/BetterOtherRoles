@@ -26,11 +26,11 @@ public sealed class ShieldCommand : BorCommand
             return;
         }
 
-        var player = BorCommandUtils.FindPlayerOrSelf(args);
+        var player = BorCommandUtils.FindPlayerOrSelf(args, out var name);
         if (!player || player!.Data == null)
         {
             BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.Shield.NotFound", "No player named {0} in the lobby.")
-                .Replace("{0}", args));
+                .Replace("{0}", name));
             return;
         }
 

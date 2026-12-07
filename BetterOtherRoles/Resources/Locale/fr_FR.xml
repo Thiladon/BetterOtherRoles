@@ -980,7 +980,7 @@
   <string name="BetterOtherRoles.Command.PlayerNotFound">Joueur « {0} » introuvable.</string>
   <string name="BetterOtherRoles.Command.Help.Usage">[commande]</string>
   <string name="BetterOtherRoles.Command.Help.Description">liste les commandes utilisables ici.</string>
-  <string name="BetterOtherRoles.Command.Help.Title">Commandes :</string>
+  <string name="BetterOtherRoles.Command.Help.Title">Commandes (à taper en anglais) :</string>
   <string name="BetterOtherRoles.Command.Help.Line">{0} : {1}</string>
   <string name="BetterOtherRoles.Command.Size.Usage">[{0}-{1}]</string>
   <string name="BetterOtherRoles.Command.Size.Description">affiche la taille du salon, ou la change (hôte).</string>
@@ -1017,7 +1017,7 @@
   <string name="BetterOtherRoles.Command.Info.Round">Manche {0} :</string>
   <string name="BetterOtherRoles.Command.Info.None">Aucune information de rôle à rejouer.</string>
   <string name="BetterOtherRoles.Command.Info.NoneInRound">Aucune information de rôle pour la manche {0}.</string>
-  <string name="BetterOtherRoles.Command.Summary.Usage">[court|normal|complet]</string>
+  <string name="BetterOtherRoles.Command.Summary.Usage">[short|normal|complete]</string>
   <string name="BetterOtherRoles.Command.Summary.Description">affiche le résumé de la dernière partie (format du réglage local par défaut).</string>
   <string name="BetterOtherRoles.Command.Summary.None">Aucune partie à résumer pour l'instant.</string>
   <string name="BetterOtherRoles.Command.SetName.Usage">{nom}</string>

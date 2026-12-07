@@ -18,11 +18,11 @@ public sealed class ResetCooldownCommand : BorCommand
 
     public override void Run(string args)
     {
-        var player = BorCommandUtils.FindPlayerOrSelf(args);
+        var player = BorCommandUtils.FindPlayerOrSelf(args, out var name);
         if (!player)
         {
             BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.PlayerNotFound", "Player \"{0}\" not found.")
-                .Replace("{0}", args));
+                .Replace("{0}", name));
             return;
         }
 

@@ -32,13 +32,22 @@ public sealed class SetRoleCommand : BorCommand
 
     public override void Run(string args)
     {
-        var player = BorCommandUtils.TakePlayerOrSelf(args, out var roleArgs);
+        var found = BorCommandUtils.TakePlayerOrSelf(args, out var name, out var roleArgs);
         var roleName = BorCommandUtils.Normalize(roleArgs);
         if (roleName.Length == 0)
         {
             ReplyUsage();
             return;
         }
+
+        if (!found)
+        {
+            BorCommandUtils.Reply(MiraLocaleManager.Get("BetterOtherRoles.Command.PlayerNotFound", "Player \"{0}\" not found.")
+                .Replace("{0}", name));
+            return;
+        }
+
+        var player = found!;
 
         var roles = BorDebugActions.GetRoles();
         var role = roles.FirstOrDefault(x => BorCommandUtils.Normalize(GetCommandName(x)) == roleName);
