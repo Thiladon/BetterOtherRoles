@@ -32,6 +32,9 @@ public static class BorAssets
     public static LoadableAsset<Sprite> MedicShieldButton { get; } =
         Resource(ButtonsPath + "MedicShieldButton.png", ButtonPixelsPerUnit);
 
+    public static LoadableAsset<Sprite> ShifterShiftButton { get; } =
+        Resource(ButtonsPath + "ShiftButton.png", ButtonPixelsPerUnit);
+
     public static LoadableAsset<Sprite> ArsonistDouseButton { get; } =
         Resource(ButtonsPath + "ArsonistDouseButton.png", ButtonPixelsPerUnit);
 
@@ -220,4 +223,12 @@ public static class BorAssets
 
     // Button of the end game summary, right of the exit button (TOU-Mira 1.7.9 GameSummaryButton, Ressources/TOU-Ressources).
     public static LoadableAsset<Sprite> GameSummaryButton { get; } = Resource(MenusPath + "GameSummaryButton.png", MenuPixelsPerUnit);
+
+    // Blood drops left by the killer of a Bloody (BetterOtherRoles 1.7.1 Bloodytrail, 700, 500 and 300 pixels per unit).
+    public static LoadableAsset<Sprite>[] BloodDrops { get; } =
+    [
+        Resource("BetterOtherRoles.Resources.Blood.Blood1.png", 700f),
+        Resource("BetterOtherRoles.Resources.Blood.Blood2.png", 500f),
+        Resource("BetterOtherRoles.Resources.Blood.Blood3.png", 300f),
+    ];
 }

@@ -38,6 +38,14 @@ public static class BorMorphling
     public static bool IsMorphed(PlayerControl? player) => player && Morphs.ContainsKey(player!.PlayerId);
 
     /// <summary>
+    ///     Gets the player a morphed player looks like (the Mini's size and age go with its look).
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The player it looks like, or null when it is not morphed.</returns>
+    public static PlayerControl? GetMorphTarget(PlayerControl player) =>
+        Morphs.TryGetValue(player.PlayerId, out var morph) && morph.Target ? morph.Target : null;
+
+    /// <summary>
     ///     Gets the name of a player as it is seen: the one of its target while morphed.
     /// </summary>
     /// <param name="player">The player.</param>

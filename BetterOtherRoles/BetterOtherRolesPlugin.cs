@@ -93,6 +93,10 @@ public partial class BetterOtherRolesPlugin : BasePlugin, IMiraPlugin
         BorUpdater.Initialize(Config);
         BorEditions.Initialize(Config);
 
+        // The modifiers are given as in BetterOtherRoles (BorModifierSelector), not by MiraAPI.
+        MiraAPI.Modifiers.ModifierManager.MiraAssignsModifiers = false;
+        Modules.Modifiers.BorModifierSelector.PairModifier = Modules.Modifiers.BorLovers.AssignPair;
+
         Harmony.PatchAll();
         SaveFilePatches.ReloadData();
         WindowTitlePatches.Apply();

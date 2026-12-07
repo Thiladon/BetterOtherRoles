@@ -29,6 +29,9 @@ public static class TaskCountPatches
             var role = AliveRolePatches.GetRole(info.Object);
             if (!role || !role!.TasksCountTowardProgress) continue;
 
+            // A Lover whose Lover is a killer, both alive (BetterOtherRoles).
+            if (Modules.Modifiers.BorLovers.TasksLeftOut(info.Object)) continue;
+
             for (var j = 0; j < info.Tasks.Count; j++)
             {
                 total++;

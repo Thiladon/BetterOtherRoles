@@ -23,7 +23,8 @@ public sealed class SheriffShootButton : BorTargetButton<PlayerControl>, IBorKil
 
     public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.SheriffKill", "Kill");
 
-    public override float Cooldown => OptionGroupSingleton<SheriffOptions>.Instance.Cooldown.Value;
+    public override float Cooldown =>
+        OptionGroupSingleton<SheriffOptions>.Instance.Cooldown.Value * Modules.Modifiers.BorMini.CooldownMultiplier(PlayerControl.LocalPlayer);
 
     // When the game starts. MiraAPI then uses Cooldown after each click and after meetings.
     public override float InitialCooldown => OptionGroupSingleton<SheriffOptions>.Instance.StartCooldown.Value;
@@ -76,7 +77,8 @@ public sealed class SheriffShootButton : BorTargetButton<PlayerControl>, IBorKil
     {
         var role = target.Data.Role;
 
-        return role.IsImpostor || Modules.Roles.BorSpy.DiesToSheriff(role) || (role is ICustomRole { Team: ModdedRoleTeams.Custom } &&
+        // A young impostor Mini is not guilty (BetterOtherRoles).
+        return (role.IsImpostor && !Modules.Modifiers.BorMini.IsYoung(target)) || Modules.Roles.BorSpy.DiesToSheriff(role) || (role is ICustomRole { Team: ModdedRoleTeams.Custom } &&
             OptionGroupSingleton<SheriffOptions>.Instance.CanKillNeutrals);
         
     }

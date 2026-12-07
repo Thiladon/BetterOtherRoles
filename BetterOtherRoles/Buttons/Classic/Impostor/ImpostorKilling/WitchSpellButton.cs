@@ -31,7 +31,9 @@ public sealed class WitchSpellButton : BorTargetButton<PlayerControl>
 
     public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.WitchAction", "Spell");
 
-    public override float Cooldown => OptionGroupSingleton<WitchOptions>.Instance.Cooldown.Value + BorWitch.CooldownAddition;
+    public override float Cooldown =>
+        (OptionGroupSingleton<WitchOptions>.Instance.Cooldown.Value + BorWitch.CooldownAddition) *
+        Modules.Modifiers.BorMini.CooldownMultiplier(PlayerControl.LocalPlayer);
 
     public override float InitialCooldown => OptionGroupSingleton<WitchOptions>.Instance.StartCooldown.Value;
 

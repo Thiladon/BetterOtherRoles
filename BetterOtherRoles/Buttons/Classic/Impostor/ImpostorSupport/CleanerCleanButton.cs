@@ -35,7 +35,7 @@ public sealed class CleanerCleanButton : BorTargetButton<DeadBody>
 
     public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.CleanerClean", "Clean");
 
-    public override float Cooldown => Options.Cooldown.Value;
+    public override float Cooldown => Options.Cooldown.Value * Modules.Modifiers.BorMini.CooldownMultiplier(PlayerControl.LocalPlayer);
 
     // Set from the kill timer as soon as it runs (BorCleaner): the kill start cooldown.
     public override float InitialCooldown => Cooldown;

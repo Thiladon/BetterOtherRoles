@@ -29,7 +29,8 @@ public sealed class VampireBiteButton : BorTargetButton<PlayerControl>, IBorKill
 
     public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.VampireBite", "Bite");
 
-    public override float Cooldown => OptionGroupSingleton<VampireOptions>.Instance.Cooldown.Value;
+    public override float Cooldown =>
+        OptionGroupSingleton<VampireOptions>.Instance.Cooldown.Value * Modules.Modifiers.BorMini.CooldownMultiplier(PlayerControl.LocalPlayer);
 
     // When the game starts. MiraAPI then uses Cooldown after each click and after meetings.
     public override float InitialCooldown => OptionGroupSingleton<VampireOptions>.Instance.StartCooldown.Value;

@@ -872,6 +872,69 @@
   <string name="BetterOtherRoles.Option.Gameplay.FirstKillShieldCooldownValue">Reset Kill Cooldown</string>
   <string name="BetterOtherRoles.Modifier.FirstKillShield">First Kill Shield</string>
   <string name="BetterOtherRoles.Modifier.FirstKillShieldDescription">You are shielded because you were the first one killed last game.</string>
+  <!-- BOR modifiers: general options -->
+  <string name="BetterOtherRoles.Options.Groups.Modifiers">Modifiers</string>
+  <string name="BetterOtherRoles.Option.Modifiers.Min">Minimum Modifiers</string>
+  <string name="BetterOtherRoles.Option.Modifiers.Max">Maximum Modifiers</string>
+  <string name="BetterOtherRoles.Option.Modifiers.HiddenUntilDeath">VIP, Bait And Bloody Are Hidden Until Death</string>
+  <string name="BetterOtherRoles.Option.Modifier.Chance">Chance</string>
+  <string name="BetterOtherRoles.Option.Modifier.Quantity">Quantity</string>
+  <!-- Tie Breaker -->
+  <string name="BetterOtherRoles.Modifier.Tiebreaker">Tie Breaker</string>
+  <string name="BetterOtherRoles.Modifier.Tiebreaker.Description">Your vote breaks the ties.</string>
+  <!-- Sunglasses -->
+  <string name="BetterOtherRoles.Modifier.Sunglasses">Sunglasses</string>
+  <string name="BetterOtherRoles.Modifier.Sunglasses.Description">Your vision is reduced.</string>
+  <string name="BetterOtherRoles.Option.Sunglasses.VisionReduction">Vision Reduction</string>
+  <!-- Anti Teleport -->
+  <string name="BetterOtherRoles.Modifier.AntiTeleport">Anti Teleport</string>
+  <string name="BetterOtherRoles.Modifier.AntiTeleport.Description">You will not get teleported to the meeting table.</string>
+  <!-- VIP -->
+  <string name="BetterOtherRoles.Modifier.Vip">VIP</string>
+  <string name="BetterOtherRoles.Modifier.Vip.Description">Everyone is notified when you die.</string>
+  <string name="BetterOtherRoles.Option.Vip.ShowTeamColor">Show Team Color</string>
+  <!-- Bloody -->
+  <string name="BetterOtherRoles.Modifier.Bloody">Bloody</string>
+  <string name="BetterOtherRoles.Modifier.Bloody.Description">Your killer leaves a bloody trail.</string>
+  <string name="BetterOtherRoles.Option.Bloody.TrailDuration">Trail Duration</string>
+  <!-- Bait -->
+  <string name="BetterOtherRoles.Modifier.Bait">Bait</string>
+  <string name="BetterOtherRoles.Modifier.Bait.Description">Bait your enemies.</string>
+  <string name="BetterOtherRoles.Option.Bait.ReportDelayMin">Bait Report Delay Min</string>
+  <string name="BetterOtherRoles.Option.Bait.ReportDelayMax">Bait Report Delay Max</string>
+  <string name="BetterOtherRoles.Option.Bait.KillFlash">Warn The Killer With A Flash</string>
+  <!-- Invert -->
+  <string name="BetterOtherRoles.Modifier.Invert">Invert</string>
+  <string name="BetterOtherRoles.Modifier.Invert.Description">Your movement is inverted.</string>
+  <string name="BetterOtherRoles.Option.Invert.Meetings">Number Of Meetings Inverted</string>
+  <!-- Chameleon -->
+  <string name="BetterOtherRoles.Modifier.Chameleon">Chameleon</string>
+  <string name="BetterOtherRoles.Modifier.Chameleon.Description">You're hard to see when not moving.</string>
+  <string name="BetterOtherRoles.Option.Chameleon.HoldDuration">Time Until Fading Starts</string>
+  <string name="BetterOtherRoles.Option.Chameleon.FadeDuration">Fade Duration</string>
+  <string name="BetterOtherRoles.Option.Chameleon.MinVisibility">Minimum Visibility</string>
+  <!-- Mini -->
+  <string name="BetterOtherRoles.Modifier.Mini">Mini</string>
+  <string name="BetterOtherRoles.Modifier.Mini.Description">No one will harm you until you grow up.</string>
+  <string name="BetterOtherRoles.Option.Mini.GrowingUpDuration">Mini Growing Up Duration</string>
+  <string name="BetterOtherRoles.Option.Mini.GrowsUpInMeeting">Mini Grows Up In Meeting</string>
+  <string name="BetterOtherRoles.Summary.MiniDied">Mini died</string>
+  <!-- Shifter -->
+  <string name="BetterOtherRoles.Modifier.Shifter">Shifter</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.Description">Shift your role.</string>
+  <string name="BetterOtherRoles.Modifier.ShifterShift">Shift</string>
+  <!-- Lovers -->
+  <string name="BetterOtherRoles.Modifier.Lovers">Lovers</string>
+  <string name="BetterOtherRoles.Modifier.Lovers.Description">You are in love with {0}</string>
+  <string name="BetterOtherRoles.Option.Lovers.ImpostorLoverChance">Chance That One Lover Is Impostor</string>
+  <string name="BetterOtherRoles.Option.Lovers.BothDie">Both Lovers Die</string>
+  <string name="BetterOtherRoles.Option.Lovers.EnableChat">Enable Lover Chat</string>
+  <string name="BetterOtherRoles.Option.Lovers.CanKillEachOther">Lovers Can Kill Each Other</string>
+  <string name="BetterOtherRoles.Option.Lovers.KillerCanKillTeammates">Killer Lover Can Kill Its Teammates</string>
+  <string name="BetterOtherRoles.Option.Lovers.NeutralsCanBeLovers">Neutral Roles Can Be Lovers</string>
+  <string name="BetterOtherRoles.Summary.LoversWin">Lovers Win</string>
+  <string name="BetterOtherRoles.Summary.LoversAndCrewWin">Lovers And Crewmates Win</string>
+  <!-- End of BOR modifiers -->
   <string name="BetterOtherRoles.Command.Shield.Usage">[player]</string>
   <string name="BetterOtherRoles.Command.Shield.Description">chooses the player shielded at the start of the next game.</string>
   <string name="BetterOtherRoles.Command.Shield.Current">Shielded at the start of the next game: {0}.</string>
@@ -903,10 +966,14 @@
   <string name="BetterOtherRoles.Shield.Moved">{0} is a spectator: {1} will be shielded at the start of the next game.</string>
   <string name="BetterOtherRoles.Shield.MovedNobody">{0} is a spectator: nobody will be shielded at the start of the next game.</string>
   <!-- Impostor chat (Modules/Chat) -->
-  <string name="BetterOtherRoles.ImpostorChat.Active">Impostor chat (Tab: public chat)</string>
-  <string name="BetterOtherRoles.ImpostorChat.ReadOnly">Impostor chat, read only (Tab: public chat)</string>
+  <string name="BetterOtherRoles.ImpostorChat.Active">Impostor chat (Tab: next chat)</string>
+  <string name="BetterOtherRoles.ImpostorChat.ReadOnly">Impostor chat, read only (Tab: next chat)</string>
   <string name="BetterOtherRoles.ImpostorChat.Only">Impostor chat</string>
   <string name="BetterOtherRoles.ImpostorChat.CannotWrite">Dead impostors can only read this chat.</string>
+  <string name="BetterOtherRoles.LoversChat.Active">Lovers chat (Tab: next chat)</string>
+  <string name="BetterOtherRoles.LoversChat.ReadOnly">Lovers chat, read only (Tab: next chat)</string>
+  <string name="BetterOtherRoles.LoversChat.Only">Lovers chat</string>
+  <string name="BetterOtherRoles.LoversChat.CannotWrite">A dead Lover can only read this chat.</string>
   <!-- Chat commands (Modules/Commands) -->
   <string name="BetterOtherRoles.Command.Unknown">Unknown command: /{0}. Type /help for the list.</string>
   <string name="BetterOtherRoles.Command.Failed">The command failed (see the BepInEx log).</string>

@@ -377,4 +377,13 @@ public static class BorKeybinds
         KeyboardKeyCode.F,
         ControllerButton.RightTrigger,
         typeof(TrapperRole));
+
+    /// <summary>
+    ///     Gets the Shifter shift keybind, on the modifier ability key of BetterOtherRoles 1.7.1 (ActionModifier, M). A
+    ///     modifier comes with any role: its key is shared with nothing.
+    /// </summary>
+    public static MiraKeybind ShifterShift { get; } = new BorKeybind(
+        "bor_shifter_shift",
+        "BetterOtherRoles.Modifier.ShifterShift",
+        KeyboardKeyCode.M);
 }

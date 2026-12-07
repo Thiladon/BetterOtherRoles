@@ -24,7 +24,8 @@ public sealed class ThiefKillButton : BorTargetButton<PlayerControl>, IBorKillBu
 
     public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.ThiefKill", "Kill");
 
-    public override float Cooldown => OptionGroupSingleton<ThiefOptions>.Instance.Cooldown.Value;
+    public override float Cooldown =>
+        OptionGroupSingleton<ThiefOptions>.Instance.Cooldown.Value * Modules.Modifiers.BorMini.CooldownMultiplier(PlayerControl.LocalPlayer);
 
     // When the game starts. MiraAPI then uses Cooldown after each click and after meetings.
     public override float InitialCooldown => OptionGroupSingleton<ThiefOptions>.Instance.StartCooldown.Value;

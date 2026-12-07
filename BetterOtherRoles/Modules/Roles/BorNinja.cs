@@ -32,6 +32,13 @@ public static class BorNinja
     // Invisible Ninjas, with the time the invisibility ends (Time.time), by player id.
     private static readonly Dictionary<byte, float> Invisible = [];
 
+    /// <summary>
+    ///     Gets whether a player is an invisible Ninja (the Chameleon leaves its alpha alone).
+    /// </summary>
+    /// <param name="playerId">The player.</param>
+    /// <returns>Whether it is invisible.</returns>
+    public static bool IsInvisible(byte playerId) => Invisible.ContainsKey(playerId);
+
     private static BorArrow? _arrow;
 
     /// <summary>

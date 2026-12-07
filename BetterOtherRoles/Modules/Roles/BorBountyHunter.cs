@@ -300,12 +300,12 @@ public static class BorBountyHunter
         ShowIcon(_bounty);
     }
 
-    // A living player, connected, not an impostor, the Spy, a spectator or shielded (BOR: also not a Jackal or Sidekick
-    // who was an impostor, the lover of the Bounty Hunter or the young Mini, not ported).
+    // A living player, connected, not an impostor, the Spy, a spectator, shielded or the young Mini (BOR: also not a
+    // Jackal or Sidekick who was an impostor, the lover of the Bounty Hunter, not ported).
     private static bool IsTarget(PlayerControl player) =>
         player && player.Data != null && !player.Data.IsDead && !player.Data.Disconnected && player.Data.Role &&
         !player.Data.Role.IsImpostor && !BorSpy.IsSpy(player) && !BorSpectators.IsSpectator(player.Data) &&
-        !player.HasModifier<FirstKillShieldModifier>();
+        !player.HasModifier<FirstKillShieldModifier>() && !Modifiers.BorMini.IsYoung(player);
 
     // The icon of the bounty at the bottom left (BOR IntroPatch: the outfit at the start of the game, flipped, its name).
     private static void ShowIcon(PlayerControl bounty)

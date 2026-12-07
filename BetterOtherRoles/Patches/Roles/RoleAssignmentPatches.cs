@@ -36,6 +36,7 @@ public static class RoleAssignmentPatches
     [HarmonyPriority(Priority.First)]
     public static bool SelectRolesPrefix()
     {
+        Modules.Modifiers.BorModifierSelector.Begin();
         var options = OptionGroupSingleton<RoleAssignmentOptions>.Instance;
         if (!AmongUsClient.Instance.AmHost || TutorialManager.InstanceExists || GameManager.Instance.IsHideAndSeek() ||
             !CustomGameModeManager.IsClassic() || RoleAssignmentOptions.IsVanillaRolesOnly)
@@ -117,6 +118,15 @@ public static class RoleAssignmentPatches
     [HarmonyPostfix]
     public static void SelectRolesPostfix()
     {
+        // The modifiers, as in BetterOtherRoles: after the roles, without the spectators (MiraAPI's assignment is off).
+        if (AmongUsClient.Instance.AmHost && !TutorialManager.InstanceExists && !GameManager.Instance.IsHideAndSeek() && CustomGameModeManager.IsClassic())
+        {
+            var players = PlayerControl.AllPlayerControls.ToArray()
+                .Where(x => x && x.Data != null && !x.Data.Disconnected && !Modules.Spectators.BorSpectators.IsSpectator(x.Data))
+                .ToList();
+            Modules.Modifiers.BorModifierSelector.Assign(players);
+        }
+
         foreach (var player in HiddenSpectators.Where(x => x))
             player.IsDead = false;
         HiddenSpectators.Clear();
@@ -133,6 +143,7 @@ public static class RoleAssignmentPatches
     {
         Info($"[Assign] RpcSetRole: {(__instance.Data ? __instance.Data.PlayerName : "?")} ({__instance.PlayerId}) -> {(BorRoleSelector.GetModRole((ushort)__0) is { } modRole ? modRole.GetType().Name : __0.ToString())}");
         RoleAssignmentLog.Record(__instance, __0);
+        Modules.Modifiers.BorModifierSelector.RecordRole(__instance, __0);
     }
 
     // TEMPORARY (debug logs): role ids as names.

@@ -265,7 +265,7 @@ public static class BorBomber
     // not in the radius too (a Medic dying in the explosion takes its shield with it).
     private static bool IsShielded(PlayerControl player, List<PlayerControl> inRange)
     {
-        if (player.HasModifier<FirstKillShieldModifier>()) return true;
+        if (player.HasModifier<FirstKillShieldModifier>() || Modifiers.BorMini.IsYoung(player)) return true;
 
         // By id: two Il2Cpp wrappers of the same player are not equal.
         var medic = BorMedic.GetMedic(player);

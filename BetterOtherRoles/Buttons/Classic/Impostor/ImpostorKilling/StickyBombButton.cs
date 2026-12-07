@@ -19,7 +19,8 @@ public sealed class StickyBombButton : BorTargetButton<PlayerControl>
 {
     public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.StickyBomberAction", "Stick Bomb");
 
-    public override float Cooldown => OptionGroupSingleton<StickyBomberOptions>.Instance.Cooldown.Value;
+    public override float Cooldown =>
+        OptionGroupSingleton<StickyBomberOptions>.Instance.Cooldown.Value * Modules.Modifiers.BorMini.CooldownMultiplier(PlayerControl.LocalPlayer);
 
     public override float InitialCooldown => OptionGroupSingleton<StickyBomberOptions>.Instance.StartCooldown.Value;
 

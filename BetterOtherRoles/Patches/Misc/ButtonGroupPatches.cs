@@ -61,7 +61,7 @@ public static class ButtonGroupPatches
 
     /// <summary>
     ///     Puts the frame under buttons out of the container too, through their panels (hidden, as the ones of the
-    ///     group): the chat button and the red button of <see cref="Modules.Chat.BorImpostorChat"/>, one frame with the
+    ///     group): the chat button and the team buttons of <see cref="Modules.Chat.BorTeamChat"/>, one frame with the
     ///     same margins for the chat buttons and the settings button. Empty: the group only.
     /// </summary>
     /// <param name="panels">The panels, their places (an inactive one too).</param>

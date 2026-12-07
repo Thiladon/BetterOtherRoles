@@ -83,4 +83,8 @@ public enum BorRpc : uint
     MediumSoulInfo,
     TrapperSetTrap,
     TrapperTriggerTrap,
+    TiebreakerTiebreak,
+    ShifterFutureShift,
+    ShifterShift,
+    LoversChat,
 }

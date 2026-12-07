@@ -32,7 +32,8 @@ public sealed class NinjaButton : BorTargetButton<PlayerControl>, IBorKillButton
 
     public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.NinjaMark", "Mark");
 
-    public override float Cooldown => OptionGroupSingleton<NinjaOptions>.Instance.Cooldown.Value;
+    public override float Cooldown =>
+        OptionGroupSingleton<NinjaOptions>.Instance.Cooldown.Value * Modules.Modifiers.BorMini.CooldownMultiplier(PlayerControl.LocalPlayer);
 
     public override float InitialCooldown => OptionGroupSingleton<NinjaOptions>.Instance.StartCooldown.Value;
 
