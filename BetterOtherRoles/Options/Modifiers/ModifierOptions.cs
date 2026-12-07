@@ -1,4 +1,3 @@
-using BetterOtherRoles.Modifiers;
 using MiraAPI.GameOptions;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
@@ -17,7 +16,7 @@ public sealed class ModifierOptions : AbstractOptionGroup
 
     public override MenuCategory ParentMenu => MenuCategory.Modifiers;
 
-    public override Color GroupColor => BorGameModifier.ModifierColor;
+    public override Color GroupColor => BorModifierOptionUtils.GroupColor;
 
     public override uint GroupPriority => 0;
 

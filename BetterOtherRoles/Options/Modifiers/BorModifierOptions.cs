@@ -56,7 +56,7 @@ public static class BorModifierOptionUtils
     public static string GroupName(string idPart) => MiraLocaleManager.Get($"BetterOtherRoles.Modifier.{idPart}", idPart);
 
     /// <summary>
-    ///     Gets the color of the modifier groups.
+    ///     Gets the color of the modifier groups: the one of the Game Settings page (the MiraAPI default), as the user asked.
     /// </summary>
-    public static Color GroupColor => BorGameModifier.ModifierColor;
+    public static Color GroupColor => MiraAPI.MiraApiPlugin.DefaultHeaderColor;
 }
