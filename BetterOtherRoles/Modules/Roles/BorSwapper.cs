@@ -285,7 +285,8 @@ public static class BorSwapper
         var passive = check.GetComponent<PassiveButton>();
         if (!passive) return;
 
-        passive.OnClick.RemoveAllListeners();
+        // A new event: RemoveAllListeners keeps the action saved in the prefab (the action of the copied button).
+        passive.OnClick = new UnityEngine.UI.Button.ButtonClickedEvent();
         passive.OnClick.AddListener((Action)(() => Select(id)));
     }
 
@@ -329,7 +330,7 @@ public static class BorSwapper
     private static void CreatePanel(MeetingHud meeting)
     {
         var area = meeting.playerStates.Count > 0 ? meeting.playerStates[0] : null;
-        var phone = meeting.transform.Find("PhoneUI");
+        var phone = Utilities.BorMeetingUtils.FindPhone(meeting);
         var baseTemplate = area ? area!.transform.Find("votePlayerBase") : null;
         if (!phone || !baseTemplate)
         {
@@ -368,7 +369,8 @@ public static class BorSwapper
         var passive = button.GetComponent<PassiveButton>();
         if (passive)
         {
-            passive.OnClick.RemoveAllListeners();
+            // A new event: RemoveAllListeners keeps the action saved in the prefab (selecting the copied player).
+            passive.OnClick = new UnityEngine.UI.Button.ButtonClickedEvent();
             passive.OnClick.AddListener((Action)(() => Confirm(meeting)));
         }
 

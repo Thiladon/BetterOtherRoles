@@ -264,7 +264,8 @@ public static class BorGuesser
         var passive = button.GetComponent<PassiveButton>();
         if (!passive) return;
 
-        passive.OnClick.RemoveAllListeners();
+        // A new event: RemoveAllListeners keeps the action saved in the prefab (the action of the copied button).
+        passive.OnClick = new UnityEngine.UI.Button.ButtonClickedEvent();
         passive.OnClick.AddListener((Action)(() => OpenRoles(targetId)));
     }
 

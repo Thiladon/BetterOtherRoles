@@ -22,15 +22,16 @@ namespace BetterOtherRoles.Modules.Roles;
 ///         <item>with <see cref="MayorOptions.CanSeeVoteColors"/>, it sees the colors of the anonymous votes once enough
 ///         tasks are done (MeetingHudBloopAVoteIconPatch);</item>
 ///         <item>with <see cref="MayorOptions.ChooseSingleVote"/>, a "Double Vote" button under the meeting switches the
-///         double vote off and on, until it votes or until the end of the vote (mayorToggleVoteTwice); the choice stays
-///         for the next meetings.</item>
+///         double vote on and off, until it votes or until the end of the vote (mayorToggleVoteTwice); the choice stays
+///         for the next meetings. Unlike BOR, the double vote is off at the start of the game (choice of the user):
+///         the Mayor switches it on.</item>
 ///     </list>
 /// </summary>
 [HarmonyPatch]
 public static class BorMayor
 {
-    // Mayors who switched their double vote off, in this game.
-    private static readonly HashSet<byte> SingleVote = [];
+    // Mayors who switched their double vote on, in this game (with ChooseSingleVote; without it, every Mayor votes twice).
+    private static readonly HashSet<byte> DoubleVote = [];
 
     // Double vote button of the local Mayor, in this meeting.
     private static GameObject? _toggle;
@@ -43,7 +44,7 @@ public static class BorMayor
     /// </summary>
     /// <param name="mayorId">The Mayor.</param>
     /// <returns>Whether it does.</returns>
-    public static bool VotesTwice(byte mayorId) => !SingleVote.Contains(mayorId);
+    public static bool VotesTwice(byte mayorId) => Options.ChooseSingleVote.Value == MayorSingleVote.Off || DoubleVote.Contains(mayorId);
 
     /// <summary>
     ///     Sends to everyone whether the vote of the Mayor counts twice.
@@ -57,18 +58,18 @@ public static class BorMayor
         if (!mayor) return;
 
         if (voteTwice)
-            SingleVote.Remove(mayor.PlayerId);
+            DoubleVote.Add(mayor.PlayerId);
         else
-            SingleVote.Add(mayor.PlayerId);
+            DoubleVote.Remove(mayor.PlayerId);
     }
 
-    // Start of a game, on every client: every Mayor votes twice again.
+    // Start of a game, on every client: the double vote of every Mayor is off again.
     [HarmonyPatch(typeof(AmongUsClient), "CoStartGame")]
     [HarmonyPrefix]
     public static void CoStartGamePrefix()
     {
-        Info($"[Mayor] Game start: {SingleVote.Count} single votes cleared");
-        SingleVote.Clear();
+        Info($"[Mayor] Game start: {DoubleVote.Count} double votes cleared");
+        DoubleVote.Clear();
     }
 
     // Host, end of the vote: a second vote for each living Mayor who votes twice, skips included (BOR).
@@ -98,19 +99,12 @@ public static class BorMayor
         Info($"[Mayor] {extra.Count} Mayor vote(s) counted twice: exiled {(exiled ? exiled!.PlayerName : "nobody")}, tie {tie}");
     }
 
-    // The anonymous vote icons in the color of the voters, for the Mayor who has done enough tasks.
-    [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.BloopAVoteIcon))]
-    [HarmonyPostfix]
-    public static void BloopAVoteIconPostfix(NetworkedPlayerInfo voterPlayer, Transform parent)
-    {
-        if (!GameManager.Instance.LogicOptions.GetAnonymousVotes() || !voterPlayer || parent.childCount == 0 || !SeesVoteColors()) return;
-
-        var icon = parent.GetChild(parent.childCount - 1).GetComponent<SpriteRenderer>();
-        if (icon)
-            PlayerMaterial.SetColors(voterPlayer.DefaultOutfit.ColorId, icon);
-    }
-
-    private static bool SeesVoteColors()
+    /// <summary>
+    ///     Gets whether the local player is the Mayor who sees the colors of the anonymous votes (option, tasks done);
+    ///     the icons are colored by GhostVotePatches.
+    /// </summary>
+    /// <returns>Whether it is.</returns>
+    public static bool SeesVoteColors()
     {
         var local = PlayerControl.LocalPlayer;
         if (!local || local.Data == null || local.Data.Role is not MayorRole || !Options.CanSeeVoteColors.Value) return false;
@@ -148,7 +142,7 @@ public static class BorMayor
     private static void CreateToggle(MeetingHud meeting)
     {
         var area = meeting.playerStates.Count > 0 ? meeting.playerStates[0] : null;
-        var phone = meeting.transform.Find("PhoneUI");
+        var phone = Utilities.BorMeetingUtils.FindPhone(meeting);
         var baseTemplate = area ? area!.transform.Find("votePlayerBase") : null;
         if (!phone || !baseTemplate)
         {
@@ -182,7 +176,8 @@ public static class BorMayor
         var passive = button.GetComponent<PassiveButton>();
         if (passive)
         {
-            passive.OnClick.RemoveAllListeners();
+            // A new event: RemoveAllListeners keeps the action saved in the prefab (selecting the copied player).
+            passive.OnClick = new UnityEngine.UI.Button.ButtonClickedEvent();
             passive.OnClick.AddListener((Action)(() => Toggle(meeting)));
         }
 
