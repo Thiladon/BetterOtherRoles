@@ -33,6 +33,17 @@ public sealed class SnitchOptions : AbstractRoleOptionGroup<SnitchRole>
     public ModdedEnumOption<SnitchTargets> Targets { get; } =
         new("BetterOtherRoles.Option.Snitch.Targets", SnitchTargets.EvilPlayers,
             ["BetterOtherRoles.Option.Snitch.TargetsEvil", "BetterOtherRoles.Option.Snitch.TargetsKillers"]);
+
+    /// <summary>
+    ///     Gets whether the living Snitch who did all its tasks sees an arrow to each living target (Town of Us).
+    /// </summary>
+    public ModdedToggleOption Arrows { get; } = new("BetterOtherRoles.Option.Snitch.Arrows", false);
+
+    /// <summary>
+    ///     Gets whether the living Snitch who did all its tasks sees the names of its targets in red, in game and in
+    ///     meetings (Town of Us).
+    /// </summary>
+    public ModdedToggleOption RedNames { get; } = new("BetterOtherRoles.Option.Snitch.RedNames", false);
 }
 
 /// <summary>

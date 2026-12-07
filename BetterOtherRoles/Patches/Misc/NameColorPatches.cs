@@ -113,6 +113,7 @@ public static class NameColorPatches
         if (KnowsEachOther(localRole, role)) return BorColors.Sheriff;
         if (localRole.IsImpostor && role.IsImpostor) return Palette.ImpostorRed;
         if (Modules.Roles.BorSpy.LooksImpostor(localRole, role)) return Palette.ImpostorRed;
+        if (Modules.Roles.BorSnitch.SeesInRed(player)) return Palette.ImpostorRed;
 
         return null;
     }

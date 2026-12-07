@@ -463,6 +463,7 @@
   <string name="BetterOtherRoles.Role.EngineerRepair">Réparer</string>
   <!-- Engineer Options -->
   <string name="BetterOtherRoles.Option.Engineer.NumberOfFixes">Nombre de réparations de sabotage</string>
+  <string name="BetterOtherRoles.Option.Engineer.FixPerTasks">Tâches pour une réparation en plus (0 = jamais)</string>
   <string name="BetterOtherRoles.Option.Engineer.HighlightForImpostors">Les imposteurs voient les ventilations en surbrillance</string>
   <!-- Lighter - Crewmate Support -->
   <string name="BetterOtherRoles.Role.Lighter">Allumeur</string>
@@ -504,6 +505,9 @@
   <string name="BetterOtherRoles.Option.Medic.ActivationVisibleAfterMeeting">Immédiate, visible après réunion</string>
   <string name="BetterOtherRoles.Option.Medic.ActivationAfterMeeting">Après la réunion</string>
   <string name="BetterOtherRoles.Option.Medic.ShowAttemptToMedic">Le Médecin voit la tentative de meurtre</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowReports">Rapport du corps dans le chat</string>
+  <string name="BetterOtherRoles.Option.Medic.ReportNameDuration">Temps où le rapport donne le nom</string>
+  <string name="BetterOtherRoles.Option.Medic.ReportColorDuration">Temps où le rapport donne le type de couleur</string>
   <!-- Swapper - Crewmate Power -->
   <string name="BetterOtherRoles.Role.Swapper">Échangeur</string>
   <string name="BetterOtherRoles.Role.Swapper.IntroBlurb">Échangez les votes pour éjecter les [color=#FF1919FF]Imposteurs[/color]</string>
@@ -526,6 +530,7 @@
   <!-- Tracker Options -->
   <string name="BetterOtherRoles.Option.Tracker.UpdateInterval">Intervalle de mise à jour</string>
   <string name="BetterOtherRoles.Option.Tracker.ResetTargetAfterMeeting">Nouvelle cible après chaque réunion</string>
+  <string name="BetterOtherRoles.Option.Tracker.SoundOnTargetDeath">Son à la mort de la cible</string>
   <string name="BetterOtherRoles.Option.Tracker.CanTrackCorpses">Peut traquer les corps</string>
   <string name="BetterOtherRoles.Option.Tracker.CorpsesCooldown">Délai du suivi des corps</string>
   <string name="BetterOtherRoles.Option.Tracker.CorpsesStartCooldown">Délai de départ du suivi des corps</string>
@@ -552,6 +557,8 @@
   <string name="BetterOtherRoles.Option.Snitch.Targets">Cibles</string>
   <string name="BetterOtherRoles.Option.Snitch.TargetsEvil">Tous les joueurs mauvais</string>
   <string name="BetterOtherRoles.Option.Snitch.TargetsKillers">Les tueurs</string>
+  <string name="BetterOtherRoles.Option.Snitch.Arrows">Flèches vers les cibles (tâches finies)</string>
+  <string name="BetterOtherRoles.Option.Snitch.RedNames">Noms des cibles en rouge (tâches finies)</string>
   <!-- Spy - Crewmate Support -->
   <string name="BetterOtherRoles.Role.Spy">Espion</string>
   <string name="BetterOtherRoles.Role.Spy.IntroBlurb">Semez la confusion chez les [color=#FF1919FF]Imposteurs[/color]</string>

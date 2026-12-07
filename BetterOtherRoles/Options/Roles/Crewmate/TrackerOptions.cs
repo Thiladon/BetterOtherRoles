@@ -27,6 +27,11 @@ public sealed class TrackerOptions : AbstractRoleOptionGroup<BorTrackerRole>
     public ModdedToggleOption ResetTargetAfterMeeting { get; } = new("BetterOtherRoles.Option.Tracker.ResetTargetAfterMeeting", false);
 
     /// <summary>
+    ///     Gets whether the Tracker hears a sound when the tracked player dies (Town of Us Sonar).
+    /// </summary>
+    public ModdedToggleOption SoundOnTargetDeath { get; } = new("BetterOtherRoles.Option.Tracker.SoundOnTargetDeath", false);
+
+    /// <summary>
     ///     Gets whether the Tracker can track the bodies of the round.
     /// </summary>
     public ModdedToggleOption CanTrackCorpses { get; } = new("BetterOtherRoles.Option.Tracker.CanTrackCorpses", true);

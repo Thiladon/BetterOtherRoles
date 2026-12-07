@@ -4,6 +4,7 @@ using BetterOtherRoles.Options.Roles.Crewmate;
 using BetterOtherRoles.Patches.Misc;
 using BetterOtherRoles.Roles;
 using BetterOtherRoles.Roles.Crewmate;
+using BetterOtherRoles.Utilities;
 using HarmonyLib;
 using MiraAPI.GameOptions;
 using MiraAPI.Roles;
@@ -26,6 +27,8 @@ namespace BetterOtherRoles.Modules.Roles;
 ///         <item>once all its tasks are done, the living Snitch sees its living targets on its map, in grey (map mode,
 ///         MapBehaviourPatch), and gets at each meeting the role of each living target and the room where it was when
 ///         the meeting started (chat mode; the dead who see the other info get it too).</item>
+///         <item>Town of Us: then, with <see cref="SnitchOptions.Arrows"/>, a red arrow to each living target out of the
+///         meetings; with <see cref="SnitchOptions.RedNames"/>, the names of its targets in red.</item>
 ///     </list>
 /// </summary>
 [HarmonyPatch]
@@ -44,7 +47,13 @@ public static class BorSnitch
     // Map icons of the targets, by player id (children of the map, destroyed with it).
     private static readonly Dictionary<byte, SpriteRenderer> Icons = [];
 
+    // Arrows of the local Snitch to its living targets, by player id (Arrows, Town of Us).
+    private static readonly Dictionary<byte, BorArrow> Arrows = [];
+
     private static TextMeshPro? _text;
+
+    // Whether the local Snitch had done all its tasks at the last update (name colors refreshed when it changes).
+    private static bool _localDone;
 
     private static SnitchOptions Options => OptionGroupSingleton<SnitchOptions>.Instance;
 
@@ -95,6 +104,8 @@ public static class BorSnitch
     [HarmonyPostfix]
     public static void HudUpdatePostfix(HudManager __instance)
     {
+        UpdateLocalSnitch();
+
         PlayerControl? shown = null;
         foreach (var player in PlayerControl.AllPlayerControls)
         {
@@ -172,8 +183,79 @@ public static class BorSnitch
         Revealed.Clear();
         DeadSeen.Clear();
         Icons.Clear();
+        ClearArrows();
+        _localDone = false;
         if (_text) Object.Destroy(_text!.gameObject);
         _text = null;
+    }
+
+    /// <summary>
+    ///     Gets whether the local player is a living Snitch who did all its tasks and sees this player's name in red
+    ///     (<see cref="SnitchOptions.RedNames"/>, Town of Us; <see cref="NameColorPatches"/>).
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>Whether it does.</returns>
+    public static bool SeesInRed(PlayerControl player)
+    {
+        return Options.RedNames.Value && LocalSnitchDone() && !player.AmOwner && IsTarget(player);
+    }
+
+    // The living local Snitch who did all its tasks.
+    private static bool LocalSnitchDone()
+    {
+        var local = PlayerControl.LocalPlayer;
+        return local && local.Data != null && !local.Data.IsDead && local.Data.Role is SnitchRole && TasksLeft(local.Data, out _, out var total) == 0 && total > 0;
+    }
+
+    // Name colors refreshed once the local Snitch did all its tasks (or is no longer a living Snitch); arrows to the
+    // living targets out of the meetings.
+    private static void UpdateLocalSnitch()
+    {
+        var done = LocalSnitchDone();
+        if (done != _localDone)
+        {
+            Info($"[Snitch] Local Snitch {(done ? "did all its tasks" : "no longer sees its targets")}: red names {Options.RedNames.Value}, arrows {Options.Arrows.Value}");
+            _localDone = done;
+            if (Options.RedNames.Value) NameColorPatches.Refresh();
+        }
+
+        if (!done || !Options.Arrows.Value || MeetingHud.Instance || ExileController.Instance)
+        {
+            ClearArrows();
+            return;
+        }
+
+        var seen = new HashSet<byte>();
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            if (!player || player.AmOwner || player.Data == null || player.Data.IsDead || player.Data.Disconnected || !IsTarget(player)) continue;
+
+            if (!Arrows.TryGetValue(player.PlayerId, out var arrow))
+            {
+                Info($"[Snitch] Arrow to {player.Data.PlayerName}");
+                arrow = new BorArrow(Palette.ImpostorRed);
+                Arrows[player.PlayerId] = arrow;
+            }
+
+            arrow.Update(player.transform.position);
+            seen.Add(player.PlayerId);
+        }
+
+        foreach (var id in Arrows.Keys.Where(x => !seen.Contains(x)).ToList())
+        {
+            Arrows[id].Destroy();
+            Arrows.Remove(id);
+        }
+    }
+
+    private static void ClearArrows()
+    {
+        foreach (var arrow in Arrows.Values)
+        {
+            arrow.Destroy();
+        }
+
+        Arrows.Clear();
     }
 
     private static IEnumerator CoChat()

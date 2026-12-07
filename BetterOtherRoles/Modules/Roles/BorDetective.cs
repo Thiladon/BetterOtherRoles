@@ -53,22 +53,41 @@ public static class BorDetective
         HudManager.Instance.Chat.AddChat(detective, text, false);
     }
 
-    // The report of a murdered body by the local Detective.
+    // The report of a murdered body by the local Detective, or by the local Medic with MedicOptions.ShowReports (Town of
+    // Us), with its own durations.
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CmdReportDeadBody))]
     [HarmonyPostfix]
     public static void ReportPostfix(PlayerControl __instance, NetworkedPlayerInfo? target)
     {
-        if (!__instance.AmOwner || target == null || __instance.Data == null || __instance.Data.Role is not BorDetectiveRole) return;
+        if (!__instance.AmOwner || target == null || __instance.Data == null) return;
+
+        float nameDuration;
+        float colorDuration;
+        var medic = OptionGroupSingleton<MedicOptions>.Instance;
+        if (__instance.Data.Role is BorDetectiveRole)
+        {
+            nameDuration = Options.ReportNameDuration.Value;
+            colorDuration = Options.ReportColorDuration.Value;
+        }
+        else if (__instance.Data.Role is MedicRole && medic.ShowReports.Value)
+        {
+            nameDuration = medic.ReportNameDuration.Value;
+            colorDuration = medic.ReportColorDuration.Value;
+        }
+        else
+        {
+            return;
+        }
 
         var death = BorDeathTimes.Get(target.PlayerId);
-        Info($"[Detective] Report of {target.PlayerName}: murdered {death != null}, {(death != null ? death.Value.Seconds.ToString("0.#", CultureInfo.InvariantCulture) : "-")} s ago (name {Options.ReportNameDuration.Value} s, color {Options.ReportColorDuration.Value} s)");
+        Info($"[Detective] Report of {target.PlayerName} by a {__instance.Data.Role.GetType().Name}: murdered {death != null}, {(death != null ? death.Value.Seconds.ToString("0.#", CultureInfo.InvariantCulture) : "-")} s ago (name {nameDuration} s, color {colorDuration} s)");
         if (death == null) return;
 
         var (killer, seconds) = death.Value;
         byte kind = 2;
-        if (seconds < Options.ReportNameDuration.Value)
+        if (seconds < nameDuration)
             kind = 0;
-        else if (seconds < Options.ReportColorDuration.Value)
+        else if (seconds < colorDuration)
             kind = 1;
         RpcReport(__instance, kind, killer.PlayerId);
     }

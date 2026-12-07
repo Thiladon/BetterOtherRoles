@@ -31,7 +31,8 @@ public sealed class EngineerVentButton : BorVentButton
 
 /// <summary>
 ///     Repair button of the Engineer (BetterOtherRoles 1.7.1 engineerRepairButton): during a sabotage, fixes it from
-///     anywhere, <see cref="EngineerOptions.NumberOfFixes"/> times per game (<see cref="BorEngineer.Fix"/>).
+///     anywhere, <see cref="EngineerOptions.NumberOfFixes"/> times per game (<see cref="BorEngineer.Fix"/>), one fix more
+///     every <see cref="EngineerOptions.FixPerTasks"/> tasks done (Town of Us).
 /// </summary>
 public sealed class EngineerRepairButton : BorTargetButton<PlayerControl>
 {
@@ -72,6 +73,31 @@ public sealed class EngineerRepairButton : BorTargetButton<PlayerControl>
     {
         var local = PlayerControl.LocalPlayer;
         return base.CanUse() && local.CanMove && !local.Data.IsDead && local.myTasks.ToArray().Any(x => x && Sabotages.Contains(x.TaskType));
+    }
+
+    // Tasks done at which the next fix is given (FixPerTasks, Town of Us).
+    private int _rechargeAt;
+
+    protected override void FixedUpdate(PlayerControl playerControl)
+    {
+        base.FixedUpdate(playerControl);
+        Recharge(playerControl);
+    }
+
+    // One fix more every FixPerTasks tasks done (0: never).
+    private void Recharge(PlayerControl player)
+    {
+        var step = (int)OptionGroupSingleton<EngineerOptions>.Instance.FixPerTasks.Value;
+        if (step <= 0 || !player || player.Data == null || player.Data.IsDead || player.Data.Tasks == null) return;
+
+        var done = player.Data.Tasks.ToArray().Count(x => x.Complete);
+        if (_rechargeAt <= 0 || done < _rechargeAt - step) _rechargeAt = (done / step + 1) * step;
+        while (done >= _rechargeAt)
+        {
+            _rechargeAt += step;
+            IncreaseUses();
+            Info($"[Engineer] {done} tasks done: one more fix ({UsesLeft}), next at {_rechargeAt}");
+        }
     }
 
     protected override void OnClick()

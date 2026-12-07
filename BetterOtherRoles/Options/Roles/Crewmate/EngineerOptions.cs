@@ -21,6 +21,13 @@ public sealed class EngineerOptions : AbstractRoleOptionGroup<BorEngineerRole>
         new("BetterOtherRoles.Option.Engineer.NumberOfFixes", 1f, 1f, 3f, 1f, MiraNumberSuffixes.None, "0");
 
     /// <summary>
+    ///     Gets how many tasks give the Engineer one more fix (Town of Us Fix Per Tasks); 0: never, as in
+    ///     BetterOtherRoles.
+    /// </summary>
+    public ModdedNumberOption FixPerTasks { get; } =
+        new("BetterOtherRoles.Option.Engineer.FixPerTasks", 0f, 0f, 15f, 1f, MiraNumberSuffixes.None, "0");
+
+    /// <summary>
     ///     Gets whether the impostors see the vents outlined while the Engineer is in one.
     /// </summary>
     public ModdedToggleOption HighlightForImpostors { get; } = new("BetterOtherRoles.Option.Engineer.HighlightForImpostors", true);

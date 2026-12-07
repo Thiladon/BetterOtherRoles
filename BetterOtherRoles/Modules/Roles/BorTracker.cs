@@ -1,3 +1,4 @@
+using BetterOtherRoles.Assets;
 using BetterOtherRoles.Options.Roles.Crewmate;
 using BetterOtherRoles.Roles.Crewmate;
 using BetterOtherRoles.Utilities;
@@ -29,6 +30,9 @@ public static class BorTracker
     private static readonly List<BorArrow> CorpseArrows = [];
 
     private static PlayerControl? _tracked;
+
+    // Whether the tracked player was dead at the last update (sound once at its death).
+    private static bool _trackedDead;
     private static bool _used;
     private static float _timer;
     private static float _corpsesTimer;
@@ -91,6 +95,7 @@ public static class BorTracker
         var local = PlayerControl.LocalPlayer;
         var alive = local && local.Data != null && !local.Data.IsDead && local.Data.Role is BorTrackerRole && !LobbyBehaviour.Instance;
         var meeting = MeetingHud.Instance || ExileController.Instance;
+        UpdateTargetDeath(alive);
         UpdateTracked(alive, meeting);
         UpdateCorpses(alive && !meeting);
     }
@@ -220,9 +225,23 @@ public static class BorTracker
         CorpseArrows.Clear();
     }
 
+    // A sound when the tracked player dies, whatever the death (SoundOnTargetDeath, Town of Us Sonar).
+    private static void UpdateTargetDeath(bool alive)
+    {
+        var dead = _tracked && _tracked!.Data != null && _tracked.Data.IsDead;
+        if (dead && !_trackedDead && alive && Options.SoundOnTargetDeath.Value)
+        {
+            Info($"[Tracker] Tracked player {_tracked!.Data!.PlayerName} died: sound");
+            BorSounds.Play("trackerTargetDeath");
+        }
+
+        _trackedDead = dead;
+    }
+
     private static void ResetTracked()
     {
         _tracked = null;
+        _trackedDead = false;
         _used = false;
         _timer = 0f;
         _onMap = false;
