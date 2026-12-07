@@ -88,6 +88,7 @@ public partial class BetterOtherRolesPlugin : BasePlugin, IMiraPlugin
         BorLocale.Initialize();
         BorAdmin.Initialize(Config);
         BorPresets.Initialize(Config);
+        BorVanillaBackup.Initialize(Config);
         BorAmongStatUpload.Initialize(Config);
         BorCosmetics.Initialize();
         BorUpdater.Initialize(Config);
