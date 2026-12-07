@@ -18,5 +18,5 @@ public sealed class ShifterOptions : AbstractOptionGroup<ShifterModifier>, IBorM
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity => null;
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity(1f);
 }

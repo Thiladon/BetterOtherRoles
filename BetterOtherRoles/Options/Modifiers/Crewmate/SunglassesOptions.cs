@@ -19,8 +19,7 @@ public sealed class SunglassesOptions : AbstractOptionGroup<SunglassesModifier>,
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity { get; } =
-        BorModifierOptionUtils.Quantity(() => OptionGroupSingleton<SunglassesOptions>.Instance.Chance);
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity();
 
     /// <summary>
     ///     Gets how much the vision is reduced, in percent (BetterOtherRoles "-10%" to "-50%").

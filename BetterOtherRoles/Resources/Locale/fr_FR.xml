@@ -943,6 +943,9 @@
   <!-- BOR modifiers: general options -->
   <string name="BetterOtherRoles.Options.Groups.Modifiers">Options générales</string>
   <string name="BetterOtherRoles.Options.ModifiersTab">Paramètres des modificateurs</string>
+  <string name="BetterOtherRoles.Options.Groups.ModifierList">Modificateurs</string>
+  <string name="BetterOtherRoles.Options.ReturnToModifiers">Retour aux paramètres des modificateurs</string>
+  <string name="BetterOtherRoles.Options.ModifierCount">Nb de modificateurs</string>
   <string name="BetterOtherRoles.Option.Modifiers.Min">Nombre minimum de modificateurs</string>
   <string name="BetterOtherRoles.Option.Modifiers.Max">Nombre maximum de modificateurs</string>
   <string name="BetterOtherRoles.Option.Modifiers.HiddenUntilDeath">VIP, Appât et Sanglant cachés jusqu'à la mort</string>

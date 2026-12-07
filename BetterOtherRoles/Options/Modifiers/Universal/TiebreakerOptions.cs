@@ -18,5 +18,5 @@ public sealed class TiebreakerOptions : AbstractOptionGroup<TiebreakerModifier>,
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity => null;
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity(1f);
 }

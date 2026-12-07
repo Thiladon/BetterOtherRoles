@@ -19,7 +19,7 @@ public sealed class MiniOptions : AbstractOptionGroup<MiniModifier>, IBorModifie
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity => null;
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity(1f);
 
     /// <summary>
     ///     Gets how long the Mini takes to grow up, in seconds.

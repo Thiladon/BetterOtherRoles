@@ -19,8 +19,7 @@ public sealed class BloodyOptions : AbstractOptionGroup<BloodyModifier>, IBorMod
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity { get; } =
-        BorModifierOptionUtils.Quantity(() => OptionGroupSingleton<BloodyOptions>.Instance.Chance);
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity();
 
     /// <summary>
     ///     Gets how long the killer of the Bloody leaves a trail of blood, in seconds.

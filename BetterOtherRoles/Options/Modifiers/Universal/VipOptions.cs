@@ -18,8 +18,7 @@ public sealed class VipOptions : AbstractOptionGroup<VipModifier>, IBorModifierO
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity { get; } =
-        BorModifierOptionUtils.Quantity(() => OptionGroupSingleton<VipOptions>.Instance.Chance);
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity();
 
     /// <summary>
     ///     Gets whether the flash at the VIP's death has the color of its team (white, red, blue), else yellow.

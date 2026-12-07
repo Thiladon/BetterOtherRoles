@@ -21,7 +21,7 @@ public sealed class LoversOptions : AbstractOptionGroup<LoversModifier>, IBorMod
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity => null;
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity(2f, 2f);
 
     /// <summary>
     ///     Gets the chance that one Lover is an impostor, in percent.

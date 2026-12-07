@@ -19,8 +19,7 @@ public sealed class InvertOptions : AbstractOptionGroup<InvertModifier>, IBorMod
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity { get; } =
-        BorModifierOptionUtils.Quantity(() => OptionGroupSingleton<InvertOptions>.Instance.Chance);
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity();
 
     /// <summary>
     ///     Gets how many meetings the controls stay inverted.

@@ -19,8 +19,7 @@ public sealed class BaitOptions : AbstractOptionGroup<BaitModifier>, IBorModifie
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity { get; } =
-        BorModifierOptionUtils.Quantity(() => OptionGroupSingleton<BaitOptions>.Instance.Chance);
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity();
 
     /// <summary>
     ///     Gets the shortest delay before the killer reports the Bait, in seconds.

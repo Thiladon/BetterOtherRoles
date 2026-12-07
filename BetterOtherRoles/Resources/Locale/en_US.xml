@@ -875,6 +875,9 @@
   <!-- BOR modifiers: general options -->
   <string name="BetterOtherRoles.Options.Groups.Modifiers">Global Options</string>
   <string name="BetterOtherRoles.Options.ModifiersTab">Modifiers Settings</string>
+  <string name="BetterOtherRoles.Options.Groups.ModifierList">Modifiers</string>
+  <string name="BetterOtherRoles.Options.ReturnToModifiers">Return to Modifiers Settings</string>
+  <string name="BetterOtherRoles.Options.ModifierCount"># of Modifiers</string>
   <string name="BetterOtherRoles.Option.Modifiers.Min">Minimum Modifiers</string>
   <string name="BetterOtherRoles.Option.Modifiers.Max">Maximum Modifiers</string>
   <string name="BetterOtherRoles.Option.Modifiers.HiddenUntilDeath">VIP, Bait And Bloody Are Hidden Until Death</string>

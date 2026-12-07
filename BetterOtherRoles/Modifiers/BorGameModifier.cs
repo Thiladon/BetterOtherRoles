@@ -58,8 +58,8 @@ public abstract class BorGameModifier : GameModifier
     /// <summary>
     ///     Gets how many players get it (1 for a modifier given to one player only).
     /// </summary>
-    /// <returns>The quantity.</returns>
-    public int GetQuantity() => Options.Quantity is { } quantity ? Mathf.RoundToInt(quantity.Value) : 1;
+    /// <returns>The quantity (0: not given).</returns>
+    public int GetQuantity() => Mathf.RoundToInt(Options.Quantity.Value);
 
     // Given by BorModifierSelector: MiraAPI's assignment is off (ModifierManager.MiraAssignsModifiers); these values only
     // show the options.

@@ -19,8 +19,7 @@ public sealed class ChameleonOptions : AbstractOptionGroup<ChameleonModifier>, I
 
     public ModdedNumberOption Chance { get; } = BorModifierOptionUtils.Chance();
 
-    public ModdedNumberOption? Quantity { get; } =
-        BorModifierOptionUtils.Quantity(() => OptionGroupSingleton<ChameleonOptions>.Instance.Chance);
+    public ModdedNumberOption Quantity { get; } = BorModifierOptionUtils.Quantity();
 
     /// <summary>
     ///     Gets how long the Chameleon stays still before it starts fading, in seconds.

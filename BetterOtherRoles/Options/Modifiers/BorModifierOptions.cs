@@ -20,9 +20,10 @@ public interface IBorModifierOptions
     ModdedNumberOption Chance { get; }
 
     /// <summary>
-    ///     Gets how many players get the modifier, or null for a modifier given to one player only.
+    ///     Gets how many players get the modifier: 0 to 15, 0 or 1 for a modifier given to one player only, 0 or 2 for the
+    ///     Lovers (one couple). The modifier is given when both its quantity and its chance are not 0.
     /// </summary>
-    ModdedNumberOption? Quantity { get; }
+    ModdedNumberOption Quantity { get; }
 }
 
 /// <summary>
@@ -38,15 +39,13 @@ public static class BorModifierOptionUtils
         new("BetterOtherRoles.Option.Modifier.Chance", 0f, 0f, 100f, 10f, MiraNumberSuffixes.Percent, "0");
 
     /// <summary>
-    ///     Makes the quantity option of a modifier, shown when its chance is not 0.
+    ///     Makes the quantity option of a modifier (set by its line in the modifiers tab, as the count of a role).
     /// </summary>
-    /// <param name="chance">Gets the chance option of the modifier.</param>
+    /// <param name="max">The most players getting it: 15, 1 for a modifier given to one player only.</param>
+    /// <param name="step">The step: 2 for a modifier given to a couple (0 or 2).</param>
     /// <returns>The option.</returns>
-    public static ModdedNumberOption Quantity(Func<ModdedNumberOption> chance) =>
-        new("BetterOtherRoles.Option.Modifier.Quantity", 1f, 1f, 15f, 1f, MiraNumberSuffixes.None, "0")
-        {
-            Visible = () => chance().Value > 0f,
-        };
+    public static ModdedNumberOption Quantity(float max = 15f, float step = 1f) =>
+        new("BetterOtherRoles.Option.Modifier.Quantity", step, 0f, max, step, MiraNumberSuffixes.None, "0");
 
     /// <summary>
     ///     Gets the name of the group of a modifier.

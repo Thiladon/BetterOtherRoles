@@ -41,6 +41,7 @@ public static class SettingsTabScrollPatches
     private static float _dragStartScroll;
     private static SpriteMask? _mask;
     private static BoxCollider2D? _maskCollider;
+    private static Collider2D? _gameClickMask;
     private static float _top;
     private static float _bottom;
     private static float _maxScroll;
@@ -80,6 +81,10 @@ public static class SettingsTabScrollPatches
         MakeMask(parent);
         foreach (var (button, _) in Buttons)
         {
+            // The click mask of the game, given back to the copies of the button (see UnmaskPresetButtons).
+            if (button == menu.GameSettingsButton && (!_maskCollider || button.ClickMask != _maskCollider))
+                _gameClickMask = button.ClickMask;
+
             // Clicked on release, not on press: a press that becomes a drag must not open the tab.
             button.OnDown = false;
             button.OnUp = true;
@@ -169,7 +174,8 @@ public static class SettingsTabScrollPatches
         }
     }
 
-    // MiraAPI makes the preset buttons from the Game Settings button, masked here: they would take the mask with them.
+    // MiraAPI makes the preset buttons from the Game Settings button, masked here: they would take the mask with them, and
+    // its click mask (a click out of the tab buttons ignored).
     private static void UnmaskPresetButtons(GameSettingMenu menu)
     {
         if (Time.time < _nextUnmask || !menu.PresetsTab || !menu.PresetsTab.gameObject.activeInHierarchy) return;
@@ -179,6 +185,16 @@ public static class SettingsTabScrollPatches
         {
             if (renderer.maskInteraction != SpriteMaskInteraction.None)
                 renderer.maskInteraction = SpriteMaskInteraction.None;
+        }
+
+        if (!_maskCollider) return;
+
+        foreach (var button in menu.GetComponentsInChildren<PassiveButton>(true))
+        {
+            if (button.ClickMask != _maskCollider || Buttons.Exists(x => x.Button == button)) continue;
+
+            Info($"[TabScroll] Click mask given back to {button.name}"); // Development Debug Log
+            button.ClickMask = _gameClickMask;
         }
     }
 

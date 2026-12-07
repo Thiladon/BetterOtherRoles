@@ -89,7 +89,7 @@ public static class BorLovers
     public static int AssignPair(List<PlayerControl> players, Func<PlayerControl, RoleBehaviour?> getRole)
     {
         var chance = Mathf.RoundToInt(Options.Chance.Value);
-        if (chance <= 0 || Rnd.Next(1, 101) > chance) return 0;
+        if (chance <= 0 || Options.Quantity.Value < 2f || Rnd.Next(1, 101) > chance) return 0;
 
         var evil = Rnd.Next(1, 101) <= Mathf.RoundToInt(Options.ImpostorLoverChance.Value);
         var impostors = players.Where(x => getRole(x) is { IsImpostor: true }).ToList();
