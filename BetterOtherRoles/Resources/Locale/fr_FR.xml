@@ -415,7 +415,9 @@
   <string name="BetterOtherRoles.Option.StickyBomber.OtherDelay">Délai avant que les autres porteurs le sachent</string>
   <string name="BetterOtherRoles.Option.StickyBomber.Duration">Minuterie de la bombe</string>
   <string name="BetterOtherRoles.Option.StickyBomber.ShowTimer">Afficher le temps restant</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.ImpostorsSeeCarrier">Les imposteurs voient le porteur</string>
   <string name="BetterOtherRoles.Option.StickyBomber.CanReceiveBomb">Le poseur peut recevoir sa propre bombe</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.NoGiveBack">Impossible de rendre la bombe à qui l'a donnée</string>
   <string name="BetterOtherRoles.Option.StickyBomber.CanGiveBombToShielded">Les joueurs protégés peuvent recevoir la bombe</string>
   <string name="BetterOtherRoles.Option.StickyBomber.HasKillButton">A un bouton de meurtre</string>
   <string name="BetterOtherRoles.Option.StickyBomber.TriggerBothCooldowns">Lier les deux délais</string>

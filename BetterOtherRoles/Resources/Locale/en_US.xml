@@ -415,7 +415,9 @@
   <string name="BetterOtherRoles.Option.StickyBomber.OtherDelay">Sticky Bomb Other Delay</string>
   <string name="BetterOtherRoles.Option.StickyBomber.Duration">Sticky Bomb Timer</string>
   <string name="BetterOtherRoles.Option.StickyBomber.ShowTimer">Display Remaining Time</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.ImpostorsSeeCarrier">Impostors See The Carrier</string>
   <string name="BetterOtherRoles.Option.StickyBomber.CanReceiveBomb">Sticky Bomber Can Receive His Own Bomb</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.NoGiveBack">Bomb Cannot Be Given Back</string>
   <string name="BetterOtherRoles.Option.StickyBomber.CanGiveBombToShielded">Shielded Players Can Receive Bomb</string>
   <string name="BetterOtherRoles.Option.StickyBomber.HasKillButton">Has Kill Button</string>
   <string name="BetterOtherRoles.Option.StickyBomber.TriggerBothCooldowns">Trigger Both Cooldown</string>

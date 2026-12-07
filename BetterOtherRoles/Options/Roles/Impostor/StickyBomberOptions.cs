@@ -43,8 +43,21 @@ public sealed class StickyBomberOptions : AbstractRoleOptionGroup<StickyBomberRo
     [ModdedToggleOption("BetterOtherRoles.Option.StickyBomber.ShowTimer")]
     public bool ShowTimer { get; set; } = true;
 
+    /// <summary>
+    ///     Gets whether the other living impostors see who carries the bomb, as its Sticky Bomber (idea of the TOU-Mira
+    ///     1.7.9 Bomber, AllImpsSeeBomb).
+    /// </summary>
+    [ModdedToggleOption("BetterOtherRoles.Option.StickyBomber.ImpostorsSeeCarrier")]
+    public bool ImpostorsSeeCarrier { get; set; } = true;
+
     [ModdedToggleOption("BetterOtherRoles.Option.StickyBomber.CanReceiveBomb")]
     public bool CanReceiveBomb { get; set; } = false;
+
+    /// <summary>
+    ///     Gets whether a carrier may not give the bomb back to the one who just gave it (not in BetterOtherRoles 1.7.1).
+    /// </summary>
+    [ModdedToggleOption("BetterOtherRoles.Option.StickyBomber.NoGiveBack")]
+    public bool NoGiveBack { get; set; } = false;
 
     [ModdedToggleOption("BetterOtherRoles.Option.StickyBomber.CanGiveBombToShielded")]
     public bool CanGiveBombToShielded { get; set; } = false;

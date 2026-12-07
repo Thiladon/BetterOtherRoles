@@ -1,12 +1,8 @@
 using BetterOtherRoles.Assets;
-using BetterOtherRoles.Modifiers.Universal;
 using BetterOtherRoles.Modules.Roles;
 using BetterOtherRoles.Options.Roles.Impostor;
-using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Keybinds;
-using MiraAPI.Modifiers;
-using MiraAPI.Networking;
 using MiraAPI.Translation;
 using MiraAPI.Utilities.Assets;
 using UnityEngine;
@@ -15,8 +11,8 @@ namespace BetterOtherRoles.Buttons.Impostor;
 
 /// <summary>
 ///     Button of the carrier of a bomb to give it to the closest player (BetterOtherRoles 1.7.1 stickyBomberTransferButton,
-///     <see cref="BorStickyBomber"/>): shown to the carrier, whatever its role, once it knows about the bomb. Giving it to
-///     the Sticky Bomber makes it explode on the carrier at once, unless <see cref="StickyBomberOptions.CanReceiveBomb"/>.
+///     <see cref="BorStickyBomber"/>): shown to the carrier, whatever its role, once it knows about the bomb. It cannot be
+///     given back to the Sticky Bomber, unless <see cref="StickyBomberOptions.CanReceiveBomb"/>.
 /// </summary>
 public sealed class StickyBombTransferButton : BorTargetButton<PlayerControl>
 {
@@ -48,8 +44,9 @@ public sealed class StickyBombTransferButton : BorTargetButton<PlayerControl>
         return enabled;
     }
 
-    // Any player, impostors too (BetterOtherRoles 1.7.1 setTarget(false, true)).
-    public override PlayerControl? GetTarget() => BorStickyBomber.FindTarget(true);
+    // Any player, impostors too (BetterOtherRoles 1.7.1 setTarget(false, true)), but not its Sticky Bomber nor the one
+    // who gave it, as the options say.
+    public override PlayerControl? GetTarget() => BorStickyBomber.FindTarget(true, BorStickyBomber.LocalExcludedTargets());
 
     public override void SetOutline(bool active)
     {
@@ -57,36 +54,24 @@ public sealed class StickyBombTransferButton : BorTargetButton<PlayerControl>
             Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(BorColors.StickyBomber));
     }
 
-    public override bool CanUse()
-    {
-        if (!base.CanUse() || !BorStickyBomber.LocalMayGive(out _)) return false;
+    // A shielded player can be aimed at: the shield stops the bomb on click (BorStickyBomber.TryStopByShield).
+    public override bool CanUse() => base.CanUse() && BorStickyBomber.LocalMayGive(out _);
 
-        return !Target || OptionGroupSingleton<StickyBomberOptions>.Instance.CanGiveBombToShielded ||
-               (!Target!.HasModifier<FirstKillShieldModifier>() && !BorMedic.IsShielded(Target));
+    // Stopped by a shield: the button stays ready (it was, to be clicked).
+    public override void ClickHandler()
+    {
+        var stopped = CanClick() && Target && BorStickyBomber.StopsByShield(Target!);
+        base.ClickHandler();
+        if (stopped) Timer = 0f;
     }
 
     protected override void OnClick()
     {
         Info($"[StickyBomber] Give button clicked: target {(Target ? Target!.Data.PlayerName : "none")}");
-        if (!Target || !BorStickyBomber.LocalMayGive(out var bomberId)) return;
+        if (!Target || !BorStickyBomber.LocalMayGive(out var bomberId) || BorStickyBomber.TryStopByShield(Target!)) return;
 
-        var bomber = GameData.Instance.GetPlayerById(bomberId).Object;
-        if (!bomber) return;
-
-        var options = OptionGroupSingleton<StickyBomberOptions>.Instance;
-        if (Target == bomber && !options.CanReceiveBomb)
-        {
-            // Given back to the Sticky Bomber: it explodes at once, on the carrier.
-            Info("[StickyBomber] Given back to the Sticky Bomber: explodes on the carrier");
-            bomber.RpcCustomMurder(PlayerControl.LocalPlayer, MeetingCheck.OutsideMeeting, resetKillTimer: false, createDeadBody: true, teleportMurderer: false, showKillAnim: false);
-            BorStickyBomber.RpcGiveBomb(bomber, byte.MaxValue);
-        }
-        else
-        {
-            BorStickyBomber.RpcGiveBomb(bomber, Target!.PlayerId);
-            BorSounds.Play("trapperTrap");
-        }
-
+        BorStickyBomber.RpcGiveBomb(PlayerControl.LocalPlayer, bomberId, Target!.PlayerId);
+        BorSounds.Play("trapperTrap");
         ResetTarget();
     }
 }

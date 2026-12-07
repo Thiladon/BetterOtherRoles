@@ -291,11 +291,21 @@ public static class BorBomber
             if (BorMedic.IsShielded(player)) BorMedic.RpcAttempt(bomber ? bomber! : player, player.PlayerId);
         }
 
+        // Outside meetings only (the check of RpcAdvancedCustomMurder, not done by the confirmation).
+        if (MeetingHud.Instance || ExileController.Instance)
+        {
+            Info($"[Bomber] Meeting or ejection open: {victims.Count} victims not killed");
+            return;
+        }
+
         foreach (var player in victims)
         {
             var killer = bomber ? bomber! : player;
             Info($"[Bomber] {player.Data.PlayerName} is killed by the bomb (killer {killer.Data.PlayerName}, Medic shield {BorMedic.IsShielded(player)})");
-            killer.RpcAdvancedCustomMurder(player, MeetingCheck.OutsideMeeting, isIndirect: false, ignoreDefense: true, didSucceed: true,
+
+            // The host confirms the kill itself: from RpcAdvancedCustomMurder handled on the host, MiraAPI's
+            // confirmation was done on the host only, not sent (no body for the others, 07/12).
+            PlayerControl.LocalPlayer.RpcConfirmAdvancedCustomMurder(killer, player, isIndirect: false, ignoreDefense: true, MurderResultFlags.Succeeded,
                 resetKillTimer: false, createDeadBody: true, teleportMurderer: false, showKillAnim: false, playKillSound: false);
         }
     }

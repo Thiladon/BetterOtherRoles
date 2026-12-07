@@ -1,12 +1,10 @@
 using BetterOtherRoles.Assets;
-using BetterOtherRoles.Modifiers.Universal;
 using BetterOtherRoles.Modules.Roles;
 using BetterOtherRoles.Options.Roles.Impostor;
 using BetterOtherRoles.Roles.Impostor;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Keybinds;
-using MiraAPI.Modifiers;
 using MiraAPI.Translation;
 using MiraAPI.Utilities.Assets;
 using UnityEngine;
@@ -49,21 +47,29 @@ public sealed class StickyBombButton : BorTargetButton<PlayerControl>
             Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(BorColors.StickyBomber));
     }
 
-    // A player with the shield of the first kill or of a Medic gets no bomb, unless the option allows it.
-    public override bool CanUse()
-    {
-        if (!base.CanUse() || PlayerControl.LocalPlayer.Data.IsDead || BorStickyBomber.HasBomb(PlayerControl.LocalPlayer)) return false;
+    // A shielded player can be aimed at: the shield stops the bomb on click (BorStickyBomber.TryStopByShield).
+    public override bool CanUse() =>
+        base.CanUse() && !PlayerControl.LocalPlayer.Data.IsDead && !BorStickyBomber.HasBomb(PlayerControl.LocalPlayer);
 
-        return !Target || OptionGroupSingleton<StickyBomberOptions>.Instance.CanGiveBombToShielded ||
-               (!Target!.HasModifier<FirstKillShieldModifier>() && !BorMedic.IsShielded(Target));
+    // Stopped by a shield: the button stays ready (it was, to be clicked). The click starts the effect of the bomb: it
+    // is cancelled too, or its end would start the cooldown.
+    public override void ClickHandler()
+    {
+        var stopped = CanClick() && Target && BorStickyBomber.StopsByShield(Target!);
+        base.ClickHandler();
+        if (!stopped) return;
+
+        Info($"[StickyBomber] Stopped by a shield: effect cancelled (was active {EffectActive}), button ready");
+        EffectActive = false;
+        Timer = 0f;
     }
 
     protected override void OnClick()
     {
         Info($"[StickyBomber] Bomb button clicked: target {(Target ? Target!.Data.PlayerName : "none")}");
-        if (!Target) return;
+        if (!Target || BorStickyBomber.TryStopByShield(Target!)) return;
 
-        BorStickyBomber.RpcGiveBomb(PlayerControl.LocalPlayer, Target!.PlayerId);
+        BorStickyBomber.RpcGiveBomb(PlayerControl.LocalPlayer, PlayerControl.LocalPlayer.PlayerId, Target!.PlayerId);
         BorSounds.Play("trapperTrap");
         ResetTarget();
     }
