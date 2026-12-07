@@ -12,7 +12,7 @@ namespace BetterOtherRoles.Options.Modifiers;
 /// </summary>
 public sealed class ModifierOptions : AbstractOptionGroup
 {
-    public override string GroupName => MiraLocaleManager.Get("BetterOtherRoles.Options.Groups.Modifiers", "Modifiers");
+    public override string GroupName => MiraLocaleManager.Get("BetterOtherRoles.Options.Groups.Modifiers", "Global Options");
 
     public override MenuCategory ParentMenu => MenuCategory.Modifiers;
 

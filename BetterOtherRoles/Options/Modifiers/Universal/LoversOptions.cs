@@ -15,7 +15,7 @@ public sealed class LoversOptions : AbstractOptionGroup<LoversModifier>, IBorMod
 {
     public override string GroupName => BorModifierOptionUtils.GroupName("Lovers");
 
-    public override Color GroupColor => BorColors.Lover;
+    public override Color GroupColor => BorModifierOptionUtils.GroupColor;
 
     public override uint GroupPriority => 11;
 

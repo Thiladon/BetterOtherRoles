@@ -1,6 +1,7 @@
 using System.Reflection;
 using HarmonyLib;
 using MiraAPI.Patches.Options;
+using MiraAPI.Translation;
 using TMPro;
 using UnityEngine;
 
@@ -61,6 +62,10 @@ public static class SettingsTabScrollPatches
             var child = parent.GetChild(i);
             var button = child.GetComponent<PassiveButton>();
             if (!button || !child.gameObject.activeSelf || child.localPosition.y > first.localPosition.y + 0.01f) continue;
+
+            // The large Modifiers tab is named as the Game Settings and Roles Settings ones (the small one keeps its short name).
+            if (child.name == "ModifiersButton" && button.buttonText)
+                button.buttonText.text = MiraLocaleManager.Get("BetterOtherRoles.Options.ModifiersTab", "Modifiers Settings");
 
             // Their place without the scrolling (MiraAPI set it just now).
             Buttons.Add((button, child.localPosition));

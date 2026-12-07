@@ -941,7 +941,8 @@
   <string name="BetterOtherRoles.Modifier.FirstKillShield">Bouclier de la 1re victime</string>
   <string name="BetterOtherRoles.Modifier.FirstKillShieldDescription">Tu es protégé, car tu as été la première victime de la partie précédente.</string>
   <!-- BOR modifiers: general options -->
-  <string name="BetterOtherRoles.Options.Groups.Modifiers">Modificateurs</string>
+  <string name="BetterOtherRoles.Options.Groups.Modifiers">Options générales</string>
+  <string name="BetterOtherRoles.Options.ModifiersTab">Paramètres des modificateurs</string>
   <string name="BetterOtherRoles.Option.Modifiers.Min">Nombre minimum de modificateurs</string>
   <string name="BetterOtherRoles.Option.Modifiers.Max">Nombre maximum de modificateurs</string>
   <string name="BetterOtherRoles.Option.Modifiers.HiddenUntilDeath">VIP, Appât et Sanglant cachés jusqu'à la mort</string>

@@ -873,7 +873,8 @@
   <string name="BetterOtherRoles.Modifier.FirstKillShield">First Kill Shield</string>
   <string name="BetterOtherRoles.Modifier.FirstKillShieldDescription">You are shielded because you were the first one killed last game.</string>
   <!-- BOR modifiers: general options -->
-  <string name="BetterOtherRoles.Options.Groups.Modifiers">Modifiers</string>
+  <string name="BetterOtherRoles.Options.Groups.Modifiers">Global Options</string>
+  <string name="BetterOtherRoles.Options.ModifiersTab">Modifiers Settings</string>
   <string name="BetterOtherRoles.Option.Modifiers.Min">Minimum Modifiers</string>
   <string name="BetterOtherRoles.Option.Modifiers.Max">Maximum Modifiers</string>
   <string name="BetterOtherRoles.Option.Modifiers.HiddenUntilDeath">VIP, Bait And Bloody Are Hidden Until Death</string>
