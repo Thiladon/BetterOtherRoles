@@ -10,6 +10,11 @@
         <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime" />
     </ItemGroup>
 
+    <!-- Editor (design-time build): the game references (interop assemblies of BepInEx.IL2CPP.MSBuild) are added before
+         ResolveReferences, which the design-time build does not run; without them, the editor shows false errors on every
+         type of the game. After ResolveAssemblyReferences: the generation needs the references of BepInEx (Il2CppInterop). -->
+    <Target Name="BorInteropAssembliesDesignTime" AfterTargets="ResolveAssemblyReferences" DependsOnTargets="GenerateInteropAssemblies" Condition="'$(DesignTimeBuild)' == 'true'" />
+
     <!-- Set the AmongUs environment variable (or MSBuild property) to your game's install folder to auto-copy the built DLL into BepInEx/plugins after each build. -->
     <Target Name="CopyToGame" AfterTargets="Build" Condition="'$(AmongUs)' != ''">
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(AmongUs)/BepInEx/plugins/" UseSymboliclinksIfPossible="true" />
