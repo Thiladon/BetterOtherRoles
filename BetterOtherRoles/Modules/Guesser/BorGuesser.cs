@@ -166,11 +166,13 @@ public static class BorGuesser
     }
 
     /// <summary>
-    ///     A guess, sent by the guesser before the kill: the guess is counted, the dying player sees the kill, the dead
-    ///     read the guess in the chat (BetterOtherRoles 1.7.1).
+    ///     A guess, sent by the guesser: the guess is counted, the dying player sees the kill, the dead read the guess in
+    ///     the chat (BetterOtherRoles 1.7.1), and the host kills (<see cref="HostKill"/>). Handled after it is sent, and
+    ///     the kill last: everyone gets the guess (its death animation) before the murder, the guesser being the host or
+    ///     not.
     /// </summary>
-    [MethodRpc((uint)BorRpc.GuesserShoot, LocalHandling = RpcLocalHandling.Before)]
-    public static void RpcGuesserShoot(this PlayerControl guesser, byte targetId, byte dyingId, ushort roleId, byte animation)
+    [MethodRpc((uint)BorRpc.GuesserShoot, LocalHandling = RpcLocalHandling.After)]
+    public static void RpcGuesserShoot(this PlayerControl guesser, byte targetId, byte dyingId, ushort roleId, byte animation, bool ignoreDefense)
     {
         if (!guesser || guesser.Data == null) return;
 
@@ -194,11 +196,30 @@ public static class BorGuesser
             HudManager.Instance.KillOverlay.ShowKillAnimation(guesser.Data, dying);
 
         var local = PlayerControl.LocalPlayer;
-        if (target == null || !local || local.Data == null || !local.Data.IsDead || !HudManager.Instance) return;
+        if (target != null && local && local.Data != null && local.Data.IsDead && HudManager.Instance)
+        {
+            var text = string.Format(CultureInfo.CurrentCulture, MiraLocaleManager.Get("BetterOtherRoles.Guesser.DeadChat", "{0} guessed the role {1} for {2}!"),
+                guesser.Data.PlayerName, roleName, target.PlayerName);
+            HudManager.Instance.Chat.AddChat(guesser, text, false);
+        }
 
-        var text = string.Format(CultureInfo.CurrentCulture, MiraLocaleManager.Get("BetterOtherRoles.Guesser.DeadChat", "{0} guessed the role {1} for {2}!"),
-            guesser.Data.PlayerName, roleName, target.PlayerName);
-        HudManager.Instance.Chat.AddChat(guesser, text, false);
+        if (AmongUsClient.Instance.AmHost)
+            HostKill(guesser, targetId, dyingId, ignoreDefense);
+    }
+
+    // The host confirms the kill of a guess itself, for everyone: MiraAPI's confirmation of RpcAdvancedCustomMurder was
+    // not sent when the host handled it (no death for the others, 07/12). In a meeting only, the guesser alive, the
+    // dying player the guesser or its target.
+    private static void HostKill(PlayerControl guesser, byte targetId, byte dyingId, bool ignoreDefense)
+    {
+        var dying = GameData.Instance.GetPlayerById(dyingId);
+        var valid = MeetingHud.Instance && !guesser.Data.IsDead && !guesser.Data.Disconnected && (dyingId == targetId || dyingId == guesser.PlayerId) &&
+                    dying != null && dying.Object && !dying.IsDead && !dying.Disconnected;
+        Info($"[Guesser] Host kill for the guess of {guesser.Data.PlayerName}: {(dying != null ? dying.PlayerName : "?")} dies, valid {valid}, through shields {ignoreDefense}");
+        if (!valid) return;
+
+        PlayerControl.LocalPlayer.RpcConfirmAdvancedCustomMurder(guesser, dying!.Object, isIndirect: false, ignoreDefense, MurderResultFlags.Succeeded,
+            resetKillTimer: false, createDeadBody: false, teleportMurderer: false, showKillAnim: false);
     }
 
     /// <summary>
@@ -296,9 +317,8 @@ public static class BorGuesser
             RemoveButtons(meeting!, null);
         _shotThisMeeting = !multiple;
 
-        local.RpcGuesserShoot(target.PlayerId, dying.PlayerId, (ushort)role.Role, BorMeetingDeathAnimation.RandomId());
-        local.RpcAdvancedCustomMurder(dying, MeetingCheck.ForMeeting, isIndirect: false, ignoreDefense: settings.KillsThroughShield,
-            resetKillTimer: false, createDeadBody: false, teleportMurderer: false, showKillAnim: false);
+        // The host kills when it gets the guess (HostKill).
+        local.RpcGuesserShoot(target.PlayerId, dying.PlayerId, (ushort)role.Role, BorMeetingDeathAnimation.RandomId(), settings.KillsThroughShield);
     }
 
     private static bool CanGuess(MeetingHud? meeting, PlayerControl local, NetworkedPlayerInfo? target, out BorGuesserSettings? settings)
