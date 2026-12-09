@@ -38,6 +38,19 @@ public static class BorLighter
         var neutral = Mathf.Lerp(__instance.MinLightRadius, __instance.MaxLightRadius, lights) * crewMod;
         var unlerped = Mathf.InverseLerp(__instance.MinLightRadius, __instance.MaxLightRadius, neutral);
         __result = Mathf.Lerp(__instance.MaxLightRadius * Options.VisionLightsOff.Value, __instance.MaxLightRadius * Options.VisionLightsOn.Value, unlerped);
+        LogVision(player, lights, __result); // Development Debug Log
+    }
+
+    // Development Debug Log
+    private static float _lastRadius = -1f;
+
+    // Development Debug Log
+    private static void LogVision(NetworkedPlayerInfo player, float lights, float radius)
+    {
+        if (Mathf.Abs(_lastRadius - radius) < 0.05f) return;
+
+        _lastRadius = radius;
+        Info($"[Lighter] {player.PlayerName}: lights {lights:0.00}, vision {radius:0.00} (on x{Options.VisionLightsOn.Value}, off x{Options.VisionLightsOff.Value})");
     }
 
     // A flashlight for the local living Lighter (not in Hide and Seek, the game's own).
@@ -58,7 +71,7 @@ public static class BorLighter
     {
         if (!__instance.AmOwner || GameOptionsManager.Instance.CurrentGameOptions.GameMode == GameModes.HideNSeek || !HasFlashlight()) return true;
 
-        Info($"[Lighter] Flashlight on, width {Options.FlashlightWidth.Value}");
+        Info($"[Lighter] Flashlight on, width {Options.FlashlightWidth.Value}"); // Development Debug Log
         __instance.SetFlashlightInputMethod();
         __instance.lightSource.SetupLightingForGameplay(true, Options.FlashlightWidth.Value, __instance.TargetFlashlight.transform);
         return false;
