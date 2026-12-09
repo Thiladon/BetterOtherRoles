@@ -47,6 +47,13 @@ public static class SettingsTabScrollPatches
     private static float _maxScroll;
     private static float _scroll;
 
+    // The place of the Game Presets button without the scrolling (MiraAPI never moves it).
+    private static Vector3? _presetsPosition;
+
+    // The scrolling of each page of the menu (by its buttons), while the menu is open.
+    private static readonly Dictionary<string, float> PageScrolls = [];
+    private static string _pageKey = string.Empty;
+
     /// <summary>
     ///     Takes the buttons MiraAPI just placed, then scrolls them (called by <see cref="UpdateUiPatch"/>).
     /// </summary>
@@ -57,6 +64,19 @@ public static class SettingsTabScrollPatches
 
         var first = menu.GamePresetsButton.transform;
         var parent = first.parent;
+
+        // MiraAPI puts back the Game Settings and Roles Settings buttons only (RestoreButtonLayout): the Game Presets
+        // button would stay scrolled when the page changes (vanilla page: every button out of the frame).
+        if (_presetsPosition.HasValue)
+        {
+            Info($"[TabScroll] Page changed with scroll {_scroll}: Game Presets put back from {first.localPosition} to {_presetsPosition.Value}"); // Development Debug Log
+            first.localPosition = _presetsPosition.Value;
+        }
+
+        _presetsPosition = first.localPosition;
+
+        // The scrolling of the page left, kept for when it comes back.
+        if (Buttons.Count > 0) PageScrolls[_pageKey] = _scroll;
         Buttons.Clear();
         for (var i = 0; i < parent.childCount; i++)
         {
@@ -76,6 +96,16 @@ public static class SettingsTabScrollPatches
         _bottom = first.localPosition.y - FrameBottom;
         var lowest = Buttons.Count > 0 ? Buttons.Min(x => x.Position.y) - HalfButton : _bottom;
         _maxScroll = lowest < _bottom ? _bottom - lowest + BottomRoom : 0f;
+
+        // A page (its buttons) comes back with its scrolling; the same page placed again keeps the current one.
+        var key = string.Join("|", Buttons.Select(x => x.Button.name));
+        if (key != _pageKey)
+        {
+            _scroll = PageScrolls.GetValueOrDefault(key);
+            Info($"[TabScroll] Page [{key}]: scroll {_scroll} restored"); // Development Debug Log
+        }
+
+        _pageKey = key;
         _scroll = Mathf.Clamp(_scroll, 0f, _maxScroll);
 
         MakeMask(parent);
@@ -268,6 +298,9 @@ public static class SettingsTabScrollPatches
         _maskCollider = null;
         _scroll = 0f;
         _maxScroll = 0f;
+        _presetsPosition = null;
+        PageScrolls.Clear();
+        _pageKey = string.Empty;
     }
 
     /// <summary>
