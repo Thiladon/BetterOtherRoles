@@ -20,6 +20,11 @@ public static class BorGhostInfo
     public static bool SeesRoles => IsDead && Settings.GhostsSeeRoles.Value;
 
     /// <summary>
+    ///     Gets whether the local player is dead and sees the modifiers before the roles it sees.
+    /// </summary>
+    public static bool SeesModifiers => IsDead && Settings.GhostsSeeModifiers.Value;
+
+    /// <summary>
     ///     Gets whether the local player is dead and sees who voted, even with anonymous votes.
     /// </summary>
     public static bool SeesVotes => IsDead && Settings.GhostsSeeVotes.Value;

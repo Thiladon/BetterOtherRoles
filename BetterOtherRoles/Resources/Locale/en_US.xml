@@ -1158,6 +1158,8 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeTasksDescription">Once dead, you see the task counter of every crewmate, on the players chosen in Progress On Names.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeRoles">Ghosts See Roles</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeRolesDescription">Once dead, you see the role of every player with its name, and in its color with Names In Role Color on Everyone.</string>
+  <string name="BetterOtherRoles.LocalSettings.GhostsSeeModifiers">Ghosts See Modifiers</string>
+  <string name="BetterOtherRoles.LocalSettings.GhostsSeeModifiersDescription">Once dead, you see the modifiers of the players in yellow, before the roles you see.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeVotes">Ghosts See Votes</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeVotesDescription">Once dead, you see who voted in meetings, even with anonymous votes.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsKeepRoleTab">Keep Role Tab</string>

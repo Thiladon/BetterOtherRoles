@@ -1,10 +1,12 @@
 using BetterOtherRoles.LocalSettings;
+using BetterOtherRoles.Modifiers;
 using BetterOtherRoles.Modules.Roles;
 using BetterOtherRoles.Patches.Roles;
 using BetterOtherRoles.Roles;
 using BetterOtherRoles.Roles.Crewmate;
 using HarmonyLib;
 using MiraAPI.LocalSettings;
+using MiraAPI.Modifiers;
 using MiraAPI.Roles;
 using TMPro;
 using UnityEngine;
@@ -127,7 +129,7 @@ public static class RoleNamePatches
         if (role && NameColorPatches.KnowsRole(localRole, player, role!))
         {
             var roleName = role is ICustomRole custom ? custom.RoleName : role!.NiceName;
-            line = $"<color=#{ColorUtility.ToHtmlStringRGBA(NameColorPatches.GetRoleColor(role!))}>{roleName}</color>";
+            line = GetModifiersText(player) + $"<color=#{ColorUtility.ToHtmlStringRGBA(NameColorPatches.GetRoleColor(role!))}>{roleName}</color>";
 
             // The swaps left of the local Swapper, out of meetings (BOR playerInfoText; meetings show "Swaps: n").
             if (!inMeeting && player.AmOwner && role is SwapperRole)
@@ -140,6 +142,18 @@ public static class RoleNamePatches
         if (line.Length == 0 || size == null) return line;
 
         return $"<size={size}>{line}</size>";
+    }
+
+    // Once dead (BorGhostInfo.SeesModifiers), the modifiers of the player before its role, in yellow (BOR
+    // RoleInfo.GetRolesString); the modifiers of BOR only, not the shield of the first kill.
+    private static string GetModifiersText(PlayerControl player)
+    {
+        if (!BorGhostInfo.SeesModifiers) return string.Empty;
+
+        var names = player.GetModifiers<BorGameModifier>().Select(x => x.ModifierName).ToArray();
+        if (names.Length == 0) return string.Empty;
+
+        return $"<color=#{ColorUtility.ToHtmlStringRGBA(BorGameModifier.ModifierColor)}>{string.Join(" ", names)}</color> ";
     }
 
     // The local setting: on me, on the others, on everyone or never. In meetings, always on me unless never.

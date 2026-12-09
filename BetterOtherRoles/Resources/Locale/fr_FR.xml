@@ -1227,6 +1227,8 @@ Installe la même version que l'hôte.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeTasksDescription">Une fois mort, tu vois le compteur de tâches de chaque crewmate, sur les joueurs choisis dans « Progression sur les noms ».</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeRoles">Les morts voient les rôles</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeRolesDescription">Une fois mort, tu vois le rôle de chaque joueur avec son nom, et dans sa couleur avec « Noms en couleur du rôle » sur « Tout le monde ».</string>
+  <string name="BetterOtherRoles.LocalSettings.GhostsSeeModifiers">Les morts voient les modificateurs</string>
+  <string name="BetterOtherRoles.LocalSettings.GhostsSeeModifiersDescription">Une fois mort, tu vois les modificateurs des joueurs en jaune, devant les rôles que tu vois.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeVotes">Les morts voient les votes</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeVotesDescription">Une fois mort, tu vois qui a voté en réunion, même avec les votes anonymes.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsKeepRoleTab">Garder l'onglet du rôle</string>
