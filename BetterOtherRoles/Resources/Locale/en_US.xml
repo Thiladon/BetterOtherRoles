@@ -922,7 +922,9 @@
   <string name="BetterOtherRoles.Option.Bait.KillFlash">Warn The Killer With A Flash</string>
   <!-- Invert -->
   <string name="BetterOtherRoles.Modifier.Invert">Invert</string>
-  <string name="BetterOtherRoles.Modifier.Invert.Description">Your movement is inverted.</string>
+  <string name="BetterOtherRoles.Modifier.Invert.Description">Your movements are inverted.</string>
+  <string name="BetterOtherRoles.Modifier.Invert.MeetingsLeft">Your movements are inverted ({0} meetings left).</string>
+  <string name="BetterOtherRoles.Modifier.Invert.Over">Your movements are back to normal.</string>
   <string name="BetterOtherRoles.Option.Invert.Meetings">Number Of Meetings Inverted</string>
   <!-- Chameleon -->
   <string name="BetterOtherRoles.Modifier.Chameleon">Chameleon</string>

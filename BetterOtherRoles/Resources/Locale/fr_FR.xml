@@ -991,6 +991,8 @@
   <!-- Invert -->
   <string name="BetterOtherRoles.Modifier.Invert">Inversé</string>
   <string name="BetterOtherRoles.Modifier.Invert.Description">Tes déplacements sont inversés.</string>
+  <string name="BetterOtherRoles.Modifier.Invert.MeetingsLeft">Tes déplacements sont inversés (encore {0} réunions).</string>
+  <string name="BetterOtherRoles.Modifier.Invert.Over">Tes déplacements sont redevenus normaux.</string>
   <string name="BetterOtherRoles.Option.Invert.Meetings">Nombre de réunions inversées</string>
   <!-- Chameleon -->
   <string name="BetterOtherRoles.Modifier.Chameleon">Caméléon</string>
