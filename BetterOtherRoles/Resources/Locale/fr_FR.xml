@@ -494,6 +494,11 @@
   <string name="BetterOtherRoles.Role.Medic.TabDescription">Protégez les autres joueurs</string>
   <string name="BetterOtherRoles.Role.MedicShield">Bouclier</string>
   <string name="BetterOtherRoles.Role.Medic.Report">Rapport du corps : tué il y a {0} s !</string>
+  <string name="BetterOtherRoles.Role.Medic.ReportTimeAnd">Rapport du corps : tué il y a {0} s, {1}</string>
+  <string name="BetterOtherRoles.Role.Medic.ClauseName">le tueur semble être {0} !</string>
+  <string name="BetterOtherRoles.Role.Medic.ClauseLighter">le tueur semble être de couleur claire !</string>
+  <string name="BetterOtherRoles.Role.Medic.ClauseDarker">le tueur semble être de couleur foncée !</string>
+  <string name="BetterOtherRoles.Role.Medic.ClauseTooOld">trop vieux pour en savoir plus sur le tueur !</string>
   <string name="BetterOtherRoles.Role.Medic.AttemptFlash">Tentative de meurtre ratée sur le joueur protégé</string>
   <!-- Medic Options -->
   <string name="BetterOtherRoles.Option.Medic.ShowShielded">Joueur protégé visible par</string>
@@ -506,7 +511,8 @@
   <string name="BetterOtherRoles.Option.Medic.ActivationVisibleAfterMeeting">Immédiate, visible après réunion</string>
   <string name="BetterOtherRoles.Option.Medic.ActivationAfterMeeting">Après la réunion</string>
   <string name="BetterOtherRoles.Option.Medic.ShowAttemptToMedic">Le Médecin voit la tentative de meurtre</string>
-  <string name="BetterOtherRoles.Option.Medic.ShowReports">Rapport du corps dans le chat</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowKillTime">Le rapport donne le temps depuis le meurtre</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowReports">Le rapport donne des infos sur le tueur</string>
   <string name="BetterOtherRoles.Option.Medic.ReportNameDuration">Temps où le rapport donne le nom</string>
   <string name="BetterOtherRoles.Option.Medic.ReportColorDuration">Temps où le rapport donne le type de couleur</string>
   <!-- Swapper - Crewmate Power -->
@@ -520,13 +526,13 @@
   <!-- Swapper Options -->
   <string name="BetterOtherRoles.Option.Swapper.CanCallEmergency">Peut lancer une réunion d'urgence</string>
   <string name="BetterOtherRoles.Option.Swapper.CanOnlySwapOthers">Ne peut échanger que les autres</string>
+  <string name="BetterOtherRoles.Option.Swapper.MaxCharges">Échanges max en stock</string>
   <string name="BetterOtherRoles.Option.Swapper.InitialCharges">Échanges au départ</string>
   <string name="BetterOtherRoles.Option.Swapper.RechargeTasks">Tâches pour un échange de plus</string>
   <!-- Tracker - Crewmate Investigative -->
   <string name="BetterOtherRoles.Role.Tracker">Traqueur</string>
   <string name="BetterOtherRoles.Role.Tracker.IntroBlurb">Traquez les [color=#FF1919FF]Imposteurs[/color]</string>
   <string name="BetterOtherRoles.Role.Tracker.TabDescription">Traquez les Imposteurs</string>
-  <string name="BetterOtherRoles.Option.Swapper.MaxCharges">Échanges max en stock</string>
   <string name="BetterOtherRoles.Role.TrackerTrack">Traquer</string>
   <string name="BetterOtherRoles.Role.TrackerCorpses">Traquer les corps</string>
   <!-- Tracker Options -->

@@ -41,8 +41,14 @@ public sealed class MedicOptions : AbstractRoleOptionGroup<MedicRole>
     public ModdedToggleOption ShowAttemptToMedic { get; } = new("BetterOtherRoles.Option.Medic.ShowAttemptToMedic", false);
 
     /// <summary>
+    ///     Gets whether a body reported by the Medic gives the time since the murder in the chat (BetterOtherRoles 1.7.1
+    ///     BodyReportPatch, always on there; on by default).
+    /// </summary>
+    public ModdedToggleOption ShowKillTime { get; } = new("BetterOtherRoles.Option.Medic.ShowKillTime", true);
+
+    /// <summary>
     ///     Gets whether a body reported by the Medic gives information on the killer in the chat, as the Detective
-    ///     (Town of Us Show Reports In Chat; off by default, as in BetterOtherRoles).
+    ///     (Town of Us Show Reports In Chat; off by default, not in BetterOtherRoles); on the same line as the time.
     /// </summary>
     public ModdedToggleOption ShowReports { get; } = new("BetterOtherRoles.Option.Medic.ShowReports", false);
 

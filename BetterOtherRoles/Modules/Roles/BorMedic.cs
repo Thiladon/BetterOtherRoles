@@ -133,22 +133,6 @@ public static class BorMedic
             Coroutines.Start(CoFlash());
     }
 
-    /// <summary>
-    ///     Shows how long ago the body was killed, to the Medic and to the dead who see the other info.
-    /// </summary>
-    /// <param name="medic">The Medic who reported.</param>
-    /// <param name="seconds">The seconds since the murder.</param>
-    [MethodRpc((uint)BorRpc.MedicReport, LocalHandling = RpcLocalHandling.Before)]
-    public static void RpcReport(PlayerControl medic, int seconds)
-    {
-        Info($"[Medic] Report RPC from {(medic && medic.Data != null ? medic.Data.PlayerName : "?")}: {seconds} s");
-        if (!medic || !HudManager.InstanceExists) return;
-        if (!medic.AmOwner && !BorGhostInfo.SeesTasks) return;
-
-        var text = MiraLocaleManager.Get("BetterOtherRoles.Role.Medic.Report", "Body Report: Killed {0}s ago!").Replace("{0}", seconds.ToString(System.Globalization.CultureInfo.InvariantCulture));
-        HudManager.Instance.Chat.AddChat(medic, text, false);
-    }
-
     // A kill on a shielded player fails. The event is also raised on the attacker's client: the attacker hears the fail
     // sound there and tells everyone (flash).
     [RegisterEvent]
@@ -195,18 +179,6 @@ public static class BorMedic
         }
 
         Future.Remove(id);
-    }
-
-    // The report of a murdered body by the local Medic.
-    [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CmdReportDeadBody))]
-    [HarmonyPostfix]
-    public static void ReportPostfix(PlayerControl __instance, NetworkedPlayerInfo? target)
-    {
-        if (!__instance.AmOwner || target == null || __instance.Data == null || __instance.Data.Role is not MedicRole) return;
-
-        var death = BorDeathTimes.Get(target.PlayerId);
-        Info($"[Medic] Report of {target.PlayerName}: murdered {death != null}");
-        if (death != null) RpcReport(__instance, Mathf.RoundToInt(death.Value.Seconds));
     }
 
     // The outline of the shielded players, for the local player.

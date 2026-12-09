@@ -19,7 +19,9 @@ namespace BetterOtherRoles.Modules.Roles;
 ///     other living player out of a vent, every <see cref="DetectiveOptions.FootprintInterval"/> (FootprintHolder), grey
 ///     when anonymous, during a camouflage or the mushroom mix-up, in the color of the target of a morphed Morphling. Its
 ///     own report of a murdered body gives the killer's name, then its color type, then nothing, as the body gets older
-///     (BodyReportPatch); the dead who see the tasks see it too (ghost info).
+///     (BodyReportPatch); the dead who see the tasks see it too (ghost info). The report of the Medic is here too: the
+///     time since the murder (BetterOtherRoles, MedicOptions.ShowKillTime) and the information of the Detective (Town of
+///     Us, MedicOptions.ShowReports), on one line when both are on.
 /// </summary>
 [HarmonyPatch]
 public static class BorDetective
@@ -36,24 +38,52 @@ public static class BorDetective
     /// <summary>
     ///     Shows what the Detective learned from a body report, to itself and to the dead who see the tasks.
     /// </summary>
-    /// <param name="detective">The Detective who reported.</param>
-    /// <param name="kind">0: name of the killer, 1: color type of the killer, 2: body too old.</param>
+    /// <param name="detective">The Detective (or Medic) who reported.</param>
+    /// <param name="kind">0: name of the killer, 1: color type of the killer, 2: body too old, 3: no information on the
+    /// killer (the time only).</param>
     /// <param name="killerId">The id of the killer.</param>
+    /// <param name="seconds">The seconds since the murder (Medic, BetterOtherRoles), or -1 without them.</param>
     [MethodRpc((uint)BorRpc.DetectiveReport, LocalHandling = RpcLocalHandling.Before)]
-    public static void RpcReport(PlayerControl detective, byte kind, byte killerId)
+    public static void RpcReport(PlayerControl detective, byte kind, byte killerId, int seconds)
     {
-        Info($"[Detective] Report RPC from {(detective && detective.Data != null ? detective.Data.PlayerName : "?")}: kind {kind}, killer {killerId}");
+        Info($"[Detective] Report RPC from {(detective && detective.Data != null ? detective.Data.PlayerName : "?")}: kind {kind}, killer {killerId}, seconds {seconds}"); // Development Debug Log
         if (!detective || !HudManager.InstanceExists) return;
         if (!detective.AmOwner && !BorGhostInfo.SeesTasks) return;
 
         var killer = GameData.Instance ? GameData.Instance.GetPlayerById(killerId) : null;
-        var text = kind switch
-        {
-            0 when killer => MiraLocaleManager.Get("BetterOtherRoles.Role.Detective.ReportName", "Body Report: The killer appears to be {0}!").Replace("{0}", killer!.PlayerName),
-            1 when killer => MiraLocaleManager.Get(BorColorType.IsLighter(killer!) ? "BetterOtherRoles.Role.Detective.ReportLighter" : "BetterOtherRoles.Role.Detective.ReportDarker", "Body Report: The killer appears to be a lighter color!"),
-            _ => MiraLocaleManager.Get("BetterOtherRoles.Role.Detective.ReportTooOld", "Body Report: The corpse is too old to gain information from!"),
-        };
+        var text = ReportText(kind, killer, seconds);
+        if (string.IsNullOrEmpty(text)) return;
+
         HudManager.Instance.Chat.AddChat(detective, text, false);
+    }
+
+    // The line of the report: the information on the killer, the time since the murder, or both on one line.
+    private static string ReportText(byte kind, NetworkedPlayerInfo? killer, int seconds)
+    {
+        if (kind == 3)
+        {
+            return seconds < 0 ? string.Empty : MiraLocaleManager.Get("BetterOtherRoles.Role.Medic.Report", "Body Report: Killed {0}s ago!")
+                .Replace("{0}", seconds.ToString(CultureInfo.InvariantCulture));
+        }
+
+        if (seconds < 0)
+        {
+            return kind switch
+            {
+                0 when killer => MiraLocaleManager.Get("BetterOtherRoles.Role.Detective.ReportName", "Body Report: The killer appears to be {0}!").Replace("{0}", killer!.PlayerName),
+                1 when killer => MiraLocaleManager.Get(BorColorType.IsLighter(killer!) ? "BetterOtherRoles.Role.Detective.ReportLighter" : "BetterOtherRoles.Role.Detective.ReportDarker", "Body Report: The killer appears to be a lighter color!"),
+                _ => MiraLocaleManager.Get("BetterOtherRoles.Role.Detective.ReportTooOld", "Body Report: The corpse is too old to gain information from!"),
+            };
+        }
+
+        var clause = kind switch
+        {
+            0 when killer => MiraLocaleManager.Get("BetterOtherRoles.Role.Medic.ClauseName", "the killer appears to be {0}!").Replace("{0}", killer!.PlayerName),
+            1 when killer => MiraLocaleManager.Get(BorColorType.IsLighter(killer!) ? "BetterOtherRoles.Role.Medic.ClauseLighter" : "BetterOtherRoles.Role.Medic.ClauseDarker", "the killer appears to be a lighter color!"),
+            _ => MiraLocaleManager.Get("BetterOtherRoles.Role.Medic.ClauseTooOld", "too old to gain information on the killer!"),
+        };
+        return MiraLocaleManager.Get("BetterOtherRoles.Role.Medic.ReportTimeAnd", "Body Report: Killed {0}s ago, {1}")
+            .Replace("{0}", seconds.ToString(CultureInfo.InvariantCulture)).Replace("{1}", clause);
     }
 
     // The report of a murdered body by the local Detective, or by the local Medic with MedicOptions.ShowReports (Town of
@@ -66,16 +96,20 @@ public static class BorDetective
 
         float nameDuration;
         float colorDuration;
+        var withInfo = true;
+        var withTime = false;
         var medic = OptionGroupSingleton<MedicOptions>.Instance;
         if (__instance.Data.Role is BorDetectiveRole)
         {
             nameDuration = Options.ReportNameDuration.Value;
             colorDuration = Options.ReportColorDuration.Value;
         }
-        else if (__instance.Data.Role is MedicRole && medic.ShowReports.Value)
+        else if (__instance.Data.Role is MedicRole && (medic.ShowKillTime.Value || medic.ShowReports.Value))
         {
             nameDuration = medic.ReportNameDuration.Value;
             colorDuration = medic.ReportColorDuration.Value;
+            withInfo = medic.ShowReports.Value;
+            withTime = medic.ShowKillTime.Value;
         }
         else
         {
@@ -83,16 +117,20 @@ public static class BorDetective
         }
 
         var death = BorDeathTimes.Get(target.PlayerId);
-        Info($"[Detective] Report of {target.PlayerName} by a {__instance.Data.Role.GetType().Name}: murdered {death != null}, {(death != null ? death.Value.Seconds.ToString("0.#", CultureInfo.InvariantCulture) : "-")} s ago (name {nameDuration} s, color {colorDuration} s)");
+        Info($"[Detective] Report of {target.PlayerName} by a {__instance.Data.Role.GetType().Name}: murdered {death != null}, {(death != null ? death.Value.Seconds.ToString("0.#", CultureInfo.InvariantCulture) : "-")} s ago (info {withInfo}: name {nameDuration} s, color {colorDuration} s; time {withTime})"); // Development Debug Log
         if (death == null) return;
 
         var (killer, seconds) = death.Value;
         byte kind = 2;
-        if (seconds < nameDuration)
+        if (!withInfo)
+            kind = 3;
+        else if (seconds < nameDuration)
             kind = 0;
         else if (seconds < colorDuration)
             kind = 1;
-        RpcReport(__instance, kind, killer.PlayerId);
+
+        // BetterOtherRoles: Math.Round of the seconds.
+        RpcReport(__instance, kind, killer.PlayerId, withTime ? (int)Math.Round(seconds) : -1);
     }
 
     // The footprints, for the local living Detective.
