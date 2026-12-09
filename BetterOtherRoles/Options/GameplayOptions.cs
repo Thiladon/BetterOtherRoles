@@ -96,6 +96,12 @@ public sealed class GameplayOptions : AbstractOptionGroup
                 "BetterOtherRoles.Option.Gameplay.VentKillsAllKillers"]);
 
     /// <summary>
+    ///     Gets whether the impostors see only the network of the vent the Engineer (or a Jester, Vulture, Thief with the
+    ///     option) is in highlighted, instead of every vent (BetterOtherRoles 1.7.1).
+    /// </summary>
+    public ModdedToggleOption VentHighlightNetworkOnly { get; } = new("BetterOtherRoles.Option.Gameplay.VentHighlightNetworkOnly", false);
+
+    /// <summary>
     ///     Gets whether the living players are shown in a random order in meetings, the same for everyone
     ///     (BetterOtherRoles 1.7.1 RandomizePlayersInMeeting, <see cref="Modules.Meeting.BorMeetingShuffle"/>).
     /// </summary>

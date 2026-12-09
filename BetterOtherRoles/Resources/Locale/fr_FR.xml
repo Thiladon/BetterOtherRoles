@@ -462,7 +462,8 @@
   <string name="BetterOtherRoles.Role.Engineer.TabDescription">Réparez le vaisseau</string>
   <string name="BetterOtherRoles.Role.EngineerRepair">Réparer</string>
   <!-- Engineer Options -->
-  <string name="BetterOtherRoles.Option.Engineer.NumberOfFixes">Nombre de réparations de sabotage</string>
+  <string name="BetterOtherRoles.Option.Engineer.MaxFixes">Réparations max en stock</string>
+  <string name="BetterOtherRoles.Option.Engineer.StartFixes">Réparations de sabotage au départ</string>
   <string name="BetterOtherRoles.Option.Engineer.FixPerTasks">Tâches pour une réparation en plus (0 = jamais)</string>
   <string name="BetterOtherRoles.Option.Engineer.HighlightForImpostors">Les imposteurs voient les ventilations en surbrillance</string>
   <!-- Lighter - Crewmate Support -->
@@ -754,6 +755,7 @@
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsOff">Non</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsImpostors">Imposteurs</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsAllKillers">Tous les tueurs</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightNetworkOnly">Ventilations en surbrillance : réseau actuel seulement</string>
   <string name="BetterOtherRoles.Option.Gameplay.ShuffleMeetingOrder">Ordre des joueurs mélangé en réunion</string>
   <string name="BetterOtherRoles.Option.Gameplay.AddedMeetingDeathTime">Temps ajouté par mort en réunion</string>
   <string name="BetterOtherRoles.Option.Gameplay.DeadCanHaunt">Les morts peuvent hanter</string>

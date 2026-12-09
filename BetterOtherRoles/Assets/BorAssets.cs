@@ -10,6 +10,7 @@ namespace BetterOtherRoles.Assets;
 public static class BorAssets
 {
     private const string ButtonsPath = "BetterOtherRoles.Resources.Buttons.";
+    private const string SabotagePath = "BetterOtherRoles.Resources.Sabotage.";
     private const string MenusPath = "BetterOtherRoles.Resources.Menus.";
     private const string MeetingDeathPath = "BetterOtherRoles.Resources.MeetingDeath.";
 
@@ -137,6 +138,15 @@ public static class BorAssets
 
     public static LoadableAsset<Sprite> EngineerRepairButton { get; } =
         Resource(ButtonsPath + "RepairButton.png", ButtonPixelsPerUnit);
+
+    // Sabotage icons on the Repair button of the Engineer, in the style of the "commsdown" icon of the game (72 pixels,
+    // 100 pixels per unit as it). SabotageMushroom.png (Fungle) is kept in the resources, not used: the Engineer does
+    // not fix that sabotage.
+    public static LoadableAsset<Sprite> SabotageLightsIcon { get; } = Resource(SabotagePath + "SabotageLights.png");
+
+    public static LoadableAsset<Sprite> SabotageReactorIcon { get; } = Resource(SabotagePath + "SabotageReactor.png");
+
+    public static LoadableAsset<Sprite> SabotageOxygenIcon { get; } = Resource(SabotagePath + "SabotageOxygen.png");
 
     public static LoadableAsset<Sprite> WitchSpellButton { get; } =
         Resource(ButtonsPath + "SpellButton.png", ButtonPixelsPerUnit);

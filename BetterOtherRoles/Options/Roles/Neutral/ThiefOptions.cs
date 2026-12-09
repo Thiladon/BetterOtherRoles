@@ -61,4 +61,12 @@ public sealed class ThiefOptions : AbstractRoleOptionGroup<ThiefRole>
         {
             Visible = () => OptionGroupSingleton<ThiefOptions>.Instance.CanVent,
         };
+
+    /// <summary>
+    ///     Gets whether the impostors see the vents outlined while the Thief is in one (as for the Engineer).
+    /// </summary>
+    public ModdedToggleOption HighlightForImpostors { get; } = new("BetterOtherRoles.Option.Engineer.HighlightForImpostors", false)
+    {
+        Visible = () => OptionGroupSingleton<ThiefOptions>.Instance.CanVent,
+    };
 }

@@ -15,14 +15,34 @@ public sealed class EngineerOptions : AbstractRoleOptionGroup<BorEngineerRole>
     public override string GroupName => MiraLocaleManager.Get("BetterOtherRoles.Role.Engineer", "Engineer");
 
     /// <summary>
-    ///     Gets how many sabotages the Engineer may fix from anywhere in a game.
+    ///     Gets how many sabotage fixes the Engineer may have at once: a fix given by the tasks at this number is lost.
+    ///     The start fixes go down to it.
     /// </summary>
-    public ModdedNumberOption NumberOfFixes { get; } =
-        new("BetterOtherRoles.Option.Engineer.NumberOfFixes", 1f, 1f, 3f, 1f, MiraNumberSuffixes.None, "0");
+    public ModdedNumberOption MaxFixes { get; } =
+        new("BetterOtherRoles.Option.Engineer.MaxFixes", 3f, 0f, 10f, 1f, MiraNumberSuffixes.None, "0")
+        {
+            ChangedEvent = _ => OptionGroupSingleton<EngineerOptions>.Instance.ClampStartFixes(),
+        };
 
     /// <summary>
-    ///     Gets how many tasks give the Engineer one more fix (Town of Us Fix Per Tasks); 0: never, as in
-    ///     BetterOtherRoles.
+    ///     Gets how many sabotage fixes the Engineer starts with (BetterOtherRoles 1.7.1 Number Of Sabotage Fixes),
+    ///     at most <see cref="MaxFixes"/>.
+    /// </summary>
+    public ModdedNumberOption StartFixes { get; } =
+        new("BetterOtherRoles.Option.Engineer.StartFixes", 1f, 0f, 10f, 1f, MiraNumberSuffixes.None, "0")
+        {
+            ChangedEvent = _ => OptionGroupSingleton<EngineerOptions>.Instance.ClampStartFixes(),
+        };
+
+    /// <summary>
+    ///     Gets the fixes the Engineer starts with, never above <see cref="MaxFixes"/> (also for a value from the config).
+    /// </summary>
+    [MiraIgnore]
+    public int StartFixCount => (int)Math.Min(StartFixes.Value, MaxFixes.Value);
+
+    /// <summary>
+    ///     Gets how many tasks give the Engineer one more fix (Town of Us Fix Per Tasks), up to <see cref="MaxFixes"/>
+    ///     at once; 0: never, as in BetterOtherRoles.
     /// </summary>
     public ModdedNumberOption FixPerTasks { get; } =
         new("BetterOtherRoles.Option.Engineer.FixPerTasks", 0f, 0f, 15f, 1f, MiraNumberSuffixes.None, "0");
@@ -31,4 +51,13 @@ public sealed class EngineerOptions : AbstractRoleOptionGroup<BorEngineerRole>
     ///     Gets whether the impostors see the vents outlined while the Engineer is in one.
     /// </summary>
     public ModdedToggleOption HighlightForImpostors { get; } = new("BetterOtherRoles.Option.Engineer.HighlightForImpostors", true);
+
+    // The start fixes brought down to the max fixes (the host only: it sends the option to the others).
+    private void ClampStartFixes()
+    {
+        if (!AmongUsClient.Instance || !AmongUsClient.Instance.AmHost || StartFixes.Value <= MaxFixes.Value) return;
+
+        Info($"[Engineer] Start fixes {StartFixes.Value} above the max fixes {MaxFixes.Value}: brought down"); // Development Debug Log
+        StartFixes.SetValue(MaxFixes.Value);
+    }
 }

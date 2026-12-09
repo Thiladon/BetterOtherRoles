@@ -1,8 +1,6 @@
 using System.Collections;
-using BetterOtherRoles.Options.Roles.Crewmate;
+using BetterOtherRoles.Modules.Vents;
 using BetterOtherRoles.Roles.Crewmate;
-using HarmonyLib;
-using MiraAPI.GameOptions;
 using Reactor.Networking.Attributes;
 using Reactor.Networking.Rpc;
 using Reactor.Utilities;
@@ -13,19 +11,11 @@ namespace BetterOtherRoles.Modules.Roles;
 /// <summary>
 ///     Engineer (BetterOtherRoles 1.7.1 Engineer, <see cref="BorEngineerRole"/>): fixes the sabotages of its tasks from
 ///     anywhere (<see cref="Fix"/>; the lights through an RPC, the others through the systems of the game), with a flash
-///     for the dead who see the other info; while it is in a vent, the impostors see the vents outlined (option).
+///     for the dead who see the other info. The vents outlined for the impostors while it is in one: <see cref="BorVentHighlight"/>.
 /// </summary>
-[HarmonyPatch]
 public static class BorEngineer
 {
     private const float FlashTime = 0.5f;
-
-    private static readonly int OutlineId = Shader.PropertyToID("_Outline");
-    private static readonly int OutlineColorId = Shader.PropertyToID("_OutlineColor");
-    private static readonly int AddColorId = Shader.PropertyToID("_AddColor");
-
-    // Whether the vents are outlined for the local impostor, to take the outline off once.
-    private static bool _outlined;
 
     /// <summary>
     ///     Fixes the sabotages of the local player's tasks (BetterOtherRoles 1.7.1 engineerRepairButton).
@@ -117,40 +107,5 @@ public static class BorEngineer
 
         screen.color = Color.clear;
         screen.gameObject.SetActive(wasActive);
-    }
-
-    // The vents outlined in the color of the Engineer for the impostors while it is in one (BOR engineerUpdate).
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void HudUpdatePostfix()
-    {
-        var local = PlayerControl.LocalPlayer;
-        var ship = ShipStatus.Instance;
-        if (!local || local.Data == null || !local.Data.Role || !local.Data.Role.IsImpostor || !ship ||
-            !OptionGroupSingleton<EngineerOptions>.Instance.HighlightForImpostors.Value)
-            return;
-
-        var engineerInVent = PlayerControl.AllPlayerControls.ToArray().Any(x => x && x.inVent && x.Data != null && x.Data.Role is BorEngineerRole);
-        if (!engineerInVent && !_outlined) return;
-
-        if (engineerInVent != _outlined)
-            Info($"[Engineer] Vents {(engineerInVent ? "outlined: an Engineer is in a vent" : "no longer outlined")}");
-        _outlined = engineerInVent;
-        foreach (var vent in ship.AllVents)
-        {
-            if (!vent || !vent.myRend || !vent.myRend.material) continue;
-
-            var material = vent.myRend.material;
-            if (engineerInVent)
-            {
-                material.SetFloat(OutlineId, 1f);
-                material.SetColor(OutlineColorId, BorColors.Engineer);
-            }
-            else if (material.GetColor(AddColorId) != Color.red)
-            {
-                // Not the vent the impostor is next to (the game outlines it).
-                material.SetFloat(OutlineId, 0f);
-            }
-        }
     }
 }

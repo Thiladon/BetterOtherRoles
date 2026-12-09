@@ -31,8 +31,9 @@ public sealed class EngineerVentButton : BorVentButton
 
 /// <summary>
 ///     Repair button of the Engineer (BetterOtherRoles 1.7.1 engineerRepairButton): during a sabotage, fixes it from
-///     anywhere, <see cref="EngineerOptions.NumberOfFixes"/> times per game (<see cref="BorEngineer.Fix"/>), one fix more
-///     every <see cref="EngineerOptions.FixPerTasks"/> tasks done (Town of Us).
+///     anywhere (<see cref="BorEngineer.Fix"/>), with <see cref="EngineerOptions.StartFixes"/> fixes at the start and one
+///     fix more every <see cref="EngineerOptions.FixPerTasks"/> tasks done (Town of Us), <see cref="EngineerOptions.MaxFixes"/>
+///     at most at once.
 /// </summary>
 public sealed class EngineerRepairButton : BorTargetButton<PlayerControl>
 {
@@ -49,7 +50,11 @@ public sealed class EngineerRepairButton : BorTargetButton<PlayerControl>
 
     public override float InitialCooldown => 0f;
 
-    public override int MaxUses => (int)OptionGroupSingleton<EngineerOptions>.Instance.NumberOfFixes.Value;
+    // 0 start fixes is no fix, not infinite uses.
+    public EngineerRepairButton() => ZeroIsInfinite = false;
+
+    // The start fixes.
+    public override int MaxUses => OptionGroupSingleton<EngineerOptions>.Instance.StartFixCount;
 
     public override ButtonLocation Location => ButtonLocation.BottomRight;
 
@@ -75,8 +80,8 @@ public sealed class EngineerRepairButton : BorTargetButton<PlayerControl>
         return base.CanUse() && local.CanMove && !local.Data.IsDead && local.myTasks.ToArray().Any(x => x && Sabotages.Contains(x.TaskType));
     }
 
-    // Tasks done at which the next fix is given (FixPerTasks, Town of Us).
-    private int _rechargeAt;
+    // Steps of FixPerTasks tasks already counted this game (Town of Us).
+    private int _steps;
 
     protected override void FixedUpdate(PlayerControl playerControl)
     {
@@ -84,19 +89,30 @@ public sealed class EngineerRepairButton : BorTargetButton<PlayerControl>
         Recharge(playerControl);
     }
 
-    // One fix more every FixPerTasks tasks done (0: never).
+    // One fix more every FixPerTasks tasks done (0: never), never above MaxFixes at once: a fix earned at the max is lost.
     private void Recharge(PlayerControl player)
     {
-        var step = (int)OptionGroupSingleton<EngineerOptions>.Instance.FixPerTasks.Value;
+        var options = OptionGroupSingleton<EngineerOptions>.Instance;
+        var step = (int)options.FixPerTasks.Value;
         if (step <= 0 || !player || player.Data == null || player.Data.IsDead || player.Data.Tasks == null) return;
 
         var done = player.Data.Tasks.ToArray().Count(x => x.Complete);
-        if (_rechargeAt <= 0 || done < _rechargeAt - step) _rechargeAt = (done / step + 1) * step;
-        while (done >= _rechargeAt)
+        var steps = done / step;
+
+        // Fewer tasks done than before: a new game.
+        if (steps < _steps) _steps = steps;
+        while (_steps < steps)
         {
-            _rechargeAt += step;
+            _steps++;
+            var max = (int)options.MaxFixes.Value;
+            if (UsesLeft >= max)
+            {
+                Info($"[Engineer] {done} tasks done: fix lost, already {UsesLeft} (max {max})"); // Development Debug Log
+                continue;
+            }
+
             IncreaseUses();
-            Info($"[Engineer] {done} tasks done: one more fix ({UsesLeft}), next at {_rechargeAt}");
+            Info($"[Engineer] {done} tasks done: one more fix ({UsesLeft} left, max {max})"); // Development Debug Log
         }
     }
 
