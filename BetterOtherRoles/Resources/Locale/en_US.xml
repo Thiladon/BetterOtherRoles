@@ -637,7 +637,8 @@
   <!-- Trapper Options -->
   <string name="BetterOtherRoles.Option.Trapper.Cooldown">Trapper Cooldown</string>
   <string name="BetterOtherRoles.Option.Trapper.StartCooldown">Trapper Start Cooldown</string>
-  <string name="BetterOtherRoles.Option.Trapper.MaxCharges">Max Traps Charges</string>
+  <string name="BetterOtherRoles.Option.Trapper.MaxCharges">Max Trap Charges Total</string>
+  <string name="BetterOtherRoles.Option.Trapper.InitialCharges">Initial Trap Charges</string>
   <string name="BetterOtherRoles.Option.Trapper.RechargeTasks">Number Of Tasks Needed For Recharging</string>
   <string name="BetterOtherRoles.Option.Trapper.TriggersToReveal">Trap Needed Trigger To Reveal</string>
   <string name="BetterOtherRoles.Option.Trapper.AnonymousMap">Show Anonymous Map</string>

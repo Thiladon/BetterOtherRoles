@@ -25,10 +25,30 @@ public sealed class TrapperOptions : AbstractRoleOptionGroup<TrapperRole>
     public ModdedNumberOption StartCooldown { get; } = BorCooldownOptions.StartCooldown("BetterOtherRoles.Option.Trapper.StartCooldown");
 
     /// <summary>
-    ///     Gets the most trap charges (half of them at the start).
+    ///     Gets how many trap charges the Trapper may have at once: a charge given by the tasks at this number is lost.
+    ///     The start charges go down to it.
     /// </summary>
     public ModdedNumberOption MaxCharges { get; } =
-        new("BetterOtherRoles.Option.Trapper.MaxCharges", 5f, 1f, 15f, 1f, MiraNumberSuffixes.None, "0");
+        new("BetterOtherRoles.Option.Trapper.MaxCharges", 5f, 1f, 15f, 1f, MiraNumberSuffixes.None, "0")
+        {
+            ChangedEvent = _ => OptionGroupSingleton<TrapperOptions>.Instance.ClampInitialCharges(),
+        };
+
+    /// <summary>
+    ///     Gets the trap charges at the start of the game (BetterOtherRoles 1.7.1: half of <see cref="MaxCharges"/>), at
+    ///     most <see cref="MaxCharges"/>.
+    /// </summary>
+    public ModdedNumberOption InitialCharges { get; } =
+        new("BetterOtherRoles.Option.Trapper.InitialCharges", 2f, 0f, 15f, 1f, MiraNumberSuffixes.None, "0")
+        {
+            ChangedEvent = _ => OptionGroupSingleton<TrapperOptions>.Instance.ClampInitialCharges(),
+        };
+
+    /// <summary>
+    ///     Gets the charges the Trapper starts with, never above <see cref="MaxCharges"/> (also for a value from the config).
+    /// </summary>
+    [MiraIgnore]
+    public int InitialChargeCount => (int)Math.Min(InitialCharges.Value, MaxCharges.Value);
 
     /// <summary>
     ///     Gets the tasks to do for one more charge.
@@ -59,6 +79,15 @@ public sealed class TrapperOptions : AbstractRoleOptionGroup<TrapperRole>
     /// </summary>
     public ModdedNumberOption TrapDuration { get; } =
         new("BetterOtherRoles.Option.Trapper.TrapDuration", 5f, 1f, 15f, 1f, MiraNumberSuffixes.Seconds, "0");
+
+    // The start charges brought down to the max charges (the host only: it sends the option to the others).
+    private void ClampInitialCharges()
+    {
+        if (!AmongUsClient.Instance || !AmongUsClient.Instance.AmHost || InitialCharges.Value <= MaxCharges.Value) return;
+
+        Info($"[Trapper] Start charges {InitialCharges.Value} above the max charges {MaxCharges.Value}: brought down"); // Development Debug Log
+        InitialCharges.SetValue(MaxCharges.Value);
+    }
 }
 
 /// <summary>

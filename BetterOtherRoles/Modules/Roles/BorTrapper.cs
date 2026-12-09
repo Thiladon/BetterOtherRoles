@@ -26,7 +26,8 @@ namespace BetterOtherRoles.Modules.Roles;
 ///         <item>once a trap caught <see cref="TrapperOptions.TriggersToReveal"/> players, the next meeting gives the
 ///         trap logs in the chat (role, good or evil, or name of each, in a random order) to the living Trapper and the
 ///         dead who see the other info, and the trap goes;</item>
-///         <item>one charge per trap, half of the most at the start, one more every few tasks.</item>
+///         <item>one charge per trap, <see cref="TrapperOptions.InitialCharges"/> at the start, one more every few tasks,
+///         up to <see cref="TrapperOptions.MaxCharges"/> at once (a charge earned at the max is lost).</item>
 ///     </list>
 /// </summary>
 [HarmonyPatch]
@@ -217,7 +218,7 @@ public static class BorTrapper
         Trapped.Clear();
         Icons.Clear();
         _nextId = 0;
-        Charges = (int)Options.MaxCharges.Value / 2;
+        Charges = Options.InitialChargeCount;
         _rechargeAt = Mathf.Max(1, (int)Options.RechargeTasks.Value);
     }
 
@@ -230,8 +231,14 @@ public static class BorTrapper
         while (done >= _rechargeAt)
         {
             _rechargeAt += Mathf.Max(1, (int)Options.RechargeTasks.Value);
-            if (Charges < (int)Options.MaxCharges.Value) Charges++;
-            Info($"[Trapper] {done} tasks done: {Charges} charge(s), next at {_rechargeAt}");
+            if (Charges >= (int)Options.MaxCharges.Value)
+            {
+                Info($"[Trapper] {done} tasks done: charge lost, already {Charges} (max {Options.MaxCharges.Value}), next at {_rechargeAt}"); // Development Debug Log
+                continue;
+            }
+
+            Charges++;
+            Info($"[Trapper] {done} tasks done: {Charges} charge(s), next at {_rechargeAt}"); // Development Debug Log
         }
     }
 

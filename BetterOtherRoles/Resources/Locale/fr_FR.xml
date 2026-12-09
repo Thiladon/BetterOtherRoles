@@ -637,7 +637,8 @@
   <!-- Trapper Options -->
   <string name="BetterOtherRoles.Option.Trapper.Cooldown">Délai du piège</string>
   <string name="BetterOtherRoles.Option.Trapper.StartCooldown">Délai de départ du piège</string>
-  <string name="BetterOtherRoles.Option.Trapper.MaxCharges">Charges maximum de pièges</string>
+  <string name="BetterOtherRoles.Option.Trapper.MaxCharges">Pièges max en stock</string>
+  <string name="BetterOtherRoles.Option.Trapper.InitialCharges">Pièges au départ</string>
   <string name="BetterOtherRoles.Option.Trapper.RechargeTasks">Tâches pour une charge de plus</string>
   <string name="BetterOtherRoles.Option.Trapper.TriggersToReveal">Joueurs piégés pour révéler</string>
   <string name="BetterOtherRoles.Option.Trapper.AnonymousMap">Carte anonyme</string>
