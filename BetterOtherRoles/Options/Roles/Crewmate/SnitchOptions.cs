@@ -1,3 +1,4 @@
+using AmongUs.GameOptions;
 using BetterOtherRoles.Roles.Crewmate;
 using MiraAPI.GameOptions;
 using MiraAPI.GameOptions.OptionTypes;
@@ -15,17 +16,28 @@ public sealed class SnitchOptions : AbstractRoleOptionGroup<SnitchRole>
     public override string GroupName => MiraLocaleManager.Get("BetterOtherRoles.Role.Snitch", "Snitch");
 
     /// <summary>
-    ///     Gets the tasks left at which the Snitch is revealed to its targets.
+    ///     Gets the tasks left at which the Snitch is revealed to its targets, at most the tasks of the game
+    ///     (<see cref="ClampToTasks"/>).
     /// </summary>
     public ModdedNumberOption LeftTasksForReveal { get; } =
-        new("BetterOtherRoles.Option.Snitch.LeftTasksForReveal", 5f, 0f, 25f, 1f, MiraNumberSuffixes.None, "0");
+        new("BetterOtherRoles.Option.Snitch.LeftTasksForReveal", 5f, 0f, 25f, 1f, MiraNumberSuffixes.None, "0")
+        {
+            ChangedEvent = _ => ClampToTasks(),
+        };
+
+    /// <summary>
+    ///     Gets the tasks left for the reveal, never above the tasks of the game (also for a value from the config).
+    /// </summary>
+    [MiraIgnore]
+    public int LeftTasksForRevealCount => Math.Min((int)LeftTasksForReveal.Value, TotalTasks());
 
     /// <summary>
     ///     Gets how the Snitch learns about its targets.
     /// </summary>
     public ModdedEnumOption<SnitchMode> Mode { get; } =
         new("BetterOtherRoles.Option.Snitch.Mode", SnitchMode.Chat,
-            ["BetterOtherRoles.Option.Snitch.ModeChat", "BetterOtherRoles.Option.Snitch.ModeMap", "BetterOtherRoles.Option.Snitch.ModeChatAndMap"]);
+            ["BetterOtherRoles.Option.Snitch.ModeChat", "BetterOtherRoles.Option.Snitch.ModeMap", "BetterOtherRoles.Option.Snitch.ModeChatAndMap",
+                "BetterOtherRoles.Option.Snitch.ModeNone"]);
 
     /// <summary>
     ///     Gets who the targets of the Snitch are.
@@ -44,6 +56,31 @@ public sealed class SnitchOptions : AbstractRoleOptionGroup<SnitchRole>
     ///     meetings (Town of Us).
     /// </summary>
     public ModdedToggleOption RedNames { get; } = new("BetterOtherRoles.Option.Snitch.RedNames", false);
+
+    /// <summary>
+    ///     Brings <see cref="LeftTasksForReveal"/> down to the tasks of the game (the host only: it sends the option to the
+    ///     others). Called when it changes, and when a number of tasks changes (<see cref="Patches.Options.TaskRangePatches"/>).
+    /// </summary>
+    public static void ClampToTasks()
+    {
+        if (!AmongUsClient.Instance || !AmongUsClient.Instance.AmHost) return;
+
+        var option = OptionGroupSingleton<SnitchOptions>.Instance.LeftTasksForReveal;
+        var total = TotalTasks();
+        if (option.Value <= total) return;
+
+        Info($"[Snitch] Tasks left for the reveal {option.Value} above the tasks of the game {total}: brought down"); // Development Debug Log
+        option.SetValue(total);
+    }
+
+    // The common, long and short tasks of the game settings.
+    private static int TotalTasks()
+    {
+        var options = GameOptionsManager.Instance?.CurrentGameOptions;
+        if (options == null) return int.MaxValue;
+
+        return options.GetInt(Int32OptionNames.NumCommonTasks) + options.GetInt(Int32OptionNames.NumLongTasks) + options.GetInt(Int32OptionNames.NumShortTasks);
+    }
 }
 
 /// <summary>
@@ -54,6 +91,9 @@ public enum SnitchMode
     Chat,
     Map,
     ChatAndMap,
+
+    /// <summary>Neither in the chat nor on the map (last, so the saved choices keep their value).</summary>
+    None,
 }
 
 /// <summary>

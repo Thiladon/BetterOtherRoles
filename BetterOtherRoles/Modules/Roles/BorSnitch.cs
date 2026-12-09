@@ -86,7 +86,7 @@ public static class BorSnitch
     [HarmonyPostfix]
     public static void MeetingStartPostfix()
     {
-        if (Options.Mode.Value == SnitchMode.Map) return;
+        if (Options.Mode.Value is SnitchMode.Map or SnitchMode.None) return;
 
         Coroutines.Start(CoChat());
     }
@@ -112,7 +112,7 @@ public static class BorSnitch
             if (!player || player.Data == null) continue;
 
             var id = player.PlayerId;
-            if (!player.Data.IsDead && player.Data.Role is SnitchRole && TasksLeft(player.Data, out _, out var total) <= (int)Options.LeftTasksForReveal.Value && total > 0)
+            if (!player.Data.IsDead && player.Data.Role is SnitchRole && IsRevealed(player))
                 Revealed.Add(id);
             if (!Revealed.Contains(id)) continue;
 
@@ -151,7 +151,7 @@ public static class BorSnitch
     {
         var shown = new HashSet<byte>();
         var local = PlayerControl.LocalPlayer;
-        var sees = Options.Mode.Value != SnitchMode.Chat && local && local.Data != null && !local.Data.IsDead && local.Data.Role is SnitchRole &&
+        var sees = Options.Mode.Value is SnitchMode.Map or SnitchMode.ChatAndMap && local && local.Data != null && !local.Data.IsDead && local.Data.Role is SnitchRole &&
                    TasksLeft(local.Data, out _, out _) == 0 && !MeetingHud.Instance && ShipStatus.Instance && __instance.HerePoint;
         if (sees)
         {
@@ -315,6 +315,23 @@ public static class BorSnitch
 
         return false;
     }
+
+    /// <summary>
+    ///     Gets whether a Snitch is revealed to its targets: <see cref="SnitchOptions.LeftTasksForReveal"/> tasks left or
+    ///     fewer (at 0: once all its tasks are done), when its targets see "Snitch is alive".
+    /// </summary>
+    /// <param name="player">The Snitch.</param>
+    /// <returns>Whether it is.</returns>
+    public static bool IsRevealed(PlayerControl? player) =>
+        player && player!.Data != null && TasksLeft(player.Data, out _, out var total) <= Options.LeftTasksForRevealCount && total > 0;
+
+    /// <summary>
+    ///     Gets whether a player did all its tasks (the Snitch then sees its targets).
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>Whether it did.</returns>
+    public static bool AllTasksDone(PlayerControl? player) =>
+        player && player!.Data != null && TasksLeft(player.Data, out _, out var total) == 0 && total > 0;
 
     private static int TasksLeft(NetworkedPlayerInfo data, out int done, out int total)
     {

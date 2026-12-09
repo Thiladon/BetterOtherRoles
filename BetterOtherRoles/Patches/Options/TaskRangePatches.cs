@@ -47,7 +47,19 @@ public static class TaskRangePatches
 
     [HarmonyPatch(typeof(GameOptionsMapPicker), nameof(GameOptionsMapPicker.SelectMap), typeof(int))]
     [HarmonyPostfix]
-    public static void SelectMapPostfix(int mapId) => Refresh(mapId);
+    public static void SelectMapPostfix(int mapId)
+    {
+        Refresh(mapId);
+        BetterOtherRoles.Options.Roles.Crewmate.SnitchOptions.ClampToTasks();
+    }
+
+    /// <summary>
+    ///     A number of tasks changed: the tasks left for the reveal of the Snitch stay at most the tasks of the game.
+    /// </summary>
+    [HarmonyPatch(typeof(NumberOption), nameof(NumberOption.Increase))]
+    [HarmonyPatch(typeof(NumberOption), nameof(NumberOption.Decrease))]
+    [HarmonyPostfix]
+    public static void NumberChangedPostfix() => BetterOtherRoles.Options.Roles.Crewmate.SnitchOptions.ClampToTasks();
 
     /// <summary>
     ///     Deal of the tasks (host): numbers lowered to what the map has, and its tasks remembered.

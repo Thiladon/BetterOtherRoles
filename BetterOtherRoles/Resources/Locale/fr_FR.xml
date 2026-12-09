@@ -550,7 +550,9 @@
   <!-- Snitch - Crewmate Investigative -->
   <string name="BetterOtherRoles.Role.Snitch">Balance</string>
   <string name="BetterOtherRoles.Role.Snitch.IntroBlurb">Finissez vos tâches pour trouver les [color=#FF1919FF]Imposteurs[/color]</string>
-  <string name="BetterOtherRoles.Role.Snitch.TabDescription">Finissez vos tâches</string>
+  <string name="BetterOtherRoles.Role.Snitch.TabDescription">Finissez vos tâches pour que les imposteurs vous soient révélés</string>
+  <string name="BetterOtherRoles.Role.Snitch.TabKnown">Les imposteurs connaissent votre existence.</string>
+  <string name="BetterOtherRoles.Role.Snitch.TabRevealed">Les imposteurs vous sont révélés ! Trouvez où ils sont pour les attraper !</string>
   <string name="BetterOtherRoles.Role.Snitch.Alive">La Balance est en vie : {0}/{1}</string>
   <string name="BetterOtherRoles.Role.Snitch.Dead">La Balance est morte !</string>
   <string name="BetterOtherRoles.Role.Snitch.ChatTitle">Rôles mauvais encore en vie :</string>
@@ -562,6 +564,7 @@
   <string name="BetterOtherRoles.Option.Snitch.ModeChat">Chat</string>
   <string name="BetterOtherRoles.Option.Snitch.ModeMap">Carte</string>
   <string name="BetterOtherRoles.Option.Snitch.ModeChatAndMap">Chat et carte</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeNone">Aucun</string>
   <string name="BetterOtherRoles.Option.Snitch.Targets">Cibles</string>
   <string name="BetterOtherRoles.Option.Snitch.TargetsEvil">Tous les joueurs mauvais</string>
   <string name="BetterOtherRoles.Option.Snitch.TargetsKillers">Les tueurs</string>
