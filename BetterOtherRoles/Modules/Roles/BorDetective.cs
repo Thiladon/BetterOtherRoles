@@ -28,6 +28,9 @@ public static class BorDetective
 
     private static float _timer;
 
+    // Development Debug Log
+    private static bool _footprintsLogged;
+
     private static DetectiveOptions Options => OptionGroupSingleton<DetectiveOptions>.Instance;
 
     /// <summary>
@@ -114,6 +117,12 @@ public static class BorDetective
         if (_timer > 0f) return;
 
         _timer = Options.FootprintInterval.Value;
+        if (!_footprintsLogged) // Development Debug Log
+        {
+            _footprintsLogged = true;
+            Info($"[Detective] Footprints every {Options.FootprintInterval.Value} s for {Options.FootprintDuration.Value} s, anonymous {Options.AnonymousFootprints.Value}, camouflage {BorCamouflager.IsActive}");
+        }
+
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             if (player && player != local && player.Data != null && !player.Data.IsDead && !player.inVent)
@@ -132,6 +141,7 @@ public static class BorDetective
 
         Footprints.Clear();
         _timer = 0f;
+        _footprintsLogged = false; // Development Debug Log
     }
 
     // A footprint on the ground, fading out over its lifetime.

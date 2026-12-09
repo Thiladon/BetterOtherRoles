@@ -1,3 +1,4 @@
+using BetterOtherRoles.Modules.Roles;
 using BetterOtherRoles.Options.Modifiers;
 using BetterOtherRoles.Options.Modifiers.Universal;
 using HarmonyLib;
@@ -31,11 +32,32 @@ public sealed class AntiTeleportModifier : BorGameModifier
         var local = PlayerControl.LocalPlayer;
         if (!local || !local.HasModifier<AntiTeleportModifier>()) return;
 
-        // Only from a place it could move from (not on a ladder, a zipline or a moving platform).
-        if (!local.MyPhysics || !local.MyPhysics.enabled || (!local.moveable && !local.inVent) || local.onLadder || local.inMovingPlat) return;
+        // Only from a place it could move from (not on a ladder, a zipline or a moving platform), as BetterOtherRoles:
+        // also while held by the portable cameras of the Security Guard or going through the portals.
+        var cameras = BorSecurityGuard.Minigame && Minigame.Instance == BorSecurityGuard.Minigame;
+        var portal = BorPortals.Teleporting && !local.moveable;
+        var free = local.moveable || local.inVent || cameras || portal;
+        Info($"[AntiTeleport] Meeting: physics {(local.MyPhysics && local.MyPhysics.enabled)}, moveable {local.moveable}, vent {local.inVent}, cameras {cameras}, portal {portal}, ladder {local.onLadder}, moving platform {local.inMovingPlat}"); // Development Debug Log
+        if (!local.MyPhysics || !local.MyPhysics.enabled || !free || local.onLadder || local.inMovingPlat)
+        {
+            Info($"[AntiTeleport] Place not kept, still {_position}"); // Development Debug Log
+            return;
+        }
 
         _position = local.transform.position;
-        Info($"[AntiTeleport] Place kept: {_position}");
+        Info($"[AntiTeleport] Place kept: {_position}"); // Development Debug Log
+    }
+
+    // The place where the local player takes a zipline (The Fungle), as BetterOtherRoles: a meeting during the ride
+    // brings it back there (BOR keeps it for any player on the zipline, here only for the local one).
+    [HarmonyPatch(typeof(ZiplineBehaviour), nameof(ZiplineBehaviour.Use), typeof(PlayerControl), typeof(bool))]
+    [HarmonyPrefix]
+    public static void ZiplinePrefix(PlayerControl player)
+    {
+        if (!player || !player.AmOwner || !player.HasModifier<AntiTeleportModifier>()) return;
+
+        _position = player.transform.position;
+        Info($"[AntiTeleport] Place kept before the zipline: {_position}"); // Development Debug Log
     }
 
     [RegisterEvent]
@@ -60,7 +82,7 @@ public sealed class AntiTeleportModifier : BorGameModifier
         var local = PlayerControl.LocalPlayer;
         if (_position == Vector3.zero || !local || local.Data == null || local.Data.IsDead || !local.HasModifier<AntiTeleportModifier>()) return;
 
-        Info($"[AntiTeleport] Back to {_position}");
+        Info($"[AntiTeleport] Back to {_position}"); // Development Debug Log
         local.NetTransform.RpcSnapTo(_position);
     }
 }
