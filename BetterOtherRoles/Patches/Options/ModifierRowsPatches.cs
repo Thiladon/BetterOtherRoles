@@ -213,15 +213,36 @@ public static class ModifierRowsPatches
             if (!show) continue;
 
             behaviour.LabelBackground.enabled = false;
-            behaviour.transform.localPosition = new Vector3(origin.x + PageOptionX, origin.y + y, Z);
+            // In front of the background of the page (the page is at z -11, the options of the tab at z -2).
+            behaviour.transform.localPosition = new Vector3(origin.x + PageOptionX, origin.y + y, origin.z - 1f);
             y -= OptionStep;
         }
 
+        LogPageOptions(); // Development Debug Log
         options.scrollBar.SetYBoundsMax(-(origin.y + y) - 1.65f);
+    }
+
+    // Development Debug Log
+    private static bool _pageLogged;
+
+    // Development Debug Log
+    private static void LogPageOptions()
+    {
+        if (_pageLogged || _shownGroup == null) return;
+
+        _pageLogged = true;
+        Info($"[ModifierRows] Page {_shownGroup.GroupName}: page {(_page ? $"{_page!.transform.localPosition} in {_page.transform.parent?.name}" : "missing")}, group visible {_shownGroup.GroupVisible()}, {_shownGroup.Children.Count} children");
+        foreach (var option in PageOptions(_shownGroup))
+        {
+            var behaviour = option.OptionBehaviour;
+            Info($"[ModifierRows]   {option.Title}: behaviour {(behaviour ? behaviour!.name : "none")}, visible {option.Visible()}" +
+                 (behaviour ? $", active {behaviour!.gameObject.activeInHierarchy} (self {behaviour.gameObject.activeSelf}), position {behaviour.transform.localPosition} in {behaviour.transform.parent?.name}" : string.Empty));
+        }
     }
 
     private static void OpenPage(GameOptionsMenu options, AbstractOptionGroup group, Color color)
     {
+        _pageLogged = false; // Development Debug Log
         var modifier = ModifierManager.Modifiers.OfType<BorGameModifier>().FirstOrDefault(x => x.GetType() == group.OptionableType);
         if (_pageTitle) _pageTitle!.text = group.GroupName;
         if (_pageDescription) _pageDescription!.text = modifier?.GetDescription() ?? string.Empty;
