@@ -14,7 +14,7 @@ namespace BetterOtherRoles.Modules.Modifiers;
 ///     RoleAssignmentPatch.assignModifiers):
 ///     <list type="bullet">
 ///         <item>between <see cref="ModifierOptions.MinModifiers"/> and <see cref="ModifierOptions.MaxModifiers"/>
-///         modifiers, one per player at most;</item>
+///         modifiers, one per player at most (a player who already has one is left out, <see cref="HasBorModifier"/>);</item>
 ///         <item>the Lovers first (<see cref="PairModifier"/>);</item>
 ///         <item>then the modifiers at 100 %, as many as their quantity; then the others drawn at random, each weighed by
 ///         its chance and its quantity;</item>
@@ -85,7 +85,14 @@ public static class BorModifierSelector
         Info($"[Modifiers] Assignment: {count} modifier(s) (min {min}, max {max}, {players.Count} player(s))");
         if (count == 0) return;
 
-        players = new List<PlayerControl>(players);
+        // Safeguard: one modifier of the mod per player (the first kill shield is not one of them).
+        players = players.Where(x =>
+        {
+            if (!HasBorModifier(x)) return true;
+
+            Warning($"[Modifiers] {x.Data.PlayerName} already has a modifier: left out of the assignment"); // Development Debug Log
+            return false;
+        }).ToList();
         if (PairModifier != null)
             count -= PairModifier(players, GetRole);
         if (count <= 0) return;
@@ -123,6 +130,13 @@ public static class BorModifierSelector
         Give(drawn, players, count);
     }
 
+    /// <summary>
+    ///     Gets whether a player already has a modifier of the mod (the first kill shield is not one of them).
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>Whether it has.</returns>
+    public static bool HasBorModifier(PlayerControl player) => player.GetModifiers<BorGameModifier>().Any();
+
     // One instance of each modifier of the mod given by the selector (not the pair ones).
     private static IEnumerable<BorGameModifier> GetModifiers()
     {
@@ -157,6 +171,12 @@ public static class BorModifierSelector
 
             var player = valid[Rnd.Next(valid.Count)];
             players.Remove(player);
+            if (HasBorModifier(player))
+            {
+                Warning($"[Modifiers] {player.Data.PlayerName} already has a modifier: {modifier.IdPart} not given"); // Development Debug Log
+                continue;
+            }
+
             Info($"[Modifiers] {modifier.IdPart} -> {player.Data.PlayerName}");
             player.RpcAddModifier(modifier.GetType());
         }

@@ -117,6 +117,12 @@ public static class BorLovers
         var second = others[Rnd.Next(others.Count)];
         players.Remove(first);
         players.Remove(second);
+        if (BorModifierSelector.HasBorModifier(first) || BorModifierSelector.HasBorModifier(second))
+        {
+            Warning($"[Lovers] {first.Data.PlayerName} or {second.Data.PlayerName} already has a modifier: no Lovers"); // Development Debug Log
+            return 0;
+        }
+
         Info($"[Lovers] Lovers -> {first.Data.PlayerName} and {second.Data.PlayerName} (impostor Lover {evil})");
         first.RpcAddModifier<LoversModifier>();
         second.RpcAddModifier<LoversModifier>();
