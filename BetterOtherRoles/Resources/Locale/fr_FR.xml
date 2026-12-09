@@ -526,6 +526,7 @@
   <string name="BetterOtherRoles.Role.Tracker">Traqueur</string>
   <string name="BetterOtherRoles.Role.Tracker.IntroBlurb">Traquez les [color=#FF1919FF]Imposteurs[/color]</string>
   <string name="BetterOtherRoles.Role.Tracker.TabDescription">Traquez les Imposteurs</string>
+  <string name="BetterOtherRoles.Option.Swapper.MaxCharges">Échanges max en stock</string>
   <string name="BetterOtherRoles.Role.TrackerTrack">Traquer</string>
   <string name="BetterOtherRoles.Role.TrackerCorpses">Traquer les corps</string>
   <!-- Tracker Options -->

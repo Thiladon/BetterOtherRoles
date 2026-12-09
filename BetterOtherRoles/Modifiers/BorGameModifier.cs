@@ -1,4 +1,7 @@
 using BetterOtherRoles.Options.Modifiers;
+using MiraAPI.Events;
+using MiraAPI.Events.Vanilla.Player;
+using MiraAPI.Modifiers.ModifierDisplay;
 using MiraAPI.Modifiers.Types;
 using MiraAPI.Translation;
 using UnityEngine;
@@ -66,4 +69,15 @@ public abstract class BorGameModifier : GameModifier
     public override int GetAssignmentChance() => GetChance();
 
     public override int GetAmountPerGame() => GetChance() > 0 ? GetQuantity() : 0;
+
+    // The local player dead: the modifiers hidden until death (ModifierOptions.IsHidden) now show in MiraAPI's modifier
+    // tab, which only refreshes itself when the modifiers change.
+    [RegisterEvent]
+    public static void PlayerDeathHandler(PlayerDeathEvent @event)
+    {
+        if (!@event.Player || !@event.Player.AmOwner || !ModifierDisplayComponent.Instance) return;
+
+        Info($"[Modifiers] Local player dead: modifier tab refreshed"); // Development Debug Log
+        ModifierDisplayComponent.Instance!.RefreshModifiers();
+    }
 }

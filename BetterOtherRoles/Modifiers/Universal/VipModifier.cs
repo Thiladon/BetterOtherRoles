@@ -40,7 +40,7 @@ public sealed class VipModifier : BorGameModifier
                 color = Color.blue;
         }
 
-        Info($"[Vip] {target.Data.PlayerName} murdered: flash #{ColorUtility.ToHtmlStringRGB(color)}");
+        Info($"[Vip] {target.Data.PlayerName} murdered: flash #{ColorUtility.ToHtmlStringRGB(color)}"); // Development Debug Log
         BorFlash.Show(color, 1.5f);
     }
 }

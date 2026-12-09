@@ -22,7 +22,8 @@ namespace BetterOtherRoles.Modules.Roles;
 ///         <item>in a meeting, the living Swapper ticks two players (red, then yellow) and confirms under the meeting
 ///         ("Confirm Swap", "Swaps: n" on its left): the votes of both are swapped (host, MeetingCalculateVotesPatch) and
 ///         their lines change places at the results (MeetingHudPopulateVotesPatch);</item>
-///         <item>one charge per swap, one more every <see cref="SwapperOptions.RechargeTasks"/> tasks done;</item>
+///         <item>one charge per swap, one more every <see cref="SwapperOptions.RechargeTasks"/> tasks done, up to
+///         <see cref="SwapperOptions.MaxCharges"/> at once (a charge earned at the max is lost);</item>
 ///         <item>a swapped player dying in the meeting cancels the swap (the charge is given back);</item>
 ///         <item>it cannot fix the lights and the comms, nor call a meeting unless allowed.</item>
 ///     </list>
@@ -205,8 +206,14 @@ public static class BorSwapper
         while (done >= _rechargeAt)
         {
             _rechargeAt += Mathf.Max(1, (int)Options.RechargeTasks.Value);
+            if (_charges >= (int)Options.MaxCharges.Value)
+            {
+                Info($"[Swapper] {done} tasks done: swap lost, already {_charges} (max {Options.MaxCharges.Value}), next at {_rechargeAt}"); // Development Debug Log
+                continue;
+            }
+
             _charges++;
-            Info($"[Swapper] {done} tasks done: one more swap ({_charges}), next at {_rechargeAt}");
+            Info($"[Swapper] {done} tasks done: one more swap ({_charges}), next at {_rechargeAt}"); // Development Debug Log
         }
     }
 
@@ -215,7 +222,7 @@ public static class BorSwapper
     public static void CoStartGamePrefix()
     {
         _swap1 = _swap2 = _swapperId = byte.MaxValue;
-        _charges = (int)Options.InitialCharges.Value;
+        _charges = Options.InitialChargeCount;
         _rechargeAt = Mathf.Max(1, (int)Options.RechargeTasks.Value);
         Checks.Clear();
         Selected.Clear();
