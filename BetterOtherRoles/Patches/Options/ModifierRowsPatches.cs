@@ -63,6 +63,7 @@ public static class ModifierRowsPatches
     private static SpriteRenderer? _pageHeaderSprite;
     private static TextMeshPro? _pageHeaderText;
     private static AbstractOptionGroup? _shownGroup;
+    private static BorGameModifier? _shownModifier;
 
     [HarmonyPatch(typeof(GameOptionsMenu), nameof(GameOptionsMenu.Update))]
     [HarmonyPostfix]
@@ -87,6 +88,7 @@ public static class ModifierRowsPatches
 
         if (_shownGroup != null)
         {
+            RefreshDescription();
             PlacePage(__instance, groups);
             return;
         }
@@ -240,10 +242,23 @@ public static class ModifierRowsPatches
         }
     }
 
+    // The description may depend on the options of the page (Shifter): written again when it changes.
+    private static void RefreshDescription()
+    {
+        if (!_pageDescription || _shownModifier == null) return;
+
+        var description = _shownModifier.GetDescription();
+        if (_pageDescription!.text == description) return;
+
+        Info($"[ModifierRows] Description of {_shownModifier.IdPart} refreshed"); // Development Debug Log
+        _pageDescription.text = description;
+    }
+
     private static void OpenPage(GameOptionsMenu options, AbstractOptionGroup group, Color color)
     {
         _pageLogged = false; // Development Debug Log
         var modifier = ModifierManager.Modifiers.OfType<BorGameModifier>().FirstOrDefault(x => x.GetType() == group.OptionableType);
+        _shownModifier = modifier;
         if (_pageTitle) _pageTitle!.text = group.GroupName;
         if (_pageDescription) _pageDescription!.text = modifier?.GetDescription() ?? string.Empty;
         if (_pageHeaderSprite) _pageHeaderSprite!.color = color;

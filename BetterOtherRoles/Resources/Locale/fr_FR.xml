@@ -1018,9 +1018,13 @@
   <string name="BetterOtherRoles.Summary.MiniDied">Le Mini est mort</string>
   <!-- Shifter -->
   <string name="BetterOtherRoles.Modifier.Shifter">Changeur</string>
-  <string name="BetterOtherRoles.Modifier.Shifter.Description">Échange ton rôle avec quelqu'un d'autre
-Meurs après une réunion si tu échanges avec un rôle qui n'est pas de l'équipage.</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.Description">Échange ton rôle avec quelqu'un d'autre</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.DieNonCrewmate">Meurs après une réunion si tu échanges avec un rôle qui n'est pas de l'équipage.</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.DieImpostor">Meurs après une réunion si tu échanges avec un imposteur.</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.DieNeutral">Meurs après une réunion si tu échanges avec un rôle neutre.</string>
   <string name="BetterOtherRoles.Modifier.ShifterShift">Échanger</string>
+  <string name="BetterOtherRoles.Option.Shifter.CanShiftNeutral">Peut échanger avec un neutre</string>
+  <string name="BetterOtherRoles.Option.Shifter.CanShiftImpostor">Peut échanger avec un imposteur</string>
   <!-- Lovers -->
   <string name="BetterOtherRoles.Modifier.Lovers">Amoureux</string>
   <string name="BetterOtherRoles.Modifier.Lovers.Description">Tu es amoureux de {0}</string>

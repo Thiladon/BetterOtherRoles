@@ -4,6 +4,7 @@ using BetterOtherRoles.Options.Modifiers.Crewmate;
 using BetterOtherRoles.Roles.Crewmate;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
+using MiraAPI.Translation;
 
 namespace BetterOtherRoles.Modifiers.Crewmate;
 
@@ -20,6 +21,23 @@ public sealed class ShifterModifier : BorGameModifier
     public override bool CrewmatesOnly => true;
 
     public override bool IsValidRole(RoleBehaviour role) => role is not SpyRole;
+
+    // The second line says with which roles the shift kills the Shifter, as the options set it.
+    public override string GetDescription()
+    {
+        var options = OptionGroupSingleton<ShifterOptions>.Instance;
+        var key = (options.CanShiftNeutral.Value, options.CanShiftImpostor.Value) switch
+        {
+            (false, false) => "DieNonCrewmate",
+            (true, false) => "DieImpostor",
+            (false, true) => "DieNeutral",
+            _ => null,
+        };
+        var description = base.GetDescription();
+        if (key == null) return description;
+
+        return description + "\n" + MiraLocaleManager.Get($"BetterOtherRoles.Modifier.Shifter.{key}", string.Empty);
+    }
 
     // The game shows the buttons when the role is set (RoleBehaviour.Initialize → HudManager.SetHudActive), before the
     // modifier comes: the shift button is shown now, else only after the first meeting.

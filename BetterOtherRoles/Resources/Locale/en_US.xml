@@ -950,9 +950,13 @@
   <string name="BetterOtherRoles.Summary.MiniDied">Mini died</string>
   <!-- Shifter -->
   <string name="BetterOtherRoles.Modifier.Shifter">Shifter</string>
-  <string name="BetterOtherRoles.Modifier.Shifter.Description">Shift your role with someone else
-Die after a meeting if shifted with a non-crewmate role.</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.Description">Shift your role with someone else</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.DieNonCrewmate">Die after a meeting if shifted with a non-crewmate role.</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.DieImpostor">Die after a meeting if shifted with an impostor.</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.DieNeutral">Die after a meeting if shifted with a neutral role.</string>
   <string name="BetterOtherRoles.Modifier.ShifterShift">Shift</string>
+  <string name="BetterOtherRoles.Option.Shifter.CanShiftNeutral">Shifter Can Shift Neutral</string>
+  <string name="BetterOtherRoles.Option.Shifter.CanShiftImpostor">Shifter Can Shift Impostor</string>
   <!-- Lovers -->
   <string name="BetterOtherRoles.Modifier.Lovers">Lovers</string>
   <string name="BetterOtherRoles.Modifier.Lovers.Description">You are in love with {0}</string>

@@ -1,4 +1,6 @@
 using BetterOtherRoles.Modifiers.Crewmate;
+using BetterOtherRoles.Options.Modifiers.Crewmate;
+using MiraAPI.GameOptions;
 using BetterOtherRoles.Patches.Roles;
 using BetterOtherRoles.Utilities;
 using HarmonyLib;
@@ -7,6 +9,7 @@ using MiraAPI.Events.Vanilla.Meeting;
 using MiraAPI.Modifiers;
 using Reactor.Networking.Attributes;
 using Reactor.Networking.Rpc;
+using UnityEngine;
 
 namespace BetterOtherRoles.Modules.Modifiers;
 
@@ -29,6 +32,22 @@ public static class BorShifter
     /// <param name="player">The Shifter.</param>
     /// <returns>Whether it has chosen.</returns>
     public static bool HasChosen(PlayerControl player) => FutureShifts.ContainsKey(player.PlayerId);
+
+    /// <summary>
+    ///     Gets the mark after the role of the local Shifter who chose: an arrow and the name of the chosen player, in the
+    ///     color of the Shifter (empty otherwise).
+    /// </summary>
+    /// <param name="player">The player whose name is shown.</param>
+    /// <returns>The mark, or an empty text.</returns>
+    public static string GetChoiceMark(PlayerControl player)
+    {
+        if (!player.AmOwner || !FutureShifts.TryGetValue(player.PlayerId, out var targetId) || !GameData.Instance) return string.Empty;
+
+        var target = GameData.Instance.GetPlayerById(targetId);
+        if (!target) return string.Empty;
+
+        return $"<color=#{ColorUtility.ToHtmlStringRGBA(BorColors.Shifter)}> ← {target!.PlayerName}</color>";
+    }
 
     [HarmonyPatch(typeof(AmongUsClient), "CoStartGame")]
     [HarmonyPrefix]
@@ -88,8 +107,12 @@ public static class BorShifter
             return;
         }
 
-        // An impostor or a neutral: the Shifter dies (BetterOtherRoles exiles it).
-        if (targetRole!.IsImpostor || BorModifierSelector.IsNeutral(targetRole))
+        // An impostor or a neutral: the Shifter dies (BetterOtherRoles exiles it), unless the options let it take that role.
+        var options = OptionGroupSingleton<ShifterOptions>.Instance;
+        var refused = (targetRole!.IsImpostor && !options.CanShiftImpostor.Value) ||
+                      (BorModifierSelector.IsNeutral(targetRole) && !options.CanShiftNeutral.Value);
+        Info($"[Shifter] Target role {targetRole.GetType().Name}: impostor {targetRole.IsImpostor}, neutral {BorModifierSelector.IsNeutral(targetRole)}, refused {refused}"); // Development Debug Log
+        if (refused)
         {
             Info($"[Shifter] {shifter.Data.PlayerName} shifted with {target.Data.PlayerName} ({targetRole.NiceName}): the Shifter dies");
             shifter.Exiled();

@@ -134,6 +134,9 @@ public static class RoleNamePatches
             // The swaps left of the local Swapper, out of meetings (BOR playerInfoText; meetings show "Swaps: n").
             if (!inMeeting && player.AmOwner && role is SwapperRole)
                 line += $"<color=#{ColorUtility.ToHtmlStringRGBA(BorColors.Swapper)}> ({BorSwapper.Charges})</color>";
+
+            // The player chosen by the local Shifter.
+            line += Modules.Modifiers.BorShifter.GetChoiceMark(player);
         }
 
         if (ShowsProgress(player, inMeeting) && TryGetProgress(role, player, inMeeting, out var progress))

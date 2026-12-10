@@ -18,7 +18,7 @@ namespace BetterOtherRoles.Modules.Modifiers;
 /// <summary>
 ///     The Lovers (BetterOtherRoles 1.7.1 Lovers, <see cref="LoversModifier"/>):
 ///     - given first (<see cref="AssignPair"/>): the first one an impostor with <see cref="LoversOptions.ImpostorLoverChance"/>,
-///       else a crewmate or a neutral; the second one a crewmate or a neutral; the neutrals only with
+///       else a crewmate or a neutral; the second one a crewmate or a neutral, never two neutrals; the neutrals only with
 ///       <see cref="LoversOptions.NeutralsCanBeLovers"/>;
 ///     - a heart after both names, for the Lovers; with <see cref="LoversOptions.BothDie"/>, one dies with the other
 ///       (murdered: the host kills it; voted out: exiled too);
@@ -108,6 +108,10 @@ public static class BorLovers
 
         var first = firstChoices[Rnd.Next(firstChoices.Count)];
         others.Remove(first);
+
+        // Never two neutrals: a neutral goes with a crewmate or an impostor.
+        if (BorModifierSelector.IsNeutral(getRole(first))) others.RemoveAll(x => BorModifierSelector.IsNeutral(getRole(x)));
+        Info($"[Lovers] First Lover {first.Data.PlayerName} (neutral {BorModifierSelector.IsNeutral(getRole(first))}): {others.Count} possible second Lover(s)"); // Development Debug Log
         if (others.Count == 0)
         {
             Info("[Lovers] No second Lover");
