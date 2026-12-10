@@ -465,6 +465,10 @@
   <string name="BetterOtherRoles.Option.Engineer.MaxFixes">Réparations max en stock</string>
   <string name="BetterOtherRoles.Option.Engineer.StartFixes">Réparations de sabotage au départ</string>
   <string name="BetterOtherRoles.Option.Engineer.FixPerTasks">Tâches pour une réparation en plus (0 = jamais)</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentMode">Ventilations</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentCooldown">Délai des ventilations</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentStartCooldown">Délai de départ des ventilations</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentDuration">Durée max dans les ventilations</string>
   <string name="BetterOtherRoles.Option.Engineer.HighlightForImpostors">Les imposteurs voient les ventilations en surbrillance</string>
   <!-- Lighter - Crewmate Support -->
   <string name="BetterOtherRoles.Role.Lighter">Allumeur</string>
@@ -577,7 +581,10 @@
   <!-- Spy Options -->
   <string name="BetterOtherRoles.Option.Spy.CanDieToSheriff">Peut être tué par le Shérif</string>
   <string name="BetterOtherRoles.Option.Spy.ImpostorsCanKillAnyone">Les imposteurs peuvent tuer n'importe qui s'il y a un Espion</string>
-  <string name="BetterOtherRoles.Option.Spy.CanEnterVents">Peut entrer dans les ventilations</string>
+  <string name="BetterOtherRoles.Option.Spy.VentMode">Ventilations</string>
+  <string name="BetterOtherRoles.Option.Spy.VentCooldown">Délai des ventilations</string>
+  <string name="BetterOtherRoles.Option.Spy.VentStartCooldown">Délai de départ des ventilations</string>
+  <string name="BetterOtherRoles.Option.Spy.VentDuration">Durée max dans les ventilations</string>
   <string name="BetterOtherRoles.Option.Spy.HasImpostorVision">A la vision des imposteurs</string>
   <!-- Security Guard - Crewmate Support -->
   <string name="BetterOtherRoles.Role.SecurityGuard">Garde de sécurité</string>
@@ -767,6 +774,10 @@
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsImpostors">Imposteurs</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsAllKillers">Tous les tueurs</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentHighlightNetworkOnly">Ventilations en surbrillance : réseau actuel seulement</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColor">Couleur des ventilations en surbrillance</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColorRole">Rôle</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColorFaction">Faction</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColorCommon">Commune</string>
   <string name="BetterOtherRoles.Option.Gameplay.ShuffleMeetingOrder">Ordre des joueurs mélangé en réunion</string>
   <string name="BetterOtherRoles.Option.Gameplay.AddedMeetingDeathTime">Temps ajouté par mort en réunion</string>
   <string name="BetterOtherRoles.Option.Gameplay.DeadCanHaunt">Les morts peuvent hanter</string>

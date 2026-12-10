@@ -20,7 +20,7 @@ public sealed class SpyRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IBorRole, IHa
     public BorRoleAlignment Alignment => BorRoleAlignment.CrewmateSupport;
 
     // Into a vent without moving to another one (BOR UsablesPatch: the Spy cannot move in the vents).
-    public BorVentMode VentMode => OptionGroupSingleton<SpyOptions>.Instance.CanEnterVents.Value ? BorVentMode.Hide : BorVentMode.None;
+    public BorVentMode VentMode => OptionGroupSingleton<SpyOptions>.Instance.VentMode.Value;
 
     public bool HasImpostorVision => OptionGroupSingleton<SpyOptions>.Instance.HasImpostorVision.Value;
 

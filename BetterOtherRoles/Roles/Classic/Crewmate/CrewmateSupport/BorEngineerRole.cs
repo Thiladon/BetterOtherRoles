@@ -1,4 +1,6 @@
 using BetterOtherRoles.Modules.Roles;
+using BetterOtherRoles.Options.Roles.Crewmate;
+using MiraAPI.GameOptions;
 using MiraAPI.Roles;
 using UnityEngine;
 
@@ -21,7 +23,7 @@ public sealed class BorEngineerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IBorR
     public BorRoleAlignment Alignment => BorRoleAlignment.CrewmateSupport;
 
     // Moves between the vents (BetterOtherRoles 1.7.1).
-    public BorVentMode VentMode => BorVentMode.Full;
+    public BorVentMode VentMode => OptionGroupSingleton<EngineerOptions>.Instance.VentMode.Value;
 
     public CustomRoleConfiguration Configuration => new(this)
     {

@@ -102,6 +102,15 @@ public sealed class GameplayOptions : AbstractOptionGroup
     public ModdedToggleOption VentHighlightNetworkOnly { get; } = new("BetterOtherRoles.Option.Gameplay.VentHighlightNetworkOnly", false);
 
     /// <summary>
+    ///     Gets the color of the highlighted vents: the color of the role in the vent (BetterOtherRoles 1.7.1), of its
+    ///     faction, or one color for all (the Engineer blue).
+    /// </summary>
+    public ModdedEnumOption<VentHighlightColor> VentHighlightColor { get; } =
+        new("BetterOtherRoles.Option.Gameplay.VentHighlightColor", Options.VentHighlightColor.Role,
+            ["BetterOtherRoles.Option.Gameplay.VentHighlightColorRole", "BetterOtherRoles.Option.Gameplay.VentHighlightColorFaction",
+                "BetterOtherRoles.Option.Gameplay.VentHighlightColorCommon"]);
+
+    /// <summary>
     ///     Gets whether the living players are shown in a random order in meetings, the same for everyone
     ///     (BetterOtherRoles 1.7.1 RandomizePlayersInMeeting, <see cref="Modules.Meeting.BorMeetingShuffle"/>).
     /// </summary>
@@ -123,6 +132,16 @@ public enum VentKill
     Off,
     Impostors,
     AllKillers,
+}
+
+/// <summary>
+///     The color of the vents highlighted for the impostors.
+/// </summary>
+public enum VentHighlightColor
+{
+    Role,
+    Faction,
+    Common,
 }
 
 /// <summary>

@@ -14,19 +14,22 @@ using UnityEngine;
 namespace BetterOtherRoles.Buttons.Crewmate;
 
 /// <summary>
-///     Vent button of the Engineer (BetterOtherRoles 1.7.1): moves between the vents, with no cooldown nor time limit.
+///     Vent button of the Engineer, with <see cref="EngineerOptions.VentMode"/> (as the Jester): moves between the vents by
+///     default, with no cooldown nor time limit (BetterOtherRoles 1.7.1).
 /// </summary>
 public sealed class EngineerVentButton : BorVentButton
 {
-    protected override BorVentMode Mode => BorVentMode.Full;
+    protected override BorVentMode Mode => OptionGroupSingleton<EngineerOptions>.Instance.VentMode.Value;
 
-    public override float Cooldown => 0f;
+    public override float Cooldown => OptionGroupSingleton<EngineerOptions>.Instance.VentCooldown.Value;
 
-    public override float InitialCooldown => 0f;
+    public override float InitialCooldown => OptionGroupSingleton<EngineerOptions>.Instance.VentStartCooldown.Value;
+
+    public override float EffectDuration => OptionGroupSingleton<EngineerOptions>.Instance.VentDuration.Value;
 
     public override Color TextOutlineColor => BorColors.Engineer;
 
-    public override bool Enabled(RoleBehaviour? role) => role is BorEngineerRole;
+    public override bool Enabled(RoleBehaviour? role) => role is BorEngineerRole && OptionGroupSingleton<EngineerOptions>.Instance.CanVent;
 }
 
 /// <summary>

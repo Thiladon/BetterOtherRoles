@@ -465,6 +465,10 @@
   <string name="BetterOtherRoles.Option.Engineer.MaxFixes">Max Fixes Total</string>
   <string name="BetterOtherRoles.Option.Engineer.StartFixes">Start Number Of Sabotage Fixes</string>
   <string name="BetterOtherRoles.Option.Engineer.FixPerTasks">Tasks For An Additional Fix (0 = never)</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentMode">Vents</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentCooldown">Vent Cooldown</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentStartCooldown">Vent Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentDuration">Max Time In The Vents</string>
   <string name="BetterOtherRoles.Option.Engineer.HighlightForImpostors">Impostors See Vents Highlighted</string>
   <!-- Lighter - Crewmate Support -->
   <string name="BetterOtherRoles.Role.Lighter">Lighter</string>
@@ -577,7 +581,10 @@
   <!-- Spy Options -->
   <string name="BetterOtherRoles.Option.Spy.CanDieToSheriff">Spy Can Die To Sheriff</string>
   <string name="BetterOtherRoles.Option.Spy.ImpostorsCanKillAnyone">Impostors Can Kill Anyone If There Is A Spy</string>
-  <string name="BetterOtherRoles.Option.Spy.CanEnterVents">Spy Can Enter Vents</string>
+  <string name="BetterOtherRoles.Option.Spy.VentMode">Vents</string>
+  <string name="BetterOtherRoles.Option.Spy.VentCooldown">Vent Cooldown</string>
+  <string name="BetterOtherRoles.Option.Spy.VentStartCooldown">Vent Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Spy.VentDuration">Max Time In The Vents</string>
   <string name="BetterOtherRoles.Option.Spy.HasImpostorVision">Spy Has Impostor Vision</string>
   <!-- Security Guard - Crewmate Support -->
   <string name="BetterOtherRoles.Role.SecurityGuard">Security Guard</string>
@@ -699,6 +706,10 @@
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsImpostors">Impostors</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsAllKillers">All Killers</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentHighlightNetworkOnly">Highlighted Vents: Current Network Only</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColor">Highlighted Vents Color</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColorRole">Role</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColorFaction">Faction</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColorCommon">Common</string>
   <string name="BetterOtherRoles.Option.Gameplay.ShuffleMeetingOrder">Randomize Players Order In Meetings</string>
   <string name="BetterOtherRoles.Option.Gameplay.AddedMeetingDeathTime">Added Time Per Meeting Death</string>
   <string name="BetterOtherRoles.Option.Gameplay.DeadCanHaunt">Dead Players Can Haunt</string>

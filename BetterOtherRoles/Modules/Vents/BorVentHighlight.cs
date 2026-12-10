@@ -43,7 +43,7 @@ public static class BorVentHighlight
         var outlined = inVent ? OutlinedVents(ship, venters) : [];
         var key = string.Join(",", outlined.Keys.OrderBy(x => x));
         if (inVent != _outlined || key != _outlinedKey)
-            Info($"[VentHighlight] {(inVent ? $"[{string.Join(", ", venters.Select(x => $"{x.Data.PlayerName} ({x.Data.Role.GetType().Name})"))}] in a vent: vents [{key}] outlined" : "no longer outlined")}"); // Development Debug Log
+            Info($"[VentHighlight] {(inVent ? $"[{string.Join(", ", venters.Select(x => $"{x.Data.PlayerName} ({x.Data.Role.GetType().Name})"))}] in a vent: vents [{key}] outlined, color {OptionGroupSingleton<GameplayOptions>.Instance.VentHighlightColor.Value} {(outlined.Count > 0 ? outlined.Values.First().ToString() : "-")}" : "no longer outlined")}"); // Development Debug Log
         _outlined = inVent;
         _outlinedKey = key;
         foreach (var vent in ship.AllVents)
@@ -102,16 +102,25 @@ public static class BorVentHighlight
         return outlined;
     }
 
-    // The outline color of a role whose option shows the impostors the vents while it is in one; null otherwise.
+    // The outline color of a role whose option shows the impostors the vents while it is in one; null otherwise. The
+    // color of the role, of its faction or the common one (GameplayOptions.VentHighlightColor).
     private static Color? HighlightColor(RoleBehaviour? role)
     {
-        return role switch
+        Color? roleColor = role switch
         {
             BorEngineerRole when OptionGroupSingleton<EngineerOptions>.Instance.HighlightForImpostors.Value => BorColors.Engineer,
             JesterRole when OptionGroupSingleton<JesterOptions>.Instance.HighlightForImpostors.Value => BorColors.Jester,
             VultureRole when OptionGroupSingleton<VultureOptions>.Instance.HighlightForImpostors.Value => BorColors.Vulture,
             ThiefRole when OptionGroupSingleton<ThiefOptions>.Instance.HighlightForImpostors.Value => BorColors.Thief,
             _ => null,
+        };
+        if (!roleColor.HasValue) return null;
+
+        return OptionGroupSingleton<GameplayOptions>.Instance.VentHighlightColor.Value switch
+        {
+            VentHighlightColor.Faction => Roles.BorRoleSelector.GetFaction(role!) == Roles.BorFaction.Neutral ? BorColors.Neutral : BorColors.Crewmate,
+            VentHighlightColor.Common => BorColors.Engineer,
+            _ => roleColor,
         };
     }
 }
