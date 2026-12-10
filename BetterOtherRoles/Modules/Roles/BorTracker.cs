@@ -62,6 +62,26 @@ public static class BorTracker
     }
 
     /// <summary>
+    ///     State of the local Tracker given to the new one by a shift (<see cref="Modifiers.BorShiftState"/>): whether it
+    ///     chose its player, and who (255: nobody).
+    /// </summary>
+    /// <returns>The state.</returns>
+    public static int[] SaveShiftState() => [_used ? 1 : 0, _tracked ? _tracked!.PlayerId : byte.MaxValue];
+
+    /// <summary>
+    ///     Takes the state of the former Tracker after a shift: the same player stays tracked.
+    /// </summary>
+    /// <param name="values">The state from <see cref="SaveShiftState"/>.</param>
+    public static void LoadShiftState(int[] values)
+    {
+        ResetTracked();
+        _used = values[0] == 1;
+        var tracked = values[1] == byte.MaxValue || !GameData.Instance ? null : GameData.Instance.GetPlayerById((byte)values[1]);
+        _tracked = tracked ? tracked!.Object : null;
+        Info($"[Tracker] State after the shift: used {_used}, tracking {(_tracked ? _tracked!.Data.PlayerName : "nobody")}"); // Development Debug Log
+    }
+
+    /// <summary>
     ///     Starts the corpses tracking (local).
     /// </summary>
     /// <param name="duration">Its duration.</param>

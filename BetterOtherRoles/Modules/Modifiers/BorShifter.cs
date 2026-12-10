@@ -101,8 +101,17 @@ public static class BorShifter
         Info($"[Shifter] {shifter.Data.PlayerName} ({shifterRole}) and {target.Data.PlayerName} ({newRole}) swap their roles");
         if (shifterRole == newRole) return;
 
+        // What each role has used goes with it (BorShiftState): the state kept for everyone is swapped here, the state
+        // only known by the client of the player is sent to the new owner once the roles changed.
+        var local = PlayerControl.LocalPlayer;
+        var localState = local == shifter || local == target ? BorShiftState.SaveLocalState() : null;
+        BorShiftState.SwapOwners(shifter.PlayerId, target.PlayerId);
+
         shifter.ChangeRole((ushort)newRole);
         if (!target.Data.IsDead) target.ChangeRole((ushort)shifterRole);
+
+        if (local == shifter) BorShiftState.SendLocalState(localState, target);
+        else if (local == target) BorShiftState.SendLocalState(localState, shifter);
 
         // A Sheriff, a Swapper...: their tasks may count differently now.
         if (GameData.Instance) GameData.Instance.RecomputeTaskCounts();

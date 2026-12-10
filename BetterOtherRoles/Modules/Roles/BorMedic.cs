@@ -66,6 +66,20 @@ public static class BorMedic
     public static bool HasUsedShield(PlayerControl medic) => Used.Contains(medic.PlayerId);
 
     /// <summary>
+    ///     The Shifter and the chosen player swap their roles: the shield (given or to come) and its use go with the role,
+    ///     the shielded player stays shielded.
+    /// </summary>
+    /// <param name="first">The Shifter.</param>
+    /// <param name="second">The chosen player.</param>
+    public static void SwapOwners(byte first, byte second)
+    {
+        Modifiers.BorShiftState.SwapKeys(Shields, first, second);
+        Modifiers.BorShiftState.SwapKeys(Future, first, second);
+        Modifiers.BorShiftState.SwapKeys(Used, first, second);
+        Modifiers.BorShiftState.SwapKeys(MeetingAfterShield, first, second);
+    }
+
+    /// <summary>
     ///     Gets whether a player is shielded by a living Medic.
     /// </summary>
     /// <param name="player">The player.</param>

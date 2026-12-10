@@ -222,6 +222,26 @@ public static class BorTrapper
         _rechargeAt = Mathf.Max(1, (int)Options.RechargeTasks.Value);
     }
 
+    /// <summary>
+    ///     State of the local Trapper given to the new one by a shift (<see cref="Modifiers.BorShiftState"/>): charges,
+    ///     tasks left before the next charge. The traps already set stay.
+    /// </summary>
+    /// <param name="local">The local player.</param>
+    /// <returns>The state.</returns>
+    public static int[] SaveShiftState(PlayerControl local) => [Charges, _rechargeAt - Modifiers.BorShiftState.TasksDone(local)];
+
+    /// <summary>
+    ///     Takes the state of the former Trapper after a shift; the next charge counts on the tasks of the new one.
+    /// </summary>
+    /// <param name="local">The local player.</param>
+    /// <param name="values">The state from <see cref="SaveShiftState"/>.</param>
+    public static void LoadShiftState(PlayerControl local, int[] values)
+    {
+        Charges = values[0];
+        _rechargeAt = Modifiers.BorShiftState.TasksDone(local) + Mathf.Max(1, values[1]);
+        Info($"[Trapper] State after the shift: {Charges} charge(s), next at {_rechargeAt}"); // Development Debug Log
+    }
+
     // A charge more every few tasks done, up to the most (BOR trapperUpdate).
     private static void UpdateRecharge(PlayerControl local)
     {

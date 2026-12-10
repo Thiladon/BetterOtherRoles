@@ -260,7 +260,6 @@
   <string name="BetterOtherRoles.Option.EvilGuesser.MultipleShotsPerMeeting">Plusieurs tirs par réunion</string>
   <string name="BetterOtherRoles.Option.EvilGuesser.KillsThroughShield">Les tirs ignorent le bouclier</string>
   <string name="BetterOtherRoles.Option.EvilGuesser.CanGuessSpy">Peut deviner l'Espion</string>
-  <string name="BetterOtherRoles.Option.EvilGuesser.CantGuessSnitchTasksDone">Ne peut pas deviner la Balance quand ses tâches sont finies</string>
   <!-- Ninja - Impostor Killing -->
   <string name="BetterOtherRoles.Role.Ninja">Ninja</string>
   <string name="BetterOtherRoles.Role.Ninja.IntroBlurb">Marquez un joueur, puis assassinez-le</string>
@@ -574,6 +573,7 @@
   <string name="BetterOtherRoles.Option.Snitch.TargetsKillers">Les tueurs</string>
   <string name="BetterOtherRoles.Option.Snitch.Arrows">Flèches vers les cibles (tâches finies)</string>
   <string name="BetterOtherRoles.Option.Snitch.RedNames">Noms des cibles en rouge (tâches finies)</string>
+  <string name="BetterOtherRoles.Option.Snitch.CantBeGuessedTasksDone">Les Guessers ne peuvent plus la deviner une fois ses tâches finies</string>
   <!-- Spy - Crewmate Support -->
   <string name="BetterOtherRoles.Role.Spy">Espion</string>
   <string name="BetterOtherRoles.Role.Spy.IntroBlurb">Semez la confusion chez les [color=#FF1919FF]Imposteurs[/color]</string>
@@ -612,7 +612,6 @@
   <string name="BetterOtherRoles.Option.NiceGuesser.NumberOfShots">Nombre de tirs</string>
   <string name="BetterOtherRoles.Option.NiceGuesser.MultipleShotsPerMeeting">Plusieurs tirs par réunion</string>
   <string name="BetterOtherRoles.Option.NiceGuesser.KillsThroughShield">Les tirs ignorent le bouclier</string>
-  <string name="BetterOtherRoles.Option.NiceGuesser.CantGuessSnitchTasksDone">Ne peut pas deviner la Balance quand ses tâches sont finies</string>
   <!-- Medium - Crewmate Investigative -->
   <string name="BetterOtherRoles.Role.Medium">Médium</string>
   <string name="BetterOtherRoles.Role.Medium.IntroBlurb">Interrogez les âmes des morts</string>
@@ -1019,7 +1018,8 @@
   <string name="BetterOtherRoles.Summary.MiniDied">Le Mini est mort</string>
   <!-- Shifter -->
   <string name="BetterOtherRoles.Modifier.Shifter">Changeur</string>
-  <string name="BetterOtherRoles.Modifier.Shifter.Description">Échange ton rôle.</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.Description">Échange ton rôle avec quelqu'un d'autre
+Meurs après une réunion si tu échanges avec un rôle qui n'est pas de l'équipage.</string>
   <string name="BetterOtherRoles.Modifier.ShifterShift">Échanger</string>
   <!-- Lovers -->
   <string name="BetterOtherRoles.Modifier.Lovers">Amoureux</string>

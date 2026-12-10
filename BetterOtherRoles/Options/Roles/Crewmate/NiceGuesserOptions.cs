@@ -29,9 +29,4 @@ public sealed class NiceGuesserOptions : AbstractRoleOptionGroup<NiceGuesserRole
     ///     Gets whether a right guess kills a shielded player.
     /// </summary>
     public ModdedToggleOption KillsThroughShield { get; } = new("BetterOtherRoles.Option.NiceGuesser.KillsThroughShield", true);
-
-    /// <summary>
-    ///     Gets whether the Snitch leaves the guess list once a Snitch has done all its tasks (BetterOtherRoles 1.7.1 id 318).
-    /// </summary>
-    public ModdedToggleOption CantGuessSnitchTasksDone { get; } = new("BetterOtherRoles.Option.NiceGuesser.CantGuessSnitchTasksDone", true);
 }

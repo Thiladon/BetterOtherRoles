@@ -86,4 +86,5 @@ public enum BorRpc : uint
     ShifterFutureShift,
     ShifterShift,
     LoversChat,
+    ShifterRoleState,
 }

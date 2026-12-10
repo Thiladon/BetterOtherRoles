@@ -1,7 +1,9 @@
+using BetterOtherRoles.Buttons.Modifiers;
 using BetterOtherRoles.Options.Modifiers;
 using BetterOtherRoles.Options.Modifiers.Crewmate;
 using BetterOtherRoles.Roles.Crewmate;
 using MiraAPI.GameOptions;
+using MiraAPI.Hud;
 
 namespace BetterOtherRoles.Modifiers.Crewmate;
 
@@ -18,4 +20,15 @@ public sealed class ShifterModifier : BorGameModifier
     public override bool CrewmatesOnly => true;
 
     public override bool IsValidRole(RoleBehaviour role) => role is not SpyRole;
+
+    // The game shows the buttons when the role is set (RoleBehaviour.Initialize → HudManager.SetHudActive), before the
+    // modifier comes: the shift button is shown now, else only after the first meeting.
+    public override void OnActivate()
+    {
+        base.OnActivate();
+        if (!Player || !Player.AmOwner || Player.Data == null || !Player.Data.Role) return;
+
+        Info("[Shifter] Modifier given to the local player: shift button shown"); // Development Debug Log
+        CustomButtonSingleton<ShifterShiftButton>.Instance.SetActive(true, Player.Data.Role);
+    }
 }

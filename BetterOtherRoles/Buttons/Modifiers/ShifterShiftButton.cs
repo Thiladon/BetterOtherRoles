@@ -41,6 +41,18 @@ public sealed class ShifterShiftButton : BorTargetButton<PlayerControl>
 
     public override PlayerControl? GetTarget() => PlayerControl.LocalPlayer.GetClosestPlayer(true, Distance);
 
+    // The game shows the buttons only with the HUD (role set, end of a meeting, map closed): a button of a modifier
+    // given after it stays hidden. Shown again while the HUD is shown (the report button is).
+    protected override void FixedUpdate(PlayerControl playerControl)
+    {
+        base.FixedUpdate(playerControl);
+        var hud = HudManager.Instance;
+        if (!Button || Button!.gameObject.activeSelf || !hud || !hud.ReportButton || !hud.ReportButton.gameObject.activeSelf) return;
+
+        Info("[Shifter] Shift button hidden while the HUD is shown: shown again"); // Development Debug Log
+        SetActive(true, playerControl.Data.Role);
+    }
+
     public override void SetOutline(bool active)
     {
         // The previous target may be gone (left the game) when MiraAPI removes its outline.

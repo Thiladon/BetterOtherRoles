@@ -229,6 +229,26 @@ public static class BorSwapper
         _confirmed = false;
     }
 
+    /// <summary>
+    ///     State of the local Swapper given to the new one by a shift (<see cref="Modifiers.BorShiftState"/>): charges,
+    ///     tasks left before the next charge.
+    /// </summary>
+    /// <param name="local">The local player.</param>
+    /// <returns>The state.</returns>
+    public static int[] SaveShiftState(PlayerControl local) => [_charges, _rechargeAt - Modifiers.BorShiftState.TasksDone(local)];
+
+    /// <summary>
+    ///     Takes the state of the former Swapper after a shift; the next charge counts on the tasks of the new one.
+    /// </summary>
+    /// <param name="local">The local player.</param>
+    /// <param name="values">The state from <see cref="SaveShiftState"/>.</param>
+    public static void LoadShiftState(PlayerControl local, int[] values)
+    {
+        _charges = values[0];
+        _rechargeAt = Modifiers.BorShiftState.TasksDone(local) + Mathf.Max(1, values[1]);
+        Info($"[Swapper] State after the shift: {_charges} charge(s), next at {_rechargeAt}"); // Development Debug Log
+    }
+
     // The emergency button refused to a Swapper who may not call meetings, with the text of BetterOtherRoles 1.7.1.
     [HarmonyPatch(typeof(EmergencyMinigame), nameof(EmergencyMinigame.Update))]
     [HarmonyPostfix]

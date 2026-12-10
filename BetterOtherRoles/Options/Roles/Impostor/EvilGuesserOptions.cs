@@ -38,10 +38,4 @@ public sealed class EvilGuesserOptions : AbstractRoleOptionGroup<EvilGuesserRole
     /// </summary>
     [ModdedToggleOption("BetterOtherRoles.Option.EvilGuesser.CanGuessSpy")]
     public bool CanGuessSpy { get; set; } = true;
-
-    /// <summary>
-    ///     Gets whether the Snitch leaves the guess list once a Snitch has done all its tasks (BetterOtherRoles 1.7.1 id 318).
-    /// </summary>
-    [ModdedToggleOption("BetterOtherRoles.Option.EvilGuesser.CantGuessSnitchTasksDone")]
-    public bool CantGuessSnitchTasksDone { get; set; } = true;
 }

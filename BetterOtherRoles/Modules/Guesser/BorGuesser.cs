@@ -60,14 +60,14 @@ public static class BorGuesser
         {
             var options = OptionGroupSingleton<EvilGuesserOptions>.Instance;
             return new BorGuesserSettings((int)options.NumberOfShots.Value, options.MultipleShotsPerMeeting, options.KillsThroughShield,
-                options.CanGuessSpy, options.CantGuessSnitchTasksDone);
+                options.CanGuessSpy);
         }
 
         if (player.Data.Role is NiceGuesserRole)
         {
             var options = OptionGroupSingleton<NiceGuesserOptions>.Instance;
             return new BorGuesserSettings((int)options.NumberOfShots.Value, options.MultipleShotsPerMeeting.Value, options.KillsThroughShield.Value,
-                true, options.CantGuessSnitchTasksDone.Value);
+                true);
         }
 
         return null;
@@ -86,10 +86,17 @@ public static class BorGuesser
     }
 
     /// <summary>
+    ///     The Shifter and the chosen player swap their roles: the guesses used go with the role.
+    /// </summary>
+    /// <param name="first">The Shifter.</param>
+    /// <param name="second">The chosen player.</param>
+    public static void SwapOwners(byte first, byte second) => Modifiers.BorShiftState.SwapKeys(ShotsUsed, first, second);
+
+    /// <summary>
     ///     Roles shown in the guess list: Crewmate, Impostor and the mod roles that can spawn (chance and count above 0,
     ///     with the roles that come with them, the spawn condition of the role met), without the role of the guesser.
     ///     As in BetterOtherRoles 1.7.1 (MeetingPatch): the Spy only if the guesser may guess it, the Snitch not once a
-    ///     Snitch has done all its tasks (options).
+    ///     Snitch has done all its tasks (<see cref="SnitchOptions.CantBeGuessedTasksDone"/>).
     /// </summary>
     /// <param name="guesser">The guesser.</param>
     /// <returns>The roles.</returns>
@@ -99,7 +106,8 @@ public static class BorGuesser
         var own = guesser.Data.Role.Role;
         var settings = GetSettings(guesser);
         var impostors = PlayerControl.AllPlayerControls.ToArray().Count(x => x && Patches.Roles.AliveRolePatches.GetRole(x) is { IsImpostor: true });
-        var hideSnitch = settings is { CantGuessSnitchTasksDone: true } && Roles.BorSnitch.AnySnitchTasksDone();
+        var hideSnitch = OptionGroupSingleton<SnitchOptions>.Instance.CantBeGuessedTasksDone.Value && Roles.BorSnitch.AnySnitchTasksDone();
+        Info($"[Guesser] Snitch in the guess list: {!hideSnitch}"); // Development Debug Log
         var ids = new HashSet<RoleTypes> { RoleTypes.Crewmate, RoleTypes.Impostor };
         foreach (var role in CustomRoleManager.CustomRoleBehaviours)
         {
@@ -391,10 +399,8 @@ public static class BorGuesser
 /// <param name="MultipleShotsPerMeeting">Whether several guesses can be made in the same meeting.</param>
 /// <param name="KillsThroughShield">Whether a right guess kills a shielded player.</param>
 /// <param name="CanGuessSpy">Whether the Spy is in the guess list.</param>
-/// <param name="CantGuessSnitchTasksDone">Whether the Snitch leaves the guess list once a Snitch has done all its tasks.</param>
 public sealed record BorGuesserSettings(
     int Shots,
     bool MultipleShotsPerMeeting,
     bool KillsThroughShield,
-    bool CanGuessSpy,
-    bool CantGuessSnitchTasksDone);
+    bool CanGuessSpy);

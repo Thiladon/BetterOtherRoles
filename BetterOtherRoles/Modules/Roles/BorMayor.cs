@@ -40,6 +40,13 @@ public static class BorMayor
     private static MayorOptions Options => OptionGroupSingleton<MayorOptions>.Instance;
 
     /// <summary>
+    ///     The Shifter and the chosen player swap their roles: the double vote choice goes with the role.
+    /// </summary>
+    /// <param name="first">The Shifter.</param>
+    /// <param name="second">The chosen player.</param>
+    public static void SwapOwners(byte first, byte second) => Modifiers.BorShiftState.SwapKeys(DoubleVote, first, second);
+
+    /// <summary>
     ///     Gets whether the vote of a Mayor counts twice.
     /// </summary>
     /// <param name="mayorId">The Mayor.</param>

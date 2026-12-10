@@ -251,6 +251,28 @@ public static class BorSecurityGuard
         _rechargeAt = Mathf.Max(1, (int)Options.CamRechargeTasks.Value);
     }
 
+    /// <summary>
+    ///     State of the local Security Guard given to the new one by a shift (<see cref="Modifiers.BorShiftState"/>):
+    ///     screws, charges, tasks left before the next charge.
+    /// </summary>
+    /// <param name="local">The local player.</param>
+    /// <returns>The state.</returns>
+    public static int[] SaveShiftState(PlayerControl local) =>
+        [Screws, Charges, _rechargeAt - Modifiers.BorShiftState.TasksDone(local)];
+
+    /// <summary>
+    ///     Takes the state of the former Security Guard after a shift; the next charge counts on the tasks of the new one.
+    /// </summary>
+    /// <param name="local">The local player.</param>
+    /// <param name="values">The state from <see cref="SaveShiftState"/>.</param>
+    public static void LoadShiftState(PlayerControl local, int[] values)
+    {
+        Screws = values[0];
+        Charges = values[1];
+        _rechargeAt = Modifiers.BorShiftState.TasksDone(local) + Mathf.Max(1, values[2]);
+        Info($"[SecurityGuard] State after the shift: {Screws} screws, {Charges} charge(s), next at {_rechargeAt}"); // Development Debug Log
+    }
+
     // The sealed vent of BOR: planks on the vent, still or animated, or the one of The Fungle.
     private static void SetSealedLook(Vent vent, float alpha)
     {

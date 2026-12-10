@@ -92,6 +92,17 @@ public sealed class EngineerRepairButton : BorTargetButton<PlayerControl>
         Recharge(playerControl);
     }
 
+    /// <summary>
+    ///     After a shift: the tasks the new Engineer did before give no fix (<see cref="Modules.Modifiers.BorShiftState"/>).
+    /// </summary>
+    /// <param name="player">The new Engineer.</param>
+    public void SkipPastTasks(PlayerControl player)
+    {
+        var step = (int)OptionGroupSingleton<EngineerOptions>.Instance.FixPerTasks.Value;
+        _steps = step <= 0 ? 0 : Modules.Modifiers.BorShiftState.TasksDone(player) / step;
+        Info($"[Engineer] State after the shift: {UsesLeft} fix(es), {_steps} task steps already counted"); // Development Debug Log
+    }
+
     // One fix more every FixPerTasks tasks done (0: never), never above MaxFixes at once: a fix earned at the max is lost.
     private void Recharge(PlayerControl player)
     {
