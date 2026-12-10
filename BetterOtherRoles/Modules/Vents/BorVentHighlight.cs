@@ -42,8 +42,11 @@ public static class BorVentHighlight
 
         var outlined = inVent ? OutlinedVents(ship, venters) : [];
         var key = string.Join(",", outlined.Keys.OrderBy(x => x));
-        if (inVent != _outlined || key != _outlinedKey)
-            Info($"[VentHighlight] {(inVent ? $"[{string.Join(", ", venters.Select(x => $"{x.Data.PlayerName} ({x.Data.Role.GetType().Name})"))}] in a vent: vents [{key}] outlined, color {OptionGroupSingleton<GameplayOptions>.Instance.VentHighlightColor.Value} {(outlined.Count > 0 ? outlined.Values.First().ToString() : "-")}" : "no longer outlined")}"); // Development Debug Log
+        if (inVent != _outlined || key != _outlinedKey) // Development Debug Log
+        {
+            var color = outlined.Count > 0 ? outlined.Values.First().ToString() : "-";
+            Info($"[VentHighlight] {(inVent ? $"[{string.Join(", ", venters.Select(x => $"{x.Data.PlayerName} ({x.Data.Role.GetType().Name})"))}] in a vent: vents [{key}] outlined, color {OptionGroupSingleton<GameplayOptions>.Instance.VentHighlightColor.Value} {color}" : "no longer outlined")}");
+        }
         _outlined = inVent;
         _outlinedKey = key;
         foreach (var vent in ship.AllVents)

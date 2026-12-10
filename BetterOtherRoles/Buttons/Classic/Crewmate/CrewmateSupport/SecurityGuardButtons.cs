@@ -99,7 +99,7 @@ public sealed class SecurityGuardCamButton : BorTargetButton<PlayerControl>
 
     private static SecurityGuardOptions Options => OptionGroupSingleton<SecurityGuardOptions>.Instance;
 
-    private static bool IsMira => GameOptionsManager.Instance.currentNormalGameOptions.MapId == 1;
+    private static bool IsMira => BorMapUtils.CurrentMapId == 1;
 
     public override string Name => IsMira
         ? MiraLocaleManager.Get("BetterOtherRoles.Role.SecurityGuardDoorLog", "Door Log")
@@ -120,7 +120,7 @@ public sealed class SecurityGuardCamButton : BorTargetButton<PlayerControl>
     {
         get
         {
-            var map = GameOptionsManager.Instance.currentNormalGameOptions.MapId;
+            var map = BorMapUtils.CurrentMapId;
             if (_sprite != null && _spriteMap == map) return _sprite;
 
             var settings = HudManager.Instance.UseButton.fastUseSettings[map == 1 ? ImageNames.DoorLogsButton : ImageNames.CamsButton];
@@ -138,6 +138,15 @@ public sealed class SecurityGuardCamButton : BorTargetButton<PlayerControl>
 
     public override void SetOutline(bool active)
     {
+    }
+
+    protected override void FixedUpdate(PlayerControl playerControl)
+    {
+        // The button was made in the lobby, maybe before the options or for another map: cameras or door log of this map.
+        if (_spriteMap == BorMapUtils.CurrentMapId) return;
+
+        Info($"[SecurityGuard] Cameras button sprite for map {BorMapUtils.CurrentMapId} (was {_spriteMap})"); // Development Debug Log
+        OverrideSprite(Sprite.LoadAsset());
     }
 
     public override bool CanUse()

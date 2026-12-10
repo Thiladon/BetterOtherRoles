@@ -37,7 +37,7 @@ public sealed class YoyoAdminButton : BorTargetButton<PlayerControl>
     {
         get
         {
-            var map = GameOptionsManager.Instance.currentNormalGameOptions.MapId;
+            var map = BorMapUtils.CurrentMapId;
             if (_sprite != null && _spriteMap == map) return _sprite;
 
             var name = map switch
@@ -73,6 +73,13 @@ public sealed class YoyoAdminButton : BorTargetButton<PlayerControl>
 
     protected override void FixedUpdate(PlayerControl playerControl)
     {
+        // The button was made in the lobby, maybe before the options or for another map: the admin button of this map.
+        if (_spriteMap != BorMapUtils.CurrentMapId)
+        {
+            Info($"[Yoyo] Admin button sprite for map {BorMapUtils.CurrentMapId} (was {_spriteMap})"); // Development Debug Log
+            OverrideSprite(Sprite.LoadAsset());
+        }
+
         // The cooldown starts when the map is closed.
         var open = MapOpen();
         if (open)
