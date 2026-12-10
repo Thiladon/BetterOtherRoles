@@ -71,6 +71,7 @@ public sealed class ChameleonModifier : BorGameModifier
                 LastMoved[player.PlayerId] = Time.time;
 
             var visibility = Visibility(player.PlayerId);
+            LogState(player, visibility); // Development Debug Log
             var petVisibility = visibility;
             if (player.Data.IsDead)
             {
@@ -80,6 +81,25 @@ public sealed class ChameleonModifier : BorGameModifier
 
             SetAlpha(player, visibility, petVisibility);
         }
+    }
+
+    // Development Debug Log: player id → last state logged (visible, fading, faded).
+    private static readonly Dictionary<byte, string> LoggedStates = [];
+
+    // Development Debug Log: logs when a Chameleon becomes visible, starts fading or is fully faded.
+    private static void LogState(PlayerControl player, float visibility)
+    {
+        var minVisibility = OptionGroupSingleton<ChameleonOptions>.Instance.MinVisibility.Value / 100f;
+        var state = "fading";
+        
+        if (visibility >= 1f)
+            state = "visible";
+        else if (visibility <= Mathf.Max(minVisibility, 0.1f) + 0.001f)
+            state = "faded";
+        if (LoggedStates.TryGetValue(player.PlayerId, out var last) && last == state) return;
+
+        LoggedStates[player.PlayerId] = state;
+        Info($"[Chameleon] {player.Data.PlayerName}: {state} (visibility {visibility:0.00}, dead {player.Data.IsDead})");
     }
 
     private static void SetAlpha(PlayerControl player, float visibility, float petVisibility)
