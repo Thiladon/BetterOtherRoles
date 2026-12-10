@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Text.RegularExpressions;
 using BetterOtherRoles.Modifiers.Universal;
 using BetterOtherRoles.Modules.GameOver;
@@ -10,6 +11,7 @@ using MiraAPI.GameEnd;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Networking;
+using Reactor.Utilities;
 using UnityEngine;
 using Random = System.Random;
 
@@ -200,15 +202,60 @@ public static class BorLovers
     [RegisterEvent]
     public static void AfterMurderHandler(AfterMurderEvent @event)
     {
+        if (@event.Target && @event.Target.HasModifier<LoversModifier>()) Coroutines.Start(CoLogBodies()); // Development Debug Log
+        if (@event.Target && @event.Source == @event.Target && @event.Target.HasModifier<LoversModifier>()) PlaceBody(@event.Target);
+        else if (@event.Source && !@event.Target.HasModifier<LoversModifier>()) KillPositions.Remove(@event.Source.PlayerId);
         if (!AmongUsClient.Instance.AmHost || !Options.BothDie.Value) return;
 
         var other = @event.Target ? OtherLover(@event.Target) : null;
         if (!other || other!.Data == null || other.Data.IsDead || other.Data.Disconnected) return;
 
+        // At the next frame: not sent from inside the murder of the first Lover.
+        Coroutines.Start(CoKillOther(@event.Target, other));
+    }
+
+    // Where each Lover stood when it killed (its client moves it on its victim at once, the others at the end of the
+    // kill animation).
+    private static readonly Dictionary<byte, Vector3> KillPositions = [];
+
+    // The Lover who killed the other one dies where it stood when it killed, on every client.
+    private static void PlaceBody(PlayerControl lover)
+    {
+        if (!KillPositions.Remove(lover.PlayerId, out var killPosition)) return;
+
+        var body = UnityEngine.Object.FindObjectsOfType<DeadBody>().FirstOrDefault(x => x && x.ParentId == lover.PlayerId);
+        if (!body)
+        {
+            Info($"[Lovers] Body of {lover.Data.PlayerName} not found to place it"); // Development Debug Log
+            return;
+        }
+
+        var position = body!.transform.position + killPosition - lover.transform.position;
+        position.z = position.y / 1000f;
+        Info($"[Lovers] Body of {lover.Data.PlayerName} moved from {body.transform.position} to {position}"); // Development Debug Log
+        body.transform.position = position;
+    }
+
+    private static IEnumerator CoKillOther(PlayerControl lover, PlayerControl other)
+    {
+        yield return null;
+        if (!other || other.Data == null || other.Data.IsDead || other.Data.Disconnected) yield break;
+
         var meeting = MeetingHud.Instance || ExileController.Instance;
-        Info($"[Lovers] {@event.Target.Data.PlayerName} murdered: {other.Data.PlayerName} dies too (in a meeting {meeting})");
+        Info($"[Lovers] {(lover ? lover.Data.PlayerName : "?")} murdered: {other.Data.PlayerName} dies too (in a meeting {meeting})");
         PlayerControl.LocalPlayer.RpcConfirmAdvancedCustomMurder(other, other, isIndirect: false, ignoreDefense: true, MurderResultFlags.Succeeded,
             resetKillTimer: false, createDeadBody: !meeting, teleportMurderer: false, showKillAnim: false, playKillSound: false);
+    }
+
+    // Development Debug Log: the bodies of the Lovers seen by this client, a second after the death of a Lover.
+    private static IEnumerator CoLogBodies()
+    {
+        yield return new WaitForSeconds(1f);
+        foreach (var lover in GetLovers())
+        {
+            var body = UnityEngine.Object.FindObjectsOfType<DeadBody>().FirstOrDefault(x => x && x.ParentId == lover.PlayerId);
+            Info($"[Lovers] Body of {lover.Data.PlayerName} (dead {lover.Data.IsDead}): {(body ? $"found, enabled {body!.enabled}, active {body.gameObject.activeInHierarchy}, at {body.transform.position}" : "none")}");
+        }
     }
 
     // Voted out (or exiled) Lover: the other one is exiled too, on every client (BetterOtherRoles).
@@ -229,6 +276,12 @@ public static class BorLovers
     [RegisterEvent]
     public static void BeforeMurderHandler(BeforeMurderEvent @event)
     {
+        if (@event.Source && @event.Target && @event.Source != @event.Target && @event.Source.HasModifier<LoversModifier>())
+        {
+            KillPositions[@event.Source.PlayerId] = @event.Source.transform.position;
+            Info($"[Lovers] {@event.Source.Data?.PlayerName} kills from {@event.Source.transform.position}"); // Development Debug Log
+        }
+
         if (Options.CanKillEachOther.Value || !@event.Source || !@event.Target || @event.Source == @event.Target) return;
         if (!@event.Source.HasModifier<LoversModifier>() || !@event.Target.HasModifier<LoversModifier>()) return;
 
@@ -283,6 +336,16 @@ public static class BorLovers
     {
         if (!AmongUsClient.Instance.AmHost || !GameData.Instance || TutorialManager.InstanceExists || !ExistingAndAlive()) return true;
         if (GameManager.Instance && GameManager.Instance.IsHideAndSeek()) return true;
+
+        // Game ends blocked in the Debug menu: the win would be blocked and never sent again once the ends are allowed
+        // (both Lovers alive, then no other end: black screen). Checked again once they are allowed.
+        if (BetterOtherRoles.Options.BorDevOptions.IsTestModeActive && !BetterOtherRoles.Patches.Misc.TestModePatches.GameEndsAllowed)
+        {
+            if (_ended) Info("[Lovers] Game ends blocked in the Debug menu: win checked again once allowed"); // Development Debug Log
+            _ended = false;
+            return true;
+        }
+
         if (_ended) return false;
 
         var lovers = GetLovers();

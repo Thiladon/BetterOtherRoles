@@ -616,7 +616,7 @@
   <string name="BetterOtherRoles.Role.Medium">Medium</string>
   <string name="BetterOtherRoles.Role.Medium.IntroBlurb">Question the souls of the dead to gain information</string>
   <string name="BetterOtherRoles.Role.Medium.TabDescription">Question the souls</string>
-  <string name="BetterOtherRoles.Role.MediumQuestion">Question</string>
+  <string name="BetterOtherRoles.Role.MediumQuestion">Ask</string>
   <string name="BetterOtherRoles.Role.Medium.Soul">{0}'s Soul:</string>
   <string name="BetterOtherRoles.Role.Medium.SheriffSuicide">Yikes, that Sheriff shot backfired.</string>
   <string name="BetterOtherRoles.Role.Medium.ThiefSuicide">I tried to steal the gun from their pocket, but they were just happy to see me.</string>

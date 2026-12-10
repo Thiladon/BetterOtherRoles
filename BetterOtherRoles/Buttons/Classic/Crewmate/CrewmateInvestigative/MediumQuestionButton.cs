@@ -18,11 +18,13 @@ namespace BetterOtherRoles.Buttons.Crewmate;
 /// </summary>
 public sealed class MediumQuestionButton : BorTargetButton<PlayerControl>
 {
+    private const string AskSound = "mediumAsk";
+
     private byte? _asked;
 
     private static MediumOptions Options => OptionGroupSingleton<MediumOptions>.Instance;
 
-    public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.MediumQuestion", "Question");
+    public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.MediumQuestion", "Ask");
 
     public override float Cooldown => Options.Cooldown.Value;
 
@@ -56,6 +58,7 @@ public sealed class MediumQuestionButton : BorTargetButton<PlayerControl>
         if (!EffectActive || _asked == null || BorMedium.GetTarget() == _asked) return;
 
         Info($"[Medium] Questioning of {_asked} stopped: moved away");
+        BorSounds.Stop(AskSound);
         _asked = null;
         EffectActive = false;
         Timer = 0f;
@@ -67,7 +70,7 @@ public sealed class MediumQuestionButton : BorTargetButton<PlayerControl>
         Info($"[Medium] Question button clicked: soul {_asked}, duration {EffectDuration}");
         if (_asked == null) return;
 
-        BorSounds.Play("mediumAsk");
+        BorSounds.Play(AskSound);
         if (EffectDuration <= 0f) Answer();
     }
 
@@ -75,6 +78,9 @@ public sealed class MediumQuestionButton : BorTargetButton<PlayerControl>
 
     private void Answer()
     {
+        // The sound is longer than the questioning: it stops with it.
+        BorSounds.Stop(AskSound);
+        Info($"[Medium] Questioning of {_asked} ended: sound stopped"); // Development Debug Log
         if (_asked != null) BorMedium.Question(_asked.Value);
         _asked = null;
     }
