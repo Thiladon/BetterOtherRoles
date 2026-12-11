@@ -77,7 +77,8 @@ internal static class SteamDownload
 
     /// <summary>
     ///     Waits for the game to be downloaded in a folder, at a version: the version read and the size of the files the
-    ///     same for two checks in a row.
+    ///     same for two checks in a row, and no file still open. Steam makes each file at its full size first, then fills
+    ///     it: the size alone does not tell the download is over.
     /// </summary>
     /// <param name="folder">The folder.</param>
     /// <param name="version">The version.</param>
@@ -96,10 +97,32 @@ internal static class SteamDownload
             }
 
             var size = FolderSize(folder);
-            if (size == lastSize) return;
+            if (size == lastSize && !AnyFileOpen(folder)) return;
 
             lastSize = size;
         }
+    }
+
+    // Whether a file of the folder is still open by another program (Steam writing it, an antivirus reading it).
+    private static bool AnyFileOpen(string folder)
+    {
+        foreach (var file in Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories))
+        {
+            try
+            {
+                using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.None);
+            }
+            catch (IOException)
+            {
+                return true;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static long FolderSize(string folder)

@@ -25,6 +25,11 @@ internal sealed class InstallerForm : Form
     private const int FolderWidth = 380;
 
     private readonly InstallerOptions _options;
+    private readonly Label _languageLabel = new() { AutoSize = true, Margin = new Padding(0, 6, 6, 0) };
+    private readonly ComboBox _language = new() { Width = 110, DropDownStyle = ComboBoxStyle.DropDownList };
+    private readonly Label _sourceLabel = new() { AutoSize = true };
+    private readonly Label _targetLabel = new() { AutoSize = true };
+    private readonly Label _versionLabel = new() { AutoSize = true, Margin = new Padding(0, 6, 6, 0) };
     private readonly TextBox _source = new() { Width = FolderWidth };
     private readonly Button _browseSource = new() { Text = Texts.Browse, Width = 90 };
     private readonly Label _gameVersion = new() { AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(0, 0, 0, 6) };
@@ -34,6 +39,8 @@ internal sealed class InstallerForm : Form
     private readonly CheckBox _betas = new() { Text = Texts.Betas, AutoSize = true };
     private readonly Button _install = new() { Text = Texts.Install, Width = 120, Height = 32, Enabled = false };
     private readonly Button _cancel = new() { Text = Texts.Cancel, Width = 100, Height = 32, Visible = false };
+    private readonly Button _openFolder = new() { Text = Texts.OpenFolder, AutoSize = true, Height = 32, Visible = false };
+    private readonly Button _startGame = new() { Text = Texts.StartGame, AutoSize = true, Height = 32, Visible = false };
     private readonly Button _steamDownload =new() { Text = Texts.SteamDownload, AutoSize = true, Height = 32, Visible = false };
     private readonly Button _steamUpdate = new() { Text = Texts.SteamUpdate, AutoSize = true, Height = 32, Visible = false };
     private readonly ProgressBar _progress = new() { Width = 480, Height = 18 };
@@ -49,6 +56,10 @@ internal sealed class InstallerForm : Form
     private bool _settingTarget;
     private bool _busy;
 
+    // The folder just installed and its version, for the buttons and the text shown after the install.
+    private string? _installed;
+    private string? _installedTag;
+
     /// <summary>
     ///     Initializes a new instance of the <see cref="InstallerForm"/> class.
     /// </summary>
@@ -60,18 +71,23 @@ internal sealed class InstallerForm : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(510, 340);
+        ClientSize = new Size(510, 376);
         Font = new Font("Segoe UI", 9f);
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 
+        // Each language in its own language.
+        _language.Items.AddRange(["Français", "English"]);
+        _language.SelectedIndex = Texts.IsFrench ? 0 : 1;
+
         var layout = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(14), FlowDirection = FlowDirection.TopDown, WrapContents = false };
-        layout.Controls.Add(new Label { Text = Texts.GameFolder, AutoSize = true });
+        layout.Controls.Add(Row(_languageLabel, _language));
+        layout.Controls.Add(_sourceLabel);
         layout.Controls.Add(Row(_source, _browseSource));
         layout.Controls.Add(_gameVersion);
-        layout.Controls.Add(new Label { Text = Texts.TargetFolder, AutoSize = true });
+        layout.Controls.Add(_targetLabel);
         layout.Controls.Add(Row(_target, _browseTarget));
-        layout.Controls.Add(Row(new Label { Text = Texts.Version, AutoSize = true, Margin = new Padding(0, 6, 6, 0) }, _version, _betas));
-        layout.Controls.Add(Row(_install, _cancel, _steamDownload, _steamUpdate));
+        layout.Controls.Add(Row(_versionLabel, _version, _betas));
+        layout.Controls.Add(Row(_install, _cancel, _openFolder, _startGame, _steamDownload, _steamUpdate));
         layout.Controls.Add(_progress);
         layout.Controls.Add(_status);
         Controls.Add(layout);
@@ -86,6 +102,9 @@ internal sealed class InstallerForm : Form
         _steamDownload.Click += async (_, _) => await DownloadWithSteamAsync().ConfigureAwait(true);
         _steamUpdate.Click += (_, _) => SteamDownload.Validate();
         _cancel.Click += (_, _) => _operation?.Cancel();
+        _language.SelectedIndexChanged += (_, _) => OnLanguageChanged();
+        _openFolder.Click += (_, _) => OpenInstalledFolder();
+        _startGame.Click += async (_, _) => await StartInstalledGameAsync().ConfigureAwait(true);
         Shown += async (_, _) => await LoadAsync().ConfigureAwait(true);
         FormClosed += (_, _) => _closing.Cancel();
 
@@ -101,6 +120,8 @@ internal sealed class InstallerForm : Form
         {
             _source.Text = options.GamePath ?? GameLocator.Find().FirstOrDefault() ?? string.Empty;
         }
+
+        ApplyTexts();
     }
 
     private string SourceVersion => GameVersion.Read(_source.Text.Trim()) ?? string.Empty;
@@ -124,11 +145,54 @@ internal sealed class InstallerForm : Form
         return row;
     }
 
-    private void OnSourceChanged()
+    // The language chosen: kept, and every text of the window written again.
+    private void OnLanguageChanged()
+    {
+        var french = _language.SelectedIndex == 0;
+        if (french == Texts.IsFrench) return;
+
+        Texts.SetFrench(french);
+        ApplyTexts();
+    }
+
+    // The texts of the window in the current language. A message about an error or an operation keeps its language
+    // until the next one.
+    private void ApplyTexts()
+    {
+        _languageLabel.Text = Texts.Language;
+        _sourceLabel.Text = Texts.GameFolder;
+        _targetLabel.Text = Texts.TargetFolder;
+        _versionLabel.Text = Texts.Version;
+        _browseSource.Text = _browseTarget.Text = Texts.Browse;
+        _betas.Text = Texts.Betas;
+        _install.Text = _installedTag != null ? Texts.Close : Texts.Install;
+        _cancel.Text = Texts.Cancel;
+        _openFolder.Text = Texts.OpenFolder;
+        _startGame.Text = Texts.StartGame;
+        _steamDownload.Text = Texts.SteamDownload;
+        _steamUpdate.Text = Texts.SteamUpdate;
+        UpdateGameVersion();
+        if (_busy || _status.ForeColor != SystemColors.ControlText) return;
+
+        if (_installedTag != null)
+            _status.Text = string.Format(Texts.Culture, Texts.Done, _installedTag);
+        else if (_releases.Count == 0)
+            _status.Text = Texts.LoadingReleases;
+        else
+            _status.Text = _version.Items.Count > 0 ? Texts.Ready : Texts.NoRelease;
+    }
+
+    private void UpdateGameVersion()
     {
         var source = _source.Text.Trim();
         var version = GameLocator.IsGameFolder(source) ? GameVersion.Read(source) : null;
         _gameVersion.Text = version != null ? string.Format(Texts.Culture, Texts.GameVersionOf, version) : Texts.UnknownGameVersion;
+    }
+
+    private void OnSourceChanged()
+    {
+        var source = _source.Text.Trim();
+        UpdateGameVersion();
         if (_targetAuto && GameLocator.IsGameFolder(source))
             SetTarget(GameCopier.DefaultTarget(source));
         if (_releases.Count > 0)
@@ -223,7 +287,7 @@ internal sealed class InstallerForm : Form
     // Once installed, the button closes the window.
     private async Task OnInstallClickAsync()
     {
-        if (_install.Text == Texts.Close)
+        if (_installedTag != null)
             Close();
         else
             await InstallAsync().ConfigureAwait(true);
@@ -398,10 +462,13 @@ internal sealed class InstallerForm : Form
 
         SetBusy(false);
         _install.Text = Texts.Close;
+        _installed = target;
+        _installedTag = item.Release.Tag;
+        _openFolder.Visible = _startGame.Visible = !_options.Update;
         if (!_options.Update) return;
 
         if (_options.Restart)
-            StartGame(target);
+            StartGame(target)?.Dispose();
 
         // The window closes anyway: the delay is not cancelled.
         await Task.Delay(1500, CancellationToken.None).ConfigureAwait(true);
@@ -410,13 +477,60 @@ internal sealed class InstallerForm : Form
 
     // Without the variables of Doorstop (the loader of BepInEx), which the installer has when the game started it:
     // Doorstop does not start in a process that has them, the game would start without the mods.
-    private static void StartGame(string folder)
+    private static Process? StartGame(string folder)
     {
         var start = new ProcessStartInfo(Path.Combine(folder, "Among Us.exe")) { WorkingDirectory = folder, UseShellExecute = false };
         foreach (var key in start.EnvironmentVariables.Keys.Cast<string>().Where(x => x.StartsWith("DOORSTOP", StringComparison.OrdinalIgnoreCase)).ToList())
             start.EnvironmentVariables.Remove(key);
 
-        using var game = Process.Start(start);
+        return Process.Start(start);
+    }
+
+    // The folder just installed, in the file explorer.
+    private void OpenInstalledFolder()
+    {
+        if (_installed == null || !Directory.Exists(_installed)) return;
+
+        using var explorer = Process.Start(new ProcessStartInfo("explorer.exe", $"\"{_installed}\"") { UseShellExecute = true });
+    }
+
+    // The game just installed, with the mod: its own Among Us.exe (Steam must be running for a Steam copy). Its window
+    // takes a while to show (first launch: BepInEx prepares its files, without its console): the button waits for it.
+    private async Task StartInstalledGameAsync()
+    {
+        if (_installed == null || !GameLocator.IsGameFolder(_installed)) return;
+
+        if (Process.GetProcessesByName("Among Us").Length > 0)
+        {
+            ShowError(Texts.GameAlreadyRunning);
+            return;
+        }
+
+        _startGame.Enabled = false;
+        _status.ForeColor = SystemColors.ControlText;
+        _status.Text = Texts.GameStarting;
+        using var game = StartGame(_installed);
+        var shown = game != null && await Task.Run(() => WaitForWindow(game), CancellationToken.None).ConfigureAwait(true);
+        if (IsDisposed) return;
+
+        _status.Text = shown ? Texts.GameStarted : string.Format(Texts.Culture, Texts.Done, _installedTag);
+        _startGame.Enabled = true;
+    }
+
+    // Whether the game shows its window within 3 minutes (false: closed before, or still not shown).
+    private static bool WaitForWindow(Process game)
+    {
+        var end = DateTime.UtcNow.AddMinutes(3);
+        while (DateTime.UtcNow < end)
+        {
+            game.Refresh();
+            if (game.HasExited) return false;
+            if (game.MainWindowHandle != IntPtr.Zero) return true;
+
+            Thread.Sleep(500);
+        }
+
+        return false;
     }
 
     private void ShowCancelled(string? text = null)

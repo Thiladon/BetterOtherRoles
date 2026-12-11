@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
@@ -41,7 +43,8 @@ internal sealed class ModInstaller(string gamePath, IProgress<InstallStep> progr
         var game64 = PeArchitecture.Is64Bit(Path.Combine(gamePath, "Among Us.exe"))
                      ?? throw new InvalidOperationException(Texts.UnknownBits);
         var loader64 = PeArchitecture.Is64Bit(Path.Combine(gamePath, "winhttp.dll"));
-        if (GetBepInExVersion(gamePath) != info.BepInExVersion || loader64 != game64)
+        var bepinexInstalled = GetBepInExVersion(gamePath) != info.BepInExVersion || loader64 != game64;
+        if (bepinexInstalled)
         {
             var url = game64 ? info.BepInExUrl : info.BepInExUrlX86;
             if (string.IsNullOrEmpty(url))
@@ -61,9 +64,44 @@ internal sealed class ModInstaller(string gamePath, IProgress<InstallStep> progr
         Directory.CreateDirectory(pluginsFolder);
         Extract(plugins, pluginsFolder);
         File.Delete(plugins);
+        DisableConsole(bepinexInstalled);
 
         progress.Report(new InstallStep(string.Format(Texts.Culture, Texts.Done, release.Tag), 100));
     }
+
+    // The console of BepInEx turned off on a first install only (no config yet, or BepInEx just installed): a player
+    // who turns it on again keeps it after the updates. A new config holds this line only: BepInEx writes the others at
+    // its first launch and keeps this value.
+    private void DisableConsole(bool bepinexInstalled)
+    {
+        var config = Path.Combine(gamePath, "BepInEx", "config", "BepInEx.cfg");
+        if (!bepinexInstalled && File.Exists(config)) return;
+
+        List<string> lines = File.Exists(config) ? File.ReadAllLines(config).ToList() : [];
+        var start = lines.FindIndex(x => x.Trim() == ConsoleSection);
+        if (start < 0)
+        {
+            if (lines.Count > 0) lines.Add(string.Empty);
+            lines.AddRange([ConsoleSection, string.Empty, ConsoleDisabled]);
+        }
+        else
+        {
+            // The key of the section, before the next section; added at its end when missing.
+            var end = lines.FindIndex(start + 1, x => x.TrimStart().StartsWith("[", StringComparison.Ordinal));
+            if (end < 0) end = lines.Count;
+            var key = lines.FindIndex(start + 1, end - start - 1, x => x.Trim().StartsWith("Enabled", StringComparison.Ordinal) && x.Contains("="));
+            if (key < 0)
+                lines.Insert(end, ConsoleDisabled);
+            else
+                lines[key] = ConsoleDisabled;
+        }
+
+        Directory.CreateDirectory(Path.GetDirectoryName(config)!);
+        File.WriteAllLines(config, lines);
+    }
+
+    private const string ConsoleSection = "[Logging.Console]";
+    private const string ConsoleDisabled = "Enabled = false";
 
     // Each file of the zip written over the one there (folders made as needed).
     private static void Extract(string zipPath, string target)

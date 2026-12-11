@@ -1,13 +1,49 @@
 using System.Globalization;
+using Microsoft.Win32;
 
 namespace BorInstaller;
 
 /// <summary>
-///     Texts of the installer, in French when Windows is in French, otherwise in English.
+///     Texts of the installer, in French or in English: the language chosen in the window (kept in the registry), else
+///     French when Windows is in French, otherwise English.
 /// </summary>
 internal static class Texts
 {
-    private static readonly bool French = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr";
+    private const string SettingsKey = @"Software\BOR-MiraAPI\Installer";
+    private const string LanguageValue = "Language";
+
+    private static bool _french = LoadFrench();
+
+    /// <summary>
+    ///     Gets a value indicating whether the texts are in French.
+    /// </summary>
+    public static bool IsFrench => _french;
+
+    private static bool French => _french;
+
+    /// <summary>
+    ///     Sets the language of the texts, kept for the next launches.
+    /// </summary>
+    /// <param name="french">True for French, false for English.</param>
+    public static void SetFrench(bool french)
+    {
+        _french = french;
+        using var key = Registry.CurrentUser.CreateSubKey(SettingsKey);
+        key?.SetValue(LanguageValue, french ? "fr" : "en");
+    }
+
+    private static bool LoadFrench()
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(SettingsKey);
+        return (key?.GetValue(LanguageValue) as string) switch
+        {
+            "fr" => true,
+            "en" => false,
+            _ => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr",
+        };
+    }
+
+    public static string Language => French ? "Langue :" : "Language:";
 
     /// <summary>
     ///     Gets the culture used to format the texts.
@@ -37,6 +73,18 @@ internal static class Texts
     public static string Install => French ? "Installer" : "Install";
 
     public static string Close => French ? "Fermer" : "Close";
+
+    public static string OpenFolder => French ? "Ouvrir le dossier" : "Open the folder";
+
+    public static string StartGame => French ? "Lancer le jeu" : "Start the game";
+
+    public static string GameStarting => French
+        ? "Lancement du jeu… (le premier lancement peut prendre une minute)"
+        : "Starting the game… (the first launch can take a minute)";
+
+    public static string GameStarted => French ? "Jeu lancé." : "Game started.";
+
+    public static string GameAlreadyRunning => French ? "Among Us est déjà lancé." : "Among Us is already running.";
 
     public static string Cancel => French ? "Annuler" : "Cancel";
 

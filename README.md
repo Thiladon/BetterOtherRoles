@@ -66,6 +66,14 @@ The [Role Assignment](#role-assignment) sections explains how the roles are bein
 
 # Installation
 
+## Windows Installation with the BOR-MiraAPI Installer
+1. Download `BOR-MiraAPI-Installer.exe` from the [installer release](https://github.com/Thiladon/BetterOtherRoles/releases/tag/installer-v1.0.1).
+2. Run it, choose your original Among Us folder (Steam, Epic…), the install folder (a copy of the game with the mod) and the version of the mod, then click Install.
+
+**Windows shows "Windows protected your PC"?** This message comes from Microsoft Defender SmartScreen. It appears for any program downloaded from the internet that is not signed with a paid code signing certificate and has not been downloaded by enough people yet: Windows does not know it, so it warns you. It does not mean that a virus was found. To run the installer anyway:
+1. Click **More info** (in French: **Informations complémentaires**).
+2. Click **Run anyway** (in French: **Exécuter quand même**).
+
 ## Windows Installation Steam
 1. Download the newest [release](https://github.com/Thiladon/BetterOtherRoles/releases/latest)
 2. Find the folder of your game. You can right click on the game in your library, a menu will appear, click on properties, local data, browse

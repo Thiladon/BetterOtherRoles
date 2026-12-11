@@ -54,7 +54,7 @@ internal static class GameCopier
                     if (!File.Exists(destination))
                         added.Add(destination);
                     Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-                    File.Copy(file, destination, true);
+                    CopyFile(file, destination, cancellation);
                     File.SetLastWriteTimeUtc(destination, File.GetLastWriteTimeUtc(file));
                 }
 
@@ -72,6 +72,32 @@ internal static class GameCopier
         if (IsSteam(root) && !File.Exists(appId))
             File.WriteAllText(appId, SteamAppId);
     }
+
+    // A file still open by another program (Steam finishing a download, an antivirus reading it): copied again a
+    // second later, up to CopyTries times.
+    private static void CopyFile(string file, string destination, CancellationToken cancellation)
+    {
+        var tries = 1;
+        while (true)
+        {
+            try
+            {
+                File.Copy(file, destination, true);
+                return;
+            }
+            catch (IOException e) when (IsLocked(e) && tries < CopyTries)
+            {
+                tries++;
+                if (cancellation.WaitHandle.WaitOne(TimeSpan.FromSeconds(1)))
+                    cancellation.ThrowIfCancellationRequested();
+            }
+        }
+    }
+
+    // Sharing violation (0x80070020) or lock violation (0x80070021).
+    private static bool IsLocked(IOException e) => (e.HResult & 0xFFFF) is 0x20 or 0x21;
+
+    private const int CopyTries = 30;
 
     /// <summary>
     ///     Gets a value indicating whether two folders are the same.
