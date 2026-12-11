@@ -91,16 +91,24 @@ public static class RoleAssignmentPatches
             neutralCount--;
         }
 
+        // Fill Crewmate Roles (BetterOtherRoles 1.7.1): every non-impostor player without a neutral role gets a crewmate role.
+        var crewmateCount = RoleAssignmentOptions.IsFillingCrewmates
+            ? crewmates.Count - neutralCount
+            : BorRoleSelector.RollCount(options.MinCrewmateRoles.Value, options.MaxCrewmateRoles.Value, crewmates.Count);
+        if (RoleAssignmentOptions.IsFillingCrewmates)
+            Info($"[Assign] fill crewmate roles: {crewmates.Count} non-impostors - {neutralCount} neutral roles = {crewmateCount} crewmate roles"); // Development Debug Log
+
         // The three factions drawn together, a random one at each step (BetterOtherRoles 1.7.1).
         var roles = BorRoleSelector.SelectRoles(
             new Dictionary<BorFaction, int>
             {
                 [BorFaction.Impostor] = BorRoleSelector.RollCount(options.MinImpostorRoles.Value, options.MaxImpostorRoles.Value, impostors.Count),
                 [BorFaction.Neutral] = neutralCount,
-                [BorFaction.Crewmate] = BorRoleSelector.RollCount(options.MinCrewmateRoles.Value, options.MaxCrewmateRoles.Value, crewmates.Count),
+                [BorFaction.Crewmate] = crewmateCount,
             },
             impostors.Count,
-            crewmates.Count);
+            crewmates.Count,
+            RoleAssignmentOptions.IsFillingCrewmates);
         var impostorRoles = roles[BorFaction.Impostor];
         List<ushort> otherRoles = [.. roles[BorFaction.Neutral], .. roles[BorFaction.Crewmate]];
         Info($"[Assign] min/max: {neutralCount} neutral roles at most; drawn: impostor {Names(impostorRoles)}, " +

@@ -24,7 +24,8 @@ public sealed class BetterFungleOptions : AbstractOptionGroup
         BinocularsCooldown.SetNotificationParent(Enabled);
         BinocularsDuration.SetNotificationParent(Enabled);
         FishSwimSpeed.SetNotificationParent(Enabled);
-        FishCookingTime.SetNotificationParent(Enabled);    }
+        FishCookingTime.SetNotificationParent(Enabled);
+    }
 
     /// <summary>
     ///     Gets whether Better Fungle is on: the options below are only applied with it.

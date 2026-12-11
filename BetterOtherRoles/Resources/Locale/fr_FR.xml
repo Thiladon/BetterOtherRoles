@@ -77,6 +77,7 @@
   <string name="BetterOtherRoles.Option.RoleAssignment.ModeMinMaxList">Min/Max par faction</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.ReduceImpostorStreak">Réduire les séries d'Imposteur</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.ImpostorStreakChance">Chance de ne pas rester Imposteur</string>
+  <string name="BetterOtherRoles.Option.RoleAssignment.FillCrewmateRoles">Remplir les rôles Crewmate (ignore min/max)</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.MinCrewmateRoles">Minimum de rôles Crewmate</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.MaxCrewmateRoles">Maximum de rôles Crewmate</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.MinNeutralRoles">Minimum de rôles Neutres</string>
@@ -127,6 +128,7 @@
   <string name="BetterOtherRoles.Lobby.RoleListTitle">Liste des rôles :</string>
   <string name="BetterOtherRoles.Lobby.MinMaxTitle">Rôles par faction :</string>
   <string name="BetterOtherRoles.Lobby.CrewmateRoles">Rôles [color=#66FFFFFF]Crewmate[/color] : {0} - {1}</string>
+  <string name="BetterOtherRoles.Lobby.CrewmateRolesFill">Rôles [color=#66FFFFFF]Crewmate[/color] : remplis, {0} - {1}</string>
   <string name="BetterOtherRoles.Lobby.NeutralRoles">Rôles [color=#CCCC00FF]Neutres[/color] : {0} - {1}</string>
   <string name="BetterOtherRoles.Lobby.ImpostorRoles">Rôles [color=#FF0000FF]Imposteur[/color] : {0} - {1}</string>
   <string name="BetterOtherRoles.Options.RoleCountLabel"># de rôles</string>

@@ -92,9 +92,14 @@ public static class RoleGuidePatches
             var role = traverse.Property("Role").GetValue<RoleBehaviour>();
             if (role == null || (ushort)role.Role != RoleId.Get<DeputyRole>()) return;
 
+            // Only with a Sheriff that can be drawn.
+            var roleOptions = GameOptionsManager.Instance.CurrentGameOptions.RoleOptions;
+            var sheriff = (RoleTypes)RoleId.Get<SheriffRole>();
+            var hasSheriff = roleOptions.GetNumPerGame(sheriff) > 0 && roleOptions.GetChancePerGame(sheriff) > 0;
             var options = OptionGroupSingleton<SheriffOptions>.Instance;
-            var amount = options.HasDeputy ? 1 : 0;
-            var chance = options.HasDeputy ? (int)options.DeputyChance.Value : 0;
+            var amount = options.HasDeputy && hasSheriff ? 1 : 0;
+            var chance = amount > 0 ? (int)options.DeputyChance.Value : 0;
+            Info($"[Deputy] guide counts: Sheriff drawn {hasSheriff}, has Deputy {options.HasDeputy}: {amount} at {chance} %"); // Development Debug Log
             var canShow = (bool)ShouldShowPanelMethod.Invoke(null, [null, amount == 0 || chance == 0, false])!;
 
             traverse.Property("Amount").SetValue(amount);

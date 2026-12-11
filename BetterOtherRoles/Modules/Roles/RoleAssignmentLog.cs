@@ -37,7 +37,7 @@ public static class RoleAssignmentLog
              $"impostors {gameOptions.GetAdjustedNumImpostors(players)} (setting {gameOptions.NumImpostors})");
         if (options.Mode.Value is RoleAssignmentMode.MinMaxList)
         {
-            Info($"Role settings: crewmate roles {options.MinCrewmateRoles.Value}-{options.MaxCrewmateRoles.Value}, " +
+            Info($"Role settings: crewmate roles {(options.FillCrewmateRoles.Value ? "fill" : $"{options.MinCrewmateRoles.Value}-{options.MaxCrewmateRoles.Value}")}, " +
                  $"neutral roles {options.MinNeutralRoles.Value}-{options.MaxNeutralRoles.Value}, " +
                  $"impostor roles {options.MinImpostorRoles.Value}-{options.MaxImpostorRoles.Value}, " +
                  $"impostor streak reduction {(options.ReduceImpostorStreak.Value ? $"{options.ImpostorStreakChance.Value}%" : "off")}");

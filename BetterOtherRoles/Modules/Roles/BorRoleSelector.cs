@@ -68,11 +68,13 @@ public static class BorRoleSelector
     /// <param name="maxRoles">The number of roles to draw in each faction.</param>
     /// <param name="impostorPlayers">The impostor players.</param>
     /// <param name="crewmatePlayers">The non-impostor players, shared by the neutral and crewmate roles.</param>
+    /// <param name="fillCrewmates">Whether the neutral slots left empty go to the crewmate roles (Fill Crewmate Roles).</param>
     /// <returns>The selected roles of each faction.</returns>
     public static Dictionary<BorFaction, List<ushort>> SelectRoles(
         IReadOnlyDictionary<BorFaction, int> maxRoles,
         int impostorPlayers,
-        int crewmatePlayers)
+        int crewmatePlayers,
+        bool fillCrewmates = false)
     {
         var factions = Enum.GetValues<BorFaction>();
         var selected = factions.ToDictionary(x => x, _ => new List<ushort>());
@@ -111,27 +113,41 @@ public static class BorRoleSelector
              $"100 %: {string.Join(" ", ensured.Select(x => $"{x.Key} [{string.Join(", ", x.Value.Select(Name))}]"))}; " +
              $"tickets: {string.Join(" ", tickets.Select(x => $"{x.Key} [{string.Join(", ", x.Value.Select(t => $"{Name(t.RoleId)} {t.Chance}%"))}]"))}");
 
-        // 100 % roles: a random faction, then a random role of it.
-        while (TryDrawFaction(x => ensured[x].Count > 0, out var faction))
-        {
-            var list = ensured[faction];
-            var index = Rng.Next(list.Count);
-            var roleId = list[index];
-            list.RemoveAt(index);
-            Select(faction, roleId);
-        }
+        DrawAll();
 
-        // Other roles: a random faction, then a ticket of it weighted by the chance.
-        while (TryDrawFaction(x => tickets[x].Count > 0, out var faction))
+        // Fill Crewmate Roles: the neutral slots left empty (not enough neutral roles) go to the crewmate roles.
+        if (fillCrewmates && slots[BorFaction.Neutral] > 0)
         {
-            var list = tickets[faction];
-            var index = DrawTicket(list);
-            var roleId = list[index].RoleId;
-            list.RemoveAt(index);
-            Select(faction, roleId);
+            Info($"[Assign] fill crewmate roles: {slots[BorFaction.Neutral]} empty neutral slots given to the crewmate roles"); // Development Debug Log
+            slots[BorFaction.Crewmate] += slots[BorFaction.Neutral];
+            slots[BorFaction.Neutral] = 0;
+            DrawAll();
         }
 
         return selected;
+
+        void DrawAll()
+        {
+            // 100 % roles: a random faction, then a random role of it.
+            while (TryDrawFaction(x => ensured[x].Count > 0, out var faction))
+            {
+                var list = ensured[faction];
+                var index = Rng.Next(list.Count);
+                var roleId = list[index];
+                list.RemoveAt(index);
+                Select(faction, roleId);
+            }
+
+            // Other roles: a random faction, then a ticket of it weighted by the chance.
+            while (TryDrawFaction(x => tickets[x].Count > 0, out var faction))
+            {
+                var list = tickets[faction];
+                var index = DrawTicket(list);
+                var roleId = list[index].RoleId;
+                list.RemoveAt(index);
+                Select(faction, roleId);
+            }
+        }
 
         bool HasSlot(BorFaction faction) => slots[faction] > 0 && playersLeft[faction == BorFaction.Impostor] > 0;
 

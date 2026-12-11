@@ -212,7 +212,9 @@ public static class BorRoleGuarantees
         {
             (BorFaction.Impostor, all.Count(x => x.RoleId != null && x.Faction == BorFaction.Impostor), options.MaxImpostorRoles.Value),
             (BorFaction.Neutral, neutrals, options.MaxNeutralRoles.Value),
-            (BorFaction.Crewmate, all.Count(x => x.RoleId != null && x.Faction == BorFaction.Crewmate), options.MaxCrewmateRoles.Value),
+            // Filled crewmate roles: no max but the players left, already checked above.
+            (BorFaction.Crewmate, all.Count(x => x.RoleId != null && x.Faction == BorFaction.Crewmate),
+                RoleAssignmentOptions.IsFillingCrewmates ? players : options.MaxCrewmateRoles.Value),
         };
         foreach (var (faction, count, max) in limits)
         {
