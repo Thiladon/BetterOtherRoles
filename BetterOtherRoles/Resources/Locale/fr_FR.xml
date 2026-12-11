@@ -768,6 +768,7 @@
   <string name="BetterOtherRoles.Option.Gameplay.HideVentAnimationsInSight">En vue</string>
   <string name="BetterOtherRoles.Option.Gameplay.HideVentAnimationsSameRoom">En vue, même salle</string>
   <string name="BetterOtherRoles.Option.Gameplay.HideVentAnimationsNever">Jamais</string>
+  <string name="BetterOtherRoles.Option.Gameplay.ImpostorsSeeHiddenVentAnimations">Imposteurs : animations des coéquipiers visibles</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKills">Tuer dans les ventilations</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsOff">Non</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsImpostors">Imposteurs</string>
@@ -849,6 +850,16 @@
   <string name="BetterOtherRoles.Option.BetterPolus.ThemeAuto">Auto</string>
   <string name="BetterOtherRoles.Option.BetterPolus.ThemeNormal">Normal</string>
   <string name="BetterOtherRoles.Option.BetterPolus.ThemeHalloween">Halloween</string>
+  <string name="BetterOtherRoles.Options.Groups.BetterFungle">Better Fungle</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.Enabled">Activer Better Fungle</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsZone">Montrer où regardent les jumelles</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsZoneBrightness">Clarté de la zone des jumelles</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsOneUser">Un seul joueur à la fois aux jumelles</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsCooldown">Délai des jumelles</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsDuration">Temps max sur les jumelles</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.FishSwimSpeed">Pêche : vitesse des poissons</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.FishCookingTime">Cuisson : temps par face</string>  <string name="BetterOtherRoles.BetterFungle.BinocularsUsed">{0} utilise les jumelles.</string>
+  <string name="BetterOtherRoles.BetterFungle.BinocularsWait">Jumelles disponibles dans {0} s.</string>
   <!-- Options Game Tweaks -->
   <string name="BetterOtherRoles.Options.Groups.GameTweaks">Game Tweaks</string>
   <string name="BetterOtherRoles.Option.GameTweaks.ParallelMedScans">Scans MedBay en parallèle</string>

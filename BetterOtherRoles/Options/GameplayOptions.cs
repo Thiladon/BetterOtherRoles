@@ -87,6 +87,16 @@ public sealed class GameplayOptions : AbstractOptionGroup
                 "BetterOtherRoles.Option.Gameplay.HideVentAnimationsNever"]);
 
     /// <summary>
+    ///     Gets whether an impostor always sees the vent animations of the other impostors, even out of sight
+    ///     (<see cref="Patches.Misc.VentAnimationPatches"/>).
+    /// </summary>
+    public ModdedToggleOption ImpostorsSeeHiddenVentAnimations { get; } =
+        new("BetterOtherRoles.Option.Gameplay.ImpostorsSeeHiddenVentAnimations", true)
+        {
+            Visible = () => OptionGroupSingleton<GameplayOptions>.Instance.HideVentAnimations.Value != VentSight.Never,
+        };
+
+    /// <summary>
     ///     Gets who may kill a player hidden in a vent, standing over that vent (<see cref="Modules.Kills.BorVentKills"/>):
     ///     nobody (as in the game), the impostors, or every killer.
     /// </summary>

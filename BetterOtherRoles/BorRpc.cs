@@ -87,4 +87,8 @@ public enum BorRpc : uint
     ShifterShift,
     LoversChat,
     ShifterRoleState,
+    BinocularsStart,
+    BinocularsMove,
+    BinocularsStop,
+    BinocularsKick,
 }

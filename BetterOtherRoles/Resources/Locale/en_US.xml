@@ -700,6 +700,7 @@
   <string name="BetterOtherRoles.Option.Gameplay.HideVentAnimationsInSight">In Sight</string>
   <string name="BetterOtherRoles.Option.Gameplay.HideVentAnimationsSameRoom">Same Room</string>
   <string name="BetterOtherRoles.Option.Gameplay.HideVentAnimationsNever">Never</string>
+  <string name="BetterOtherRoles.Option.Gameplay.ImpostorsSeeHiddenVentAnimations">Impostors See Each Other's Vent Animations</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKills">Kill In Vents</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsOff">No</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsImpostors">Impostors</string>
@@ -781,6 +782,16 @@
   <string name="BetterOtherRoles.Option.BetterPolus.ThemeAuto">Auto</string>
   <string name="BetterOtherRoles.Option.BetterPolus.ThemeNormal">Normal</string>
   <string name="BetterOtherRoles.Option.BetterPolus.ThemeHalloween">Halloween</string>
+  <string name="BetterOtherRoles.Options.Groups.BetterFungle">Better Fungle</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.Enabled">Enable Better Fungle</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsZone">Show Where The Binoculars Look</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsZoneBrightness">Binoculars Zone Brightness</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsOneUser">One Player At A Time On The Binoculars</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsCooldown">Binoculars Cooldown</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsDuration">Max Time On The Binoculars</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.FishSwimSpeed">Fishing: Fish Speed</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.FishCookingTime">Cooking: Time Per Side</string>  <string name="BetterOtherRoles.BetterFungle.BinocularsUsed">{0} is using the binoculars.</string>
+  <string name="BetterOtherRoles.BetterFungle.BinocularsWait">Binoculars available in {0} s.</string>
   <!-- Game Tweaks options -->
   <string name="BetterOtherRoles.Options.Groups.GameTweaks">Game Tweaks</string>
   <string name="BetterOtherRoles.Option.GameTweaks.ParallelMedScans">Parallel MedBay Scans</string>

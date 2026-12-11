@@ -57,7 +57,16 @@ public static class BorSight
     /// <summary>
     ///     Gets whether a point is in the light of the local player, with nothing casting a shadow in between.
     /// </summary>
-    public static bool InSight(Vector2 target)
+    public static bool InSight(Vector2 target) => InSight(target, 1f - EdgeFade);
+
+    /// <summary>
+    ///     Gets whether a point is within a share of the light of the local player, with nothing casting a shadow in
+    ///     between.
+    /// </summary>
+    /// <param name="target">The point.</param>
+    /// <param name="reach">The share of the radius of the light where the point must be.</param>
+    /// <returns>Whether the point is in sight.</returns>
+    public static bool InSight(Vector2 target, float reach)
     {
         var local = PlayerControl.LocalPlayer;
         var light = local ? local.lightSource : null;
@@ -66,7 +75,7 @@ public static class BorSight
         Vector2 origin = light!.transform.position;
         var vector = target - origin;
         var distance = vector.magnitude;
-        if (distance > light.ViewDistance * (1f - EdgeFade)) return false;
+        if (distance > light.ViewDistance * reach) return false;
         if (distance < 0.01f) return true;
 
         var count = Physics2D.RaycastNonAlloc(origin, vector / distance, Hits, distance, Constants.ShadowMask);
