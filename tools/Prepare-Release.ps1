@@ -17,9 +17,10 @@ $BepInExUrlX86 = 'https://builds.bepinex.dev/projects/bepinex_be/735/BepInEx-Uni
 # Steam depots of the version of Among Us of the release (SteamDB, app 945360, Windows depots, manifest of that
 # version): the installer downloads them with the Steam console (download_depot) when the game of the player is not
 # that version. Change them with the version of AmongUs.GameLibs.Steam (AmongUs.props). One Windows depot for
-# 2026.9.29 (64 bits); with several, x64 tells them apart.
+# 2026.12.1 (64 bits; manifest read in steamapps/appmanifest_945360.acf of a Steam game at that version); with
+# several, x64 tells them apart.
 $SteamDepots = @(
-    [ordered]@{ depot = '945361'; manifest = '990035194164819049'; x64 = $true }
+    [ordered]@{ depot = '945361'; manifest = '689509847792777216'; x64 = $true }
 )
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -66,7 +67,8 @@ $info = [ordered]@{
     bepinexVersion = $BepInExVersion
     bepinexUrl = $BepInExUrl
     bepinexUrlX86 = $BepInExUrlX86
-    gameVersion = $packages['AmongUs.GameLibs.Steam']
+    # Without the suffix of a local package ("2026.12.1-bor"): the version of the game itself.
+    gameVersion = ($packages['AmongUs.GameLibs.Steam'] -split '-')[0]
     steamDepots = @($SteamDepots)
 }
 # UTF-8 without BOM (Set-Content -Encoding UTF8 writes one in PowerShell 5).
