@@ -57,17 +57,33 @@ public sealed class RoleAssignmentOptions : AbstractOptionGroup
             Visible = () => (IsMinMaxList || IsRoleList) && OptionGroupSingleton<RoleAssignmentOptions>.Instance.ReduceImpostorStreak.Value,
         };
 
+    /// <summary>
+    ///     Gets whether every non-impostor player who gets no neutral role gets a crewmate role, the crewmate min/max
+    ///     ignored (BetterOtherRoles 1.7.1 "Fill Crewmate Roles"); without enough crewmate roles, the others stay Crewmate.
+    /// </summary>
+    public ModdedToggleOption FillCrewmateRoles { get; } =
+        new("BetterOtherRoles.Option.RoleAssignment.FillCrewmateRoles", false)
+        {
+            Visible = () => IsMinMaxList,
+        };
+
     public ModdedNumberOption MinCrewmateRoles { get; } =
         new("BetterOtherRoles.Option.RoleAssignment.MinCrewmateRoles", 0f, 0f, 15f, 1f, MiraNumberSuffixes.None, "0")
         {
-            Visible = () => IsMinMaxList,
+            Visible = () => IsMinMaxList && !IsFillingCrewmates,
         };
 
     public ModdedNumberOption MaxCrewmateRoles { get; } =
         new("BetterOtherRoles.Option.RoleAssignment.MaxCrewmateRoles", 15f, 0f, 15f, 1f, MiraNumberSuffixes.None, "0")
         {
-            Visible = () => IsMinMaxList,
+            Visible = () => IsMinMaxList && !IsFillingCrewmates,
         };
+
+    /// <summary>
+    ///     Gets whether the crewmate roles fill the non-impostor players (min/max mode with <see cref="FillCrewmateRoles"/>).
+    /// </summary>
+    [MiraIgnore]
+    public static bool IsFillingCrewmates => IsMinMaxList && OptionGroupSingleton<RoleAssignmentOptions>.Instance.FillCrewmateRoles.Value;
 
     public ModdedNumberOption MinNeutralRoles { get; } =
         new("BetterOtherRoles.Option.RoleAssignment.MinNeutralRoles", 0f, 0f, 15f, 1f, MiraNumberSuffixes.None, "0")

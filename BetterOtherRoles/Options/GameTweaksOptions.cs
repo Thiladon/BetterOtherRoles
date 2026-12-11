@@ -12,7 +12,7 @@ public sealed class GameTweaksOptions : AbstractOptionGroup
 {
     public override string GroupName => MiraLocaleManager.Get("BetterOtherRoles.Options.Groups.GameTweaks", "Game Tweaks");
 
-    public override uint GroupPriority => 12;
+    public override uint GroupPriority => 13;
 
     public GameTweaksOptions()
     {

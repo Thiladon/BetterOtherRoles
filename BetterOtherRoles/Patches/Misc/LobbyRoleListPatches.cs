@@ -137,7 +137,10 @@ public static class LobbyRoleListPatches
 
         Text.Clear();
         AppendTitle(MiraLocaleManager.Get("BetterOtherRoles.Lobby.MinMaxTitle", "Roles per Faction:"));
-        AppendMinMax("BetterOtherRoles.Lobby.CrewmateRoles", options.MinCrewmateRoles.Value, options.MaxCrewmateRoles.Value);
+        if (RoleAssignmentOptions.IsFillingCrewmates)
+            AppendCrewmateFill(options);
+        else
+            AppendMinMax("BetterOtherRoles.Lobby.CrewmateRoles", options.MinCrewmateRoles.Value, options.MaxCrewmateRoles.Value);
         AppendMinMax("BetterOtherRoles.Lobby.NeutralRoles", options.MinNeutralRoles.Value, options.MaxNeutralRoles.Value);
         AppendMinMax("BetterOtherRoles.Lobby.ImpostorRoles", options.MinImpostorRoles.Value, options.MaxImpostorRoles.Value);
         return Text.ToString();
@@ -149,6 +152,20 @@ public static class LobbyRoleListPatches
 
         // A small gap under the title.
         Text.Append("<size=50%>\n</size>");
+    }
+
+    // Filled crewmate roles (BetterOtherRoles 1.7.1): the non-impostor players of the lobby without the neutral min/max.
+    private static void AppendCrewmateFill(RoleAssignmentOptions options)
+    {
+        var players = PlayerControl.AllPlayerControls.ToArray()
+            .Count(x => x && x.Data != null && !Modules.Spectators.BorSpectators.IsSpectator(x.Data));
+        var others = players - GameOptionsManager.Instance.CurrentGameOptions.GetAdjustedNumImpostors(players);
+        var maxNeutrals = (int)options.MaxNeutralRoles.Value;
+        var minNeutrals = Math.Min((int)options.MinNeutralRoles.Value, maxNeutrals);
+        var min = Math.Max(others - maxNeutrals, 0);
+        var max = Math.Max(others - minNeutrals, 0);
+        var format = MiraLocaleManager.Get("BetterOtherRoles.Lobby.CrewmateRolesFill", "Crewmate roles: fill {0} - {1}");
+        Text.Append(string.Format(BetterOtherRolesPlugin.Culture, format, min, max)).Append('\n');
     }
 
     // "{0} - {1}" line, the min lowered to the max as the assignment does.

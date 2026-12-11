@@ -340,9 +340,7 @@ public static class BorDebugActions
         if (!player.AmOwner) return;
 
         foreach (var button in CustomButtonManager.Buttons.Where(x => x.Enabled(player.Data.Role)))
-        {
             button.SetTimer(0f);
-        }
 
         if (player.Data.Role.CanUseKillButton)
             player.SetKillTimer(0f);

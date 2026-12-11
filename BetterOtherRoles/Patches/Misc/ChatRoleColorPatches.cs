@@ -20,7 +20,6 @@ public static class ChatRoleColorPatches
     public static void AddChatPostfix(ChatController __instance, PlayerControl sourcePlayer)
     {
         if (!sourcePlayer || !PlayerControl.LocalPlayer || !AmongUsClient.Instance || !AmongUsClient.Instance.IsGameStarted) return;
-        if (!LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance.ChatRoleColors.Value) return;
 
         var bubbles = __instance.chatBubblePool.activeChildren;
         var bubble = bubbles.Count > 0 ? bubbles[bubbles.Count - 1].TryCast<ChatBubble>() : null;
@@ -31,6 +30,14 @@ public static class ChatRoleColorPatches
         var localRole = AliveRolePatches.GetRole(PlayerControl.LocalPlayer);
         var role = AliveRolePatches.GetRole(sourcePlayer);
         if (!localRole || !role) return;
+
+        // The Spy in red for the impostors whatever the setting, as the game does for the other impostors (BOR
+        // ChatCommands EnableChatPatch).
+        if (!LocalSettingsTabSingleton<BorLocalSettingsTab>.Instance.ChatRoleColors.Value)
+        {
+            if (Modules.Roles.BorSpy.LooksImpostor(localRole!, role!)) bubble.NameText.color = Palette.ImpostorRed;
+            return;
+        }
 
         var color = NameColorPatches.GetKnownColor(localRole!, sourcePlayer, role!);
         if (color != null)

@@ -74,7 +74,8 @@ public static class NameColorPatches
             var role = player ? AliveRolePatches.GetRole(player) : null;
             if (!role) continue;
 
-            SetPlayerNameColor(player, GetNameColor(display, localRole!, player, role!));
+            var color = GetNameColor(display, localRole!, player, role!);
+            SetPlayerNameColor(player, color);
         }
     }
 
@@ -88,7 +89,7 @@ public static class NameColorPatches
         var known = shown ? GetKnownColor(localRole, player, role) : null;
         if (known.HasValue) return known.Value;
 
-        return localRole.IsImpostor && role.IsImpostor ? Palette.ImpostorRed : Color.white;
+        return localRole.IsImpostor && (role.IsImpostor || Modules.Roles.BorSpy.LooksImpostor(localRole, role)) ? Palette.ImpostorRed : Color.white;
     }
 
     /// <summary>
@@ -105,6 +106,8 @@ public static class NameColorPatches
         if (player.AmOwner || BorGhostInfo.SeesRoles) return GetRoleColor(role);
         if (KnowsEachOther(localRole, role)) return BorColors.Sheriff;
         if (localRole.IsImpostor && role.IsImpostor) return Palette.ImpostorRed;
+        if (Modules.Roles.BorSpy.LooksImpostor(localRole, role)) return Palette.ImpostorRed;
+        if (Modules.Roles.BorSnitch.SeesInRed(player)) return Palette.ImpostorRed;
 
         return null;
     }

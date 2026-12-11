@@ -12,7 +12,8 @@ namespace BetterOtherRoles.Modules.Presets;
 ///     - a preset also holds the vanilla game settings (section "Vanilla", the map left out);
 ///     - the active preset (last one loaded or saved) is kept across restarts, and marked as changed when the settings
 ///       differ from its file (never for "Default": it is then no longer active);
-///     - a preset can be exported as a code ("BOR-" + the preset values, compressed) and a code imported (applied at once).
+///     - a preset can be exported as a code ("BOR2-" + the values that differ from the default ones, compressed) and a
+///       code imported (applied at once; the older "BOR-" codes too).
 /// </summary>
 public static class BorPresets
 {
@@ -27,7 +28,13 @@ public static class BorPresets
     public const string ImportedName = "ImportedPreset";
 
     private const string VanillaSection = "Vanilla";
-    private const string CodePrefix = "BOR-";
+    // Codes of now: values that differ from the default ones, Brotli. Older codes: every value, Deflate (still read).
+    private const string CodePrefix = "BOR2-";
+    private const string OldCodePrefix = "BOR-";
+
+    // The start of the sections of the mod, shortened in the "BOR2-" codes.
+    private const string LongSectionStart = "BetterOtherRoles.";
+    private const string ShortSectionStart = "~";
 
     // First line of a code, before the preset values.
     private const string NameLine = "Name=";
@@ -248,8 +255,10 @@ public static class BorPresets
     }
 
     /// <summary>
-    ///     Gets the code of the current settings: "BOR-" then the preset name and values, compressed (the name is not
-    ///     readable in the code).
+    ///     Gets the code of the current settings: "BOR2-" then the preset name and the values that differ from their
+    ///     default value (the import gives the missing ones their default value; the vanilla settings are always all in),
+    ///     compressed with Brotli (the name is not readable in the code). The older "BOR-" codes (every value, Deflate)
+    ///     are still read.
     /// </summary>
     /// <param name="name">Name shown when the code is imported.</param>
     public static string Export(string name)
@@ -259,19 +268,73 @@ public static class BorPresets
         var config = new ConfigFile(path, false) { SaveOnConfigSet = false };
         WriteCurrent(config);
         config.Save();
-
-        // Only the values: the comments of the file are not needed.
-        var lines = File.ReadAllLines(path).Where(x => x.Length > 0 && !x.StartsWith('#'));
+        var current = ReadSections(path);
         File.Delete(path);
-        var text = $"{NameLine}{name.ReplaceLineEndings(" ")}\n" + string.Join('\n', lines);
-        using var output = new MemoryStream();
-        using (var deflate = new DeflateStream(output, CompressionLevel.Optimal))
+
+        var defaults = GetDefaultValues();
+        var text = new StringBuilder($"{NameLine}{name.ReplaceLineEndings(" ")}");
+        var kept = 0;
+        foreach (var (section, values) in current)
         {
-            deflate.Write(Encoding.UTF8.GetBytes(text));
+            var changed = values.Where(x => !defaults.TryGetValue($"{section}.{x.Key}", out var value) || value != x.Value).ToList();
+            if (changed.Count == 0) continue;
+
+            text.Append("\n[").Append(ShortSection(section)).Append(']');
+            foreach (var (key, value) in changed)
+                text.Append('\n').Append(key).Append('=').Append(value);
+            kept += changed.Count;
+        }
+
+        using var output = new MemoryStream();
+        using (var brotli = new BrotliStream(output, CompressionLevel.Optimal))
+        {
+            brotli.Write(Encoding.UTF8.GetBytes(text.ToString()));
         }
 
         return CodePrefix + Convert.ToBase64String(output.ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '_');
     }
+
+    // The values of the options and roles of the mod when nothing is set: bound to an empty file, as the import does.
+    private static Dictionary<string, string> GetDefaultValues()
+    {
+        var plugin = Plugin;
+        if (plugin == null) return [];
+
+        var path = Path.Combine(Path.GetTempPath(), "BorPresetDefaults.cfg");
+        File.Delete(path);
+        var config = new ConfigFile(path, false) { SaveOnConfigSet = false };
+        BindAll(plugin, config);
+        config.Save();
+        var values = ReadValues(path);
+        File.Delete(path);
+        return values;
+    }
+
+    // The values of a .cfg file, by section in their order (the section names hold dots: they are read from the file).
+    private static List<(string Section, List<(string Key, string Value)> Values)> ReadSections(string path)
+    {
+        var sections = new List<(string Section, List<(string Key, string Value)> Values)>();
+        foreach (var raw in File.ReadAllLines(path))
+        {
+            var line = raw.Trim();
+            if (line.Length == 0 || line.StartsWith('#')) continue;
+
+            if (line.StartsWith('[') && line.EndsWith(']'))
+            {
+                sections.Add((line[1..^1], []));
+                continue;
+            }
+
+            var equal = line.IndexOf('=');
+            if (equal > 0 && sections.Count > 0)
+                sections[^1].Values.Add((line[..equal].Trim(), line[(equal + 1)..].Trim()));
+        }
+
+        return sections;
+    }
+
+    private static string ShortSection(string section) =>
+        section.StartsWith(LongSectionStart, StringComparison.Ordinal) ? ShortSectionStart + section[LongSectionStart.Length..] : section;
 
     /// <summary>
     ///     Reads a code made by <see cref="Export"/>.
@@ -285,17 +348,20 @@ public static class BorPresets
         name = string.Empty;
         values = string.Empty;
         code = code?.Trim() ?? string.Empty;
-        if (!code.StartsWith(CodePrefix, StringComparison.Ordinal)) return false;
+        var brotli = code.StartsWith(CodePrefix, StringComparison.Ordinal);
+        if (!brotli && !code.StartsWith(OldCodePrefix, StringComparison.Ordinal)) return false;
 
         string text;
         try
         {
-            var base64 = code[CodePrefix.Length..].Replace('-', '+').Replace('_', '/');
+            var base64 = code[(brotli ? CodePrefix : OldCodePrefix).Length..].Replace('-', '+').Replace('_', '/');
             base64 = base64.PadRight(base64.Length + ((4 - (base64.Length % 4)) % 4), '=');
             using var input = new MemoryStream(Convert.FromBase64String(base64));
-            using var deflate = new DeflateStream(input, CompressionMode.Decompress);
-            using var reader = new StreamReader(deflate, Encoding.UTF8);
+            using Stream stream = brotli ? new BrotliStream(input, CompressionMode.Decompress) : new DeflateStream(input, CompressionMode.Decompress);
+            using var reader = new StreamReader(stream, Encoding.UTF8);
             text = reader.ReadToEnd();
+            if (brotli)
+                text = text.Replace($"\n[{ShortSectionStart}", $"\n[{LongSectionStart}", StringComparison.Ordinal);
         }
         catch (Exception e) when (e is FormatException or InvalidDataException)
         {

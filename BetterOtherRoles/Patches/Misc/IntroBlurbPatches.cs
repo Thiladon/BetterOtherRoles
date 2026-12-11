@@ -1,5 +1,6 @@
 using System.Collections;
 using HarmonyLib;
+using MiraAPI.Modifiers;
 using Reactor.Utilities;
 using TMPro;
 using UnityEngine;
@@ -55,12 +56,28 @@ public static class IntroBlurbPatches
         {
             if (blurb.gameObject.activeInHierarchy && blurb.text != last)
             {
+                // The modifier of the local player under the role (BetterOtherRoles IntroPatch).
+                var line = GetModifierLine();
+                if (line.Length > 0 && !blurb.text.EndsWith(line, StringComparison.Ordinal)) blurb.text += line;
                 last = blurb.text;
                 Fit(blurb, size);
             }
 
             yield return null;
         }
+    }
+
+    // Its description in yellow, "♥ You are in love with X ♥" in pink for a Lover; nothing for a hidden one.
+    private static string GetModifierLine()
+    {
+        var local = PlayerControl.LocalPlayer;
+        var modifier = local ? local.GetModifiers<Modifiers.BorGameModifier>().FirstOrDefault(x => !x.HideOnUi) : null;
+        if (modifier == null) return string.Empty;
+
+        if (modifier is Modifiers.Universal.LoversModifier)
+            return $"\n<color=#{ColorUtility.ToHtmlStringRGBA(BorColors.Lover)}>♥ {modifier.GetDescription()} ♥</color>";
+
+        return $"\n<color=#{ColorUtility.ToHtmlStringRGBA(Modifiers.BorGameModifier.ModifierColor)}>{modifier.GetDescription()}</color>";
     }
 
     private static void Fit(TextMeshPro blurb, float size)

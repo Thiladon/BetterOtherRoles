@@ -87,6 +87,16 @@ public sealed class GameplayOptions : AbstractOptionGroup
                 "BetterOtherRoles.Option.Gameplay.HideVentAnimationsNever"]);
 
     /// <summary>
+    ///     Gets whether an impostor always sees the vent animations of the other impostors, even out of sight
+    ///     (<see cref="Patches.Misc.VentAnimationPatches"/>).
+    /// </summary>
+    public ModdedToggleOption ImpostorsSeeHiddenVentAnimations { get; } =
+        new("BetterOtherRoles.Option.Gameplay.ImpostorsSeeHiddenVentAnimations", true)
+        {
+            Visible = () => OptionGroupSingleton<GameplayOptions>.Instance.HideVentAnimations.Value != VentSight.Never,
+        };
+
+    /// <summary>
     ///     Gets who may kill a player hidden in a vent, standing over that vent (<see cref="Modules.Kills.BorVentKills"/>):
     ///     nobody (as in the game), the impostors, or every killer.
     /// </summary>
@@ -94,6 +104,21 @@ public sealed class GameplayOptions : AbstractOptionGroup
         new("BetterOtherRoles.Option.Gameplay.VentKills", VentKill.Impostors,
             ["BetterOtherRoles.Option.Gameplay.VentKillsOff", "BetterOtherRoles.Option.Gameplay.VentKillsImpostors",
                 "BetterOtherRoles.Option.Gameplay.VentKillsAllKillers"]);
+
+    /// <summary>
+    ///     Gets whether the impostors see only the network of the vent the Engineer (or a Jester, Vulture, Thief with the
+    ///     option) is in highlighted, instead of every vent (BetterOtherRoles 1.7.1).
+    /// </summary>
+    public ModdedToggleOption VentHighlightNetworkOnly { get; } = new("BetterOtherRoles.Option.Gameplay.VentHighlightNetworkOnly", false);
+
+    /// <summary>
+    ///     Gets the color of the highlighted vents: the color of the role in the vent (BetterOtherRoles 1.7.1), of its
+    ///     faction, or one color for all (the Engineer blue).
+    /// </summary>
+    public ModdedEnumOption<VentHighlightColor> VentHighlightColor { get; } =
+        new("BetterOtherRoles.Option.Gameplay.VentHighlightColor", Options.VentHighlightColor.Role,
+            ["BetterOtherRoles.Option.Gameplay.VentHighlightColorRole", "BetterOtherRoles.Option.Gameplay.VentHighlightColorFaction",
+                "BetterOtherRoles.Option.Gameplay.VentHighlightColorCommon"]);
 
     /// <summary>
     ///     Gets whether the living players are shown in a random order in meetings, the same for everyone
@@ -117,6 +142,16 @@ public enum VentKill
     Off,
     Impostors,
     AllKillers,
+}
+
+/// <summary>
+///     The color of the vents highlighted for the impostors.
+/// </summary>
+public enum VentHighlightColor
+{
+    Role,
+    Faction,
+    Common,
 }
 
 /// <summary>

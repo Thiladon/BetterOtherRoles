@@ -41,6 +41,7 @@ public static class BorNameCheck
 
         // <noparse>: the tags are shown in the host's chat, not applied.
         var shown = $"<noparse>{playerName.Replace("</noparse>", string.Empty)}</noparse>";
+        Warning($"[NameCheck] Kicking client {__instance.OwnerId}: tags in the name \"{playerName}\"");
         BorKick.Kick(__instance, "BetterOtherRoles.Lobby.Name.KickReason",
             MiraLocaleManager.Get("BetterOtherRoles.Lobby.Name.Kicked", "{0} was kicked: tags in the name.").Replace("{0}", shown));
     }

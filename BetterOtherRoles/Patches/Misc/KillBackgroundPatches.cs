@@ -49,6 +49,8 @@ public static class KillBackgroundPatches
     public static void Prefix(OverlayKillAnimation __instance, KillOverlay parent)
     {
         var flames = FindFlames(parent);
+        if (!flames)
+            Warning("[KillBackground] BackgroundFlame not found in the overlay");
         if (!flames) return;
 
         // Not one of ours: the game's (the overlay is made again with the HUD).

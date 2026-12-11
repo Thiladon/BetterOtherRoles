@@ -70,6 +70,7 @@
   <string name="BetterOtherRoles.Option.RoleAssignment.ModeMinMaxList">Min/Max per Faction</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.ReduceImpostorStreak">Reduce Impostor Streaks</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.ImpostorStreakChance">Chance to Not Stay Impostor</string>
+  <string name="BetterOtherRoles.Option.RoleAssignment.FillCrewmateRoles">Fill Crewmate Roles (Ignores Min/Max)</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.MinCrewmateRoles">Minimum Crewmate Roles</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.MaxCrewmateRoles">Maximum Crewmate Roles</string>
   <string name="BetterOtherRoles.Option.RoleAssignment.MinNeutralRoles">Minimum Neutral Roles</string>
@@ -120,6 +121,7 @@
   <string name="BetterOtherRoles.Lobby.RoleListTitle">Role List:</string>
   <string name="BetterOtherRoles.Lobby.MinMaxTitle">Roles per Faction:</string>
   <string name="BetterOtherRoles.Lobby.CrewmateRoles">[color=#66FFFFFF]Crewmate[/color] roles: {0} - {1}</string>
+  <string name="BetterOtherRoles.Lobby.CrewmateRolesFill">[color=#66FFFFFF]Crewmate[/color] roles: fill {0} - {1}</string>
   <string name="BetterOtherRoles.Lobby.NeutralRoles">[color=#CCCC00FF]Neutral[/color] roles: {0} - {1}</string>
   <string name="BetterOtherRoles.Lobby.ImpostorRoles">[color=#FF0000FF]Impostor[/color] roles: {0} - {1}</string>
   <string name="BetterOtherRoles.Options.RoleCountLabel"># of Roles</string>
@@ -239,6 +241,429 @@
   <string name="BetterOtherRoles.Option.Thief.VentCooldown">Vent Cooldown</string>
   <string name="BetterOtherRoles.Option.Thief.VentStartCooldown">Vent Start Cooldown</string>
   <string name="BetterOtherRoles.Option.Thief.VentDuration">Max Time In Vents</string>
+  <!-- Undertaker - Impostor Support -->
+  <string name="BetterOtherRoles.Role.Undertaker">Undertaker</string>
+  <string name="BetterOtherRoles.Role.Undertaker.IntroBlurb">Drag bodies to hide them</string>
+  <string name="BetterOtherRoles.Role.Undertaker.TabDescription">Drag bodies to hide them; you cannot kill while dragging</string>
+  <string name="BetterOtherRoles.Role.UndertakerDrag">Drag</string>
+  <string name="BetterOtherRoles.Role.UndertakerDrop">Drop</string>
+  <!-- Undertaker Options -->
+  <string name="BetterOtherRoles.Option.Undertaker.DragCooldown">Drag Cooldown</string>
+  <string name="BetterOtherRoles.Option.Undertaker.DragStartCooldown">Drag Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Undertaker.SpeedModifier">Speed Modifier While Dragging</string>
+  <string name="BetterOtherRoles.Option.Undertaker.VentWithBody">Can Vent While Dragging</string>
+  <!-- Evil Guesser - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.EvilGuesser">Evil Guesser</string>
+  <string name="BetterOtherRoles.Role.EvilGuesser.IntroBlurb">Guess and shoot</string>
+  <string name="BetterOtherRoles.Role.EvilGuesser.TabDescription">In a meeting, guess the role of a player with the target on their line: right, they die; wrong, you die</string>
+  <string name="BetterOtherRoles.Guesser.DeadChat">{0} guessed the role {1} for {2}!</string>
+  <!-- Evil Guesser Options -->
+  <string name="BetterOtherRoles.Option.EvilGuesser.NumberOfShots">Number Of Shots</string>
+  <string name="BetterOtherRoles.Option.EvilGuesser.MultipleShotsPerMeeting">Can Shoot Multiple Times Per Meeting</string>
+  <string name="BetterOtherRoles.Option.EvilGuesser.KillsThroughShield">Guesses Ignore The Shield</string>
+  <string name="BetterOtherRoles.Option.EvilGuesser.CanGuessSpy">Evil Guesser Can Guess The Spy</string>
+  <!-- Ninja - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Ninja">Ninja</string>
+  <string name="BetterOtherRoles.Role.Ninja.IntroBlurb">Mark a player, then assassinate it</string>
+  <string name="BetterOtherRoles.Role.Ninja.TabDescription">Mark a player, then jump to it and kill it while invisible</string>
+  <string name="BetterOtherRoles.Role.NinjaMark">Mark</string>
+  <string name="BetterOtherRoles.Role.NinjaAssassinate">Assassinate</string>
+  <!-- Ninja Options -->
+  <string name="BetterOtherRoles.Option.Ninja.Cooldown">Mark Cooldown</string>
+  <string name="BetterOtherRoles.Option.Ninja.StartCooldown">Mark Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Ninja.KnowsTargetLocation">Knows Location Of Target</string>
+  <string name="BetterOtherRoles.Option.Ninja.TraceTime">Trace Duration</string>
+  <string name="BetterOtherRoles.Option.Ninja.TraceColorTime">Time Till Trace Color Has Faded</string>
+  <string name="BetterOtherRoles.Option.Ninja.InvisibleDuration">Time The Ninja Is Invisible</string>
+  <!-- Yo-Yo - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Yoyo">Yo-Yo</string>
+  <string name="BetterOtherRoles.Role.Yoyo.IntroBlurb">Blink to a marked location and back</string>
+  <string name="BetterOtherRoles.Role.Yoyo.TabDescription">Mark a location, blink to it, and you are brought back after a time</string>
+  <string name="BetterOtherRoles.Role.YoyoAction">Yo-Yo Mark / Blink</string>
+  <string name="BetterOtherRoles.Role.YoyoMark">Mark Location</string>
+  <string name="BetterOtherRoles.Role.YoyoBlink">Blink</string>
+  <string name="BetterOtherRoles.Role.YoyoReturning">Returning...</string>
+  <string name="BetterOtherRoles.Role.YoyoAdmin">Admin</string>
+  <!-- Yo-Yo Options -->
+  <string name="BetterOtherRoles.Option.Yoyo.Cooldown">Mark Location Cooldown</string>
+  <string name="BetterOtherRoles.Option.Yoyo.StartCooldown">Mark Location Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Yoyo.BlinkDuration">Blink Duration</string>
+  <string name="BetterOtherRoles.Option.Yoyo.MarkStaysOverMeeting">Marked Location Stays After Meeting</string>
+  <string name="BetterOtherRoles.Option.Yoyo.HasAdminTable">Has Admin Table</string>
+  <string name="BetterOtherRoles.Option.Yoyo.AdminCooldown">Admin Table Cooldown</string>
+  <string name="BetterOtherRoles.Option.Yoyo.AdminStartCooldown">Admin Table Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Yoyo.SilhouetteVisibility">Silhouette Visibility</string>
+  <!-- Trickster - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Trickster">Trickster</string>
+  <string name="BetterOtherRoles.Role.Trickster.IntroBlurb">Use your jack-in-the-boxes to surprise others</string>
+  <string name="BetterOtherRoles.Role.Trickster.TabDescription">Place your jack-in-the-boxes: after the next meeting they become vents only you can use, then turn the lights off</string>
+  <string name="BetterOtherRoles.Role.TricksterBox">Place Box</string>
+  <string name="BetterOtherRoles.Role.TricksterLightsOut">Lights Out</string>
+  <!-- Trickster Options -->
+  <string name="BetterOtherRoles.Option.Trickster.BoxCount">Number Of Boxes</string>
+  <string name="BetterOtherRoles.Option.Trickster.BoxCooldown">Place Box Cooldown</string>
+  <string name="BetterOtherRoles.Option.Trickster.BoxStartCooldown">Place Box Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Trickster.LightsOutCooldown">Lights Out Cooldown</string>
+  <string name="BetterOtherRoles.Option.Trickster.LightsOutStartCooldown">Lights Out Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Trickster.LightsOutDuration">Lights Out Duration</string>
+  <!-- Vampire - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Vampire">Vampire</string>
+  <string name="BetterOtherRoles.Role.Vampire.IntroBlurb">Kill the Crewmates with your bites</string>
+  <string name="BetterOtherRoles.Role.Vampire.TabDescription">Bite the crewmates: they die after a delay or at the next meeting; garlics protect them</string>
+  <string name="BetterOtherRoles.Role.VampireBite">Bite</string>
+  <string name="BetterOtherRoles.Role.VampireKill">Kill</string>
+  <string name="BetterOtherRoles.Role.Garlic">Garlic</string>
+  <string name="BetterOtherRoles.Role.GarlicAction">Place Garlic</string>
+  <!-- Vampire Options -->
+  <string name="BetterOtherRoles.Option.Vampire.Cooldown">Bite Cooldown</string>
+  <string name="BetterOtherRoles.Option.Vampire.StartCooldown">Bite Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Vampire.KillDelay">Kill Delay After Bite</string>
+  <string name="BetterOtherRoles.Option.Vampire.CanKillNearGarlics">Can Kill Near Garlics</string>
+  <!-- Camouflager - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Camouflager">Camouflager</string>
+  <string name="BetterOtherRoles.Role.Camouflager.IntroBlurb">Camouflage and kill the Crewmates</string>
+  <string name="BetterOtherRoles.Role.Camouflager.TabDescription">Camouflage every player for a while: same look, no names</string>
+  <string name="BetterOtherRoles.Role.CamouflagerAction">Camouflage</string>
+  <!-- Camouflager Options -->
+  <string name="BetterOtherRoles.Option.Camouflager.Cooldown">Camouflager Cooldown</string>
+  <string name="BetterOtherRoles.Option.Camouflager.StartCooldown">Camouflager Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Camouflager.Duration">Camo Duration</string>
+  <!-- Morphling - Impostor Concealing -->
+  <string name="BetterOtherRoles.Role.Morphling">Morphling</string>
+  <string name="BetterOtherRoles.Role.Morphling.IntroBlurb">Change your look to not get caught</string>
+  <string name="BetterOtherRoles.Role.Morphling.TabDescription">Sample a player, then change your look to theirs</string>
+  <string name="BetterOtherRoles.Role.MorphlingMorph">Morph</string>
+  <string name="BetterOtherRoles.Role.MorphlingSample">Sample</string>
+  <string name="BetterOtherRoles.Role.MorphlingUnmorph">Unmorph</string>
+  <string name="BetterOtherRoles.Morphling.Sampled">You sampled {0}</string>
+  <!-- Morphling Options -->
+  <string name="BetterOtherRoles.Option.Morphling.Cooldown">Morphling Cooldown</string>
+  <string name="BetterOtherRoles.Option.Morphling.StartCooldown">Morphling Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Morphling.Duration">Morph Duration</string>
+  <string name="BetterOtherRoles.Option.Morphling.KeepSample">Sample Stays After Meeting</string>
+  <string name="BetterOtherRoles.Option.Morphling.CanUnmorph">Can Unmorph</string>
+  <!-- Bounty Hunter - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.BountyHunter">Bounty Hunter</string>
+  <string name="BetterOtherRoles.Role.BountyHunter.IntroBlurb">Hunt your bounty</string>
+  <string name="BetterOtherRoles.Role.BountyHunter.TabDescription">Killing your bounty shortens your kill cooldown, killing anyone else lengthens it</string>
+  <string name="BetterOtherRoles.Role.BountyHunter.Mark">(bounty)</string>
+  <!-- Bounty Hunter Options -->
+  <string name="BetterOtherRoles.Option.BountyHunter.BountyDuration">Duration After the Bounty Changes</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.ReducedCooldown">Cooldown After Killing the Bounty</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.PunishmentTime">Additional Cooldown After Killing Others</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.ShowArrow">Show Arrow Pointing Towards the Bounty</string>
+  <string name="BetterOtherRoles.Option.BountyHunter.ArrowUpdateInterval">Bounty Arrow Update Interval</string>
+  <!-- Cleaner - Impostor Support -->
+  <string name="BetterOtherRoles.Role.Cleaner">Cleaner</string>
+  <string name="BetterOtherRoles.Role.Cleaner.IntroBlurb">Kill everyone and leave no traces</string>
+  <string name="BetterOtherRoles.Role.Cleaner.TabDescription">Clean up dead bodies; cleaning and killing share one cooldown</string>
+  <string name="BetterOtherRoles.Role.CleanerClean">Clean</string>
+  <string name="BetterOtherRoles.Role.CleanerCleaning">Cleaning...</string>
+  <!-- Cleaner Options -->
+  <string name="BetterOtherRoles.Option.Cleaner.Cooldown">Cleaner Cooldown</string>
+  <string name="BetterOtherRoles.Option.Cleaner.Uses">Cleans Per Game</string>
+  <string name="BetterOtherRoles.Option.Cleaner.Range">Clean Range</string>
+  <string name="BetterOtherRoles.Option.Cleaner.RangeReport">Report</string>
+  <string name="BetterOtherRoles.Option.Cleaner.RangeLong">Long</string>
+  <string name="BetterOtherRoles.Option.Cleaner.RangeMedium">Medium</string>
+  <string name="BetterOtherRoles.Option.Cleaner.RangeShort">Short</string>
+  <string name="BetterOtherRoles.Option.Cleaner.Duration">Clean Duration</string>
+  <string name="BetterOtherRoles.Option.Cleaner.MustStayInRange">Body Must Stay In Range</string>
+  <string name="BetterOtherRoles.Option.Cleaner.MustStayStill">Must Stay Still While Cleaning</string>
+  <string name="BetterOtherRoles.Option.Cleaner.CanKillWithTeammate">Can Kill With A Teammate Still Alive</string>
+  <!-- Witch - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Witch">Witch</string>
+  <string name="BetterOtherRoles.Role.Witch.IntroBlurb">Cast a spell upon your foes</string>
+  <string name="BetterOtherRoles.Role.Witch.TabDescription">Cast a spell upon a player: they die after the next meeting</string>
+  <string name="BetterOtherRoles.Role.WitchAction">Spell</string>
+  <string name="BetterOtherRoles.Role.Witch.TabSpelled">Spelled this round:</string>
+  <string name="BetterOtherRoles.Role.Witch.TabNone">None</string>
+  <!-- Witch Options -->
+  <string name="BetterOtherRoles.Option.Witch.Cooldown">Spell Casting Cooldown</string>
+  <string name="BetterOtherRoles.Option.Witch.StartCooldown">First Spell Casting Cooldown</string>
+  <string name="BetterOtherRoles.Option.Witch.AdditionalCooldown">Additional Cooldown</string>
+  <string name="BetterOtherRoles.Option.Witch.CanSpellAnyone">Can Spell Anyone</string>
+  <string name="BetterOtherRoles.Option.Witch.Duration">Spell Casting Duration</string>
+  <string name="BetterOtherRoles.Option.Witch.TriggerBothCooldowns">Trigger Both Cooldowns</string>
+  <string name="BetterOtherRoles.Option.Witch.VoteSavesTargets">Voting The Witch Saves All The Targets</string>
+  <!-- Bomber - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.Bomber">Bomber</string>
+  <string name="BetterOtherRoles.Role.Bomber.IntroBlurb">Plant bombs to blow everyone up</string>
+  <string name="BetterOtherRoles.Role.Bomber.TabDescription">Plant a bomb that explodes after a delay and kills every player around it; anyone close to it can defuse it</string>
+  <string name="BetterOtherRoles.Role.BomberPlant">Plant</string>
+  <string name="BetterOtherRoles.Role.BomberDefuse">Defuse</string>
+  <!-- Bomber Options -->
+  <string name="BetterOtherRoles.Option.Bomber.Cooldown">Bomb Cooldown</string>
+  <string name="BetterOtherRoles.Option.Bomber.StartCooldown">Bomb Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Bomber.DestructionTime">Bomb Destruction Time</string>
+  <string name="BetterOtherRoles.Option.Bomber.DestructionRange">Bomb Destruction Range</string>
+  <string name="BetterOtherRoles.Option.Bomber.HearRange">Bomb Hear Range</string>
+  <string name="BetterOtherRoles.Option.Bomber.DefuseDuration">Bomb Defuse Duration</string>
+  <string name="BetterOtherRoles.Option.Bomber.ActiveAfter">Bomb Is Active After</string>
+  <string name="BetterOtherRoles.Option.Bomber.ImpostorsSeeBomb">Impostors See The Bomb When Planted</string>
+  <!-- Sticky Bomber - Impostor Killing -->
+  <string name="BetterOtherRoles.Role.StickyBomber">Sticky Bomber</string>
+  <string name="BetterOtherRoles.Role.StickyBomber.IntroBlurb">Stick a bomb on a player</string>
+  <string name="BetterOtherRoles.Role.StickyBomber.TabDescription">Stick a bomb on a player; it passes from player to player and explodes on its carrier</string>
+  <string name="BetterOtherRoles.Role.StickyBomberAction">Stick Bomb</string>
+  <string name="BetterOtherRoles.Role.StickyBomberTransfer">Give Bomb</string>
+  <string name="BetterOtherRoles.StickyBomber.Carrying">You have a sticky bomb.</string>
+  <string name="BetterOtherRoles.StickyBomber.CarryingTimer">You have a sticky bomb, it will explode in {0} seconds.</string>
+  <!-- Sticky Bomber Options -->
+  <string name="BetterOtherRoles.Option.StickyBomber.Cooldown">Sticky Bomb Cooldown</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.StartCooldown">Sticky Bomb Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.FirstDelay">Sticky Bomb First Delay</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.OtherDelay">Sticky Bomb Other Delay</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.Duration">Sticky Bomb Timer</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.ShowTimer">Display Remaining Time</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.ImpostorsSeeCarrier">Impostors See The Carrier</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.CanReceiveBomb">Sticky Bomber Can Receive His Own Bomb</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.NoGiveBack">Bomb Cannot Be Given Back</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.CanGiveBombToShielded">Shielded Players Can Receive Bomb</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.HasKillButton">Has Kill Button</string>
+  <string name="BetterOtherRoles.Option.StickyBomber.TriggerBothCooldowns">Trigger Both Cooldown</string>
+  <!-- Mayor - Crewmate Power -->
+  <string name="BetterOtherRoles.Role.Mayor">Mayor</string>
+  <string name="BetterOtherRoles.Role.Mayor.IntroBlurb">Your vote counts twice</string>
+  <string name="BetterOtherRoles.Role.Mayor.TabDescription">Your vote counts twice</string>
+  <string name="BetterOtherRoles.Role.MayorMeeting">Emergency</string>
+  <string name="BetterOtherRoles.Role.MayorDoubleVote">Double Vote: {0}</string>
+  <string name="BetterOtherRoles.Role.MayorDoubleVoteOn">On</string>
+  <string name="BetterOtherRoles.Role.MayorDoubleVoteOff">Off</string>
+  <!-- Mayor Options -->
+  <string name="BetterOtherRoles.Option.Mayor.CanSeeVoteColors">Mayor Can See Vote Colors</string>
+  <string name="BetterOtherRoles.Option.Mayor.TasksNeededToSeeVoteColors">Completed Tasks Needed To See Vote Colors</string>
+  <string name="BetterOtherRoles.Option.Mayor.MeetingButton">Mobile Emergency Button</string>
+  <string name="BetterOtherRoles.Option.Mayor.RemoteMeetings">Number Of Remote Meetings</string>
+  <string name="BetterOtherRoles.Option.Mayor.ChooseSingleVote">Mayor Can Choose Single Vote</string>
+  <string name="BetterOtherRoles.Option.Mayor.SingleVoteOff">Off</string>
+  <string name="BetterOtherRoles.Option.Mayor.SingleVoteBeforeVoting">On (Before Voting)</string>
+  <string name="BetterOtherRoles.Option.Mayor.SingleVoteUntilMeetingEnds">On (Until Meeting Ends)</string>
+  <!-- Portalmaker - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Portalmaker">Portalmaker</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.IntroBlurb">You can create portals</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.TabDescription">Place two portals: after the next meeting, everyone can go through them, and you get a log of who did</string>
+  <string name="BetterOtherRoles.Role.PortalmakerPlace">Place Portal</string>
+  <string name="BetterOtherRoles.Role.PortalUse">Use Portal</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogTitle">Portal Log:</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogTime">{0}s ago: </string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogUsed">{0} used the teleporter</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogPlayer">A player ({0})</string>
+  <string name="BetterOtherRoles.Role.Portalmaker.LogCamouflaged">A camouflaged player</string>
+  <!-- Portalmaker Options -->
+  <string name="BetterOtherRoles.Option.Portalmaker.Cooldown">Portalmaker Cooldown</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.StartCooldown">Portalmaker Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.UsePortalCooldown">Use Portal Cooldown</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.LogOnlyColorType">Portalmaker Log Only Shows Color Type</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.LogShowsTime">Log Shows Time</string>
+  <string name="BetterOtherRoles.Option.Portalmaker.CanPortalFromAnywhere">Can Port To Portal From Everywhere</string>
+  <!-- Engineer - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Engineer">Engineer</string>
+  <string name="BetterOtherRoles.Role.Engineer.IntroBlurb">Maintain important systems on the ship</string>
+  <string name="BetterOtherRoles.Role.Engineer.TabDescription">Repair the ship</string>
+  <string name="BetterOtherRoles.Role.EngineerRepair">Repair</string>
+  <!-- Engineer Options -->
+  <string name="BetterOtherRoles.Option.Engineer.MaxFixes">Max Fixes Total</string>
+  <string name="BetterOtherRoles.Option.Engineer.StartFixes">Start Number Of Sabotage Fixes</string>
+  <string name="BetterOtherRoles.Option.Engineer.FixPerTasks">Tasks For An Additional Fix (0 = never)</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentMode">Vents</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentCooldown">Vent Cooldown</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentStartCooldown">Vent Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Engineer.VentDuration">Max Time In The Vents</string>
+  <string name="BetterOtherRoles.Option.Engineer.HighlightForImpostors">Impostors See Vents Highlighted</string>
+  <!-- Lighter - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Lighter">Lighter</string>
+  <string name="BetterOtherRoles.Role.Lighter.IntroBlurb">Your light never goes out</string>
+  <string name="BetterOtherRoles.Role.Lighter.TabDescription">Your light never goes out</string>
+  <!-- Lighter Options -->
+  <string name="BetterOtherRoles.Option.Lighter.VisionLightsOn">Vision On Lights On</string>
+  <string name="BetterOtherRoles.Option.Lighter.VisionLightsOff">Vision On Lights Off</string>
+  <string name="BetterOtherRoles.Option.Lighter.FlashlightWidth">Flashlight Width</string>
+  <!-- Detective - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Detective">Detective</string>
+  <string name="BetterOtherRoles.Role.Detective.IntroBlurb">Find the [color=#FF1919FF]Impostors[/color] by examining footprints</string>
+  <string name="BetterOtherRoles.Role.Detective.TabDescription">Examine footprints</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportName">Body Report: The killer appears to be {0}!</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportLighter">Body Report: The killer appears to be a lighter color!</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportDarker">Body Report: The killer appears to be a darker color!</string>
+  <string name="BetterOtherRoles.Role.Detective.ReportTooOld">Body Report: The corpse is too old to gain information from!</string>
+  <!-- Detective Options -->
+  <string name="BetterOtherRoles.Option.Detective.AnonymousFootprints">Anonymous Footprints</string>
+  <string name="BetterOtherRoles.Option.Detective.FootprintInterval">Footprint Interval</string>
+  <string name="BetterOtherRoles.Option.Detective.FootprintDuration">Footprint Duration</string>
+  <string name="BetterOtherRoles.Option.Detective.ReportNameDuration">Time Where Detective Reports Will Have Name</string>
+  <string name="BetterOtherRoles.Option.Detective.ReportColorDuration">Time Where Detective Reports Will Have Color Type</string>
+  <!-- Medic - Crewmate Protective -->
+  <string name="BetterOtherRoles.Role.Medic">Medic</string>
+  <string name="BetterOtherRoles.Role.Medic.IntroBlurb">Protect someone with your shield</string>
+  <string name="BetterOtherRoles.Role.Medic.TabDescription">Protect other players</string>
+  <string name="BetterOtherRoles.Role.MedicShield">Shield</string>
+  <string name="BetterOtherRoles.Role.Medic.Report">Body Report: Killed {0}s ago!</string>
+  <string name="BetterOtherRoles.Role.Medic.ReportTimeAnd">Body Report: Killed {0}s ago, {1}</string>
+  <string name="BetterOtherRoles.Role.Medic.ClauseName">the killer appears to be {0}!</string>
+  <string name="BetterOtherRoles.Role.Medic.ClauseLighter">the killer appears to be a lighter color!</string>
+  <string name="BetterOtherRoles.Role.Medic.ClauseDarker">the killer appears to be a darker color!</string>
+  <string name="BetterOtherRoles.Role.Medic.ClauseTooOld">too old to gain information on the killer!</string>
+  <string name="BetterOtherRoles.Role.Medic.AttemptFlash">Failed Murder Attempt on Shielded Player</string>
+  <!-- Medic Options -->
+  <string name="BetterOtherRoles.Option.Medic.ShowShielded">Show Shielded Player</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowEveryone">Everyone</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowShieldedAndMedic">Shielded + Medic</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowMedic">Medic</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowAttemptToShielded">Shielded Player Sees Murder Attempt</string>
+  <string name="BetterOtherRoles.Option.Medic.ShieldActivation">Shield Will Be Activated</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationInstantly">Instantly</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationVisibleAfterMeeting">Instantly, Visible After Meeting</string>
+  <string name="BetterOtherRoles.Option.Medic.ActivationAfterMeeting">After Meeting</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowAttemptToMedic">Medic Sees Murder Attempt On Shielded Player</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowKillTime">Report Shows Time Since The Kill</string>
+  <string name="BetterOtherRoles.Option.Medic.ShowReports">Report Shows Info On The Killer</string>
+  <string name="BetterOtherRoles.Option.Medic.ReportNameDuration">Time Where Medic Reports Will Have Name</string>
+  <string name="BetterOtherRoles.Option.Medic.ReportColorDuration">Time Where Medic Reports Will Have Color Type</string>
+  <!-- Swapper - Crewmate Power -->
+  <string name="BetterOtherRoles.Role.Swapper">Swapper</string>
+  <string name="BetterOtherRoles.Role.Swapper.IntroBlurb">Swap votes to exile the [color=#FF1919FF]Impostors[/color]</string>
+  <string name="BetterOtherRoles.Role.Swapper.TabDescription">Swap votes</string>
+  <string name="BetterOtherRoles.Role.Swapper.Swaps">Swaps: {0}</string>
+  <string name="BetterOtherRoles.Role.Swapper.Confirm">Confirm Swap</string>
+  <string name="BetterOtherRoles.Role.Swapper.Swapping">Swapping!</string>
+  <string name="BetterOtherRoles.Role.Swapper.NoEmergency">The Swapper can't start an emergency meeting</string>
+  <!-- Swapper Options -->
+  <string name="BetterOtherRoles.Option.Swapper.CanCallEmergency">Swapper Can Call Emergency Meeting</string>
+  <string name="BetterOtherRoles.Option.Swapper.CanOnlySwapOthers">Swapper Can Only Swap Others</string>
+  <string name="BetterOtherRoles.Option.Swapper.MaxCharges">Max Swap Charges Total</string>
+  <string name="BetterOtherRoles.Option.Swapper.InitialCharges">Initial Swap Charges</string>
+  <string name="BetterOtherRoles.Option.Swapper.RechargeTasks">Number Of Tasks Needed For Recharging</string>
+  <!-- Tracker - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Tracker">Tracker</string>
+  <string name="BetterOtherRoles.Role.Tracker.IntroBlurb">Track the [color=#FF1919FF]Impostors[/color] down</string>
+  <string name="BetterOtherRoles.Role.Tracker.TabDescription">Track the Impostors down</string>
+  <string name="BetterOtherRoles.Role.TrackerTrack">Track</string>
+  <string name="BetterOtherRoles.Role.TrackerCorpses">Track Corpses</string>
+  <!-- Tracker Options -->
+  <string name="BetterOtherRoles.Option.Tracker.UpdateInterval">Tracker Update Interval</string>
+  <string name="BetterOtherRoles.Option.Tracker.ResetTargetAfterMeeting">Tracker Reset Target After Meeting</string>
+  <string name="BetterOtherRoles.Option.Tracker.SoundOnTargetDeath">Sound When The Target Dies</string>
+  <string name="BetterOtherRoles.Option.Tracker.CanTrackCorpses">Tracker Can Track Corpses</string>
+  <string name="BetterOtherRoles.Option.Tracker.CorpsesCooldown">Corpses Tracking Cooldown</string>
+  <string name="BetterOtherRoles.Option.Tracker.CorpsesStartCooldown">Corpses Tracking Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Tracker.CorpsesDuration">Corpses Tracking Duration</string>
+  <string name="BetterOtherRoles.Option.Tracker.TrackingMethod">How Tracker Gets Target Location</string>
+  <string name="BetterOtherRoles.Option.Tracker.MethodArrow">Arrow Only</string>
+  <string name="BetterOtherRoles.Option.Tracker.MethodProximity">Proximity Detector Only</string>
+  <string name="BetterOtherRoles.Option.Tracker.MethodBoth">Arrow + Proximity</string>
+  <!-- Snitch - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Snitch">Snitch</string>
+  <string name="BetterOtherRoles.Role.Snitch.IntroBlurb">Finish your tasks to find the [color=#FF1919FF]Impostors[/color]</string>
+  <string name="BetterOtherRoles.Role.Snitch.TabDescription">Finish your tasks to reveal the impostors to you</string>
+  <string name="BetterOtherRoles.Role.Snitch.TabKnown">The impostors know of your existence.</string>
+  <string name="BetterOtherRoles.Role.Snitch.TabRevealed">The impostors are revealed to you! Seek their location to catch them!</string>
+  <string name="BetterOtherRoles.Role.Snitch.Alive">Snitch is alive: {0}/{1}</string>
+  <string name="BetterOtherRoles.Role.Snitch.Dead">Snitch is dead!</string>
+  <string name="BetterOtherRoles.Role.Snitch.ChatTitle">Bad alive roles in game:</string>
+  <string name="BetterOtherRoles.Role.Snitch.ChatLine">- {0}, was last seen {1}</string>
+  <string name="BetterOtherRoles.Role.Snitch.OpenFields">open fields</string>
+  <!-- Snitch Options -->
+  <string name="BetterOtherRoles.Option.Snitch.LeftTasksForReveal">Task Count Where The Snitch Will Be Revealed</string>
+  <string name="BetterOtherRoles.Option.Snitch.Mode">Information Mode</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeChat">Chat</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeMap">Map</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeChatAndMap">Chat &amp; Map</string>
+  <string name="BetterOtherRoles.Option.Snitch.ModeNone">None</string>
+  <string name="BetterOtherRoles.Option.Snitch.Targets">Targets</string>
+  <string name="BetterOtherRoles.Option.Snitch.TargetsEvil">All Evil Players</string>
+  <string name="BetterOtherRoles.Option.Snitch.TargetsKillers">Killing Players</string>
+  <string name="BetterOtherRoles.Option.Snitch.Arrows">Arrows To The Targets (Tasks Done)</string>
+  <string name="BetterOtherRoles.Option.Snitch.RedNames">Targets' Names In Red (Tasks Done)</string>
+  <string name="BetterOtherRoles.Option.Snitch.CantBeGuessedTasksDone">Guessers Can't Guess The Snitch When Tasks Completed</string>
+  <!-- Spy - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.Spy">Spy</string>
+  <string name="BetterOtherRoles.Role.Spy.IntroBlurb">Confuse the [color=#FF1919FF]Impostors[/color]</string>
+  <string name="BetterOtherRoles.Role.Spy.TabDescription">Confuse the Impostors</string>
+  <!-- Spy Options -->
+  <string name="BetterOtherRoles.Option.Spy.CanDieToSheriff">Spy Can Die To Sheriff</string>
+  <string name="BetterOtherRoles.Option.Spy.ImpostorsCanKillAnyone">Impostors Can Kill Anyone If There Is A Spy</string>
+  <string name="BetterOtherRoles.Option.Spy.VentMode">Vents</string>
+  <string name="BetterOtherRoles.Option.Spy.VentCooldown">Vent Cooldown</string>
+  <string name="BetterOtherRoles.Option.Spy.VentStartCooldown">Vent Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Spy.VentDuration">Max Time In The Vents</string>
+  <string name="BetterOtherRoles.Option.Spy.HasImpostorVision">Spy Has Impostor Vision</string>
+  <!-- Security Guard - Crewmate Support -->
+  <string name="BetterOtherRoles.Role.SecurityGuard">Security Guard</string>
+  <string name="BetterOtherRoles.Role.SecurityGuard.IntroBlurb">Seal vents and place cameras</string>
+  <string name="BetterOtherRoles.Role.SecurityGuard.TabDescription">Seal vents and place cameras</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardSeal">Seal Vent</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardCamera">Place Camera</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardCams">Security</string>
+  <string name="BetterOtherRoles.Role.SecurityGuardDoorLog">Door Log</string>
+  <!-- Security Guard Options -->
+  <string name="BetterOtherRoles.Option.SecurityGuard.Cooldown">Security Guard Cooldown</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.StartCooldown">Security Guard Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.TotalScrews">Security Guard Number Of Screws</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamPrice">Number Of Screws Per Cam</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.VentPrice">Number Of Screws Per Vent</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamDuration">Security Guard Duration</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamMaxCharges">Gadget Max Charges</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CamRechargeTasks">Number Of Tasks Needed For Recharging</string>
+  <string name="BetterOtherRoles.Option.SecurityGuard.CantMoveDuringCam">Cant Move During Cam Duration</string>
+  <!-- Nice Guesser - Crewmate Killing -->
+  <string name="BetterOtherRoles.Role.NiceGuesser">Nice Guesser</string>
+  <string name="BetterOtherRoles.Role.NiceGuesser.IntroBlurb">Guess and shoot</string>
+  <string name="BetterOtherRoles.Role.NiceGuesser.TabDescription">In a meeting, guess the role of a player with the target on their line: right, they die; wrong, you die</string>
+  <!-- Nice Guesser Options -->
+  <string name="BetterOtherRoles.Option.NiceGuesser.NumberOfShots">Number Of Shots</string>
+  <string name="BetterOtherRoles.Option.NiceGuesser.MultipleShotsPerMeeting">Can Shoot Multiple Times Per Meeting</string>
+  <string name="BetterOtherRoles.Option.NiceGuesser.KillsThroughShield">Guesses Ignore The Shield</string>
+  <!-- Medium - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Medium">Medium</string>
+  <string name="BetterOtherRoles.Role.Medium.IntroBlurb">Question the souls of the dead to gain information</string>
+  <string name="BetterOtherRoles.Role.Medium.TabDescription">Question the souls</string>
+  <string name="BetterOtherRoles.Role.MediumQuestion">Ask</string>
+  <string name="BetterOtherRoles.Role.Medium.Soul">{0}'s Soul:</string>
+  <string name="BetterOtherRoles.Role.Medium.SheriffSuicide">Yikes, that Sheriff shot backfired.</string>
+  <string name="BetterOtherRoles.Role.Medium.ThiefSuicide">I tried to steal the gun from their pocket, but they were just happy to see me.</string>
+  <string name="BetterOtherRoles.Role.Medium.ImpostorTeamkill">I guess they confused me for the Spy, is there even one?</string>
+  <string name="BetterOtherRoles.Role.Medium.BodyCleaned">Is my dead body some kind of art now or... aaand it's gone.</string>
+  <string name="BetterOtherRoles.Role.Medium.PlainRole">I was a {0} without another role.</string>
+  <string name="BetterOtherRoles.Role.Medium.Role">If my role hasn't been saved, there's no {0} in the game anymore.</string>
+  <string name="BetterOtherRoles.Role.Medium.KillerLighter">I'm not sure, but I guess a lighter color killed me.</string>
+  <string name="BetterOtherRoles.Role.Medium.KillerDarker">I'm not sure, but I guess a darker color killed me.</string>
+  <string name="BetterOtherRoles.Role.Medium.Time">If I counted correctly, I died {0}s before the next meeting started.</string>
+  <string name="BetterOtherRoles.Role.Medium.KillerRole">It seems like my killer is the {0}.</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveKillersOne">When you asked, {0} killer was still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveKillersMany">When you asked, {0} killers were still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveVentUsersOne">When you asked, {0} player who can use vents was still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AliveVentUsersMany">When you asked, {0} players who can use vents were still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AlivePassiveNeutralsOne">When you asked, {0} player who is neutral but cannot kill was still alive</string>
+  <string name="BetterOtherRoles.Role.Medium.AlivePassiveNeutralsMany">When you asked, {0} players who are neutral but cannot kill were still alive</string>
+  <!-- Medium Options -->
+  <string name="BetterOtherRoles.Option.Medium.Cooldown">Medium Questioning Cooldown</string>
+  <string name="BetterOtherRoles.Option.Medium.StartCooldown">Medium Questioning Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Medium.Duration">Medium Questioning Duration</string>
+  <string name="BetterOtherRoles.Option.Medium.OneTimeUse">Each Soul Can Only Be Questioned Once</string>
+  <string name="BetterOtherRoles.Option.Medium.ChanceAdditionalInfo">Chance That The Answer Contains Additional Information</string>
+  <!-- Trapper - Crewmate Investigative -->
+  <string name="BetterOtherRoles.Role.Trapper">Trapper</string>
+  <string name="BetterOtherRoles.Role.Trapper.IntroBlurb">Place traps to find the [color=#FF1919FF]Impostors[/color]</string>
+  <string name="BetterOtherRoles.Role.Trapper.TabDescription">Place traps</string>
+  <string name="BetterOtherRoles.Role.TrapperPlace">Place Trap</string>
+  <string name="BetterOtherRoles.Role.Trapper.Logs">Trap Logs:</string>
+  <string name="BetterOtherRoles.Role.Trapper.TrapTitle">Trap {0}:</string>
+  <string name="BetterOtherRoles.Role.Trapper.Good">Good Role</string>
+  <string name="BetterOtherRoles.Role.Trapper.Evil">Evil Role</string>
+  <!-- Trapper Options -->
+  <string name="BetterOtherRoles.Option.Trapper.Cooldown">Trapper Cooldown</string>
+  <string name="BetterOtherRoles.Option.Trapper.StartCooldown">Trapper Start Cooldown</string>
+  <string name="BetterOtherRoles.Option.Trapper.MaxCharges">Max Trap Charges Total</string>
+  <string name="BetterOtherRoles.Option.Trapper.InitialCharges">Initial Trap Charges</string>
+  <string name="BetterOtherRoles.Option.Trapper.RechargeTasks">Number Of Tasks Needed For Recharging</string>
+  <string name="BetterOtherRoles.Option.Trapper.TriggersToReveal">Trap Needed Trigger To Reveal</string>
+  <string name="BetterOtherRoles.Option.Trapper.AnonymousMap">Show Anonymous Map</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoType">Trap Information Type</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoRole">Role</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoGoodEvil">Good/Evil Role</string>
+  <string name="BetterOtherRoles.Option.Trapper.InfoName">Name</string>
+  <string name="BetterOtherRoles.Option.Trapper.TrapDuration">Trap Duration</string>
   <!-- Fallen - a player robbed by the Thief -->
   <string name="BetterOtherRoles.Role.Fallen">Fallen</string>
   <string name="BetterOtherRoles.Role.Fallen.IntroBlurb">You are fallen</string>
@@ -277,10 +702,16 @@
   <string name="BetterOtherRoles.Option.Gameplay.HideVentAnimationsInSight">In Sight</string>
   <string name="BetterOtherRoles.Option.Gameplay.HideVentAnimationsSameRoom">Same Room</string>
   <string name="BetterOtherRoles.Option.Gameplay.HideVentAnimationsNever">Never</string>
+  <string name="BetterOtherRoles.Option.Gameplay.ImpostorsSeeHiddenVentAnimations">Impostors See Each Other's Vent Animations</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKills">Kill In Vents</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsOff">No</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsImpostors">Impostors</string>
   <string name="BetterOtherRoles.Option.Gameplay.VentKillsAllKillers">All Killers</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightNetworkOnly">Highlighted Vents: Current Network Only</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColor">Highlighted Vents Color</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColorRole">Role</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColorFaction">Faction</string>
+  <string name="BetterOtherRoles.Option.Gameplay.VentHighlightColorCommon">Common</string>
   <string name="BetterOtherRoles.Option.Gameplay.ShuffleMeetingOrder">Randomize Players Order In Meetings</string>
   <string name="BetterOtherRoles.Option.Gameplay.AddedMeetingDeathTime">Added Time Per Meeting Death</string>
   <string name="BetterOtherRoles.Option.Gameplay.DeadCanHaunt">Dead Players Can Haunt</string>
@@ -353,6 +784,16 @@
   <string name="BetterOtherRoles.Option.BetterPolus.ThemeAuto">Auto</string>
   <string name="BetterOtherRoles.Option.BetterPolus.ThemeNormal">Normal</string>
   <string name="BetterOtherRoles.Option.BetterPolus.ThemeHalloween">Halloween</string>
+  <string name="BetterOtherRoles.Options.Groups.BetterFungle">Better Fungle</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.Enabled">Enable Better Fungle</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsZone">Show Where The Binoculars Look</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsZoneBrightness">Binoculars Zone Brightness</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsOneUser">One Player At A Time On The Binoculars</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsCooldown">Binoculars Cooldown</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.BinocularsDuration">Max Time On The Binoculars</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.FishSwimSpeed">Fishing: Fish Speed</string>
+  <string name="BetterOtherRoles.Option.BetterFungle.FishCookingTime">Cooking: Time Per Side</string>  <string name="BetterOtherRoles.BetterFungle.BinocularsUsed">{0} is using the binoculars.</string>
+  <string name="BetterOtherRoles.BetterFungle.BinocularsWait">Binoculars available in {0} s.</string>
   <!-- Game Tweaks options -->
   <string name="BetterOtherRoles.Options.Groups.GameTweaks">Game Tweaks</string>
   <string name="BetterOtherRoles.Option.GameTweaks.ParallelMedScans">Parallel MedBay Scans</string>
@@ -467,6 +908,80 @@
   <string name="BetterOtherRoles.Option.Gameplay.FirstKillShieldCooldownValue">Reset Kill Cooldown</string>
   <string name="BetterOtherRoles.Modifier.FirstKillShield">First Kill Shield</string>
   <string name="BetterOtherRoles.Modifier.FirstKillShieldDescription">You are shielded because you were the first one killed last game.</string>
+  <!-- BOR modifiers: general options -->
+  <string name="BetterOtherRoles.Options.Groups.Modifiers">Global Options</string>
+  <string name="BetterOtherRoles.Options.ModifiersTab">Modifiers Settings</string>
+  <string name="BetterOtherRoles.Options.Groups.ModifierList">Modifiers</string>
+  <string name="BetterOtherRoles.Options.ReturnToModifiers">Return to Modifiers Settings</string>
+  <string name="BetterOtherRoles.Options.ModifierCount"># of Modifiers</string>
+  <string name="BetterOtherRoles.Option.Modifiers.Min">Minimum Modifiers</string>
+  <string name="BetterOtherRoles.Option.Modifiers.Max">Maximum Modifiers</string>
+  <string name="BetterOtherRoles.Option.Modifiers.HiddenUntilDeath">VIP, Bait And Bloody Are Hidden Until Death</string>
+  <string name="BetterOtherRoles.Option.Modifier.Chance">Chance</string>
+  <string name="BetterOtherRoles.Option.Modifier.Quantity">Quantity</string>
+  <!-- Tie Breaker -->
+  <string name="BetterOtherRoles.Modifier.Tiebreaker">Tie Breaker</string>
+  <string name="BetterOtherRoles.Modifier.Tiebreaker.Description">Your vote breaks the ties.</string>
+  <!-- Sunglasses -->
+  <string name="BetterOtherRoles.Modifier.Sunglasses">Sunglasses</string>
+  <string name="BetterOtherRoles.Modifier.Sunglasses.Description">Your vision is reduced.</string>
+  <string name="BetterOtherRoles.Option.Sunglasses.VisionReduction">Vision Reduction</string>
+  <!-- Anti Teleport -->
+  <string name="BetterOtherRoles.Modifier.AntiTeleport">Anti Teleport</string>
+  <string name="BetterOtherRoles.Modifier.AntiTeleport.Description">You will not get teleported to the meeting table.</string>
+  <!-- VIP -->
+  <string name="BetterOtherRoles.Modifier.Vip">VIP</string>
+  <string name="BetterOtherRoles.Modifier.Vip.Description">Everyone is notified when you die.</string>
+  <string name="BetterOtherRoles.Option.Vip.ShowTeamColor">Show Team Color</string>
+  <!-- Bloody -->
+  <string name="BetterOtherRoles.Modifier.Bloody">Bloody</string>
+  <string name="BetterOtherRoles.Modifier.Bloody.Description">Your killer leaves a bloody trail.</string>
+  <string name="BetterOtherRoles.Option.Bloody.TrailDuration">Trail Duration</string>
+  <!-- Bait -->
+  <string name="BetterOtherRoles.Modifier.Bait">Bait</string>
+  <string name="BetterOtherRoles.Modifier.Bait.Description">Bait your enemies.</string>
+  <string name="BetterOtherRoles.Option.Bait.ReportDelayMin">Bait Report Delay Min</string>
+  <string name="BetterOtherRoles.Option.Bait.ReportDelayMax">Bait Report Delay Max</string>
+  <string name="BetterOtherRoles.Option.Bait.KillFlash">Warn The Killer With A Flash</string>
+  <!-- Invert -->
+  <string name="BetterOtherRoles.Modifier.Invert">Invert</string>
+  <string name="BetterOtherRoles.Modifier.Invert.Description">Your movements are inverted.</string>
+  <string name="BetterOtherRoles.Modifier.Invert.MeetingsLeft">Your movements are inverted ({0} meetings left).</string>
+  <string name="BetterOtherRoles.Modifier.Invert.Over">Your movements are back to normal.</string>
+  <string name="BetterOtherRoles.Option.Invert.Meetings">Number Of Meetings Inverted</string>
+  <!-- Chameleon -->
+  <string name="BetterOtherRoles.Modifier.Chameleon">Chameleon</string>
+  <string name="BetterOtherRoles.Modifier.Chameleon.Description">You're hard to see when not moving.</string>
+  <string name="BetterOtherRoles.Option.Chameleon.HoldDuration">Time Until Fading Starts</string>
+  <string name="BetterOtherRoles.Option.Chameleon.FadeDuration">Fade Duration</string>
+  <string name="BetterOtherRoles.Option.Chameleon.MinVisibility">Minimum Visibility</string>
+  <!-- Mini -->
+  <string name="BetterOtherRoles.Modifier.Mini">Mini</string>
+  <string name="BetterOtherRoles.Modifier.Mini.Description">No one will harm you until you grow up.</string>
+  <string name="BetterOtherRoles.Option.Mini.GrowingUpDuration">Mini Growing Up Duration</string>
+  <string name="BetterOtherRoles.Option.Mini.GrowsUpInMeeting">Mini Grows Up In Meeting</string>
+  <string name="BetterOtherRoles.Summary.MiniDied">Mini died</string>
+  <!-- Shifter -->
+  <string name="BetterOtherRoles.Modifier.Shifter">Shifter</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.Description">Shift your role with someone else</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.DieNonCrewmate">Die after a meeting if shifted with a non-crewmate role.</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.DieImpostor">Die after a meeting if shifted with an impostor.</string>
+  <string name="BetterOtherRoles.Modifier.Shifter.DieNeutral">Die after a meeting if shifted with a neutral role.</string>
+  <string name="BetterOtherRoles.Modifier.ShifterShift">Shift</string>
+  <string name="BetterOtherRoles.Option.Shifter.CanShiftNeutral">Shifter Can Shift Neutral</string>
+  <string name="BetterOtherRoles.Option.Shifter.CanShiftImpostor">Shifter Can Shift Impostor</string>
+  <!-- Lovers -->
+  <string name="BetterOtherRoles.Modifier.Lovers">Lovers</string>
+  <string name="BetterOtherRoles.Modifier.Lovers.Description">You are in love with {0}</string>
+  <string name="BetterOtherRoles.Option.Lovers.ImpostorLoverChance">Chance That One Lover Is Impostor</string>
+  <string name="BetterOtherRoles.Option.Lovers.BothDie">Both Lovers Die</string>
+  <string name="BetterOtherRoles.Option.Lovers.EnableChat">Enable Lover Chat</string>
+  <string name="BetterOtherRoles.Option.Lovers.CanKillEachOther">Lovers Can Kill Each Other</string>
+  <string name="BetterOtherRoles.Option.Lovers.KillerCanKillTeammates">Killer Lover Can Kill Its Teammates</string>
+  <string name="BetterOtherRoles.Option.Lovers.NeutralsCanBeLovers">Neutral Roles Can Be Lovers</string>
+  <string name="BetterOtherRoles.Summary.LoversWin">Lovers Win</string>
+  <string name="BetterOtherRoles.Summary.LoversAndCrewWin">Lovers And Crewmates Win</string>
+  <!-- End of BOR modifiers -->
   <string name="BetterOtherRoles.Command.Shield.Usage">[player]</string>
   <string name="BetterOtherRoles.Command.Shield.Description">chooses the player shielded at the start of the next game.</string>
   <string name="BetterOtherRoles.Command.Shield.Current">Shielded at the start of the next game: {0}.</string>
@@ -498,10 +1013,14 @@
   <string name="BetterOtherRoles.Shield.Moved">{0} is a spectator: {1} will be shielded at the start of the next game.</string>
   <string name="BetterOtherRoles.Shield.MovedNobody">{0} is a spectator: nobody will be shielded at the start of the next game.</string>
   <!-- Impostor chat (Modules/Chat) -->
-  <string name="BetterOtherRoles.ImpostorChat.Active">Impostor chat (Tab: public chat)</string>
-  <string name="BetterOtherRoles.ImpostorChat.ReadOnly">Impostor chat, read only (Tab: public chat)</string>
+  <string name="BetterOtherRoles.ImpostorChat.Active">Impostor chat (Tab: next chat)</string>
+  <string name="BetterOtherRoles.ImpostorChat.ReadOnly">Impostor chat, read only (Tab: next chat)</string>
   <string name="BetterOtherRoles.ImpostorChat.Only">Impostor chat</string>
   <string name="BetterOtherRoles.ImpostorChat.CannotWrite">Dead impostors can only read this chat.</string>
+  <string name="BetterOtherRoles.LoversChat.Active">Lovers chat (Tab: next chat)</string>
+  <string name="BetterOtherRoles.LoversChat.ReadOnly">Lovers chat, read only (Tab: next chat)</string>
+  <string name="BetterOtherRoles.LoversChat.Only">Lovers chat</string>
+  <string name="BetterOtherRoles.LoversChat.CannotWrite">A dead Lover can only read this chat.</string>
   <!-- Chat commands (Modules/Commands) -->
   <string name="BetterOtherRoles.Command.Unknown">Unknown command: /{0}. Type /help for the list.</string>
   <string name="BetterOtherRoles.Command.Failed">The command failed (see the BepInEx log).</string>
@@ -672,6 +1191,8 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeTasksDescription">Once dead, you see the task counter of every crewmate, on the players chosen in Progress On Names.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeRoles">Ghosts See Roles</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeRolesDescription">Once dead, you see the role of every player with its name, and in its color with Names In Role Color on Everyone.</string>
+  <string name="BetterOtherRoles.LocalSettings.GhostsSeeModifiers">Ghosts See Modifiers</string>
+  <string name="BetterOtherRoles.LocalSettings.GhostsSeeModifiersDescription">Once dead, you see the modifiers of the players in yellow, before the roles you see.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeVotes">Ghosts See Votes</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsSeeVotesDescription">Once dead, you see who voted in meetings, even with anonymous votes.</string>
   <string name="BetterOtherRoles.LocalSettings.GhostsKeepRoleTab">Keep Role Tab</string>
@@ -709,11 +1230,19 @@ Install the same version as the host.</string>
   <string name="BetterOtherRoles.Summary.Alive">Alive</string>
   <string name="BetterOtherRoles.Summary.Killed">Killed</string>
   <string name="BetterOtherRoles.Summary.KilledBy">by {0}</string>
+  <string name="BetterOtherRoles.Summary.Cleaned">cleaned</string>
   <string name="BetterOtherRoles.Summary.DiedToSheriff">Justice</string>
+  <string name="BetterOtherRoles.Summary.DiedToBomber">Bombed</string>
   <string name="BetterOtherRoles.Summary.Suicide">Suicide</string>
   <string name="BetterOtherRoles.Summary.SuicideSheriff">Misfire</string>
   <string name="BetterOtherRoles.Summary.DiedToThief">Robbed</string>
+  <string name="BetterOtherRoles.Summary.DiedToWitch">Witched</string>
   <string name="BetterOtherRoles.Summary.SuicideThief">Failed Theft</string>
+  <string name="BetterOtherRoles.Summary.DiedToEvilGuesser">Guessed</string>
+  <string name="BetterOtherRoles.Summary.SuicideEvilGuesser">Wrong Guess</string>
+  <string name="BetterOtherRoles.Summary.DiedToStickyBomber">Blown Up</string>
+  <string name="BetterOtherRoles.Summary.DiedToNiceGuesser">Guessed</string>
+  <string name="BetterOtherRoles.Summary.SuicideNiceGuesser">Wrong Guess</string>
   <string name="BetterOtherRoles.Summary.Ejected">Ejected</string>
   <string name="BetterOtherRoles.Summary.Disconnected">Disconnected</string>
   <string name="BetterOtherRoles.Summary.ChatTitle">Summary of the last game:</string>

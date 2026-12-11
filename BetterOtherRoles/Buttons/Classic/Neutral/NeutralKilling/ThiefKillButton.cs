@@ -24,7 +24,8 @@ public sealed class ThiefKillButton : BorTargetButton<PlayerControl>, IBorKillBu
 
     public override string Name => MiraLocaleManager.Get("BetterOtherRoles.Role.ThiefKill", "Kill");
 
-    public override float Cooldown => OptionGroupSingleton<ThiefOptions>.Instance.Cooldown.Value;
+    public override float Cooldown =>
+        OptionGroupSingleton<ThiefOptions>.Instance.Cooldown.Value * Modules.Modifiers.BorMini.CooldownMultiplier(PlayerControl.LocalPlayer);
 
     // When the game starts. MiraAPI then uses Cooldown after each click and after meetings.
     public override float InitialCooldown => OptionGroupSingleton<ThiefOptions>.Instance.StartCooldown.Value;
@@ -64,8 +65,11 @@ public sealed class ThiefKillButton : BorTargetButton<PlayerControl>, IBorKillBu
     {
         if (Target == null) return;
 
-        // The role is stolen during the kill, on every client (BorThief.MurderPatch).
-        var victim = BorThief.CanSteal(Target) ? Target : PlayerControl.LocalPlayer;
+        // The role is stolen during the kill, on every client (BorThief.MurderPatch). A shielded target stops the kill
+        // before the Thief's own check, as in BetterOtherRoles 1.7.1 (checkMuderAttempt): no suicide, no steal, the
+        // Medic's shield fails the kill (BorMedic.BeforeMurderHandler).
+        var shielded = BorMedic.IsShielded(Target);
+        var victim = shielded || BorThief.CanSteal(Target) ? Target : PlayerControl.LocalPlayer;
         PlayerControl.LocalPlayer.RpcCustomMurder(victim, MeetingCheck.OutsideMeeting);
         ResetTarget();
     }

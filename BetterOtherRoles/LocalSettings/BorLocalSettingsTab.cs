@@ -259,6 +259,17 @@ public class BorLocalSettingsTab(ConfigFile config) : LocalSettingsTab(config)
         "Once dead, you see the role of every player.");
 
     /// <summary>
+    ///     Gets whether a dead player sees the modifiers before the roles he sees, in yellow (BetterOtherRoles 1.7.1
+    ///     Ghosts See Modifier, <see cref="Modules.Roles.BorGhostInfo"/>).
+    /// </summary>
+    [LocalToggleSetting("BetterOtherRoles.LocalSettings.GhostsSeeModifiers", "BetterOtherRoles.LocalSettings.GhostsSeeModifiersDescription")]
+    public ConfigEntry<bool> GhostsSeeModifiers { get; private set; } = config.Bind(
+        "BetterOtherRoles.LocalSettings.Ghosts",
+        "GhostsSeeModifiers",
+        true,
+        "Once dead, you see the modifiers before the roles you see.");
+
+    /// <summary>
     ///     Gets whether a dead player sees who voted, even with anonymous votes (<see cref="Patches.Misc.GhostVotePatches"/>).
     /// </summary>
     [LocalToggleSetting("BetterOtherRoles.LocalSettings.GhostsSeeVotes", "BetterOtherRoles.LocalSettings.GhostsSeeVotesDescription")]

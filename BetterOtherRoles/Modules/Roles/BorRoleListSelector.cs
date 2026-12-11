@@ -119,7 +119,7 @@ public static class BorRoleListSelector
         AdjustImpostorSlots(slots, impostorCount);
         EnsureCrewmateOrKiller(slots);
 
-        var available = GetAvailableRoles();
+        var available = GetAvailableRoles(impostorCount);
         var impostorRoles = new List<ushort>();
         var crewmateRoles = new List<ushort>();
 
@@ -219,13 +219,14 @@ public static class BorRoleListSelector
     }
 
     // One entry per role count: the mod roles that can spawn, with a chance above 0.
-    private static List<(ushort RoleId, int Chance, BorRoleAlignment Alignment)> GetAvailableRoles()
+    private static List<(ushort RoleId, int Chance, BorRoleAlignment Alignment)> GetAvailableRoles(int impostorCount)
     {
         var roleOptions = GameOptionsManager.Instance.CurrentGameOptions.RoleOptions;
         var roles = new List<(ushort RoleId, int Chance, BorRoleAlignment Alignment)>();
         foreach (var role in CustomRoleManager.CustomRoleBehaviours)
         {
             if (role is not IBorRole borRole || role.IsDead || !CustomRoleUtils.CanSpawnOnCurrentMode(role)) continue;
+            if (role is ISpawnConditionRole condition && !condition.CanSpawn(impostorCount)) continue;
 
             var chance = roleOptions.GetChancePerGame(role.Role);
             if (chance <= 0) continue;

@@ -144,6 +144,7 @@ public static class BorSpectators
                 Ids.Add(innerNetObject.PlayerId);
             else
                 Ids.Remove(innerNetObject.PlayerId);
+
             // The player shielded next may change (host).
             Shield.BorFirstKillShield.SpectatorChanged(innerNetObject, shieldedBefore);
         }

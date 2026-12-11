@@ -27,6 +27,36 @@ public static class BorSounds
         }
     }
 
+    /// <summary>
+    ///     Plays a sound and gives its source, to change its volume (sound heard around a place).
+    /// </summary>
+    /// <param name="name">The sound.</param>
+    /// <param name="loop">Whether it plays again and again.</param>
+    /// <param name="volume">The first volume.</param>
+    /// <returns>The source, or null when sounds are off.</returns>
+    public static AudioSource? PlaySource(string name, bool loop, float volume)
+    {
+        if (!Constants.ShouldPlaySfx()) return null;
+
+        var clip = Get(name);
+        if (!clip) return null;
+
+        SoundManager.Instance.StopSound(clip);
+        var source = SoundManager.Instance.PlaySound(clip, loop, volume);
+        return source;
+    }
+
+    /// <summary>
+    ///     Stops a sound.
+    /// </summary>
+    /// <param name="name">The sound.</param>
+    public static void Stop(string name)
+    {
+        var clip = Get(name);
+        if (clip)
+            SoundManager.Instance.StopSound(clip);
+    }
+
     private static AudioClip? Get(string name)
     {
         if (Clips.TryGetValue(name, out var clip) && clip) return clip;

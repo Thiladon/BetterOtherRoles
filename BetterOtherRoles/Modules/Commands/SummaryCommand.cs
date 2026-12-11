@@ -41,15 +41,13 @@ public sealed class SummaryCommand : BorCommand
         BorCommandUtils.Reply(BorSummaryText.GetChatMessage(format));
     }
 
-    // The English name of the format, its first letter, or its name in the local settings.
+    // The English name of the format or its first letter, whatever the game language.
     private static SummaryFormat? ParseFormat(string text)
     {
         foreach (var format in Enum.GetValues<SummaryFormat>())
         {
             var english = format.ToString();
-            var translated = MiraLocaleManager.Get("BetterOtherRoles.LocalSettings.LobbySummaryFormat." + english, english);
             if (string.Equals(text, english, StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(text, translated, StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(text, english[..1], StringComparison.OrdinalIgnoreCase))
                 return format;
         }

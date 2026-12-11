@@ -201,13 +201,22 @@ public static class BorFirstKillShield
         if (@event.Source.AmOwner) Stopped(@event.Target);
     }
 
-    // Attacker: the shield animation of the game and / or a flash, as chosen; short kill cooldown, if chosen; otherwise
-    // the kill stays ready (BOR).
-    private static void Stopped(PlayerControl target)
+    /// <summary>
+    ///     Shows the local attacker that the shield stopped it: the shield animation of the game and / or a flash, as
+    ///     chosen in <see cref="ShieldOptions.FirstKillShieldFeedback"/>.
+    /// </summary>
+    /// <param name="target">The shielded player.</param>
+    public static void PlayStopped(PlayerControl target)
     {
         var feedback = Options.FirstKillShieldFeedback.Value;
         if (feedback is ShieldFeedback.Animation or ShieldFeedback.FlashAndAnimation) BorShieldEffects.PlayFailedKill(target);
         if (feedback is ShieldFeedback.Flash or ShieldFeedback.FlashAndAnimation) Coroutines.Start(CoFlash());
+    }
+
+    // Attacker: the feedback; short kill cooldown, if chosen; otherwise the kill stays ready (BOR).
+    private static void Stopped(PlayerControl target)
+    {
+        PlayStopped(target);
 
         // Kill buttons of the mod (the Sheriff): their cooldown starts again on the click.
         var cooldown = Options.FirstKillShieldCooldown.Value ? Options.FirstKillShieldCooldownValue.Value : 0f;
@@ -225,7 +234,8 @@ public static class BorFirstKillShield
         _timeLeft = 0f;
         foreach (var player in PlayerControl.AllPlayerControls)
         {
-            if (player && player.HasModifier<FirstKillShieldModifier>()) player.RpcRemoveModifier<FirstKillShieldModifier>();
+            if (player && player.HasModifier<FirstKillShieldModifier>())
+                player.RpcRemoveModifier<FirstKillShieldModifier>();
         }
     }
 

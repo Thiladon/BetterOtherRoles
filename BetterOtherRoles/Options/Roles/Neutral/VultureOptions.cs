@@ -57,4 +57,12 @@ public sealed class VultureOptions : AbstractRoleOptionGroup<VultureRole>
         {
             Visible = () => OptionGroupSingleton<VultureOptions>.Instance.CanVent,
         };
+
+    /// <summary>
+    ///     Gets whether the impostors see the vents outlined while the Vulture is in one (as for the Engineer).
+    /// </summary>
+    public ModdedToggleOption HighlightForImpostors { get; } = new("BetterOtherRoles.Option.Engineer.HighlightForImpostors", false)
+    {
+        Visible = () => OptionGroupSingleton<VultureOptions>.Instance.CanVent,
+    };
 }

@@ -99,6 +99,8 @@ public static class BorThief
             FormerThieves.Add(thief.PlayerId);
             Robbed.Add(victim.PlayerId);
 
+            // A Yo-Yo robbed loses its mark (BetterOtherRoles 1.7.1).
+            BorYoyo.Reset(victim.PlayerId);
             thief.ChangeRole((ushort)stolen);
             if (!OptionGroupSingleton<ThiefOptions>.Instance.VictimKeepsTeam)
                 victim.ChangeRole(RoleId.Get<FallenRole>());

@@ -257,6 +257,33 @@ public static class BorGameHistory
         return MiraLocaleManager.Get(MiraLanguage.English, key, modifier.ModifierName);
     }
 
+    /// <summary>
+    ///     A wrong guess: the role the guesser named, shown with its death in the summary.
+    /// </summary>
+    /// <param name="guesser">The guesser.</param>
+    /// <param name="role">The role named.</param>
+    /// <param name="name">Its translated name.</param>
+    /// <param name="color">Its color.</param>
+    public static void SetMisguess(PlayerControl guesser, RoleTypes role, string name, Color color)
+    {
+        GetOrAdd(guesser).MisguessedRole = new RoleRecord(role, name, name, color);
+    }
+
+    /// <summary>
+    ///     A body cleaned by the Cleaner, on every client: the body shows as cleaned in the summary, and the Cleaner keeps
+    ///     the name and the round of each body it cleaned (AmongStat Cleaned and BodiesCleaned).
+    /// </summary>
+    /// <param name="cleaner">The Cleaner.</param>
+    /// <param name="bodyId">The player of the body.</param>
+    public static void RecordClean(PlayerControl cleaner, byte bodyId)
+    {
+        var body = GameData.Instance ? GameData.Instance.GetPlayerById(bodyId) : null;
+        if (!cleaner || !cleaner.Data || !body || !body!.Object) return;
+
+        GetOrAdd(body.Object).Cleaned = true;
+        GetOrAdd(cleaner).BodiesCleaned.Add(new VictimRecord(body.PlayerName, CurrentRound));
+    }
+
     private static PlayerRecord GetOrAdd(PlayerControl player)
     {
         if (Records.TryGetValue(player.PlayerId, out var record)) return record;
@@ -375,5 +402,20 @@ public sealed class PlayerRecord(byte playerId, string playerName)
 
     public string? KillerRolePart { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the role a guesser named wrongly before dying (TOU-Mira 1.7.9 misguess summary).
+    /// </summary>
+    public RoleRecord? MisguessedRole { get; set; }
+
     public List<VictimRecord> Victims { get; } = [];
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the body of the player was cleaned by the Cleaner.
+    /// </summary>
+    public bool Cleaned { get; set; }
+
+    /// <summary>
+    ///     Gets the bodies the player cleaned as Cleaner, with their round.
+    /// </summary>
+    public List<VictimRecord> BodiesCleaned { get; } = [];
 }

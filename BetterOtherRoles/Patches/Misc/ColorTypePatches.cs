@@ -30,8 +30,11 @@ public static class ColorTypePatches
 
             // The "$" of a former Thief before the color type, as in BetterOtherRoles 1.7.1.
             var thiefMark = Modules.Roles.BorThief.GetMark(data.Object);
-            var name = Modules.Roles.BorArsonist.GetMark(data.Object) +
+            var name = Modules.Roles.BorArsonist.GetMark(data.Object) + Modules.Roles.BorBountyHunter.GetMark(data.Object) +
                        (show ? $"{data.PlayerName}{thiefMark} ({BorColorType.GetLetter(data)})" : data.PlayerName + thiefMark);
+
+            // The brackets of the Medic shield around the name, as in BetterOtherRoles 1.7.1.
+            name = Modules.Roles.BorMedic.WrapName(data.Object, name);
             if (area.NameText.text != name)
                 area.NameText.text = name;
         }

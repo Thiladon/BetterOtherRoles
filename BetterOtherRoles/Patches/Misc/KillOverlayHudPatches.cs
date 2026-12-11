@@ -26,7 +26,6 @@ public static class KillOverlayHudPatches
     [HarmonyPrefix]
     public static void UpdatePrefix(HudManager __instance)
     {
-
         IsMeetingAnimation = _meetingShown && __instance.KillOverlay && __instance.KillOverlay.IsOpen;
         if (IsMeetingAnimation)
         {
@@ -49,7 +48,10 @@ public static class KillOverlayHudPatches
     {
         public static MethodBase TargetMethod() => AccessTools.Method(typeof(KillOverlay), nameof(KillOverlay.ShowMeeting));
 
-        public static void Prefix() => _meetingShown = true;
+        public static void Prefix()
+        {
+            _meetingShown = true;
+        }
     }
 
     // Every overload (with or without a kill animation given).
@@ -59,7 +61,10 @@ public static class KillOverlayHudPatches
         public static IEnumerable<MethodBase> TargetMethods() => AccessTools.GetDeclaredMethods(typeof(KillOverlay))
             .Where(x => x.Name == nameof(KillOverlay.ShowKillAnimation));
 
-        public static void Prefix() => _meetingShown = false;
+        public static void Prefix()
+        {
+            _meetingShown = false;
+        }
     }
 
     private static void Hide(Transform? button)

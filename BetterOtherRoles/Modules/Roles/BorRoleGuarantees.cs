@@ -91,19 +91,23 @@ public static class BorRoleGuarantees
             return;
         }
 
-        var player = BorCommandUtils.GetPlayers().FirstOrDefault(x => args.StartsWith(x.Data.PlayerName + " ", StringComparison.OrdinalIgnoreCase));
+        // The value is the last word, in English; the player name is everything before it (spaces included).
+        var valueArgs = BorCommandUtils.TakeLastArgument(args, out var typedName);
+        if (typedName.Length == 0)
+        {
+            Reply(requesterId, "Usage");
+            return;
+        }
+
+        var player = BorCommandUtils.FindPlayer(typedName);
         if (!player)
         {
-            var space = args.LastIndexOf(' ');
-            if (space < 0)
-                Reply(requesterId, "Usage");
-            else
-                Reply(requesterId, "NotFound", args[..space]);
+            Reply(requesterId, "NotFound", typedName);
             return;
         }
 
         var name = player!.Data.PlayerName;
-        var value = BorCommandUtils.Normalize(args[(name.Length + 1)..]);
+        var value = BorCommandUtils.Normalize(valueArgs);
         if (value == "none")
         {
             Reply(requesterId, Guarantees.Remove(player.PlayerId) ? "DoneNone" : "NothingToRemove", name);
@@ -112,7 +116,7 @@ public static class BorRoleGuarantees
 
         if (!TryParse(value, out var roleId, out var faction, out var typed))
         {
-            Reply(requesterId, "Unknown", args[(name.Length + 1)..], string.Join(", ", Values()));
+            Reply(requesterId, "Unknown", valueArgs, string.Join(", ", Values()));
             return;
         }
 
@@ -204,7 +208,9 @@ public static class BorRoleGuarantees
         {
             (BorFaction.Impostor, all.Count(x => x.RoleId != null && x.Faction == BorFaction.Impostor), options.MaxImpostorRoles.Value),
             (BorFaction.Neutral, neutrals, options.MaxNeutralRoles.Value),
-            (BorFaction.Crewmate, all.Count(x => x.RoleId != null && x.Faction == BorFaction.Crewmate), options.MaxCrewmateRoles.Value),
+            // Filled crewmate roles: no max but the players left, already checked above.
+            (BorFaction.Crewmate, all.Count(x => x.RoleId != null && x.Faction == BorFaction.Crewmate),
+                RoleAssignmentOptions.IsFillingCrewmates ? players : options.MaxCrewmateRoles.Value),
         };
         foreach (var (faction, count, max) in limits)
         {
@@ -343,7 +349,8 @@ public static class BorRoleGuarantees
     }
 
     // The role kept in the list: already drawn, added when there is room, or in place of a role not kept (of the same
-    // faction first).
+    // faction first). A main role whose dependent role is in the list (the Sheriff and its Deputy) is replaced last;
+    // when it is, its dependent role not kept goes too (no Deputy without a Sheriff).
     private static bool Place(List<(ushort Id, bool Kept)> list, int room, ushort roleId, BorFaction faction)
     {
         var drawn = list.FindIndex(x => x.Id == roleId && !x.Kept);
@@ -362,11 +369,26 @@ public static class BorRoleGuarantees
         var free = Enumerable.Range(0, list.Count).Where(i => !list[i].Kept).ToList();
         if (free.Count == 0) return false;
 
+        var notMain = free.Where(i => !HasDependentIn(list, list[i].Id)).ToList();
+        if (notMain.Count > 0) free = notMain;
+
         var sameFaction = free.Where(i => BorRoleSelector.GetModRole(list[i].Id) is { } x && BorRoleSelector.GetFaction(x) == faction).ToList();
         var choices = sameFaction.Count > 0 ? sameFaction : free;
-        list[choices[BorRoleSelector.NextInt(choices.Count)]] = (roleId, true);
+        var index = choices[BorRoleSelector.NextInt(choices.Count)];
+        var replaced = list[index].Id;
+        list[index] = (roleId, true);
+
+        // The dependent roles not kept of a main role now gone from the list.
+        if (BorRoleSelector.GetModRole(replaced) is IHasDependentRole { DependentRoleId: { } dependentId } && list.All(x => x.Id != replaced))
+            list.RemoveAll(x => x.Id == dependentId && !x.Kept);
+
         return true;
     }
+
+    // Whether the role is a main role whose dependent role is in the list (the Sheriff with its Deputy).
+    private static bool HasDependentIn(List<(ushort Id, bool Kept)> list, ushort roleId) =>
+        BorRoleSelector.GetModRole(roleId) is IHasDependentRole { DependentRoleId: { } dependentId, DependentRoleChance: > 0 } &&
+        list.Any(x => x.Id == dependentId);
 
     private static bool IsNeutral(ushort roleId) => BorRoleSelector.GetModRole(roleId) is { } role && BorRoleSelector.GetFaction(role) == BorFaction.Neutral;
 

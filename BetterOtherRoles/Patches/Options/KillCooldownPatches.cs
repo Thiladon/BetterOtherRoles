@@ -111,7 +111,6 @@ public static class KillCooldownPatches
 
         _option = behaviour.TryCast<NumberOption>();
         AddToController(menu);
-
     }
 
     /// <summary>
@@ -165,9 +164,7 @@ public static class KillCooldownPatches
         {
             // Reset of the game (meeting, kill): the start cooldown is over.
             if (time > __instance.killTimer + ResetGap)
-            {
                 _startMax = 0f;
-            }
             else
             {
                 __instance.killTimer = Mathf.Clamp(time, 0f, _startMax);

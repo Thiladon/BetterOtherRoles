@@ -167,6 +167,10 @@ public static class BorAmongStatExport
             EjectedInMeetingNumber = record.EjectedInMeeting,
             DeathRound = dead ? record.DeathRound : null,
             KillType = KillType(record, dead),
+            Cleaned = record.Cleaned,
+            BodiesCleaned = WasCleaner(record)
+                ? [.. record.BodiesCleaned.Select(x => new AmongStatCleanedBody { PlayerName = x.Name, Round = x.Round })]
+                : null,
             TasksCompleted = record.TasksTotal > 0 ? record.TasksDone : null,
             ExtraTasksCount = null,
             IsWinner = winner,
@@ -246,6 +250,10 @@ public static class BorAmongStatExport
         };
     }
 
+    // Cleaner at some time of the game: its BodiesCleaned is a list, even empty (null for the others).
+    private static bool WasCleaner(PlayerRecord record) =>
+        record.Roles.Any(x => Roles.BorRoleSelector.GetModRole((ushort)x.Type) is BetterOtherRoles.Roles.Impostor.CleanerRole);
+
     // A neutral role of the mod: a win of its own.
     private static bool HasOwnVictoryCondition(PlayerRecord record) =>
         record.Roles.Any(x => Roles.BorRoleSelector.GetModRole((ushort)x.Type) is ICustomRole { Team: ModdedRoleTeams.Custom });
@@ -315,6 +323,16 @@ public sealed class AmongStatEntry
 
     public string? KillType { get; set; }
 
+    /// <summary>
+    ///     Gets or sets a value indicating whether the body of the player was cleaned by the Cleaner.
+    /// </summary>
+    public bool Cleaned { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the bodies cleaned by the player, null when the player was not Cleaner.
+    /// </summary>
+    public List<AmongStatCleanedBody>? BodiesCleaned { get; set; }
+
     public int? TasksCompleted { get; set; }
 
     public int? ExtraTasksCount { get; set; }
@@ -324,6 +342,16 @@ public sealed class AmongStatEntry
     public bool HasCrashed { get; set; }
 
     public bool HasOwnVictoryCondition { get; set; }
+}
+
+/// <summary>
+///     A body cleaned by the Cleaner, in a game of the AmongStat format.
+/// </summary>
+public sealed class AmongStatCleanedBody
+{
+    public string PlayerName { get; set; } = string.Empty;
+
+    public int Round { get; set; }
 }
 
 /// <summary>

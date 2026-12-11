@@ -14,7 +14,7 @@ public sealed class DeviceLockOptions : AbstractOptionGroup
 {
     public override string GroupName => MiraLocaleManager.Get("BetterOtherRoles.Options.Groups.Sabotages", "Sabotages");
 
-    public override uint GroupPriority => 13;
+    public override uint GroupPriority => 14;
 
     public ModdedToggleOption LockAdmin { get; } = Lock("LockAdmin");
 

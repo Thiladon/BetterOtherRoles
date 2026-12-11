@@ -70,6 +70,7 @@ public static class BorBuildCheck
         if (!AmongUsClient.Instance.AmHost || player.AmOwner || guid == LocalBuild) return;
 
         var name = player.Data?.PlayerName ?? "?";
+        Warning($"[BuildCheck] Kicking {name}: build {ToShort(guid)} instead of {ToShort(LocalBuild)}");
         BorKick.Kick(player, "BetterOtherRoles.Lobby.Build.KickReason",
             MiraLocaleManager.Get("BetterOtherRoles.Lobby.Build.Kicked", "{0} was kicked: not the same build of the mod.").Replace("{0}", name),
             ToShort(guid), ToShort(LocalBuild));

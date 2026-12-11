@@ -86,7 +86,6 @@ public static class TestModePatches
     {
         GameEndsAllowed = false;
         _forcedReason = null;
-        _lastBlocked = null;
     }
 
     [HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.Update))]
@@ -136,7 +135,7 @@ public static class TestModePatches
 
     /// <summary>
     ///     Every game end (votes, kills, tasks, sabotages, MiraAPI game overs) goes through RpcEndGame: blocked in test
-    ///     mode, except a forced end and the ends allowed in the Debug menu. A blocked end is written in the log.
+    ///     mode, except a forced end and the ends allowed in the Debug menu.
     /// </summary>
     [HarmonyPatch(typeof(GameManager), nameof(GameManager.RpcEndGame))]
     [HarmonyPrefix]
@@ -150,14 +149,8 @@ public static class TestModePatches
             return true;
         }
 
-        // Once per reason (the game asks again at each frame).
-        if (_lastBlocked != endReason)
-            Info($"[Debug] game end blocked by the Debug Mode: {endReason}");
-        _lastBlocked = endReason;
         return false;
     }
-
-    private static GameOverReason? _lastBlocked;
 
     // ---------------------------------------------------------------------------------------------------------------
     // Chat kept during the game (the commands are in Modules/Commands)

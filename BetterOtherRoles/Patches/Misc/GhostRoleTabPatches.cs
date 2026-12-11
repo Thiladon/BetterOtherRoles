@@ -40,6 +40,9 @@ public static class GhostRoleTabPatches
     // Gap between the task list and the tab of the role, measured with the task list open (MiraAPI place).
     private static float _gap = 0.2f;
 
+    // The tab of the role hidden during the meeting by this patch.
+    private static bool _hiddenInMeeting;
+
     /// <summary>
     ///     Same gap between the task list and the tab of the role, open or closed:
     ///     <list type="bullet">
@@ -59,6 +62,20 @@ public static class GhostRoleTabPatches
         if (!MiraHudPatches.RoleTab || !taskPanel) return;
 
         var panel = MiraHudPatches.RoleTab!;
+
+        // In a meeting, hidden with the task list (a tab created during the meeting, at death, would stay shown); shown
+        // again after it.
+        var hide = (MeetingHud.Instance || ExileController.Instance) && !taskPanel!.gameObject.activeSelf;
+        if (hide && panel.gameObject.activeSelf)
+        {
+            panel.gameObject.SetActive(false);
+            _hiddenInMeeting = true;
+        }
+        else if (!hide && _hiddenInMeeting)
+        {
+            panel.gameObject.SetActive(true);
+            _hiddenInMeeting = false;
+        }
 
         // A spectator (SpectatorPatches) and a role without tasks (TaskListPatches) have no task list: the tab of the role
         // takes its place.

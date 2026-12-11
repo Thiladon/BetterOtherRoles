@@ -89,7 +89,10 @@ public static class HauntMenuButtonsPatches
     [HarmonyPatch(typeof(MatchInfoGuide), nameof(MatchInfoGuide.Open))]
     [HarmonyPrefix]
     [HarmonyPriority(Priority.First + 100)]
-    public static void GuideOpenPrefix() => _openingGuide = IsHauntMenuOpen;
+    public static void GuideOpenPrefix()
+    {
+        _openingGuide = IsHauntMenuOpen;
+    }
 
     [HarmonyPatch(typeof(MatchInfoGuide), nameof(MatchInfoGuide.Open))]
     [HarmonyFinalizer]
@@ -97,7 +100,10 @@ public static class HauntMenuButtonsPatches
 
     [HarmonyPatch(typeof(HauntMenuMinigame), nameof(HauntMenuMinigame.Close))]
     [HarmonyPrefix]
-    public static bool HauntClosePrefix() => !_openingGuide;
+    public static bool HauntClosePrefix()
+    {
+        return !_openingGuide;
+    }
 
     /// <summary>
     ///     MiraAPI hides the guide button (and its group: Debug, zoom) while a minigame is open

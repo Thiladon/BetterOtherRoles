@@ -14,7 +14,7 @@ public sealed class SpawnChoiceOptions : AbstractOptionGroup
 {
     public override string GroupName => MiraLocaleManager.Get("BetterOtherRoles.Options.Groups.SpawnChoice", "Spawn Room");
 
-    public override uint GroupPriority => 14;
+    public override uint GroupPriority => 15;
 
     /// <summary>
     ///     Gets when the spawn room is chosen.

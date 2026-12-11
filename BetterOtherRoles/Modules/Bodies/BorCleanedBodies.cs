@@ -32,6 +32,9 @@ public static class BorCleanedBodies
 
     private static readonly Dictionary<byte, CleanedBody> Cleaned = [];
 
+    // Bodies slowly fading out (Cleaner with a time to clean), by player.
+    private static readonly Dictionary<byte, Fading> Fadings = [];
+
     private static Sprite? _missing;
 
     /// <summary>
@@ -67,9 +70,75 @@ public static class BorCleanedBodies
     {
         if (!body || body.Reported) return;
 
+        // A slow fade (Cleaner) ends here: the body is hidden as it is.
+        if (Fadings.Remove(body.ParentId, out var fading)) fading.Over = true;
+
         // Not reportable from now on, even while it fades out.
         body.Reported = true;
         Coroutines.Start(CoClean(body, fade ? FadeDuration : 0f));
+    }
+
+    /// <summary>
+    ///     Starts a slow fade of a body, on every client (Cleaner with a time to clean): it stays reportable until
+    ///     <see cref="Clean"/> hides it, or comes back with <see cref="CancelFade"/>.
+    /// </summary>
+    /// <param name="body">The body.</param>
+    /// <param name="duration">How long it fades out.</param>
+    public static void StartFade(DeadBody body, float duration)
+    {
+        if (!body || body.Reported || Fadings.ContainsKey(body.ParentId)) return;
+
+        var renderers = body.GetComponentsInChildren<SpriteRenderer>(true);
+        var fading = new Fading(renderers, renderers.Select(x => x.color.a).ToArray());
+        Fadings[body.ParentId] = fading;
+        Coroutines.Start(CoFade(body, fading, duration));
+    }
+
+    /// <summary>
+    ///     Stops the slow fade of a body, which shows fully again.
+    /// </summary>
+    /// <param name="body">The body.</param>
+    public static void CancelFade(DeadBody body)
+    {
+        if (!body || !Fadings.Remove(body.ParentId, out var fading)) return;
+
+        fading.Over = true;
+        SetAlpha(fading, 1f);
+    }
+
+    private static IEnumerator CoFade(DeadBody body, Fading fading, float duration)
+    {
+        for (var time = 0f; time < duration; time += Time.deltaTime)
+        {
+            if (!body || fading.Over) yield break;
+
+            SetAlpha(fading, 1f - time / duration);
+            yield return null;
+        }
+
+        if (body && !fading.Over) SetAlpha(fading, 0f);
+    }
+
+    private static void SetAlpha(Fading fading, float factor)
+    {
+        for (var i = 0; i < fading.Renderers.Length; i++)
+        {
+            if (!fading.Renderers[i]) continue;
+
+            var color = fading.Renderers[i].color;
+            color.a = fading.Alphas[i] * factor;
+            fading.Renderers[i].color = color;
+        }
+    }
+
+    // A body slowly fading out, with the alpha of each renderer before.
+    private sealed class Fading(SpriteRenderer[] renderers, float[] alphas)
+    {
+        public SpriteRenderer[] Renderers { get; } = renderers;
+
+        public float[] Alphas { get; } = alphas;
+
+        public bool Over { get; set; }
     }
 
     /// <summary>
@@ -83,7 +152,11 @@ public static class BorCleanedBodies
     /// </summary>
     /// <param name="event">The event.</param>
     [RegisterEvent]
-    public static void RoundStartHandler(RoundStartEvent @event) => Cleaned.Clear();
+    public static void RoundStartHandler(RoundStartEvent @event)
+    {
+        Cleaned.Clear();
+        Fadings.Clear();
+    }
 
     private static IEnumerator CoClean(DeadBody body, float fadeDuration)
     {

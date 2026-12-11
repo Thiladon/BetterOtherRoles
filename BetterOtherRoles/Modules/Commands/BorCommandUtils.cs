@@ -30,30 +30,54 @@ public static class BorCommandUtils
     }
 
     /// <summary>
-    ///     Gets the player with this exact name (any case), or the local player without a name.
+    ///     Reads the last argument (a role or a value, always one word) and the text before it (a player name, which may
+    ///     contain spaces: /set Thilladon 1 Medic).
     /// </summary>
-    /// <param name="args">The arguments of the command: a player name, or empty.</param>
-    /// <returns>The player, or null if no player has this name.</returns>
-    public static PlayerControl? FindPlayerOrSelf(string args)
+    /// <param name="args">The arguments of the command.</param>
+    /// <param name="before">The text before the last word (empty if there is only one word).</param>
+    /// <returns>The last word.</returns>
+    public static string TakeLastArgument(string args, out string before)
     {
-        return args.Length == 0
-            ? PlayerControl.LocalPlayer
-            : GetPlayers().FirstOrDefault(x => string.Equals(x.Data.PlayerName, args, StringComparison.OrdinalIgnoreCase));
+        args = args.Trim();
+        var space = args.LastIndexOf(' ');
+        before = space < 0 ? string.Empty : args[..space].Trim();
+        return space < 0 ? args : args[(space + 1)..];
     }
 
     /// <summary>
-    ///     Reads a player name at the start of the arguments ("[player] rest"). Names may contain spaces: the longest
-    ///     name matching the start wins. Without a player name, gives the local player and all the arguments.
+    ///     Gets the player with this exact name (any case, spaces included).
+    /// </summary>
+    /// <param name="name">The name.</param>
+    /// <returns>The player, or null.</returns>
+    public static PlayerControl? FindPlayer(string name)
+    {
+        return GetPlayers().FirstOrDefault(x => string.Equals(x.Data.PlayerName.Trim(), name.Trim(), StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    ///     Gets the player named by all the arguments (spaces included), or the local player without a name.
+    /// </summary>
+    /// <param name="args">The arguments of the command: a player name, or empty.</param>
+    /// <param name="name">The name read.</param>
+    /// <returns>The player, or null if no player has this name.</returns>
+    public static PlayerControl? FindPlayerOrSelf(string args, out string name)
+    {
+        name = args.Trim();
+        return name.Length == 0 ? PlayerControl.LocalPlayer : FindPlayer(name);
+    }
+
+    /// <summary>
+    ///     Reads "[player] value": the value is the last word, the player name everything before it (spaces included);
+    ///     with only one word, the player is the local player.
     /// </summary>
     /// <param name="args">The arguments of the command.</param>
-    /// <param name="rest">The arguments after the player name.</param>
-    /// <returns>The player named, or the local player.</returns>
-    public static PlayerControl TakePlayerOrSelf(string args, out string rest)
+    /// <param name="name">The player name read (empty for the local player).</param>
+    /// <param name="rest">The value, in one word.</param>
+    /// <returns>The player named, the local player without a name, or null if no player has this name.</returns>
+    public static PlayerControl? TakePlayerOrSelf(string args, out string name, out string rest)
     {
-        var player = GetPlayers()
-            .FirstOrDefault(x => args.StartsWith(x.Data.PlayerName + " ", StringComparison.OrdinalIgnoreCase));
-        rest = player ? args[(player!.Data.PlayerName.Length + 1)..].Trim() : args;
-        return player ? player! : PlayerControl.LocalPlayer;
+        rest = TakeLastArgument(args, out name);
+        return name.Length == 0 ? PlayerControl.LocalPlayer : FindPlayer(name);
     }
 
     /// <summary>

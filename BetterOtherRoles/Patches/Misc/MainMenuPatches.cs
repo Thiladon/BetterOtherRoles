@@ -51,7 +51,8 @@ public static class MainMenuPatches
 
     /// <summary>
     ///     Text of Reactor on the main menu: the mods with their version on one line
-    ///     (without Reactor and BOR); the banner and credits of BOR above.
+    ///     (without Reactor and BOR); the banner and credits of BOR above. Hidden in the other menus (online, local
+    ///     games), where Reactor shows it too.
     /// </summary>
     [HarmonyPatch(typeof(ReactorVersionShower), nameof(ReactorVersionShower.UpdateText))]
     [HarmonyPostfix]
@@ -59,6 +60,13 @@ public static class MainMenuPatches
     {
         var text = ReactorVersionShower.Text;
         if (!text) return;
+
+        var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        if (scene != MainMenuScene)
+        {
+            text!.text = string.Empty;
+            return;
+        }
 
         var mods = IL2CPPChainloader.Instance.Plugins.Values
             .Where(plugin => plugin.Metadata.GUID != ReactorPlugin.Id && plugin.Metadata.GUID != BetterOtherRolesPlugin.Id)
@@ -174,6 +182,8 @@ public static class MainMenuPatches
     private static Sprite? MakeBanner()
     {
         var source = Banner.LoadAsset();
+        if (!source)
+            Warning("[MainMenu] Banner sprite not loaded");
         if (!source) return null;
 
         var texture = source.texture;

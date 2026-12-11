@@ -36,6 +36,7 @@ public static class RoleAssignmentPatches
     [HarmonyPriority(Priority.First)]
     public static bool SelectRolesPrefix()
     {
+        Modules.Modifiers.BorModifierSelector.Begin();
         var options = OptionGroupSingleton<RoleAssignmentOptions>.Instance;
         if (!AmongUsClient.Instance.AmHost || TutorialManager.InstanceExists || GameManager.Instance.IsHideAndSeek() ||
             !CustomGameModeManager.IsClassic() || RoleAssignmentOptions.IsVanillaRolesOnly)
@@ -85,16 +86,22 @@ public static class RoleAssignmentPatches
             neutralCount--;
         }
 
+        // Fill Crewmate Roles (BetterOtherRoles 1.7.1): every non-impostor player without a neutral role gets a crewmate role.
+        var crewmateCount = RoleAssignmentOptions.IsFillingCrewmates
+            ? crewmates.Count - neutralCount
+            : BorRoleSelector.RollCount(options.MinCrewmateRoles.Value, options.MaxCrewmateRoles.Value, crewmates.Count);
+
         // The three factions drawn together, a random one at each step (BetterOtherRoles 1.7.1).
         var roles = BorRoleSelector.SelectRoles(
             new Dictionary<BorFaction, int>
             {
                 [BorFaction.Impostor] = BorRoleSelector.RollCount(options.MinImpostorRoles.Value, options.MaxImpostorRoles.Value, impostors.Count),
                 [BorFaction.Neutral] = neutralCount,
-                [BorFaction.Crewmate] = BorRoleSelector.RollCount(options.MinCrewmateRoles.Value, options.MaxCrewmateRoles.Value, crewmates.Count),
+                [BorFaction.Crewmate] = crewmateCount,
             },
             impostors.Count,
-            crewmates.Count);
+            crewmates.Count,
+            RoleAssignmentOptions.IsFillingCrewmates);
         var impostorRoles = roles[BorFaction.Impostor];
         List<ushort> otherRoles = [.. roles[BorFaction.Neutral], .. roles[BorFaction.Crewmate]];
 
@@ -109,6 +116,15 @@ public static class RoleAssignmentPatches
     [HarmonyPostfix]
     public static void SelectRolesPostfix()
     {
+        // The modifiers, as in BetterOtherRoles: after the roles, without the spectators (MiraAPI's assignment is off).
+        if (AmongUsClient.Instance.AmHost && !TutorialManager.InstanceExists && !GameManager.Instance.IsHideAndSeek() && CustomGameModeManager.IsClassic())
+        {
+            var players = PlayerControl.AllPlayerControls.ToArray()
+                .Where(x => x && x.Data != null && !x.Data.Disconnected && !Modules.Spectators.BorSpectators.IsSpectator(x.Data))
+                .ToList();
+            Modules.Modifiers.BorModifierSelector.Assign(players);
+        }
+
         foreach (var player in HiddenSpectators.Where(x => x))
             player.IsDead = false;
         HiddenSpectators.Clear();
@@ -124,6 +140,7 @@ public static class RoleAssignmentPatches
     public static void RpcSetRolePostfix(PlayerControl __instance, RoleTypes __0)
     {
         RoleAssignmentLog.Record(__instance, __0);
+        Modules.Modifiers.BorModifierSelector.RecordRole(__instance, __0);
     }
 
     // Spectators marked dead while MiraAPI gives the roles (it leaves the dead out), restored after it.

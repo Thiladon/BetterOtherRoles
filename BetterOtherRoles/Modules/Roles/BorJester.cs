@@ -55,7 +55,8 @@ public static class BorJester
         if (!exiled || AliveRolePatches.GetRole(exiled!) is not JesterRole) return;
 
         VotedOut.Add(exiled!.PlayerId);
-        VotedOutNames.Add(exiled.Data.PlayerName);    }
+        VotedOutNames.Add(exiled.Data.PlayerName);
+    }
 
     // Host: once the ejection is over, the Jester wins before any other end of the game. The game checks the end at
     // each frame, also during the ejection: no other end meanwhile (the impostors could win by the vote first).
@@ -70,7 +71,8 @@ public static class BorJester
         var winners = VotedOut.Select(x => GameData.Instance.GetPlayerById(x)).Where(x => x).ToList();
         if (winners.Count == 0) return true;
 
-        _ended = true;        CustomGameOver.Trigger<BorNeutralGameOver>(winners);
+        _ended = true;
+        CustomGameOver.Trigger<BorNeutralGameOver>(winners);
         return false;
     }
 

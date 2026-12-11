@@ -38,12 +38,15 @@ public static class BorColors
     public static Color Camouflager => Palette.ImpostorRed;
     public static Color Cleaner => Palette.ImpostorRed;
     public static Color Eraser => Palette.ImpostorRed;
+    public static Color EvilGuesser => Palette.ImpostorRed;
     public static Color Godfather => Palette.ImpostorRed;
     public static Color Janitor => Palette.ImpostorRed;
     public static Color Mafioso => Palette.ImpostorRed;
     public static Color Morphling => Palette.ImpostorRed;
     public static Color Ninja => Palette.ImpostorRed;
+    public static Color StickyBomber => Palette.ImpostorRed;
     public static Color Trickster => Palette.ImpostorRed;
+    public static Color Undertaker => Palette.ImpostorRed;
     public static Color Vampire => Palette.ImpostorRed;
     public static Color Warlock => Palette.ImpostorRed;
     public static Color Witch => Palette.ImpostorRed;
@@ -63,4 +66,7 @@ public static class BorColors
     public static Color Bait => new Color32(0, 247, 255, 255);
     public static Color Lover => new Color32(232, 57, 185, 255);
     public static Color Mini => Color.yellow;
+
+    // BetterOtherRoles 1.7.1 Shifter.color (and the outline of its target).
+    public static Color Shifter => Color.yellow;
 }

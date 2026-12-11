@@ -117,6 +117,8 @@ public static class DataTabPatches
     private static void Rewire(Transform? target, Action action)
     {
         var button = target != null ? target.GetComponent<PassiveButton>() : null;
+        if (button == null)
+            Warning($"[DataTab] Button to rewire not found: {(target ? target!.name : "no target")}");
         if (button == null) return;
 
         button.OnClick = new Button.ButtonClickedEvent();

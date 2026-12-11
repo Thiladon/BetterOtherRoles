@@ -470,6 +470,8 @@ public static class BorSpawnChoice
         if (Options.OfferedRooms != BorSpawnLocations.Same || picks == null) return null;
 
         var rooms = BorSpawnRooms.Of(Map);
+        if (picks.Any(x => x < 0 || x >= rooms.Length))
+            Warning($"[Spawn] Same rooms out of range for {Map}: {string.Join(", ", picks)} ({rooms.Length} rooms)");
         if (picks.Any(x => x < 0 || x >= rooms.Length)) return null;
 
         return picks.Select(x => rooms[x]).ToArray();

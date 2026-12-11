@@ -51,4 +51,12 @@ public sealed class JesterOptions : AbstractRoleOptionGroup<JesterRole>
         {
             Visible = () => OptionGroupSingleton<JesterOptions>.Instance.CanVent,
         };
+
+    /// <summary>
+    ///     Gets whether the impostors see the vents outlined while the Jester is in one (as for the Engineer).
+    /// </summary>
+    public ModdedToggleOption HighlightForImpostors { get; } = new("BetterOtherRoles.Option.Engineer.HighlightForImpostors", false)
+    {
+        Visible = () => OptionGroupSingleton<JesterOptions>.Instance.CanVent,
+    };
 }

@@ -200,9 +200,7 @@ public static class BorZoom
                 __instance.mainCam = interfaceCamera;
         }
         else if (__instance.mainCam == interfaceCamera)
-        {
             __instance.mainCam = Camera.main;
-        }
     }
 
     // The interface is placed with the size of the normal view (AspectPosition, task list, chat...).

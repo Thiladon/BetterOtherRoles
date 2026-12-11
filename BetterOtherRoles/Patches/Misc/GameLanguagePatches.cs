@@ -15,7 +15,7 @@ namespace BetterOtherRoles.Patches.Misc;
 public static class GameLanguagePatches
 {
     [HarmonyPostfix]
-    public static void SetLanguagePostfix()
+    public static void SetLanguagePostfix(SupportedLangs language)
     {
         BorLocale.RefreshTexts();
 

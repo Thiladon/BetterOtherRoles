@@ -46,7 +46,7 @@ public static class MapVentsPatches
             return;
         }
 
-        var vents = ShipStatus.Instance.AllVents.Where(vent => vent && vent.gameObject.activeInHierarchy).ToList();
+        var vents = ShipStatus.Instance.AllVents.Where(vent => vent && vent.gameObject.activeInHierarchy && !Modules.Roles.BorTrickster.IsBoxVent(vent)).ToList();
         var networks = Networks(vents);
         var cleaningId = VentToClean();
         var colors = Palette.PlayerColors;

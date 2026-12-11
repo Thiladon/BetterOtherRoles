@@ -15,13 +15,34 @@ public static class IntroCutscenePatches
     {
         ActionButtonCooldownPatches.Clear();
 
+        var borAssembly = typeof(BetterOtherRolesPlugin).Assembly;
+        foreach (var button in CustomButtonManager.Buttons)
+        {
+            if (button.GetType().Assembly == borAssembly) ResetUses(button);
+        }
+
         if (AmongUsClient.Instance.NetworkMode == NetworkModes.FreePlay) return;
 
-        var borAssembly = typeof(BetterOtherRolesPlugin).Assembly;
         foreach (var button in CustomButtonManager.Buttons)
         {
             if (button.GetType().Assembly == borAssembly)
                 button.SetTimer(button.InitialCooldown);
         }
+    }
+
+    /// <summary>
+    ///     MiraAPI sets the uses when the button is created, in the lobby: an option changed afterwards (Cleaner, Deputy)
+    ///     was not taken. Start the game with the uses of the options.
+    /// </summary>
+    private static void ResetUses(CustomActionButton button)
+    {
+        if (button.LimitedUses)
+        {
+            button.SetUses(button.MaxUses);
+            return;
+        }
+
+        button.UsesLeft = button.MaxUses;
+        if (button.Button) button.Button!.SetInfiniteUses();
     }
 }
