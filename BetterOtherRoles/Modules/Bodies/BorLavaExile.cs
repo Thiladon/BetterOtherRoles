@@ -39,7 +39,8 @@ public static class BorLavaExile
         (0.07f, new Color(1f, 0.45f, 0.1f, 0.55f)),
     ];
 
-    private const float WaveHeight = 0.06f;
+    // Above the highest wave: (0.035 + 0.018) * 1.3.
+    private const float WaveHeight = 0.07f;
     private const float StripWidth = 0.03f;
     private const float CutEvery = 0.04f;
 
@@ -393,9 +394,13 @@ public static class BorLavaExile
 
     private static void Clear()
     {
-        if (_copy) Object.Destroy(_copy);
         foreach (var piece in Pieces)
+        {
+            if (piece.Renderer) Object.Destroy(piece.Renderer.material);
             if (piece.Cut) Object.Destroy(piece.Cut);
+        }
+
+        if (_copy) Object.Destroy(_copy);
         Pieces.Clear();
         _copy = null;
         _body = null;
